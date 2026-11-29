@@ -15618,7 +15618,10 @@ const SPEC_TREX={H:330,
   head(A,y){return{x:A.W/2-42,y:y-38,w:84,h:76}},
   down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.rows.length;i++){if(kHit(p,this.head(A,this.rowY(f,A,i)))){const c=S.st[i];S.st[i]=c==null?">":c===">"?"<":c==="<"?"=":">";S.bad=null;sfx.pop();return}}},
   jaws(x,cx,cy,st,t,red,lock){const G=red?"#e34b4b":lock?"#2faa62":"#4caf50",D=red?"#a32a2a":lock?"#1e7a45":"#2e7d32";const bob=Math.sin(t/14)*1.5;
-    if(st==null){x.save();x.translate(cx,cy+bob-8);x.rotate(Math.PI/2);this.mouth(x,G,D,.18);x.restore();x.fillStyle="#fff";x.beginPath();x.roundRect(cx+18,cy-40,26,24,8);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();label(x,"?",cx+31,cy-28,18,"#b8894e");return}
+    if(st==null){x.save();x.translate(cx,cy+bob);x.fillStyle=G;x.strokeStyle=D;x.lineWidth=3;x.beginPath();x.ellipse(0,0,28,24,0,0,7);x.fill();x.stroke();x.fillStyle="#8fd18a";x.beginPath();x.ellipse(0,9,20,11,0,0,7);x.fill();
+      x.strokeStyle=D;x.lineWidth=2;x.beginPath();x.moveTo(-16,10);for(let q=0;q<6;q++){x.lineTo(-16+q*6.4+3.2,q%2?10:15)}x.lineTo(16,10);x.stroke();x.fillStyle="#fff";x.beginPath();for(let q=0;q<5;q++){x.moveTo(-13+q*6.5,10);x.lineTo(-10+q*6.5,15);x.lineTo(-7+q*6.5,10)}x.fill();
+      x.fillStyle=D;x.beginPath();x.arc(-5,3,2,0,7);x.arc(5,3,2,0,7);x.fill();[-11,11].forEach(ex=>{x.fillStyle="#fff";x.beginPath();x.arc(ex,-9,6.5,0,7);x.fill();x.fillStyle="#1b1d27";x.beginPath();x.arc(ex,-8,3.2,0,7);x.fill();x.strokeStyle=D;x.lineWidth=2.5;x.beginPath();x.moveTo(ex-6,-17);x.lineTo(ex+6,-15);x.stroke()});
+      x.fillStyle="#fff";x.beginPath();x.roundRect(24,-30,24,22,8);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();label(x,"?",36,-18,17,"#b8894e");x.restore();return}
     x.save();x.translate(cx,cy+bob);
     if(st==="="){[-12,12].forEach(dy=>{x.fillStyle=G;x.strokeStyle=D;x.lineWidth=2.5;x.beginPath();x.roundRect(-34,dy-7,62,14,7);x.fill();x.stroke()});x.fillStyle=G;x.beginPath();x.arc(30,0,18,0,7);x.fill();x.strokeStyle=D;x.stroke();x.fillStyle="#fff";x.beginPath();x.arc(32,-6,5.5,0,7);x.fill();x.fillStyle="#1b1d27";x.beginPath();x.arc(33,-6,2.6,0,7);x.fill();x.restore();return}
     if(st==="<")x.scale(-1,1);this.mouth(x,G,D,1);x.restore()},
