@@ -863,12 +863,12 @@ labirent(area){
   const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
   function gen(r){const cells=Array.from({length:N},()=>Array.from({length:N},()=>({w:[1,1,1,1],v:false})));const st=[[0,0]];cells[0][0].v=true;while(st.length){const[cx,cy]=st[st.length-1];const opts=[];DIRS.forEach(([dx,dy],d)=>{const nx=cx+dx,ny=cy+dy;if(nx>=0&&ny>=0&&nx<N&&ny<N&&!cells[ny][nx].v)opts.push([nx,ny,d])});if(!opts.length){st.pop();continue}const[nx,ny,d]=opts[Math.floor(r()*opts.length)];cells[cy][cx].w[d]=0;cells[ny][nx].w[(d+2)%4]=0;cells[ny][nx].v=true;st.push([nx,ny])}return cells}
   const doorAt=y=>doors.find(d=>d.y===y&&!d.closed);
-  function enter(door){if(locked)return;dwell=0;if(judge(door.v)){locked=true;door.open=true;sfx.goal();confetti(parts,OX+N*S+30,OY+door.y*S+S/2,40)}else{door.closed=true;sfx.bad()}}
+  function enter(door){if(locked||door.closed)return;dwell=0;cpick.set(area,door.v,()=>{locked=true;door.open=true;sfx.goal();confetti(parts,OX+N*S+30,OY+door.y*S+S/2,40)},()=>{door.closed=true;sfx.bad()},door)}
   game.round=ff=>{f=ff;locked=false;parts=[];dwell=0;maze=gen(f.r);player={x:0,y:0};px=0;py=0;const vals=shuffle(f.r,[f.a,...f.wrong].slice(0,3));
-    doors=vals.map((v,i)=>({v,y:[1,3,5][i]}));doors.forEach(d=>{maze[d.y][N-1].w[1]=0})};
+    doors=vals.map((v,i)=>({v,y:[1,3,5][i]}));doors.forEach(d=>{maze[d.y][N-1].w[1]=0});cpick.init(area)};
   function move(d){if(locked||!maze)return;const cell=maze[player.y][player.x];if(cell.w[d])return;const nx=player.x+DIRS[d][0],ny=player.y+DIRS[d][1];
     if(nx===N){const door=doorAt(player.y);if(door)enter(door);return}
-    if(nx<0||ny<0||ny>=N)return;sfx.step();player={x:nx,y:ny};dwell=0}
+    if(nx<0||ny<0||ny>=N)return;sfx.step();player={x:nx,y:ny};dwell=0;if(cpick.mark(area))area.__cp={}}
   game.dbg={maze:()=>maze,player:()=>player,doors:()=>doors,move,N};padEl.querySelectorAll("button").forEach(b=>b.onclick=()=>move(+b.dataset.d));
   const key=e=>{const m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(m!==undefined){e.preventDefault();move(m)}};window.addEventListener("keydown",key);
   let sw=null;c.addEventListener("pointerdown",e=>{sw=c.pt(e);const p=sw;if(!locked&&doors){const d=doors.find(z=>!z.closed&&p.x>OX+N*S-4&&p.x<OX+N*S+60&&Math.abs(p.y-(OY+z.y*S+S/2))<S/2);if(d&&player.x===N-1&&player.y===d.y){enter(d);sw=null}}});
@@ -887,8 +887,8 @@ labirent(area){
     // kapı önünde bekleyince kapı açılır
     const door=player.x===N-1?doorAt(player.y):null;if(door&&!locked&&Math.abs(px-player.x)+Math.abs(py-player.y)<.05){dwell++;if(dwell>=45)enter(door)}else dwell=0;
     px+=(player.x-px)*(reduced?1:.35);py+=(player.y-py)*(reduced?1:.35);const cx=OX+px*S+S/2,cy=OY+py*S+S/2;const moving=Math.abs(player.x-px)+Math.abs(player.y-py)>.05;if(thKey()==="deniz"&&window.oktiCanvas)oktiCanvas(x,cx,cy-(moving?Math.abs(Math.sin(t/4))*4:0),36,"happy",false,[]);else owl(cx,cy-(moving?Math.abs(Math.sin(t/4))*4:0),17);
-    tip(x,locked?"Kapı açıldı! 🎉":door?"Kapının önündesin… kapı açılıyor":(thKey()==="deniz"?"Okla Okti'yi doğru sayılı kapıya götür":"Okla baykuşu doğru sayılı kapıya götür"),W/2,22,W,17);
-    drawParts(x,parts);raf=requestAnimationFrame(loop)}
+    tip(x,locked?"Kapı açıldı! 🎉":door?(cpick.mark(area)===door?`${door.v} kapısını seçtin. Tamam'a bas`:"Kapının önündesin. Seçmek için bekle ya da sağa git"):(thKey()==="deniz"?"Okla Okti'yi doğru sayılı kapıya götür":"Okla baykuşu doğru sayılı kapıya götür"),W/2,22,W,17);
+    {const mk=cpick.mark(area);if(!locked&&mk&&mk.y!=null)cpick.ring(x,OX+N*S+18,OY+mk.y*S+S/2,24,t)}drawParts(x,parts);raf=requestAnimationFrame(loop)}
   loop();return()=>{cancelAnimationFrame(raf);window.removeEventListener("keydown",key)}
 },
 // ---------- 4. SAYI BULMACASI ----------
@@ -11262,7 +11262,7 @@ function sudFact(r,blanks,t,nums){const sol=latin(r);const grid=sol.map(x=>x.sli
 Object.assign(G,{
   ytahta:{id:"ytahta",name:"Yıldız Tahtası",ico:"⭐",task:"Yıldızlara dokun, lastik istenen sayıda yıldızdan geçsin"},
   kapsul:{id:"kapsul",name:"Gizli UFO",ico:"🛸",task:"İpuçlarını oku, UFO'daki sayıyı bul"},
-  mboya:{id:"mboya",name:"Sayı Boyama",ico:"🖍️",task:"Ritmik sayarken söylediğin sayıları boya"},
+  mboya:{id:"mboya",name:"Sayı Boyama",ico:"🖍️",task:"Ritmik sayarken saydığın sayıları boya"},
   podyum:{id:"podyum",name:"Sıra Podyumu",ico:"🚩",task:"Bayrağı doğru sıradaki rokete dik"},
   gsudoku:{id:"gsudoku",name:"Gök Sudoku",ico:"🪐",task:"Her satırda ve sütunda her gök cismi bir kez"}});
 
@@ -11273,9 +11273,9 @@ Object.assign(GFACT,{
  kapsul:[r=>{const a=pick(r,[2,3,4,6,7,8,9]),big=a>5;const same=(big?[6,7,8,9]:[1,2,3,4]).filter(v=>v!==a),oth=big?[1,2,3,4]:[6,7,8,9];const cands=shuffle(r,[a,pick(r,same),...pickDistinct(r,2,Math.min(...oth),Math.max(...oth))]);const clues=[big?"5'ten büyük":"5'ten küçük",`${a-1}'den büyük, ${a+1}'den küçük`];return{t:"Sayı karşılaştırma",a,cands,clues,q:"UFO'daki sayıyı ipuçlarıyla bul",hint:"Her ipucunda uymayan sayıları ele. Emin değilsen İpucu ➕'ya bas.",ansTxt:`UFO'daki sayı ${a}`}},
    r=>{const a=ri(r,11,19);const cands=[a,a-1,a+1,ri(r,2,9)];const clues=["10'dan büyük",`Onluğu 1, birliği ${a-10}`,a%2?"2'şer sayarken 1'den başlarsan söylenir":"2'şer sayarken söylenir"];return{t:"Sayı çözümleme",a,cands:shuffle(r,cands),clues,q:"UFO'daki sayıyı ipuçlarıyla bul",hint:"Onluk ve birlik ipucu sayıyı tam söyler.",ansTxt:`UFO'daki sayı ${a}: 10 ve ${a-10}`}},
    r=>{const a=pick(r,[5,10,15,20]);const cs=[...new Set([a,a+1,a-1,pick(r,[5,10,15,20].filter(v=>v!==a)),ri(r,2,9),ri(r,11,19)])];for(let v=1;cs.length<6&&v<=21;v++){const w=((a+v*7)%21)+1;if(!cs.includes(w))cs.push(w)}const cands=shuffle(r,cs);const clues=[a>10?"10'dan büyük":"10'dan büyük değil","5'er sayarken söylenir",`${a-2}'den büyük, ${a+2}'den küçük`];return{t:"Ritmik sayma ipuçları",a,cands,clues,q:"UFO'daki sayıyı ipuçlarıyla bul",hint:"5'er sayarken: 5, 10, 15, 20.",ansTxt:`UFO'daki sayı ${a}`}}],
- mboya:[r=>{const s=pick(r,[5,10]);const set=sayStep(s,s,20);return{t:"Ritmik sayma",set,a:"ok",ask:`${s}'er sayarken söylediğin sayıları boya`,q:`${s}'er say, söylediğin sayıları boya`,hint:`${s}, ${2*s}… diye say.`,ansTxt:`${s}'er sayarken: ${set.join(", ")}`}},
-   r=>{const set=sayStep(2,2,20);return{t:"İkişer sayma",set,a:"ok",ask:"2'şer sayarken söylediğin sayıları boya",q:"2'şer say, söylediğin sayıları boya",hint:"2, 4, 6… bir atla bir boya.",ansTxt:`2'şer: ${set.join(", ")}`}},
-   r=>{const from=pick(r,[1,3]);const set=sayStep(2,from,20);return{t:"İkişer sayma (farklı başlangıç)",set,a:"ok",ask:`${from}'den başla, 2'şer say: söylediklerini boya`,q:`${from}'den başlayıp 2'şer say, söylediğin sayıları boya`,hint:`${from}, ${from+2}, ${from+4}…`,ansTxt:`${from}'den 2'şer: ${set.join(", ")}`}}],
+ mboya:[r=>{const s=pick(r,[5,10]);const set=sayStep(s,s,20);return{t:"Ritmik sayma",set,a:"ok",ask:`${s}'er sayarken saydığın sayıları boya`,q:`${s}'er say, saydığın sayıları boya`,hint:`${s}, ${2*s}… diye say.`,ansTxt:`${s}'er sayarken: ${set.join(", ")}`}},
+   r=>{const set=sayStep(2,2,20);return{t:"İkişer sayma",set,a:"ok",ask:"2'şer sayarken saydığın sayıları boya",q:"2'şer say, saydığın sayıları boya",hint:"2, 4, 6… bir atla bir boya.",ansTxt:`2'şer: ${set.join(", ")}`}},
+   r=>{const from=pick(r,[1,3]);const set=sayStep(2,from,20);return{t:"İkişer sayma (farklı başlangıç)",set,a:"ok",ask:`${from}'den başla, 2'şer say: saydıklarını boya`,q:`${from}'den başlayıp 2'şer say, saydığın sayıları boya`,hint:`${from}, ${from+2}, ${from+4}…`,ansTxt:`${from}'den 2'şer: ${set.join(", ")}`}}],
  podyum:[r=>{const n=5,k=ri(r,1,5);const ords=["birinci","ikinci","üçüncü","dördüncü","beşinci","altıncı","yedinci","sekizinci","dokuzuncu","onuncu"];return{t:"Sıra sayıları",n,labels:[`${k}.`],pos:[k-1],a:"ok",ask:`Bayrağı ${ords[k-1]} rokete dik`,q:`${n} roket var. Bayrağı ${ords[k-1]} rokete dik`,hint:"Oku takip et, sayarak git.",ansTxt:`${ords[k-1]} roket bayrağı aldı`}},
    r=>{const n=8,k=ri(r,2,8);const ords=["birinci","ikinci","üçüncü","dördüncü","beşinci","altıncı","yedinci","sekizinci","dokuzuncu","onuncu"];const fr=r()<.5;return{t:"Sıra sayıları (yön)",n,fromRight:fr,labels:[`${k}.`],pos:[fr?n-k:k-1],a:"ok",ask:`${fr?"Sağdan":"Soldan"} ${ords[k-1]} rokete bayrak dik`,q:`${n} roket var. Bayrağı ${fr?"sağdan":"soldan"} ${ords[k-1]} rokete dik`,hint:"Okun gösterdiği uçtan saymaya başla.",ansTxt:`${fr?"Sağdan":"Soldan"} ${ords[k-1]} roket`}},
    r=>{const n=10;let a=ri(r,1,10),b=ri(r,1,10);while(b===a||(n-b)===(a-1))b=ri(r,1,10);const ords=["birinci","ikinci","üçüncü","dördüncü","beşinci","altıncı","yedinci","sekizinci","dokuzuncu","onuncu"];return{t:"İki bayrak (sol ve sağ)",n,labels:[`${a}.`,`sağdan ${b}.`],pos:[a-1,n-b],a:"ok",ask:`Soldan ${ords[a-1]} ve sağdan ${ords[b-1]} rokete bayrak dik`,q:`${n} roket var. Soldan ${ords[a-1]} ve sağdan ${ords[b-1]} roketlere bayrak dik`,hint:"İkinci bayrak için sağ uçtan say.",ansTxt:`Soldan ${a}. ve sağdan ${b}. roket`}}],
@@ -11433,7 +11433,7 @@ const SPEC_CETVEL=({H:350,
   draw(x,S,A){const f=S.f,m=this.measure(S,A);
     gBlock(x,14,48,A.W-28,232,"#2c3a78",14);x.fillStyle="rgba(255,255,255,.06)";for(let r=0;r<S.rows-1;r++)for(let c=0;c<S.cols-1;c++)if((r+c)%2){const p0=this.peg(S,A,r*S.cols+c),p1=this.peg(S,A,(r+1)*S.cols+c+1);x.fillRect(p0.x,p0.y,p1.x-p0.x,p1.y-p0.y)}
     // cm cetveli (üstte)
-    if(f.mode!=="alan"){for(let c=0;c<S.cols;c++){const q=this.peg(S,A,c);label(x,String(c),q.x,58,11,"rgba(255,255,255,.7)")}label(x,"cm",A.W-20,58,11,"rgba(255,255,255,.7)")}
+    if(f.mode!=="alan"){for(let c=0;c<S.cols;c++){const q=this.peg(S,A,c);label(x,c===S.cols-1?c+" cm":String(c),c===S.cols-1?q.x-6:q.x,58,11,"rgba(255,255,255,.7)")}}
     // lastik
     const P=m.P;if(P.length>1){x.save();x.strokeStyle=m.back||m.diag?"#ff5470":"#ff7a3d";x.lineWidth=5;x.lineJoin="round";x.lineCap="round";x.beginPath();P.forEach((q,k)=>k?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y));if(m.rect)x.closePath();x.stroke();if(m.rect){x.fillStyle="rgba(255,122,61,.18)";x.fill()}x.restore();
       if(f.mode==="alan"&&m.rect){const cs=[...new Set(P.map(p=>p.c))].sort((a,b)=>a-b),rs=[...new Set(P.map(p=>p.r))].sort((a,b)=>a-b);for(let c=cs[0];c<cs[1];c++)for(let r=rs[0];r<rs[1];r++){const a=this.peg(S,A,r*S.cols+c),b=this.peg(S,A,(r+1)*S.cols+c+1);x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=1;x.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y)}}}
@@ -11530,9 +11530,9 @@ Object.assign(G,{
   caile:{id:"caile",name:"Çarpım Ailesi",ico:"👨‍👩‍👧",task:"Üç sayıyı çarpma ve bölme cümlelerine yerleştir"}});
 
 // ---------- 2. sınıf ----------
-GFACT.yboya=[r=>{const s0=r()<.4?10:ri(r,1,9);const set=sayStep(s0,10,90+s0);if(s0===10)return{t:"Onar sayma",set,a:"ok",ask:"10'ar sayarken söylediğin sayıları boya",q:"10'ar say, söylediğin sayıları yüzlük tabloda boya",hint:"10, 20, 30… hep aynı sütun.",ansTxt:"10'ar: hep son sütun"};return{t:"Onar ileri sayma",set,a:"ok",ask:`${nd(s0,"dan")} başla, 10'ar sayarak boya`,q:`${s0} sayısından başla, 10'ar ileri say, söylediğin sayıları boya`,hint:`${s0}, ${s0+10}, ${s0+20}… hep aynı sütun.`,ansTxt:`${nd(s0,"dan")} 10'ar: hep aynı sütun`}},
-  r=>{const e=r()<.5?50:100;const set=sayStep(5,5,e);return{t:"Beşer sayma",set,a:"ok",ask:`5'er sayarken ${e}'${e===50?"ye":"e"} kadar söylediklerini boya`,q:`5'er say, ${e}'${e===50?"ye":"e"} kadar söylediğin sayıları boya`,hint:"5, 10, 15… iki sütun boyanır.",ansTxt:"5'er: 5 ve 10 sütunları"}},
-  r=>{const s=pick(r,[3,4]);const set=sayStep(s,s,s*10);return{t:`${s}'er sayma`,set,a:"ok",ask:`${s}'er sayarken ${s*10}'a kadar söylediklerini boya`,q:`${s}'er say, ${s*10}'a kadar söylediğin sayıları boya; desene bak`,hint:`${s}, ${2*s}, ${3*s}… çapraz bir desen çıkar.`,ansTxt:`${s}'er: ${set.join(", ")}`}}];
+GFACT.yboya=[r=>{const s0=r()<.4?10:ri(r,1,9);const set=sayStep(s0,10,90+s0);if(s0===10)return{t:"Onar sayma",set,a:"ok",ask:"10'ar sayarken saydığın sayıları boya",q:"10'ar say, söylediğin sayıları yüzlük tabloda boya",hint:"10, 20, 30… hep aynı sütun.",ansTxt:"10'ar: hep son sütun"};return{t:"Onar ileri sayma",set,a:"ok",ask:`${nd(s0,"dan")} başla, 10'ar sayarak boya`,q:`${s0} sayısından başla, 10'ar ileri say, saydığın sayıları boya`,hint:`${s0}, ${s0+10}, ${s0+20}… hep aynı sütun.`,ansTxt:`${nd(s0,"dan")} 10'ar: hep aynı sütun`}},
+  r=>{const e=r()<.5?50:100;const set=sayStep(5,5,e);return{t:"Beşer sayma",set,a:"ok",ask:`5'er sayarken ${e}'${e===50?"ye":"e"} kadar saydıklarını boya`,q:`5'er say, ${e}'${e===50?"ye":"e"} kadar saydığın sayıları boya`,hint:"5, 10, 15… iki sütun boyanır.",ansTxt:"5'er: 5 ve 10 sütunları"}},
+  r=>{const s=pick(r,[3,4]);const set=sayStep(s,s,s*10);return{t:`${s}'er sayma`,set,a:"ok",ask:`${s}'er sayarken ${s*10}'a kadar saydıklarını boya`,q:`${s}'er say, ${s*10}'a kadar saydığın sayıları boya; desene bak`,hint:`${s}, ${2*s}, ${3*s}… çapraz bir desen çıkar.`,ansTxt:`${s}'er: ${set.join(", ")}`}}];
 GFACT.guydu=[r=>{const a=ri(r,21,99);const o=Math.floor(a/10),b=a%10;const cands=shuffle(r,[a,o*10+((b+3)%10),((o+2)%9+1)*10+b,ri(r,11,99)]);return{t:"Onluk-birlik ipuçları",a,cands:[...new Set(cands)],clues:[`Onluğu ${o}`,`Birliği ${b}`],q:"Uydudaki sayıyı ipuçlarıyla bul",hint:"Onluk soldaki, birlik sağdaki rakam.",ansTxt:`${a} = ${o} onluk ${b} birlik`}},
   r=>{const o=ri(r,2,8),b=ri(r,o+1,9);const a=o*10+b;const cands=shuffle(r,[a,b*10+o,a-10,a+1]);return{t:"Karşılaştırma ipuçları",a,cands,clues:[`Onluğu ${o}`,`Birliği onluğundan ${b-o} fazla`,`${a-5}'ten büyük`],q:"Uydudaki sayıyı ipuçlarıyla bul",hint:"Önce onluğu yaz, sonra birliği hesapla.",ansTxt:`${a}: onluk ${o}, birlik ${b}`}},
   r=>{const a=pick(r,[25,35,45,55,65,75,85]);const cands=shuffle(r,[a,a+5,a-5,a+10,a-1,ri(r,11,99)]);return{t:"Ritmik sayma ipuçları",a,cands:[...new Set(cands)].slice(0,6),clues:["5'er sayılır, 10'ar sayılmaz",`${a-10} ile ${a+10} arasında`,`Onluğu ${Math.floor(a/10)}`],q:"Uydudaki sayıyı ipuçlarıyla bul",hint:"5'er sayılır ama 10'ar sayılmaz: birliği 5.",ansTxt:`${a}`}}];
@@ -13093,7 +13093,7 @@ GFACT.dsudoku=[r=>sudFact(r,4,"4 boş kutu"),r=>sudFact(r,6,"6 boş kutu"),r=>su
 GFACT.dhazine=[r=>{const a=ri(r,11,19);const cands=shuffle(r,[a,a+10>20?a-1:a+1,(a%10)||5,a-10+((a%10)===9?0:1)>0?20-(a%10):12].filter((v,i,s)=>v>0&&s.indexOf(v)===i)).slice(0,4);if(!cands.includes(a))cands[0]=a;return{t:"Onluk ve birlik",a,cands,clues:["10'dan büyük",`Birliği ${a%10}`],q:"Sandıktaki sayıyı ipuçlarıyla bul",hint:"10'dan büyük ve birliği belli: 1 onluk + birlik.",ansTxt:`${a} = 1 onluk ${a%10} birlik`}},
   r=>{const a=ri(r,4,18);const cands=shuffle(r,[a,a+1,a-1,a+2]);return{t:"Komşu sayılar",a,cands,clues:[`${a-2} ile ${a+2} arasında`,`${nd(a+1,"dan")} 1 eksik`],q:"Sandıktaki sayıyı ipuçlarıyla bul",hint:"Bir fazlası ileri saymak, bir eksiği geri saymaktır.",ansTxt:`${a-1}, ${a}, ${a+1}`}},
   r=>{const b=ri(r,3,9),c=ri(r,2,9-Math.max(0,b-9));const a=b+c;const cands=shuffle(r,[a,a+1,a-1,b*2===a?a+2:b*2]);return{t:"Toplam ipucu",a,cands:[...new Set(cands)],clues:[a%2?"Tek sayı":"Çift sayı",a>10?"10'dan büyük":"10'dan büyük değil",`${nd(b,"dan")} ${c} ileri sayınca bulunur`],q:"Sandıktaki sayıyı ipuçlarıyla bul",hint:`${nd(b,"dan")} başla, ${c} ileri say.`,ansTxt:`${b} + ${c} = ${a}`}}];
-GFACT.dboya=[r=>{const set=sayStep(2,2,20);return{t:"İkişer sayma",set,a:"ok",ask:"2'şer sayarken söylediğin sayıları boya",q:"2'şer say, söylediğin sayıları boya",hint:"2, 4, 6… birer atlayarak.",ansTxt:"2, 4, 6 … 20"}},
+GFACT.dboya=[r=>{const set=sayStep(2,2,20);return{t:"İkişer sayma",set,a:"ok",ask:"2'şer sayarken saydığın sayıları boya",q:"2'şer say, saydığın sayıları boya",hint:"2, 4, 6… birer atlayarak.",ansTxt:"2, 4, 6 … 20"}},
   r=>{const set=[...Array(10)].map((_,i)=>2*i+1);return{t:"Tek sayılar",set,a:"ok",ask:"Tek sayıları boya",tipC:"Tek sayılara dokun",q:"1'den 20'ye kadar tek sayıları boya",hint:"1, 3, 5… birer atlayarak say.",ansTxt:"1, 3, 5 … 19"}},
   r=>{const k=pick(r,[11,12,13]);const set=[...Array(20-k+1)].map((_,i)=>k+i);return{t:"Büyük sayılar",set,a:"ok",ask:`${nd(k-1,"dan")} büyük sayıları boya`,tipC:`${nd(k-1,"dan")} büyüklere dokun`,q:`${nd(k-1,"dan")} büyük sayıları boya`,hint:`${k-1} boyanmaz; ${k}, ${k+1}…`,ansTxt:`${k} … 20`}}];
 function kabukF(r,n,cnt,axis,t){const cells=[];let g=0;while(cells.length<cnt&&g++<200){const rr=axis==="v"?ri(r,0,n-1):pick(r,[0,1]),cc=axis==="v"?pick(r,[0,1]):ri(r,0,n-1);if(!cells.some(([a,b])=>a===rr&&b===cc))cells.push([rr,cc])}return{t,n,axis,cells,a:"ok",ask:axis==="v"?"Kabukların aynadaki görüntüsünü sağa koy":"Kabukların aynadaki görüntüsünü alta koy",q:axis==="v"?"Ortada bir ayna var. Kabukların aynadaki görüntüsünü sağa koy.":"Ortada bir ayna var. Kabukların aynadaki görüntüsünü alta koy.",hint:"Aynaya bir adım uzaktaki kabuğun görüntüsü de aynadan bir adım uzakta olur.",ansTxt:`${cnt} kabuk simetrik yerleşti`}}
@@ -13129,8 +13129,8 @@ GFACT.dcozum=[r=>cozF(r,ri(r,1,9)*100+ri(r,1,9)*10+ri(r,1,9),"Yüzlük + onluk +
 GFACT.dtahmin=[r=>{let a,b;do{a=ri(r,12,48);b=ri(r,12,48)}while(Math.abs(r10(a)+r10(b)-(a+b))>4);const est=r10(a)+r10(b);const ex=a+b;return{t:"Onluğa yuvarla, topla",expr:`${a} + ${b}`,a:est,opts:shuffle(r,[est,est-10,est+10]),exact:{a:ex,opts:shuffle(r,[ex,ex+10,ex-10])},ask:"Sayıları en yakın onluğa yuvarla: toplam yaklaşık kaç?",q:`${a} + ${b} yaklaşık kaç?`,hint:`${a} ≈ ${r10(a)}, ${b} ≈ ${r10(b)}.`,ansTxt:`${r10(a)} + ${r10(b)} = ${est} (tam: ${ex})`}},
   r=>{let a,b;do{a=ri(r,120,480);b=ri(r,120,480)}while(Math.abs(r100(a)+r100(b)-(a+b))>45);const est=r100(a)+r100(b),ex=a+b;return{t:"Yüzlüğe yuvarla, topla",expr:`${a} + ${b}`,a:est,opts:shuffle(r,[est,est-100,est+100]),exact:{a:ex,opts:shuffle(r,[ex,ex+100,ex-10])},ask:"Yüzlüğe yuvarla: toplam yaklaşık kaç?",q:`${a} + ${b} yaklaşık kaç?`,hint:`${a} ≈ ${r100(a)}, ${b} ≈ ${r100(b)}.`,ansTxt:`${r100(a)} + ${r100(b)} = ${est} (tam: ${ex})`}},
   r=>{let a,b;do{a=ri(r,520,980);b=ri(r,120,460)}while(Math.abs(r100(a)-r100(b)-(a-b))>45);const est=r100(a)-r100(b),ex=a-b;return{t:"Yüzlüğe yuvarla, çıkar",expr:`${a} − ${b}`,a:est,opts:shuffle(r,[est,est-100,est+100]),exact:{a:ex,opts:shuffle(r,[ex,ex+100,ex-10])},ask:"Yüzlüğe yuvarla: fark yaklaşık kaç?",q:`${a} − ${b} yaklaşık kaç?`,hint:`${a} ≈ ${r100(a)}, ${b} ≈ ${r100(b)}.`,ansTxt:`${r100(a)} − ${r100(b)} = ${est} (tam: ${ex})`}}];
-GFACT.dcboya=[r=>{const k=pick(r,[3,4]);const set=sayStep(k,k,k*10);return{t:`${k}'ün katları`,set,a:"ok",ask:`${nd(k,"nin")} ilk 10 katını boya`,q:`${k}'er say: ${k*10}'a kadar söylediğin sayıları boya`,hint:`${k}, ${2*k}, ${3*k}…`,ansTxt:`${k} × 1 … ${k} × 10`}},
-  r=>{const k=pick(r,[6,7,8]);const set=sayStep(k,k,k*10);return{t:`${k}'nın katları`,set,a:"ok",ask:`${nd(k,"nin")} ilk 10 katını boya`,q:`${k}'şar say: ${k*10}'a kadar söylediğin sayıları boya`,hint:`${k} × 1, ${k} × 2, …`,ansTxt:set.join(", ")}},
+GFACT.dcboya=[r=>{const k=pick(r,[3,4]);const set=sayStep(k,k,k*10);return{t:`${k}'ün katları`,set,a:"ok",ask:`${nd(k,"nin")} ilk 10 katını boya`,q:`${k}'er say: ${k*10}'a kadar saydığın sayıları boya`,hint:`${k}, ${2*k}, ${3*k}…`,ansTxt:`${k} × 1 … ${k} × 10`}},
+  r=>{const k=pick(r,[6,7,8]);const set=sayStep(k,k,k*10);return{t:`${k}'nın katları`,set,a:"ok",ask:`${nd(k,"nin")} ilk 10 katını boya`,q:`${k}'şar say: ${k*10}'a kadar saydığın sayıları boya`,hint:`${k} × 1, ${k} × 2, …`,ansTxt:set.join(", ")}},
   r=>{const k=9;const set=sayStep(9,9,90);return{t:"9'un katları",set,a:"ok",ask:"9'un ilk 10 katını boya; çapraz desene bak",q:"9'ar say, 90'a kadar boya",hint:"Her seferinde onluk 1 artar, birlik 1 azalır.",ansTxt:set.join(", ")}}];
 GFACT.dkasa=[r=>{const y=ri(r,1,9),o=ri(r,0,9),b=ri(r,0,9);const a=y*100+o*10+b;const cands=shuffle(r,[...new Set([a,b*100+o*10+y||a+1,a+10<1000?a+10:a-10,a+100<1000?a+100:a-100])]);return{t:"Basamak ipuçları",a,cands,clues:[`Yüzlüğü ${y}`,`Onluğu ${o}`,`Birliği ${b}`],q:"Sandıktaki sayıyı ipuçlarıyla bul",hint:"Yüzlük, onluk, birlik sırasıyla yaz.",ansTxt:`${a} = ${y} yüzlük ${o} onluk ${b} birlik`}},
   r=>{const a=ri(r,3,9)*100+ri(r,1,9)*10;const cands=shuffle(r,[a,a+10,a-10,a+100]);return{t:"Karşılaştırma",a,cands,clues:[`${a-50}'den büyük, ${a+50}'den küçük`,"Birliği 0",`Onluğu ${(a/10)%10}`],q:"Sandıktaki sayıyı ipuçlarıyla bul",hint:"Önce aralığa bak, sonra onluğa.",ansTxt:String(a)}},
@@ -14619,18 +14619,19 @@ function mtFact(r,R,C,kinds,cols,types,o){const pieces=[];kinds.forEach(k=>cols.
     if(clues.length>n)continue;
     clues=shuffle(r,clues);return Object.assign(f,{clues,a:"mtep-"+sol.map(v=>"abcdefghi"[v]).join(""),keepOrder:1},o)}
   return null}
-const SPEC_MTEP={H:468,
+const SPEC_MTEP={H:580,
   init(f,S,A){A.c.noTheme=true;S.msg=null;S.pos=f.pieces.map(()=>-1);S.sel=null;
     A.btn("↩ Boşalt",()=>{if(S.locked)return;S.pos=f.pieces.map(()=>-1);S.sel=null});
     A.btn("Tamam",()=>{if(S.locked)return;if(!okSay(S.pos)){msg(S,"Önce bütün canlıları tepsiye koy");return}
       const bad=f.clues.findIndex(q=>!this.clueOk(f,q,S.pos));if(bad<0)A.done();else{S.badCard=bad;S.badT=S.t;A.fail();msg(S,"Kırmızı çerçeveli kartı yeniden oku")}},"")},
   clueOk(f,q,pos){if(q.p!=null){const c=pos[q.p];return q.t==="ex"?c===q.c:q.t==="not"?!q.cs.includes(c):q.cs.includes(c)}const p=pos.indexOf(q.c);return q.t==="kind"?f.pieces[p].k===q.v:f.pieces[p].c===q.v},
   per(f){const n=f.clues.length;return n>4?Math.ceil(n/2):n},
-  cardBox(f,i){const per=this.per(f),row=Math.floor(i/per),col=i%per,w=Math.min(92,(364-(per-1)*6)/per),gx=(380-per*w-(per-1)*6)/2;return{x:gx+col*(w+6),y:42+row*76,w,h:70}},
-  legY(f){return 42+(f.clues.length>4?2:1)*76+8},
-  board(f){const top=this.legY(f)+22,cs=f.R*f.C>4?56:64,bw=f.C*cs,bx=(380-bw)/2;return{x:bx,y:top,cs,w:bw,h:f.R*cs}},
+  cardBox(f,i){if(f.R*f.C>6){const per=3,row=Math.floor(i/per),col=i%per,n=Math.min(per,f.clues.length-row*per),w=114,gx=(380-n*w-(n-1)*6)/2;return{x:gx+col*(w+6),y:42+row*62,w,h:56}}const per=this.per(f),row=Math.floor(i/per),col=i%per,w=Math.min(92,(364-(per-1)*6)/per),gx=(380-per*w-(per-1)*6)/2;return{x:gx+col*(w+6),y:42+this.yo(f)+row*76,w,h:70}},
+  yo(f){return f.R*f.C>6?0:f.clues.length>4?20:60},
+  legY(f){if(f.R*f.C>6)return 42+Math.ceil(f.clues.length/3)*62+8;return 42+this.yo(f)+(f.clues.length>4?2:1)*76+8},
+  board(f){const top=this.legY(f)+22,cs=f.R*f.C>6?52:f.R*f.C>4?68:80,bw=f.C*cs,bx=(380-bw)/2;return{x:bx,y:top,cs,w:bw,h:f.R*cs}},
   cell(f,c){const B=this.board(f);return{x:B.x+(c%f.C)*B.cs,y:B.y+Math.floor(c/f.C)*B.cs,w:B.cs,h:B.cs}},
-  tray(f,p){const B=this.board(f),n=f.pieces.length,w=Math.min(48,(364-(n-1)*5)/n),gx=(380-n*w-(n-1)*5)/2;return{x:gx+p*(w+5),y:B.y+B.h+14,w,h:46}},
+  tray(f,p){const B=this.board(f),n=f.pieces.length,two=n>6,pr=two?Math.ceil(n/2):n,row=two&&p>=pr?1:0,k=row?p-pr:p,m=row?n-pr:pr,w=Math.min(f.R*f.C>6?52:60,(364-(pr-1)*6)/pr),gx=(380-m*w-(m-1)*6)/2;return{x:gx+k*(w+6),y:B.y+B.h+12+row*(w+6),w,h:w}},
   down(p,S,A){const f=S.f;if(S.locked)return;
     for(let i=0;i<f.pieces.length;i++){if(S.pos[i]<0&&kHit(p,this.tray(f,i))){S.sel=S.sel===i?null:i;sfx.pop();return}}
     for(let c=0;c<f.R*f.C;c++){if(!kHit(p,this.cell(f,c)))continue;const q=S.pos.indexOf(c);
@@ -14641,7 +14642,7 @@ const SPEC_MTEP={H:468,
       const ix=b.x+20,iy=b.y+b.h/2;
       if(q.p!=null){const pc=f.pieces[q.p];mtPiece(x,pc.k,MT_COL[pc.c],ix,iy,32)}
       else if(q.t==="kind"){mtPiece(x,q.v,null,ix,iy,32)}
-      else{x.fillStyle=MT_COL[q.v];x.beginPath();x.arc(ix,iy,11,0,7);x.arc(ix+10,iy-8,4,0,7);x.arc(ix-9,iy+9,3.5,0,7);x.arc(ix+9,iy+10,3,0,7);x.fill()}
+      else{x.fillStyle=MT_COL[q.v];[[0,0,11],[10,-8,4],[-9,9,3.5],[9,10,3],[-10,-7,2.5]].forEach(([dx,dy,r])=>{x.beginPath();x.arc(ix+dx,iy+dy,r,0,7);x.fill()});x.fillStyle="rgba(255,255,255,.45)";x.beginPath();x.arc(ix-3,iy-4,3.5,0,7);x.fill()}
       const m=Math.min(16,Math.floor((b.w-46)/f.C),Math.floor((b.h-12)/f.R)),gx=b.x+b.w-6-f.C*m,gy=b.y+(b.h-f.R*m)/2;
       for(let c=0;c<f.R*f.C;c++){const cx=gx+(c%f.C)*m,cy=gy+Math.floor(c/f.C)*m;let fill="#fff";
         const here=q.t==="ex"?q.c===c:(q.t==="kind"||q.t==="col")?q.c===c:false,anyc=q.t==="any"&&q.cs.includes(c),notc=q.t==="not"&&q.cs.includes(c);
@@ -14767,8 +14768,8 @@ const SPEC_AILE={H:560,
   draw(x,S,A){const f=S.f,B=this.board(f,A),W=A.W;
     if(this.hasLeg(f)){const y=B.y-24;x.font="800 11px Nunito,sans-serif";x.textBaseline="middle";x.textAlign="left";const t1="sayısı belli",t2="ailesi belli";const w1=x.measureText(t1).width,w2=x.measureText(t2).width,tot=22+w1+24+22+w2;let lx=(W-tot)/2;
       x.fillStyle="rgba(20,40,70,.55)";x.beginPath();x.roundRect(lx-8,y-11,tot+16,22,11);x.fill();
-      x.fillStyle="#8a94a6";x.beginPath();x.arc(lx+8,y,8,0,7);x.fill();label(x,"3",lx+8,y+1,10,"#fff");x.fillStyle="#fff";x.textAlign="left";x.fillText(t1,lx+20,y+1);lx+=22+w1+24;
-      x.strokeStyle="#f6c445";x.lineWidth=2.5;x.beginPath();x.roundRect(lx,y-8,16,16,4);x.stroke();x.fillStyle="#fff";x.textAlign="left";x.fillText(t2,lx+22,y+1)}
+      x.fillStyle="#8a94a6";x.beginPath();x.arc(lx+8,y,8,0,7);x.fill();label(x,"3",lx+8,y+1,10,"#fff");x.font="800 11px Nunito,sans-serif";x.textBaseline="middle";x.fillStyle="#fff";x.textAlign="left";x.fillText(t1,lx+20,y+1);lx+=22+w1+24;
+      x.strokeStyle="#f6c445";x.lineWidth=2.5;x.beginPath();x.roundRect(lx,y-8,16,16,4);x.stroke();x.font="800 11px Nunito,sans-serif";x.textBaseline="middle";x.fillStyle="#fff";x.textAlign="left";x.fillText(t2,lx+22,y+1)}
     x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.roundRect(B.x-10,B.y-6,B.w+20,B.h+16,20);x.fill();x.fillStyle="#86d3ee";x.beginPath();x.roundRect(B.x-10,B.y-10,B.w+20,B.h+20,20);x.fill();x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=2;x.stroke();
     for(let c=0;c<f.R*f.C;c++){const b=this.cell(f,A,c);const q=f.clue[c];x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.roundRect(b.x+3,b.y+3,b.w-6,b.h-6,10);x.fill();
       const w=this.who(f,S.at,c);
