@@ -2077,15 +2077,15 @@ bant(area){
 },
 // ---------- HEDEF SAYI (4. sınıf): kartları dört işlemle birleştir ----------
 oyun24(area){
-  const W=380,H=280;const{c,x}=makeCanvas(area,W,H);const bar=document.createElement("div");bar.className="hopbar";area.appendChild(bar);let f=null,parts=[],locked=false,t=0,cards=[],pick=-1,op=null,hist=[],shake=0;
+  const W=380,H=280;const{c,x}=makeCanvas(area,W,H);const bar=document.createElement("div");bar.className="hopbar";area.appendChild(bar);let fin=null;let f=null,parts=[],locked=false,t=0,cards=[],pick=-1,op=null,hist=[],shake=0;
   const cpos=(i,n)=>({x:W/2+(i-(n-1)/2)*84-34,y:118});
-  function reset(){cards=f.nums.map(v=>({v}));pick=-1;op=null;hist=[];bar.querySelectorAll("button[data-op]").forEach(z=>z.className="ghost")}
-  game.round=ff=>{f=ff;locked=false;parts=[];reset();bar.innerHTML="";["+","−","×","÷"].forEach(o=>{const b=document.createElement("button");b.textContent=o;b.className="ghost";b.style.minWidth="58px";b.style.fontSize="1.5rem";b.onclick=()=>{if(locked)return;if(pick<0){setMsg("Önce bir karta dokun.","hint");return}op=o;bar.querySelectorAll("button[data-op]").forEach(z=>z.className=z===b?"":"ghost");beep(500,.05)};b.dataset.op=1;bar.appendChild(b)});const rs=document.createElement("button");rs.className="ghost";rs.dataset.k=1;rs.textContent="↺ Baştan";rs.onclick=()=>{if(!locked){reset();beep(300,.05)}};bar.appendChild(rs)};
-  c.addEventListener("pointerdown",e=>{if(locked||!f)return;const p=c.pt(e);cards.forEach((cd,i)=>{const q=cpos(i,cards.length);if(p.x>q.x&&p.x<q.x+68&&p.y>q.y&&p.y<q.y+86){
+  function reset(){cards=f.nums.map(v=>({v}));pick=-1;op=null;hist=[];fin=null;bar.querySelectorAll("button[data-op]").forEach(z=>z.className="ghost")}
+  game.round=ff=>{f=ff;locked=false;parts=[];reset();bar.innerHTML="";["+","−","×","÷"].forEach(o=>{const b=document.createElement("button");b.textContent=o;b.className="ghost";b.style.minWidth="58px";b.style.fontSize="1.5rem";b.onclick=()=>{if(locked)return;if(pick<0){setMsg("Önce bir karta dokun.","hint");return}op=o;bar.querySelectorAll("button[data-op]").forEach(z=>z.className=z===b?"":"ghost");beep(500,.05)};b.dataset.op=1;bar.appendChild(b)});const rs=document.createElement("button");rs.className="ghost";rs.dataset.k=1;rs.textContent="↺ Baştan";rs.onclick=()=>{if(!locked){reset();beep(300,.05)}};bar.appendChild(rs);const okb=document.createElement("button");okb.textContent="Tamam ✓";okb.style.minWidth="120px";okb.onclick=()=>{if(locked)return;if(!fin){okb.classList.remove("shake");void okb.offsetWidth;okb.classList.add("shake");return}if(fin.r===f.target){locked=true;f.ansTxt=hist.join(", ");judge(f.target);sfx.goal();confetti(parts,W/2,150,40)}else{shake=20;judge(-1);setMsg(`Son kart ${fin.r} oldu, hedef ${f.target}. Baştan dene!`,"hint");setTimeout(()=>{if(!locked)reset()},900)}};bar.appendChild(okb)};
+  c.addEventListener("pointerdown",e=>{if(locked||!f||fin)return;const p=c.pt(e);cards.forEach((cd,i)=>{const q=cpos(i,cards.length);if(p.x>q.x&&p.x<q.x+68&&p.y>q.y&&p.y<q.y+86){
       if(pick<0||op===null||i===pick){pick=i===pick&&op===null?-1:i;beep(600,.04,"triangle",.06);return}
       const a=cards[pick].v,b=cd.v;let r=null;if(op==="+")r=a+b;else if(op==="×")r=a*b;else if(op==="−"){if(a<b){setMsg(`${a} − ${b} olmaz: küçük sayıdan büyüğü çıkaramayız.`,"hint");return}r=a-b}else{if(b===0||a%b){setMsg(`${a} ÷ ${b} tam bölünmüyor. Başka işlem dene.`,"hint");return}r=a/b}
       hist.push(`${a} ${op} ${b} = ${r}`);const keep=cards.filter((_,k)=>k!==pick&&k!==i);const ni=Math.min(i,pick);keep.splice(ni,0,{v:r,nw:12});cards=keep;pick=-1;op=null;bar.querySelectorAll("button[data-op]").forEach(z=>z.className="ghost");sfx.pop();
-      if(r===f.target){locked=true;f.ansTxt=hist.join(", ");judge(f.target);sfx.goal();confetti(parts,W/2,150,40)}else if(cards.length===1){shake=20;judge(-1);setMsg(`Son kart ${r} oldu, hedef ${f.target}. Baştan dene!`,"hint");setTimeout(()=>{if(!locked)reset()},900)}}})});
+      if(r===f.target||cards.length===1){fin={r};setMsg(r===f.target?`${r} sayısına ulaştın. Tamam'a bas`:`Son kart ${r} oldu. Tamam'a bas ya da baştan dene`,"hint")}}})});
   function card(px,py,v,selc,nw){x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.roundRect(px+3,py+4,68,86,12);x.fill();x.fillStyle=selc?"#fff3b8":"#fff";x.beginPath();x.roundRect(px,py,68,86,12);x.fill();x.strokeStyle=selc?"#e0a100":nw?"#3dbb8a":"#d6cfe6";x.lineWidth=selc||nw?3:2;x.stroke();label(x,String(v),px+34,py+44,v>=100?24:32,"#2b2a33")}
   function loop(){t++;if(!f){raf=requestAnimationFrame(loop);return}const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2b2a52");g.addColorStop(1,"#1c1b38");x.fillStyle=g;x.fillRect(0,0,W,H);
     const sx=shake>0?Math.sin(shake*2)*5:0;if(shake>0)shake--;
@@ -4469,7 +4469,7 @@ function sbEngine(spec){return function(area){
     fail(){if(S.locked)return;sfx.bad();judge({})},
     btn(txt,fn,cls){return jBtn(bar,txt,fn,cls===undefined?"ghost":cls)}};
   window._kS=S;window._kSpec=spec;window._kA=api;bar.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||!S.pendDone)return;if(/^Tamam/.test(b.textContent.trim())){e.stopImmediatePropagation();e.preventDefault();S.pendDone=false;S.inPtr=false;b.disabled=true;api.done()}},true);
-  game.round=f=>{S.f=f;S.locked=false;S.pendDone=false;S.parts=[];S.t0=S.t;bar.innerHTML="";bar.className="tiles-row";spec.init(f,S,api)};game.round._hold=!!spec.hold;
+  game.round=f=>{S.f=f;S.locked=false;S.pendDone=false;S.parts=[];S.t0=S.t;bar.innerHTML="";bar.className="tiles-row";spec.init(f,S,api);if(!spec.hold&&!spec.noOk&&!bar.querySelector("button")&&(spec.down||spec.up)){const ok=jBtn(bar,"Tamam ✓",()=>{if(S.locked||S.pendDone)return;ok.classList.remove("shake");void ok.offsetWidth;ok.classList.add("shake");S.okMsg=S.t},"");ok.dataset.pendok="1";ok.style.minWidth="150px"}};game.round._hold=!!spec.hold;
   let raf=0,down=false;
   const pd=e=>{if(!S.f||S.pendDone)return;down=true;try{c.setPointerCapture(e.pointerId)}catch(_){}S.inPtr=true;try{spec.down&&spec.down(c.pt(e),S,api)}finally{S.inPtr=false}};
   const pm=e=>{if(down&&S.f&&spec.move&&!S.pendDone){S.inPtr=true;try{spec.move(c.pt(e),S,api)}finally{S.inPtr=false}}};
@@ -5051,12 +5051,13 @@ const ENG_BIRLESTIR=aEngine({H:330,bg:sky("gece"),
 
 // ---------- M: HATA AVCISI (Okti'nin sayımı / pazar fişi / bölme) ----------
 const ENG_HATA=aEngine({H:320,bg:null,
-  init(f,S,A){S.phase=0},
+  init(f,S,A){S.phase=0;S.sel=null;const ok=A.btn("Tamam ✓",()=>{if(S.locked||S.phase)return;if(S.sel==null){ok.classList.remove("shake");void ok.offsetWidth;ok.classList.add("shake");return}this.pick(S,A,S.sel)},"");ok.style.minWidth="150px"},
+  pick(S,A,i){const f=S.f;if(i===f.bad){S.phase=1;S.pick=i;sfx.pop();if(f.fixQ){A.bar.innerHTML="";choices(A.bar,f.r,f.a,f.wrong,v=>{if(S.locked)return null;if(judge(v)){S.locked=true;sfx.goal();confetti(S.parts,A.W/2,140,30);return true}return false},f.fmtA||(v=>String(v)))}else A.done()}else{S.miss=i;S.missT=S.t;S.sel=null;A.fail()}},
   box(S,i,A){const f=S.f,n=f.rows.length;if(f.kind==="say"){const w=(A.W-40)/n;return{x:14+i*(w+6),y:50,w:w-6,h:168}}const h=Math.min(50,(A.H-110)/n-8);return{x:18,y:56+i*(h+8),w:A.W-36,h}},
-  down(p,S,A){if(S.locked||S.phase)return;const f=S.f;for(let i=0;i<f.rows.length;i++)if(kHit(p,this.box(S,i,A))){if(i===f.bad){S.phase=1;S.pick=i;sfx.pop();if(f.fixQ){A.bar.innerHTML="";choices(A.bar,f.r,f.a,f.wrong,v=>{if(S.locked)return null;if(judge(v)){S.locked=true;sfx.goal();confetti(S.parts,A.W/2,140,30);return true}return false},f.fmtA||(v=>String(v)))}else A.done()}else{S.miss=i;S.missT=S.t;A.fail()}return}},
+  down(p,S,A){if(S.locked||S.phase)return;const f=S.f;for(let i=0;i<f.rows.length;i++)if(kHit(p,this.box(S,i,A))){S.sel=i;sfx.pop();return}},
   draw(x,S,A){const f=S.f;(BG[f.bg]||BG.gece)(x,A.W,A.H,S.t);
     if(f.kind==="fis"){const n=f.rows.length,bl=this.box(S,n-1,A);gReceipt(x,8,42,A.W-16,bl.y+bl.h+16-42)}
-    f.rows.forEach((r,i)=>{const b=this.box(S,i,A);const sel=S.phase&&i===S.pick,miss=S.miss===i&&S.t-S.missT<40;
+    f.rows.forEach((r,i)=>{const b=this.box(S,i,A);const sel=(S.phase&&i===S.pick)||(!S.phase&&!S.locked&&i===S.sel),miss=S.miss===i&&S.t-S.missT<40;
       if(f.kind==="say"){const cx=b.x+b.w/2,R=Math.min(b.w/2-3,50),cy=b.y+R+2;
         // kar küresi: cam kubbe + kar yığını + kaide
         x.save();x.fillStyle="rgba(0,0,0,.18)";x.beginPath();x.ellipse(cx,cy+R+20,R+6,6,0,0,7);x.fill();
@@ -11830,13 +11831,14 @@ const ENG_KOPRU=sbEngine(SPEC_KOPRU);
 
 // ---------- 8) KAR KÜRESİ TAHMİNİ · yuvarlayarak tahmin ----------
 const SPEC_TAHMIN=({H:300,bg:W("kuzey"),
-  init(f,S,A){A.c.noTheme=true;S.phase=0;S.msg=null;this.btns(f,S,A)},
-  btns(f,S,A){A.bar.innerHTML="";if(S.phase===1)f.exact.opts.forEach(v=>A.btn(String(v),()=>{if(S.locked)return;if(v===f.exact.a)A.done();else{A.fail();if(!window._otoDry)S.msg={t:S.t,m:"Tam sonuç tahmine yakın olmalı"}}}))},
+  init(f,S,A){A.c.noTheme=true;S.phase=0;S.msg=null;S.sel=null;this.btns(f,S,A)},
+  btns(f,S,A){A.bar.innerHTML="";if(S.phase===0){const ok=A.btn("Tamam ✓",()=>{if(S.locked||S.phase)return;if(S.sel==null){ok.classList.remove("shake");void ok.offsetWidth;ok.classList.add("shake");return}this.pick(S,A,S.sel)},"");ok.style.minWidth="150px"}if(S.phase===1)f.exact.opts.forEach(v=>A.btn(String(v),()=>{if(S.locked)return;if(v===f.exact.a)A.done();else{A.fail();if(!window._otoDry)S.msg={t:S.t,m:"Tam sonuç tahmine yakın olmalı"}}}))},
   globe(A,i,n){return{x:A.W/2-(n*86)/2+i*86+43,y:150}},
-  down(p,S,A){if(S.locked||S.phase)return;const f=S.f,n=f.opts.length;f.opts.forEach((v,i)=>{const g=this.globe(A,i,n);if(Math.hypot(p.x-g.x,p.y-g.y)<40){if(v===f.a){if(f.exact){S.phase=1;sfx.pop();this.btns(f,S,A)}else A.done()}else{A.fail();if(!window._otoDry)S.msg={t:S.t,m:"Sayıları en yakın yüzlüğe yuvarla, sonra işlem yap"}}}})},
+  down(p,S,A){if(S.locked||S.phase)return;const f=S.f,n=f.opts.length;f.opts.forEach((v,i)=>{const g=this.globe(A,i,n);if(Math.hypot(p.x-g.x,p.y-g.y)<40){S.sel=i;sfx.pop()}})},
+  pick(S,A,i){const f=S.f,v=f.opts[i];if(v===f.a){if(f.exact){S.phase=1;sfx.pop();this.btns(f,S,A)}else A.done()}else{S.sel=null;A.fail();if(!window._otoDry)S.msg={t:S.t,m:"Sayıları en yakın yüzlüğe yuvarla, sonra işlem yap"}}},
   draw(x,S,A){const f=S.f,n=f.opts.length;
     x.fillStyle="rgba(255,255,255,.92)";x.beginPath();x.roundRect(A.W/2-120,52,240,46,14);x.fill();label(x,f.expr,A.W/2,75,24,"#2b2a33");
-    if(S.phase===0){f.opts.forEach((v,i)=>{const g=this.globe(A,i,n);x.save();x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.arc(g.x+2,g.y+4,38,0,7);x.fill();const gr=x.createRadialGradient(g.x-12,g.y-14,6,g.x,g.y,38);gr.addColorStop(0,"#ffffff");gr.addColorStop(1,"#8ecbff");x.fillStyle=gr;x.beginPath();x.arc(g.x,g.y,38,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.stroke();if(!(this._o&&this._o.bubble)){x.fillStyle="#6b4a2b";x.beginPath();x.roundRect(g.x-26,g.y+34,52,10,4);x.fill()}else{x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.ellipse(g.x-14,g.y-16,9,5,-.6,0,7);x.fill()}x.restore();label(x,String(v),g.x,g.y+2,20,"#1b2340")});
+    if(S.phase===0){f.opts.forEach((v,i)=>{const g=this.globe(A,i,n);x.save();x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.arc(g.x+2,g.y+4,38,0,7);x.fill();const gr=x.createRadialGradient(g.x-12,g.y-14,6,g.x,g.y,38);gr.addColorStop(0,"#ffffff");gr.addColorStop(1,"#8ecbff");x.fillStyle=gr;x.beginPath();x.arc(g.x,g.y,38,0,7);x.fill();x.strokeStyle=S.sel===i?"#7c5cff":"#fff";x.lineWidth=S.sel===i?5:2;x.stroke();if(!(this._o&&this._o.bubble)){x.fillStyle="#6b4a2b";x.beginPath();x.roundRect(g.x-26,g.y+34,52,10,4);x.fill()}else{x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.ellipse(g.x-14,g.y-16,9,5,-.6,0,7);x.fill()}x.restore();label(x,String(v),g.x,g.y+2,20,"#1b2340")});
       label(x,"yaklaşık kaç?",A.W/2,218,14,"#fff")}
     else{label(x,`Yaklaşık ${f.a} ✓`,A.W/2,150,22,"#7cf0b4");label(x,S.locked?`Tam sonuç: ${f.exact?f.exact.a:""}`:"Şimdi tam sonucu seç",A.W/2,190,15,"#fff")}
     okti(x,44,A.H-46,66,S.locked?"wow":"think");
@@ -13031,6 +13033,7 @@ function gFactory(x,W,H,t){x.save();const g=x.createLinearGradient(0,0,0,H);g.ad
   function ensure(par){const a=area();if(!a||!par||par.querySelector(":scope>.pick-bar"))return;a.querySelectorAll(".pick-bar").forEach(o=>o.remove());const bar=document.createElement("div");bar.className="pick-bar";const ok=document.createElement("button");ok.textContent="Tamam ✓";ok.dataset.pickok="1";ok.addEventListener("click",ev=>{ev.stopPropagation();confirmSel(ok)});bar.appendChild(ok);par.appendChild(bar)}
   let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;try{const a=area();if(!a||ownOk(a))return;const f=[...a.querySelectorAll(".opt,.ans-big")].find(isAns);if(f&&!a.querySelector(".pick-bar"))ensure(f.parentElement)}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})})();
 // ============ Kural 71: tuval üzerindeki seçimler de önce seçilir, Tamam ile onaylanır ============
+(function(){const st=document.createElement("style");st.textContent="#area button.shake{animation:pkShake .35s}";document.head.appendChild(st)})();
 window.cpick={init(area){let b=area.querySelector("[data-cpok]");if(b){b.disabled=false;b.parentElement.style.display="";area.__cp={};return}const bar=document.createElement("div");bar.className="pick-bar cp-bar";bar.style.cssText="display:flex;justify-content:center;margin:8px 0";b=document.createElement("button");b.textContent="Tamam ✓";b.dataset.cpok="1";b.dataset.pickok="1";b.style.minWidth="150px";
   b.addEventListener("click",ev=>{ev.stopPropagation();const s=area.__cp;if(!s||s.v===undefined){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");return}const v=s.v,ok=s.ok,bad=s.bad;area.__cp={};if(judge(v)){ok&&ok();b.disabled=true}else bad&&bad()});bar.appendChild(b);area.appendChild(bar);area.__cp={}},
   off(area){const b=area.querySelector(".cp-bar");if(b)b.remove();area.__cp={}},
