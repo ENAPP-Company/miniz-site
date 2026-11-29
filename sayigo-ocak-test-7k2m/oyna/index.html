@@ -5155,18 +5155,38 @@ const ENG_PYOLU=aEngine({H:300,bg:sky("buz"),
     tip(x,S.locked?f.ansTxt:`Toplam: ${S.pos} adım · Balık ${f.goal}. taşta`,A.W/2,24,A.W,15)}});
 
 // ---------- D2: KIZAK İZİ (sayı doğrusunda atlama çiz) ----------
-const ENG_IZ=aEngine({H:250,bg:sky("tepe"),
-  init(f,S,A){S.hops=[f.start];S.drag=null;A.btn("↩ Geri al",()=>{if(!S.locked&&S.hops.length>1){S.hops.pop();S.pendDone=false;A.bar.querySelectorAll("[data-pendok]").forEach(b=>b.remove());sfx.pop()}});A.btn("Tamam ✓",()=>{if(S.locked)return;A.fail()},"")},
+const ENG_IZ=aEngine({H:300,bg:sky("tepe"),
+  init(f,S,A){S.hops=[f.start];S.drag=null;S.msg=null;S.sx=null;A.btn("↩ Geri al",()=>{if(!S.locked&&S.hops.length>1){S.hops.pop();S.pendDone=false;A.bar.querySelectorAll("[data-pendok]").forEach(b=>b.remove());sfx.pop()}});A.btn("Tamam ✓",()=>{if(S.locked)return;A.fail();S.msg={t:S.t,m:`Önce ${S.f.steps.length} adımı da yap`}},"")},
+  Y:188,
   X(S,A,v){return 24+(v-S.f.lo)/(S.f.hi-S.f.lo)*(A.W-48)},
-  near(p,S,A){const f=S.f;let best=null,bd=1e9;for(let v=f.lo;v<=f.hi;v++){const d=Math.abs(this.X(S,A,v)-p.x);if(d<bd){bd=d;best=v}}return Math.abs(p.y-170)<60?best:null},
-  down(p,S,A){if(!S.locked)S.drag={x:p.x,y:p.y}},move(p,S){if(S.drag){S.drag.x=p.x;S.drag.y=p.y}},
-  up(p,S,A){S.drag=null;if(S.locked)return;let v=this.near(p,S,A);if(v===null)return;const f=S.f,i=S.hops.length-1,want=S.hops[i]+f.steps[i];if(Math.abs(this.X(S,A,want)-p.x)<11)v=want;if(v===want){S.hops.push(v);sfx.pop();if(S.hops.length-1===f.steps.length)A.done()}else if(v!==S.hops[i])A.fail()},
-  draw(x,S,A){const f=S.f,Y=170;x.strokeStyle="#2b4a6f";x.lineWidth=3;x.beginPath();x.moveTo(24,Y);x.lineTo(A.W-24,Y);x.stroke();
-    for(let v=f.lo;v<=f.hi;v++){const px=this.X(S,A,v),m5=v%5===0,m10=v%10===0;x.lineWidth=m10?3:1.5;x.beginPath();x.moveTo(px,Y-(m10?10:m5?7:4));x.lineTo(px,Y+(m10?10:m5?7:4));x.stroke();if(m5)label(x,String(v),px,Y+22,m10?15:13,m10?"#1f2a44":"#3b4a63")}
-    for(let i=1;i<S.hops.length;i++){const a=this.X(S,A,S.hops[i-1]),b=this.X(S,A,S.hops[i]);x.strokeStyle=f.steps[i-1]>0?"#e8574a":"#2f8fd8";x.lineWidth=3.5;x.beginPath();x.moveTo(a,Y-6);x.quadraticCurveTo((a+b)/2,Y-70,b,Y-6);x.stroke();const s=f.steps[i-1];x.fillStyle="#fff";x.beginPath();x.roundRect((a+b)/2-22,Y-66,44,22,6);x.fill();label(x,(s>0?"+":"−")+Math.abs(s),(a+b)/2,Y-55,14,s>0?"#c0392b":"#1f6fb2")}
-    const last=S.hops[S.hops.length-1];if(S.drag){x.setLineDash([5,5]);x.strokeStyle="#5b6b84";x.lineWidth=2;x.beginPath();x.moveTo(this.X(S,A,last),Y-6);x.quadraticCurveTo((this.X(S,A,last)+S.drag.x)/2,Y-70,S.drag.x,S.drag.y);x.stroke();x.setLineDash([])}
-    const bx=this.X(S,A,last);(window.SPR&&SPR.d(x,"sled",bx,Y-6,54,{bottom:true}))||sledShape(x,{x:bx-20,y:Y-44,w:40,h:36},"#e8574a");
-    const i=S.hops.length-1;tip(x,S.locked?f.ansTxt:`${last} ${f.steps[i]>0?"+":"−"} ${Math.abs(f.steps[i])} = ? · Kızaktan oraya parmağınla çiz`,A.W/2,24,A.W,14)}});
+  near(p,S,A){const f=S.f;let best=null,bd=1e9;for(let v=f.lo;v<=f.hi;v++){const d=Math.abs(this.X(S,A,v)-p.x);if(d<bd){bd=d;best=v}}return Math.abs(p.y-this.Y)<95?best:null},
+  down(p,S,A){if(!S.locked&&S.hops.length-1<S.f.steps.length)S.drag={x:p.x,y:p.y}},move(p,S){if(S.drag){S.drag.x=p.x;S.drag.y=p.y}},
+  up(p,S,A){const d=S.drag;S.drag=null;if(S.locked||!d)return;let v=this.near(p,S,A);if(v===null)return;const f=S.f,i=S.hops.length-1;if(i>=f.steps.length)return;const want=S.hops[i]+f.steps[i];if(Math.abs(this.X(S,A,want)-p.x)<9)v=want;
+    if(v===want){S.hops.push(v);S.msg=null;sfx.pop();if(S.hops.length-1===f.steps.length)A.done()}else if(v!==S.hops[i]){const dd=v-S.hops[i];S.msg={t:S.t,m:`${v} sayısına geldin, bu ${dd>0?"+":"−"}${Math.abs(dd)} oldu. ${f.steps[i]>0?"+":"−"}${Math.abs(f.steps[i])} olmalı`};A.fail()}},
+  draw(x,S,A){const f=S.f,Y=this.Y,W=A.W,n=f.steps.length,i=S.hops.length-1,last=S.hops[i],fin=i>=n;
+    // adım kartları
+    const cw=Math.min(150,(W-30)/n-8);f.steps.forEach((st,k)=>{const cx=W/2+(k-(n-1)/2)*(cw+10),cy=34,cur=k===i&&!S.locked,dn=k<i;x.save();if(cur){x.shadowColor="#ffd85c";x.shadowBlur=12+4*Math.sin(S.t/8)}x.fillStyle=dn?"#e3f7ea":"#fff";x.beginPath();x.roundRect(cx-cw/2,cy-22,cw,44,12);x.fill();x.restore();x.strokeStyle=cur?"#f2a20c":dn?"#3dbb8a":"#cfd6e4";x.lineWidth=cur?3.5:2;x.stroke();
+      label(x,`${k+1}. adım`,cx,cy-9,11,"#6f6b86");label(x,`${st>0?"+":"−"}${Math.abs(st)} ${st>0?"ileri ➜":"⬅ geri"}${dn?"  ✓":""}`,cx,cy+9,16,st>0?"#c0392b":"#1f6fb2")});
+    // sayı doğrusu
+    x.fillStyle="rgba(255,255,255,.75)";x.beginPath();x.roundRect(12,Y-14,W-24,62,12);x.fill();
+    x.strokeStyle="#2b4a6f";x.lineWidth=3;x.beginPath();x.moveTo(24,Y);x.lineTo(W-24,Y);x.stroke();
+    for(let v=f.lo;v<=f.hi;v++){const px=this.X(S,A,v),m5=v%5===0,m10=v%10===0;x.lineWidth=m10?3:m5?2:1.2;x.strokeStyle="#2b4a6f";x.beginPath();x.moveTo(px,Y-(m10?11:m5?8:4));x.lineTo(px,Y+(m10?11:m5?8:4));x.stroke();if(m5&&Math.abs(px-this.X(S,A,last))>25)label(x,String(v),px,Y+26,m10?16:13,m10?"#1f2a44":"#3b4a63")}
+    // başlangıç bayrağı
+    const sx0=this.X(S,A,f.start);x.fillStyle="#3dbb8a";x.beginPath();x.roundRect(sx0-22,Y+40,44,16,6);x.fill();label(x,"BAŞLA",sx0,Y+48,10,"#fff");
+    // yapılan atlamalar
+    for(let k=1;k<S.hops.length;k++){const a=this.X(S,A,S.hops[k-1]),b=this.X(S,A,S.hops[k]),st=f.steps[k-1],up=k%2?120:70;x.strokeStyle=st>0?"#e8574a":"#2f8fd8";x.lineWidth=4;x.beginPath();x.moveTo(a,Y-4);x.quadraticCurveTo((a+b)/2,Y-up,b,Y-4);x.stroke();
+      const ah=b+(st>0?-1:1)*8;x.fillStyle=x.strokeStyle;x.beginPath();x.moveTo(b,Y-4);x.lineTo(ah,Y-14);x.lineTo(ah+(st>0?-1:1)*2,Y-2);x.fill();
+      x.fillStyle="#fff";x.beginPath();x.roundRect((a+b)/2-24,Y-up/2-28,48,22,7);x.fill();x.strokeStyle=st>0?"#e8574a":"#2f8fd8";x.lineWidth=1.5;x.stroke();label(x,(st>0?"+":"−")+Math.abs(st),(a+b)/2,Y-up/2-17,14,st>0?"#c0392b":"#1f6fb2")}
+    // sürükleme izi
+    if(S.drag){const a=this.X(S,A,last),v=this.near(S.drag,S,A);x.setLineDash([6,5]);x.strokeStyle="#5b6b84";x.lineWidth=2.5;x.beginPath();x.moveTo(a,Y-4);x.quadraticCurveTo((a+S.drag.x)/2,Y-80,S.drag.x,Math.min(S.drag.y,Y-4));x.stroke();x.setLineDash([]);
+      if(v!=null&&v!==last){const dd=v-last,b=this.X(S,A,v);x.fillStyle="#1b2552";x.beginPath();x.roundRect(b-26,Y-106,52,24,8);x.fill();label(x,`${dd>0?"+":"−"}${Math.abs(dd)}`,b,Y-94,14,"#ffd85c");x.strokeStyle="#ffd85c";x.lineWidth=2;x.beginPath();x.moveTo(b,Y-80);x.lineTo(b,Y-2);x.stroke()}}
+    // kızak (kayarak gider)
+    const tx=this.X(S,A,last);if(S.sx==null)S.sx=tx;S.sx+=(tx-S.sx)*.15;const bob=Math.abs(tx-S.sx)>2?-Math.abs(Math.sin(S.t/4))*4:0;
+    (window.SPR&&SPR.d(x,"sled",S.sx,Y-3+bob,46,{bottom:true}))||sledShape(x,{x:S.sx-20,y:Y-40+bob,w:40,h:34},"#e8574a");
+    x.save();x.shadowColor="#ffd85c";x.shadowBlur=8;x.fillStyle="#ffd85c";x.beginPath();x.roundRect(tx-17,Y+15,34,22,8);x.fill();x.restore();label(x,String(last),tx,Y+26,15,"#1b2552");
+    // alt yönerge
+    let t;if(S.locked)t=f.ansTxt;else if(S.msg&&S.t-S.msg.t<170)t=S.msg.m;else if(fin)t=`Kızak ${last} sayısında durdu. Tamam'a bas`;else t=`${i+1}. adım: ${last}, ${Math.abs(f.steps[i])} ${f.steps[i]>0?"ileri":"geri"}. Kızağı sürükle`;
+    tip(x,t,W/2,A.H-20,W,13)}});
 
 // ---------- K: KUZEY IŞIĞI (yüzlük tabloda katlar) ----------
 const ENG_KUZEY=aEngine({H:330,bg:sky("kuzey"),
@@ -5233,7 +5253,7 @@ Object.assign(G,{
   kurekure:{id:"kurekure",name:"Kar Küresi Örüntüsü",ico:"🔮",task:"Örüntüdeki eksik küreyi yerleştir"},
   hediye:{id:"hediye",name:"Hediye Yakala",ico:"🎁",task:"Toplamı tutan iki hediyeyi yakala"},
   can:{id:"can",name:"Çan Ritmi",ico:"🔔",task:"Çanları dinle, sıradaki sayıları çal"},
-  kizakizi:{id:"kizakizi",name:"Kızak İzi",ico:"🛷",task:"Atlamaları sayı doğrusuna çiz"},
+  kizakizi:{id:"kizakizi",name:"Kızak İzi",ico:"🛷",task:"Kızağı sayı doğrusunda adım adım kaydır"},
   kizakyuk:{id:"kizakyuk",name:"Kızak Yükü",ico:"🧺",task:"Çuvalları kütlesine göre sırala"},
   kuzey:{id:"kuzey",name:"Kuzey Işıkları",ico:"🌌",task:"Katlara dokunup ışıkları yak"},
   kizakdog:{id:"kizakdog",name:"Kayak Pisti",ico:"⛷️",task:"Kayakçıyı 1000'lik doğruda yerine kaydır"},
@@ -5284,9 +5304,9 @@ Object.assign(GFACT,{
    r=>{const s=ri(r,1,5)*10;const seq=[s,s+10,s+20],next=[s+30,s+40];return{t:"Onar sayma",seq,next,pool:[...next,s+31,s+35,s+50],a:"ok",q:"Çanlar onar çalıyor. Sıradaki iki çanı seç",hint:"Her seferinde 10 ekle: onlar basamağı 1 artar.",ansTxt:`${seq.join(", ")}, ${next.join(", ")}`}},
    r=>{const s=ri(r,5,10)*5;const seq=[s,s-5,s-10],next=[s-15,s-20];return{t:"Geriye beşer sayma",seq,next,pool:[...next,s-14,s-11,s-25],a:"ok",q:"Çanlar geriye beşer çalıyor. Sıradakileri seç",hint:"Her seferinde 5 çıkar.",ansTxt:`${seq.join(", ")}, ${next.join(", ")}`}},
    r=>{const s=ri(r,1,4)*2;const seq=[s,s+2,s+4],next=[s+6,s+8];return{t:"İkişer sayma",seq,next,pool:[...next,s+5,s+7,s+9],a:"ok",q:"Çanlar ikişer çalıyor. Sıradaki iki çanı seç",hint:"Her seferinde 2 ekle.",ansTxt:`${seq.join(", ")}, ${next.join(", ")}`}}],
- kizakizi:[r=>{const s=ri(r,12,28),k=10;return{t:"Onar ileri sayma",lo:s-2,hi:s+24,start:s,steps:[10,10],a:"ok",q:`${nd(s,"dan")} iki kez +10 atla`,hint:"+10 atlamada onlar basamağı 1 artar.",ansTxt:`${s} + 10 + 10 = ${s+20}`}},
-   r=>{const s=ri(r,21,40),a=ri(r,11,18);const lo=Math.floor(s/5)*5-5;const b=a-ri(r,3,7);return{t:"Toplama-çıkarma",lo,hi:lo+30,start:s,steps:[a,-b],a:"ok",q:`${nd(s,"dan")} önce ${a} ileri, sonra ${b} geri atla`,hint:"Önce onlukları, sonra birlikleri say.",ansTxt:`${s} + ${a} − ${b} = ${s+a-b}`}},
-   r=>{const s=ri(r,35,55);return{t:"Toplama-çıkarma",lo:s-20,hi:s+10,start:s,steps:[-10,-5],a:"ok",q:`${nd(s,"dan")} geri atla: −10, sonra −5`,hint:"Geri atlarken sayı küçülür.",ansTxt:`${s} − 10 − 5 = ${s-15}`}}],
+ kizakizi:[r=>{const s=ri(r,12,28),k=10;return{t:"Onar ileri sayma",lo:s-2,hi:s+24,start:s,steps:[10,10],a:"ok",q:`Kızak ${s} sayısında. İki kez 10 ileri kayacak. Kızak nerede durur?`,hint:"+10 atlamada onlar basamağı 1 artar.",ansTxt:`${s} + 10 + 10 = ${s+20}`}},
+   r=>{const s=ri(r,21,40),a=ri(r,11,18);const lo=Math.floor(s/5)*5-5;const b=a-ri(r,3,7);return{t:"Toplama-çıkarma",lo,hi:lo+30,start:s,steps:[a,-b],a:"ok",q:`Kızak ${s} sayısında. Önce ${a} ileri kayıyor, sonra ${b} geri dönüyor. Kızak nerede durur?`,hint:"Önce onlukları, sonra birlikleri say.",ansTxt:`${s} + ${a} − ${b} = ${s+a-b}`}},
+   r=>{const s=ri(r,35,55);return{t:"Toplama-çıkarma",lo:s-20,hi:s+10,start:s,steps:[-10,-5],a:"ok",q:`Kızak ${s} sayısında. Önce 10, sonra 5 geri kayıyor. Kızak nerede durur?`,hint:"Geri atlarken sayı küçülür.",ansTxt:`${s} − 10 − 5 = ${s-15}`}}],
  // ---- 3. SINIF ----
  kizakyuk:[r=>{const v=shuffle(r,[ri(r,2,4)*100,ri(r,5,7)*100,ri(r,8,9)*100+50,1000]);return{t:"Kütle (g)",vals:v,fmt:kgTxt,small:true,a:"ok",q:"Çuvalları hafiften ağıra diz",hint:"1 kg = 1000 g. Gramları karşılaştır.",ansTxt:[...v].sort((a,b)=>a-b).map(kgTxt).join(" < ")}},
    r=>{const v=shuffle(r,[850,1000,1200,ri(r,3,6)*100]);return{t:"Kütle (kg-g)",vals:v,fmt:kgTxt,small:true,a:"ok",q:"Çuvalları hafiften ağıra diz",hint:"1 kg 200 g = 1200 g. Hepsini grama çevir.",ansTxt:[...v].sort((a,b)=>a-b).map(kgTxt).join(" < ")}},
