@@ -1070,8 +1070,8 @@ elma(area){
 // ---------- 12. ARABA YARIŞI (2. sınıf) ----------
 araba(area){
   const W=380,H=330;const{c,x}=makeCanvas(area,W,H);let f=null,cars=[],parts=[],locked=false,t=0,winner=null;
-  game.round=ff=>{f=ff;locked=false;parts=[];winner=null;const vals=shuffle(f.r,[f.a,...f.wrong]);cars=vals.map((v,i)=>({v,x:20+f.r()*30,y:95+i*58,sp:.25+f.r()*.25,c:PAL[(i+game.i)%PAL.length],dead:0,boost:0}));game.dbg={cars:()=>cars}};
-  c.addEventListener("pointerdown",e=>{if(locked||!f)return;const p=c.pt(e);for(const k of cars){if(k.dead)continue;if(p.x>k.x-10&&p.x<k.x+70&&Math.abs(p.y-k.y)<24){if(judge(k.v)){locked=true;k.boost=1;winner=k;sfx.goal()}else{k.dead=1;sfx.bad();for(let i=0;i<10;i++)parts.push({x:k.x+30,y:k.y,vx:(Math.random()-.5)*3,vy:-Math.random()*2,c:"#777",life:40,s:5})}return}}});
+  game.round=ff=>{f=ff;locked=false;parts=[];winner=null;const vals=shuffle(f.r,[f.a,...f.wrong]);cars=vals.map((v,i)=>({v,x:20+f.r()*30,y:95+i*58,sp:.25+f.r()*.25,c:PAL[(i+game.i)%PAL.length],dead:0,boost:0}));game.dbg={cars:()=>cars};cpick.init(area)};
+  c.addEventListener("pointerdown",e=>{if(locked||!f)return;const p=c.pt(e);for(const k of cars){if(k.dead)continue;if(p.x>k.x-10&&p.x<k.x+70&&Math.abs(p.y-k.y)<24){cpick.set(area,k.v,()=>{locked=true;k.boost=1;winner=k;sfx.goal()},()=>{k.dead=1;sfx.bad();for(let i=0;i<10;i++)parts.push({x:k.x+30,y:k.y,vx:(Math.random()-.5)*3,vy:-Math.random()*2,c:"#777",life:40,s:5})},k);return}}});
   function car(k){const{x:cx,y:cy}=k;x.save();if(k.dead){x.translate(cx+30,cy);x.rotate(.15);x.translate(-cx-30,-cy)}
     x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.ellipse(cx+30,cy+16,32,6,0,0,7);x.fill();x.fillStyle=k.dead?"#888":k.c;x.beginPath();x.roundRect(cx,cy-8,60,22,6);x.fill();x.beginPath();x.roundRect(cx+14,cy-22,28,16,6);x.fill();x.fillStyle="#bde3ff";x.fillRect(cx+18,cy-19,20,10);
     x.fillStyle="#222";[cx+12,cx+48].forEach(wx=>{x.beginPath();x.arc(wx,cy+14,7,0,7);x.fill();x.fillStyle="#aaa";x.beginPath();x.arc(wx,cy+14,3,0,7);x.fill();x.fillStyle="#222"});
@@ -1083,17 +1083,17 @@ araba(area){
     for(let j=0;j<Math.ceil((H-78)/10);j++)for(let i=0;i<2;i++){x.fillStyle=(i+j)%2?"#fff":"#222";x.fillRect(W-30+i*10,78+j*10,10,10)}
     for(const k of cars){if(!k.dead&&!locked){k.x+=k.sp*(reduced?0:1);if(k.x>W-120)k.x=W-120}if(k.boost){k.x+=reduced?300:7;if(k.x>W-90&&winner===k&&!k.won){k.won=1;confetti(parts,W-40,k.y,40)}}car(k)}
     if(winner&&winner.won)label(x,"KAZANDIN!",W/2,40,34,"#ef6f4b");
-    drawParts(x,parts);raf=requestAnimationFrame(loop)}
+    {const mk=cpick.mark(area);if(!locked&&mk&&!mk.dead){x.save();x.strokeStyle="#7c5cff";x.lineWidth=4;x.setLineDash([7,5]);x.lineDashOffset=-t/2;x.beginPath();x.roundRect(mk.x-4,mk.y-28,88,56,14);x.stroke();x.restore()}}drawParts(x,parts);raf=requestAnimationFrame(loop)}
   loop();return()=>cancelAnimationFrame(raf)
 },
 // ---------- 13. BAKKAL (2. sınıf) ----------
 bakkal(area){
   const W=380,H=300;const{c,x}=makeCanvas(area,W,H);const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,sel=[];
   const slot=i=>({x:50+i*94,y:120});
-  game.round=ff=>{f=ff;locked=false;parts=[];sel=f.items?f.items.slice():[];bar.innerHTML="";
+  game.round=ff=>{f=ff;locked=false;parts=[];sel=f.items?f.items.slice():[];bar.innerHTML="";if(f.mode==="secim")cpick.init(area);else cpick.off(area);
     if(f.mode==="ode")choices(bar,f.r,f.a,f.wrong,v=>{if(locked)return null;if(judge(v)){locked=true;sfx.pop();confetti(parts,W/2,150,40);return true}return false},v=>v+" ₺");
     else if(f.mode!=="secim")choices(bar,f.r,f.a,nearWrongs(f.r,f.a,0,99),v=>{if(locked)return null;if(judge(v)){locked=true;sfx.pop();confetti(parts,W/2,150,40);return true}return false},v=>v+" ₺")};
-  c.addEventListener("pointerdown",e=>{if(locked||!f||f.mode!=="secim")return;const p=c.pt(e);for(let i=0;i<4;i++){const s=slot(i);if(Math.abs(p.x-s.x)<40&&Math.abs(p.y-s.y)<50){sel=[i];if(judge(i)){locked=true;sfx.pop();confetti(parts,s.x,s.y,30)}else sfx.bad();return}}});
+  c.addEventListener("pointerdown",e=>{if(locked||!f||f.mode!=="secim")return;const p=c.pt(e);for(let i=0;i<4;i++){const s=slot(i);if(Math.abs(p.x-s.x)<40&&Math.abs(p.y-s.y)<50){sel=[i];cpick.set(area,i,()=>{locked=true;sfx.pop();confetti(parts,s.x,s.y,30)},()=>{sel=[];sfx.bad()},i);return}}});
   function loop(){t++;if(!f){raf=requestAnimationFrame(loop);return}x.clearRect(0,0,W,H);x.fillStyle="#fde8c8";x.fillRect(0,0,W,H);x.fillStyle="#b37a4c";x.fillRect(0,175,W,14);x.fillRect(0,60,W,8);x.fillStyle="#8a5a33";x.fillRect(0,189,W,H-189);
     for(let i=0;i<W;i+=40){x.fillStyle=i%80?"#ef6f4b":"#fff";x.beginPath();x.moveTo(i,0);x.lineTo(i+40,0);x.lineTo(i+40,22);x.arc(i+20,22,20,0,Math.PI);x.fill()}x.fillStyle="#fff";x.beginPath();x.roundRect(W/2-70,30,140,32,10);x.fill();ink(x,2);label(x,"BAKKAL",W/2,46,22,"#8a5a33");x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,189,W,10);
     for(let i=0;i<4;i++){const s=slot(i),it=BAKKAL[i];const on=sel.includes(i);if(on){x.fillStyle="rgba(246,196,69,.5)";x.beginPath();x.roundRect(s.x-42,s.y-52,84,110,12);x.fill()}
@@ -2305,8 +2305,8 @@ boy(area){
 inci(area){
   const W=380,H=300;const{c,x}=makeCanvas(area,W,H);const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,phase=0,pt=0,broken=false,giveT=0;
   function pearl(px,py,r,glow){const g=x.createRadialGradient(px-r*.35,py-r*.35,r*.2,px,py,r);g.addColorStop(0,"#ffffff");g.addColorStop(1,glow?"#ffe08a":"#d9d4e8");x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.strokeStyle="rgba(90,80,120,.35)";x.lineWidth=1;x.stroke()}
-  function strand(px,py,glow){x.strokeStyle=glow?"#f6c445":"#8a7fb0";x.lineWidth=glow?3:1.5;x.beginPath();x.moveTo(px,py-5);x.lineTo(px,py+96);x.stroke();for(let i=0;i<10;i++)pearl(px,py+i*10,4.6,glow)}
-  function group(px,py,tn,on,w,glowLast,hlOnes){for(let i=0;i<tn;i++)strand(px+8+i*14,py,glowLast&&i===tn-1);const ox=px+tn*14+14;const cols=Math.max(2,Math.min(5,Math.floor((w-(ox-px))/14)));for(let i=0;i<on;i++)pearl(ox+(i%cols)*14,py+4+Math.floor(i/cols)*14,6,hlOnes)}
+  function strand(px,py,glow){x.strokeStyle=glow?"#f6c445":"#8a7fb0";x.lineWidth=glow?3:1.5;x.beginPath();x.moveTo(px,py-6);x.lineTo(px,py+128);x.stroke();for(let i=0;i<10;i++)pearl(px,py+i*13.6,6.4,glow)}
+  function group(px,py,tn,on,w,glowLast,hlOnes){const sg=tn>9?16:20;for(let i=0;i<tn;i++)strand(px+12+i*sg,py,glowLast&&i===tn-1);const ox=px+12+tn*sg+16;const cols=Math.max(2,Math.min(5,Math.floor((w-(ox-px))/22)));for(let i=0;i<on;i++)pearl(ox+(i%cols)*22,py+6+Math.floor(i/cols)*22,8.5,hlOnes)}
   function chest(px,py,w,h,txt){x.fillStyle="rgba(120,70,30,.85)";x.beginPath();x.roundRect(px,py,w,h,10);x.fill();x.fillStyle="rgba(255,255,255,.12)";x.beginPath();x.roundRect(px+5,py+5,w-10,h-10,8);x.fill();if(txt)tip(x,txt,px+w/2,py-12,w+20,13)}
   game.round=ff=>{f=ff;locked=false;parts=[];phase=0;broken=false;giveT=0;bar.innerHTML="";
     const done=()=>{locked=true;sfx.goal();confetti(parts,W/2,120,30);if(f.mode==="topla"&&phase===0){phase=1;pt=t}if(f.mode==="cikar"){broken=true;giveT=1}};
@@ -15186,7 +15186,7 @@ const SPEC_HALAT={H:420,
     const n=f.ropes.length,bw=38,gx=(W-n*bw-(n-1)*8)/2,by=332;for(let k=0;k<n;k++){const X=gx+k*(bw+8);x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.roundRect(X+1,by+3,bw,42,9);x.fill();x.fillStyle="#fff";x.beginPath();x.roundRect(X,by,bw,42,9);x.fill();label(x,(k+1)+".",X+bw/2,by+12,12,"#5b6b86");const i=S.seq[k];if(i!=null)ropeLine(x,[{x:X+8,y:by+29},{x:X+bw-8,y:by+29}],f.ropes[i].col,7);else{x.strokeStyle="#ced4da";x.setLineDash([3,3]);x.lineWidth=1.5;x.beginPath();x.moveTo(X+8,by+29);x.lineTo(X+bw-8,by+29);x.stroke();x.setLineDash([])}}
     topTip(x,S,A,f)}};
 const HLH=["Önce hiçbir halatın altında kalmayanı bul: o en üsttedir.","Bir halatın üstünden geçen halat varsa, önce onu kaldırmalısın.","Kesişme yerlerine bak: üstte görünen renk önce kalkar."];
-const hl=(r,n,t,h)=>{let f=null;while(!f)f=hlFact(r,n,380,{t,ask:"En üstteki halattan başla",q:"Halatları en üstteki halattan başlayarak sırayla kaldır: dokunma sırası 1., 2., 3.",hint:h,ansTxt:"Halatlar doğru sırayla kalktı"});return f};
+const hl=(r,n,t,h)=>{let f=null;while(!f)f=hlFact(r,n,380,{t,ask:"En üstteki halattan başla",q:"En üstte duran halattan başla. Halatları sırayla, üstten alta doğru kaldır.",hint:h,ansTxt:"Halatlar doğru sırayla kalktı"});return f};
 GFACT.halat1=[r=>hl(r,3,"Üç halat",HLH[0]),r=>hl(r,3,"Üç halat",HLH[1]),r=>hl(r,4,"Dört halat",HLH[1])];
 GFACT.halat2=[r=>hl(r,4,"Dört halat",HLH[1]),r=>hl(r,4,"Dört halat",HLH[2]),r=>hl(r,5,"Beş halat",HLH[2])];
 GFACT.halat3=[r=>hl(r,5,"Beş halat",HLH[2]),r=>hl(r,5,"Beş halat",HLH[2]),r=>hl(r,6,"Altı halat",HLH[2])];
