@@ -2682,7 +2682,7 @@ domino(area){
 // YUMURTA YUVALARI (2. sınıf)
 yuva(area){
   const W=380,H=310;const{c,x}=makeCanvas(area,W,H);const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,nests=[];
-  function nest(cx,cy,n){x.fillStyle="#6b4226";x.beginPath();x.ellipse(cx,cy,38,8,0,0,7);x.fill();for(let k=0;k<n;k++){const row=Math.floor(k/5),col=k%5,cnt=Math.min(5,n-row*5);jEgg(x,cx+(col-(cnt-1)/2)*14,cy-9-row*15,8.5)}x.fillStyle="#9a6a38";x.beginPath();x.ellipse(cx,cy,38,20,0,0,Math.PI);x.closePath();x.fill();x.strokeStyle="#6b4226";x.lineWidth=2;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(cx+k*10-8,cy+3);x.lineTo(cx+k*10+8,cy+14);x.stroke()}x.strokeStyle="#5a3a1a";x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,38,8,0,0,Math.PI);x.stroke()}
+  function nest(cx,cy,n){x.fillStyle="#6b4226";x.beginPath();x.ellipse(cx,cy,38,8,0,0,7);x.fill();if(n<=5){for(let k=0;k<n;k++)jEgg(x,cx+(k-(n-1)/2)*14,cy-9,8.5)}else{for(let k=0;k<5;k++)jEgg(x,cx+(k-2)*14,cy-12,8.5);const m=n-5;for(let k=0;k<m;k++)jEgg(x,cx+(k-(m-1)/2)*14,cy-5,8.5)}x.fillStyle="#9a6a38";x.beginPath();x.ellipse(cx,cy,38,20,0,0,Math.PI);x.closePath();x.fill();x.strokeStyle="#6b4226";x.lineWidth=2;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(cx+k*10-8,cy+3);x.lineTo(cx+k*10+8,cy+14);x.stroke()}x.strokeStyle="#5a3a1a";x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,38,8,0,0,Math.PI);x.stroke()}
   const per=g=>g<=4?Math.min(g,2):4;const nsp=g=>Math.min(150,(W-20)/per(g));const nsc=g=>Math.min(1.6,(nsp(g)-10)/80);const npos=(i,g)=>{const P=per(g),row=Math.floor(i/P);return{x:W/2+((i%P)-(Math.min(P,g-row*P)-1)/2)*nsp(g),y:(g>8?186:g>4?200:222)+row*(g>8?44:62)}};
   game.round=ff=>{f=ff;locked=false;parts=[];bar.innerHTML="";bar.className="";
     if(f.mode==="kur"){nests=[];bar.className="hopbar";jBtn(bar,"+ Yuva",()=>{if(locked||nests.length>=10)return;nests.push(nests.length?nests[0]:0);sfx.step()});jBtn(bar,"+ Her yuvaya 1 yumurta",()=>{if(locked||!nests.length||nests[0]>=10)return;nests=nests.map(v=>v+1);sfx.step()});jBtn(bar,"Boşalt",()=>{if(locked)return;nests=[];sfx.step()});
@@ -2798,7 +2798,7 @@ dogru(area){
     if(f.mode==="tam"){x.fillStyle="rgba(124,207,106,.55)";x.fillRect(X(0),LY-8,X(1)-X(0),16);x.fillStyle="rgba(246,168,90,.65)";x.fillRect(X(1),LY-8,X(f.p/d)-X(1),16)}
     for(let k=0;k<=2*d;k++){const px=X(k/d),big=k%d===0;x.fillStyle="#5a3a1a";x.fillRect(px-(big?2:1),LY-(big?16:10),big?4:2,big?32:20);if(big)label(x,String(k/d),px,LY+32,20,"#5a3a1a");else if(f.mode!=="nokta"&&!(f.mode==="tam"))label(x,"",px,LY+26,10,"#5a3a1a")}
     const flag=(v,col,txt)=>{const px=X(v);x.strokeStyle="#5a3a1a";x.lineWidth=2;x.beginPath();x.moveTo(px,LY-2);x.lineTo(px,LY-50);x.stroke();x.fillStyle=col;x.beginPath();x.moveTo(px,LY-50);x.lineTo(px+24,LY-42);x.lineTo(px,LY-34);x.fill();if(txt)label(x,txt,px,LY-64,15,"#5a3a1a")};
-    if(f.mode==="nokta"){flag(f.p/d,"#ef6f4b",locked?f.a:"?");jDino(x,X(f.p/d)-6,LY-80-Math.abs(Math.sin(t/12))*4,.32,"#7ccf6a");tip(x,`Her büyük aralık ${d} eşit parça`,W/2,24,W,13)}
+    if(f.mode==="nokta"){flag(f.p/d,"#ef6f4b",locked?f.a:"?");jDino(x,X(f.p/d)-26,LY-21,.32,"#7ccf6a");tip(x,`Her büyük aralık ${d} eşit parça`,W/2,24,W,13)}
     else if(f.mode==="tam"){flag(f.p/d,"#ef6f4b",`${f.p}/${d}`);tip(x,"Yeşil = 1 bütün, turuncu = artan parçalar",W/2,24,W,13);if(locked)tip(x,f.ansTxt,W/2,H-16,W,14)}
     else{const a=f.p1/d,b=(f.add?f.p1+f.p2:f.p1-f.p2)/d;flag(a,"#2f8fd8",`${f.p1}/${d}`);x.strokeStyle="#ef6f4b";x.lineWidth=2.5;x.setLineDash([5,4]);x.beginPath();x.moveTo(X(a),LY-6);x.quadraticCurveTo((X(a)+X(b))/2,LY-70,X(b),LY-6);x.stroke();x.setLineDash([]);
       x.fillStyle="#ef6f4b";x.beginPath();x.arc(X(b),LY-6,5,0,7);x.fill();{const tx=`${f.add?"+":"−"} ${f.p2}/${d}`,mx=Math.min(W-50,Math.max(50,(X(a)+X(b))/2));x.font="700 15px Baloo2, Nunito, sans-serif";const tw=x.measureText(tx).width+16;x.fillStyle="rgba(255,255,255,.92)";x.beginPath();x.roundRect(mx-tw/2,LY-104,tw,24,8);x.fill();label(x,tx,mx,LY-92,15,"#ef6f4b")}if(locked)label(x,f.a,X(b),LY-22,15,"#ef6f4b");tip(x,f.add?"İleri git: paylar toplanır":"Geri git: paylar çıkarılır",W/2,24,W,13)}
@@ -15737,15 +15737,24 @@ const SPEC_KAYA={H:370,
       if(!long){x.fillStyle="#fff";for(let q=0;q<3;q++){x.beginPath();x.moveTo(cx+14*sc+q*5*sc,topY+7*sc);x.lineTo(cx+17*sc+q*5*sc,topY+7*sc);x.lineTo(cx+15.5*sc+q*5*sc,topY+11*sc);x.fill()}}x.restore();k++}})},
   rock(x,cx,base,al){x.save();x.globalAlpha=al;x.fillStyle="rgba(60,40,20,.25)";x.beginPath();x.ellipse(cx,base+2,104,10,0,0,7);x.fill();const g=x.createLinearGradient(0,base-150,0,base);g.addColorStop(0,"#b9ad9c");g.addColorStop(1,"#7c6f5e");x.fillStyle=g;x.strokeStyle="#5d5244";x.lineWidth=3;
     x.beginPath();x.moveTo(cx-104,base);x.quadraticCurveTo(cx-116,base-80,cx-70,base-128);x.quadraticCurveTo(cx-10,base-160,cx+50,base-130);x.quadraticCurveTo(cx+110,base-96,cx+104,base);x.closePath();x.fill();x.stroke();x.fillStyle="rgba(255,255,255,.18)";x.beginPath();x.ellipse(cx-30,base-118,40,10,-.2,0,7);x.fill();x.restore()},
-  draw(x,S,A){const f=S.f,W=A.W,H=A.H,L=this.LOG;const tt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);const al=S.locked?Math.max(0,1-tt/40):1;
-    if(f.mode==="frac"){const n=f.vis,per=3,vw=52;for(let i=n-1;i>=0;i--){const c=i%per,rw=Math.floor(i/per),sc=1-rw*.14;SB_D(x,40+c*50*sc+(rw%2)*18,L.gnd-rw*22,vw*sc,i%6,false)}
-      const rcx=W-112;if(S.locked&&tt>14){const hid=f.total-n;for(let i=hid-1;i>=0;i--){const c=i%4,rw=Math.floor(i/4),sc=1-rw*.13;SB_D(x,rcx-66+c*44*sc+(rw%2)*14,L.gnd-rw*20,46*sc,(i+2)%6,true,Math.min(1,(tt-14)/20))}}
-      this.rock(x,rcx,L.gnd,al);if(al>0){x.save();x.globalAlpha=al;x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.roundRect(rcx-44,L.gnd-104,88,40,12);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();label(x,f.hidTxt,rcx,L.gnd-84,20,"#5a3a14");x.restore()}
-      x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(18,L.gnd+10,150,30,10);x.fill();label(x,`görünen: ${n} dino`,93,L.gnd+25,15,"#1e7a45");sbSign(x,W/2,44,f.sign,14)}
-    else{if(f.mode==="legs"&&!S.locked)this.legs(x,f,W,S.t);else if(S.locked&&al>0){x.save();x.globalAlpha=al;this.legs(x,f,W,S.t);x.restore()}if(f.mode==="heads"&&!S.locked)this.heads(x,f,W,S.t);
-      if(S.locked){const tot=f.groups.reduce((s,g)=>s+g.n,0);let k=0;const span=W-110,x0=55;f.groups.forEach(gp=>{for(let i=0;i<gp.n;i++){const cx=x0+span*(k+.5)/tot;SB_D(x,cx,L.gnd,Math.min(gp.lp===4?78:56,(W-60)/tot*1.3),(k+(gp.lp===2?3:0))%6,k%2===1,Math.min(1,tt/30));k++}})}
-      this.log(x,W,al);sbSign(x,W/2,44,f.sign,14)}
-    if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14)}};
+  grid(n,x0,x1,per,wmax,L){const rows=Math.ceil(n/per),out=[];for(let i=0;i<n;i++){const rw=Math.floor(i/per),inRow=Math.min(per,n-rw*per),c=i-rw*per,front=rw===rows-1&&rows>1?1:0;const sc=rows>1&&!front?.86:1;const w=Math.min(wmax,(x1-x0)/per*1.05)*sc;const gap=(x1-x0)/per*sc;out.push({cx:(x0+x1)/2+(c-(inRow-1)/2)*gap,base:rows>1?(front?L.gnd+38:L.gnd):L.gnd+20,w,rw})}return out.sort((p,q)=>q.base===p.base?0:p.base-q.base)},
+  badge(x,cx,y,n,al){x.save();x.globalAlpha*=al;x.fillStyle="#fff";x.strokeStyle="#7c4dff";x.lineWidth=2.5;x.beginPath();x.arc(cx,y,12,0,7);x.fill();x.stroke();label(x,String(n),cx,y+1,13,"#4b2bb8");x.restore()},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,L=this.LOG;const tt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);const ap=S.locked?Math.min(1,tt/24):0;
+    const top=S.locked?f.ansTxt:(S.msg&&S.t-S.msg.t<150?S.msg.m:f.sign);
+    if(f.mode==="frac"){const n=f.vis,hid=f.total-n,rcx=W-112;
+      const V=this.grid(n,6,178,n<=4?n:3,66,L);
+      if(!S.locked)V.forEach((p,i)=>SB_D(x,p.cx,p.base,p.w,i%6,false));
+      this.rock(x,rcx,L.gnd,1);
+      if(!S.locked){x.save();x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.roundRect(rcx-44,L.gnd-104,88,40,12);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();label(x,f.hidTxt,rcx,L.gnd-84,20,"#5a3a14");x.restore();
+        x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(18,L.gnd+44,150,26,10);x.fill();label(x,`görünen: ${n} dino`,93,L.gnd+57,15,"#1e7a45")}
+      else{V.forEach((p,i)=>SB_D(x,p.cx,p.base,p.w,i%6,false));const R=this.grid(hid,168,W-10,Math.ceil(hid/(hid>4?2:1)),56,L);R.forEach((p,i)=>SB_D(x,p.cx,p.base,p.w,(i+2)%6,true,ap));
+        x.save();x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(18,L.gnd+44,140,26,10);x.fill();label(x,`görünen: ${n}`,88,L.gnd+57,15,"#1e7a45");x.globalAlpha=ap;x.fillStyle="rgba(255,255,255,.92)";x.beginPath();x.roundRect(W-158,L.gnd-140,140,26,10);x.fill();label(x,`saklanan: ${hid}`,W-88,L.gnd-127,15,"#a5302a");x.restore()}
+      sbSign(x,W/2,44,top,14)}
+    else{if(!S.locked){if(f.mode==="legs")this.legs(x,f,W,S.t);if(f.mode==="heads")this.heads(x,f,W,S.t);this.log(x,W,1)}
+      else{this.log(x,W,1);const tot=f.groups.reduce((s,g)=>s+g.n,0);const P=this.grid(tot,12,W-12,tot,84,L);let k=0;const pal=[];f.groups.forEach(gp=>{for(let i=0;i<gp.n;i++)pal.push((k++ +(gp.lp===2?3:0))%6)});
+        P.forEach((p,i)=>{const d=Math.min(1,Math.max(0,(tt-i*3)/16));SB_D(x,p.cx,p.base,p.w,pal[i],i%2===1,d)});
+        P.forEach((p,i)=>{const d=Math.min(1,Math.max(0,(tt-i*3)/16));this.badge(x,p.cx,p.base-p.w*.8-6,i+1,d)})}
+      sbSign(x,W/2,44,top,14)}}};
 const kaya=(r,o)=>{const tot=o.groups?o.groups.reduce((s,g)=>s+g.n,0):0;return Object.assign({keepOrder:1,ask:o.ask||"Görünenlere bak, saklananları bul"},o,{cands:sbOpts(r,o.a,o.alt||[o.a+1,o.a-1,o.a+2])})};
 const KH=["Ayakları ikişer say: 2, 4, 6… Her 2 ayak bir yavru.","Her dinonun 4 ayağı var: 4, 8, 12… diye say.","Her baş bir dino demek. Her dino için ayaklarını say."];
 GFACT.kaya1=[r=>{const n=ri(r,3,5);return kaya(r,{mode:"legs",groups:[{lp:2,n}],a:n,alt:[2*n,n+1,n-1],t:"Ayaklardan say",sign:"Her yavrunun 2 ayağı var",q:"Kütüğün arkasında yavru dinolar var. Kaç yavru var?",hint:KH[0],failMsg:"Ayakları ikişer say",ansTxt:`${2*n} ayak: ${n} yavru`})},
@@ -16346,8 +16355,8 @@ const SPEC_FKART={H:430,
     A.btn("Boşalt",()=>{if(S.locked)return;S.place=f.cards.map(()=>-1);S.sel=null},"ghost");
     A.btn("Tamam",()=>{if(S.locked)return;if(S.place.some(p=>p<0)){msg(S,"Önce bütün kartları kutulara koy");return}const bad=f.boxes.findIndex((b,i)=>Math.abs(this.sum(S,i)-b.tv)>1e-9);if(bad<0)A.done();else{A.fail();S.badBox=bad;S.badT=S.t;msg(S,`${bad+1}. kutunun toplamı ${f.boxes[bad].tt} olmadı`)}},"")},
   sum(S,i){return S.f.cards.reduce((s,c,k)=>s+(S.place[k]===i?c.v:0),0)},
-  box(f,A,i){const n=f.boxes.length,w=Math.min(150,(A.W-20)/n-10),gx=(A.W-n*(w+10)+10)/2;return{x:gx+i*(w+10),y:54,w,h:150}},
-  slot(f,A,i,j){const b=this.box(f,A,i),w=Math.min(54,(b.w-16)/f.per-4);const gx=b.x+b.w/2-(f.per*(w+4)-4)/2;return{x:gx+j*(w+4),y:b.y+70,w,h:64}},
+  box(f,A,i){const n=f.boxes.length,w=Math.min(150,(A.W-20)/n-10),gx=(A.W-n*(w+10)+10)/2;return{x:gx+i*(w+10),y:74,w,h:146}},
+  slot(f,A,i,j){const b=this.box(f,A,i),G=14,w=Math.min(54,(b.w-14-G*(f.per-1))/f.per);const gx=b.x+b.w/2-(f.per*(w+G)-G)/2;return{x:gx+j*(w+G),y:b.y+62,w,h:64}},
   tray(f,A,k){const n=f.cards.length,w=Math.min(58,(A.W-20)/n-8),gx=(A.W-n*(w+8)+8)/2;return{x:gx+k*(w+8),y:A.H-92,w,h:68}},
   pos(f,S,A,k){const p=S.place[k];if(p<0)return this.tray(f,A,k);const inBox=f.cards.map((c,kk)=>kk).filter(kk=>S.place[kk]===p);return this.slot(f,A,p,inBox.indexOf(k))},
   down(p,S,A){const f=S.f;if(S.locked)return;for(let k=0;k<f.cards.length;k++){if(kHit(p,this.pos(f,S,A,k))){if(S.place[k]>=0){S.place[k]=-1;S.sel=null}else S.sel=S.sel===k?null:k;sfx.pop();return}}
@@ -16355,8 +16364,8 @@ const SPEC_FKART={H:430,
   draw(x,S,A){const f=S.f,W=A.W;
     f.boxes.forEach((bx,i)=>{const b=this.box(f,A,i),s=this.sum(S,i),full=S.place.filter(z=>z===i).length===f.per,ok=full&&Math.abs(s-bx.tv)<1e-9,bad=S.badBox===i&&S.t-S.badT<50;
       sbStone(x,b,ok&&S.locked?{c1:"#dcfce7",c2:"#a7e8c4",line:"#3dbb8a",noCrack:1}:bad?{c1:"#ffe0e0",c2:"#f5b5b5",line:"#ef4b4b",noCrack:1}:{c1:"#f3ead8",c2:"#d9c7a4",noCrack:1});
-      sbSign(x,b.x+b.w/2,b.y+10,"Toplam "+bx.tt,15);
-      for(let j=0;j<f.per;j++){const sl=this.slot(f,A,i,j);x.save();x.setLineDash([4,4]);x.strokeStyle="rgba(120,90,50,.5)";x.lineWidth=2;x.beginPath();x.roundRect(sl.x,sl.y,sl.w,sl.h,8);x.stroke();x.restore();if(j<f.per-1)label(x,"+",sl.x+sl.w+2,sl.y+sl.h/2,16,"#7a5a2a")}});
+      {const st=(f.boxes.length>2?"= ":"Toplam ")+bx.tt;sbSign(x,b.x+b.w/2,b.y+10,st,s3Fit(x,st,b.w-26,16))}
+      for(let j=0;j<f.per;j++){const sl=this.slot(f,A,i,j);x.save();x.setLineDash([4,4]);x.strokeStyle="rgba(120,90,50,.5)";x.lineWidth=2;x.beginPath();x.roundRect(sl.x,sl.y,sl.w,sl.h,8);x.stroke();x.restore();if(j<f.per-1)label(x,"+",sl.x+sl.w+7,sl.y+sl.h/2,16,"#7a5a2a")}});
     f.cards.forEach((c,k)=>{const b=this.pos(f,S,A,k),sel=S.sel===k;kCard(x,b,"",{bg:sel?"#fff4c9":"#fffaf0",line:sel?"#f2a20c":"#b8894e",lw:sel?3.5:2.5});x.save();x.globalAlpha=.25;x.strokeStyle="#8c7b63";x.lineWidth=2;x.beginPath();x.arc(b.x+b.w/2,b.y+b.h/2,Math.min(b.w,b.h)*.36,0,5.2);x.stroke();x.restore();
       if(/\//.test(c.t))s3Frac(x,c.t,b.x+b.w/2,b.y+b.h/2,24,"#3b2a14");else label(x,c.t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,c.t,b.w-16,22),"#3b2a14")});
     if(!S.locked&&S.place.every(p=>p>=0))label(x,"Hepsi yerleşti. Tamam'a bas",W/2,A.H-104,13,"#5a3a14");else if(!S.locked)label(x,"Fosil kartları",W/2,A.H-104,13,"#5a3a14");
@@ -16436,7 +16445,7 @@ GFACT.kement2=[r=>s3km(r,r=>{const k=pick(r,[3,4]),q=ri(r,3,6),n=k*q;return kmF(
 GFACT.kement3=[r=>s3km(r,r=>{const k=pick(r,[3,4,5]),q=ri(r,3,5),rr=ri(r,1,k-1),n=k*q+rr;return kmF(r,n,k,kmQR(q,rr),[kmQR(q+1,rr),kmQR(q,rr+1),kmQR(q-1,rr+k),kmQR(q+1,0)],{q:`${n} yumurtayı ${k}'erli kementle. Kaç kement olur, kaç yumurta artar?`,t:"Kalanlı bölme",hint:"Kement kapanmayan yumurtalar artar.",ansTxt:`${n} ÷ ${k} = ${q}, kalan ${rr}`})}),
   r=>s3km(r,r=>{const k=pick(r,[4,5,6]),q=ri(r,3,4),rr=ri(r,1,k-1),n=k*q+rr;return kmF(r,n,k,kmQR(q,rr),[kmQR(q,rr+1),kmQR(q+1,rr-1>=0?rr-1:0),kmQR(q-1,rr+k),kmQR(q+1,0)],{q:`${n} yumurta ${k}'erli kutulara konacak. Kaç kutu dolar, kaç artar?`,t:"Kalanlı bölme",hint:"Kalan, kementteki sayıdan küçük olmalı.",ansTxt:`${n} ÷ ${k} = ${q}, kalan ${rr}`})}),
   r=>s3km(r,r=>{const k=pick(r,[4,5,6]),q=ri(r,3,4),rr=ri(r,1,k-1),n=k*q+rr;return kmF(r,n,k,q+1,[q,q+2,rr,q-1],{q:`${n} yumurta ${k}'erli kutulara konacak. Hepsi kutuya girsin diye kaç kutu gerekir?`,t:"Artanlar da kutuya",hint:"Artan yumurtalar için de bir kutu lazım.",ansTxt:`${q} kutu dolar, ${rr} yumurta için 1 kutu daha: ${q+1}`})})];
-GFACT.kement4=[r=>s3km(r,r=>{const d=pick(r,[3,4,5]),q=ri(r,2,5),n=d*q;return kmF(r,n,q,q,[d,n-q,q+1,q*2],{q:`${n} yumurtanın ${KDW[d]} birini bul. Yumurtaları ${d} eşit kemente ayır.`,tipTxt:`Her kemente ${q} yumurta düşer. Kement kur, cevabı seç`,t:"Çokluğun kesri",hint:`${n} ÷ ${d} = bir kement.`,ansTxt:`${n} yumurtanın 1/${d} kadarı = ${q}`})}),
+GFACT.kement4=[r=>s3km(r,r=>{const d=pick(r,[3,4,5]),q=ri(r,2,5),n=d*q;return kmF(r,n,q,q,[d,n-q,q+1,q*2],{q:`${n} yumurtanın ${KDW[d]} birini bul. Yumurtaları ${d} eşit kemente ayır.`,tipTxt:`Yumurtalara dokun, ${d} kement kur. Bir kementi say`,t:"Çokluğun kesri",hint:`${n} ÷ ${d} = bir kement.`,ansTxt:`${n} yumurtanın 1/${d} kadarı = ${q}`})}),
   r=>s3km(r,r=>{const d=pick(r,[3,4,5]),q=ri(r,2,5),m=ri(r,2,d-1),n=d*q;return kmF(r,n,q,m*q,[q,m*q+q,n-m*q,m+q],{q:`${n} yumurtanın ${KDW[d]} ${KAcc[m]} (${m}/${d}) bul.`,tipTxt:`${d} eşit kement kur; ${m} tanesindeki yumurtaları say`,t:"Çokluğun kesri",hint:`Önce 1/${d}'ü bul, sonra ${m} ile çarp.`,ansTxt:`1/${d} = ${q}, ${m}/${d} = ${m*q}`})}),
   r=>s3km(r,r=>{const d=pick(r,[4,5,6]),q=ri(r,3,5),m=ri(r,1,d-1),n=d*q;return kmF(r,n,q,n-m*q,[m*q,n-q,q,n-m*q+q],{q:`${n} yumurtanın ${KDW[d]} ${KNom[m]} (${m}/${d}) çatladı. Kaç yumurta çatlamadan kaldı?`,tipTxt:`${d} eşit kement kur; çatlayanları ayır`,t:"Kalan kısım",hint:`Çatlayanlar ${m}/${d}, kalanlar ${d-m}/${d}.`,ansTxt:`Kalan: ${d-m}/${d} = ${n-m*q} yumurta`})})];
 
