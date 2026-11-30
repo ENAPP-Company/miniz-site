@@ -708,8 +708,8 @@ function startPlay(dateStr,forced,preview){
 }
 function setMsg(text,kind){const m=$("#msg");m.className="msg "+(kind||"");m.innerHTML=text?`<span>${text}</span>`:""}
 function fitStage(reset){const c=document.querySelector("#area canvas");if(!c||$("#screen-play").hidden)return;if(reset){c.style.width="";c.style.marginInline="";c._fw=0}
-  const r=c.getBoundingClientRect();if(!r.width)return;const msg=$("#msg").getBoundingClientRect();const over=msg.bottom+12-innerHeight;
-  if(over>2){const ratio=r.width/r.height;const nh=Math.max(innerHeight<620?110:140,r.height-over);const full=c.parentElement.getBoundingClientRect().width;let nw=Math.max(Math.min(full,innerHeight<620?160:220),Math.floor(nh*ratio));if(c._fw&&c._fw<nw)nw=c._fw;if(nw<r.width-1){c._fw=nw;c.style.width=nw+"px";c.style.marginInline="auto"}}}
+  const r=c.getBoundingClientRect();if(!r.width)return;const land=innerWidth>innerHeight&&innerWidth>=700;const msg=$("#msg").getBoundingClientRect();const over=msg.bottom+12-innerHeight;
+  if(over>2){const ratio=r.width/r.height;const nh=Math.max(140,r.height-over);const full=c.parentElement.getBoundingClientRect().width;let nw=Math.max(Math.min(full,land?440:300),Math.floor(nh*ratio));if(c._fw&&c._fw<nw)nw=c._fw;if(nw<r.width-1){c._fw=nw;c.style.width=nw+"px";c.style.marginInline="auto"}}}
 addEventListener("resize",()=>fitStage(true));
 function nextRound(){game.tries=0;game.r0=Date.now();$("#progress").innerHTML=game.facts.map((_,i)=>`<span class="${i<game.i?'ok':i===game.i?'cur':''}"></span>`).join("");const f=game.facts[game.i];$("#q").textContent=String(f.q).replace(/ (\?|=)(?= |$)/g,"\u00a0$1").replace(/(\d) (cm|mm|km|m|kg|g|mL|L|dk|sa|sn|TL|kr|°)(?=[\s.,?!]|$)/gu,"$1\u00a0$2");setMsg("","");game.round&&game.round(f);if(game.i===0)scrollTo(0,0);fitStage(true);setTimeout(()=>fitStage(false),60)}
 function answerText(f){if(f.stepTxt)return f.stepTxt;if(f.ansTxt)return f.ansTxt;const gid=game&&game.g?game.g.id:"";
