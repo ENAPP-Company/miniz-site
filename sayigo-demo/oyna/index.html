@@ -16399,7 +16399,7 @@ function kmRope(x,pts,col,pad){const H=kmHull(pts);x.save();x.lineJoin="round";x
   draw();x.fillStyle=col+"22";x.fill();x.strokeStyle="rgba(60,40,20,.35)";x.lineWidth=8;x.stroke();x.strokeStyle=col;x.lineWidth=5.5;x.stroke();x.setLineDash([3,5]);x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=2;x.stroke();x.restore()}
 const SPEC_KEMENT={H:470,
   init(f,S,A){A.c.noTheme=true;S.groups=[];S.cur=[];S.pop={};s2Pick.init(f,S,A);A.btn("Geri al",()=>{if(S.locked)return;if(S.cur.length)S.cur.pop();else if(S.groups.length)S.cur=S.groups.pop().slice(0,-1)},"ghost")},
-  field(f,A){return{x:12,y:50,w:A.W-24,h:A.H-(f.cardH||66)-96}},
+  field(f,A){return{x:12,y:50,w:A.W-24,h:A.H-(f.cardH||66)-114}},
   egg(f,A,i){const fd=this.field(f,A),cols=f.n>24?6:f.n>12?5:4,rows=Math.ceil(f.n/cols),cw=fd.w/cols,ch=fd.h/rows,sc=Math.max(.75,Math.min(1.3,ch/52,cw/42));const jx=((i*37)%7-3),jy=((i*53)%5-2);return{x:fd.x+(i%cols)*cw+cw/2+jx,y:fd.y+Math.floor(i/cols)*ch+ch-8*sc+jy,sc}},
   down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.n;i++){const e=this.egg(f,A,i);if(Math.abs(p.x-e.x)<15*e.sc+4&&p.y<e.y+6&&p.y>e.y-36*e.sc){if(S.groups.some(g=>g.includes(i)))return;const ci=S.cur.indexOf(i);if(ci>=0){S.cur.splice(ci,1)}else{S.cur.push(i);S.pop[i]=S.t;if(S.cur.length===f.k){S.groups.push(S.cur);S.cur=[];sfx.goal&&0}}sfx.pop();return}}s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W;const GC=["#ef6f4b","#2f8fd8","#3dbb8a","#8e5bd8","#f2a20c","#e84393","#16a085","#c0392b"];const fd=this.field(f,A);
@@ -16415,8 +16415,8 @@ const SPEC_KEMENT={H:470,
     E.forEach((e,i)=>{const gi=S.groups.findIndex(g=>g.includes(i)),inCur=S.cur.includes(i);const pt=S.pop[i]!=null?Math.min(1,(S.t-S.pop[i])/14):1;const hop=pt<1?Math.sin(Math.PI*pt)*10:0;
       const rot=gi<0&&!inCur&&!S.locked?Math.sin(S.t/22+i*1.7)*.06:0;kmEgg(x,e.x,e.y-hop,(f.ec+i)%KM_EC.length,e.sc,{rot,seed:i,glow:inCur?"#ffd85c":null,face:gi>=0})});
     S.groups.forEach((g,gi)=>{const e=E[g[0]];const bx=Math.min(...g.map(i=>E[i].x))-16*e.sc,by=Math.min(...g.map(i=>E[i].y))-40*e.sc;x.fillStyle=GC[gi%GC.length];x.beginPath();x.arc(bx,by,10,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.stroke();label(x,String(gi+1),bx,by+1,13,"#fff")});
-    const info=S.groups.length+" kement"+(S.cur.length?` · ${S.cur.length}/${f.k} seçili`:"");sbSign(x,W/2,fd.y+fd.h+4,info,13);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const t=s3T(o);const ps=t.split("|");if(ps.length>1){label(x,ps[0],b.x+b.w/2,b.y+b.h/2-9,s3Fit(x,ps[0],b.w-10,16),"#3b2a14");label(x,ps[1],b.x+b.w/2,b.y+b.h/2+12,s3Fit(x,ps[1],b.w-10,14),"#7a5a2a")}else label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-14,24),"#3b2a14")});
+    const info=S.groups.length+" kement"+(S.cur.length?` · ${S.cur.length}/${f.k} seçili`:"");sbSign(x,W/2,fd.y+fd.h+8,info,13);
+    s2Pick.cards(x,S,A,(x,o,b)=>{const t=s3T(o);const ps=t.split("|");if(ps.length>1){label(x,ps[0],b.x+b.w/2+4,b.y+b.h/2-6,s3Fit(x,ps[0],b.w-24,16),"#3b2a14");label(x,ps[1],b.x+b.w/2+4,b.y+b.h/2+14,s3Fit(x,ps[1],b.w-24,14),"#7a5a2a")}else label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-14,24),"#3b2a14")});
     if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,f.tipTxt||`Yumurtalara dokun: ${f.k} tanede kement kapanır`,W/2,22,W,13)}};
 function kmF(r,n,k,ans,alts,o){const P=s3Opts(r,ans,alts);if(!P)return null;return Object.assign({n,k,ec:ri(r,0,2),opts:P.opts,ai:P.ai,a:"kement-"+ans,keepOrder:1,cardH:62,ask:"Yumurta Kement",failMsg:"Kementleri sayarak kontrol et",pickMsg:"Önce bir cevap kartına dokun"},o)}
 const s3km=(r,fn)=>{let f=null,g=0;while(!f&&g++<60)f=fn(r);return f};
