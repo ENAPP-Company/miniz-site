@@ -15698,7 +15698,7 @@ const SPEC_TREX={H:330,
     if(!S.locked&&!(S.msg&&S.t-S.msg.t<150))tip(x,"Dinoya dokun: ağız büyük olana açılsın",W/2,22,W,14);topTip(x,S,A,f,false);if(S.locked)tip(x,f.ansTxt,W/2,22,W,14)}};
 const trFr=(p,q)=>({t:`${p}/${q}`,v:p/q});
 function trFact(r,mk,n,needEq,o){for(let g=0;g<300;g++){const rows=[];const seen=new Set();for(let i=0;i<n;i++){const z=mk(r,needEq&&i===0);if(!z)break;const k=z.L+"|"+z.R;if(seen.has(k))break;seen.add(k);rows.push(z)}if(rows.length<n)continue;if(needEq&&!rows.some(z=>Math.abs(z.lv-z.rv)<1e-9))continue;const sh=shuffle(r,rows);
-    return Object.assign({rows:sh,a:"trex-"+sh.map(z=>z.L+(z.lv>z.rv?">":z.lv<z.rv?"<":"=")+z.R).join("|"),ansTxt:sh.map(z=>`${z.L} ${z.lv>z.rv+1e-9?">":z.lv<z.rv-1e-9?"<":"="} ${z.R}`).join("   "),keepOrder:1},o)}return null}
+    return Object.assign({rows:sh,a:"trex-"+sh.map(z=>z.L+(z.lv>z.rv?">":z.lv<z.rv?"<":"=")+z.R).join("|"),ansTxt:sh.map(z=>`${z.L} ${z.lv>z.rv+1e-9?">":z.lv<z.rv-1e-9?"<":"="} ${z.R}`.replace(/ /g,"\u00a0")).join(" · "),keepOrder:1},o)}return null}
 const trRow=(L,lv,R,rv,vt)=>({L:String(L),lv,R:String(R),rv,vt:vt||[String(lv),String(rv)]});
 const tr=(r,mk,n,eq,t,h)=>{let f=null;while(!f)f=trFact(r,mk,n,eq,{t,ask:"Dinolara dokun",q:"T-Rex ağzını hep büyük olana açar. Her dinoya dokun, ağzı doğru yana çevir",hint:h});return f};
 const TRH=["Sayarken sonra gelen sayı daha büyüktür. Ağız büyük sayıya açılır.","Önce iki tarafı da hesapla, sonra karşılaştır. İki taraf eşitse ağız kapanır: =","Önce basamak sayısına, sonra en soldaki basamağa bak."];
@@ -15738,11 +15738,11 @@ const SPEC_KAYA={H:370,
   rock(x,cx,base,al){x.save();x.globalAlpha=al;x.fillStyle="rgba(60,40,20,.25)";x.beginPath();x.ellipse(cx,base+2,104,10,0,0,7);x.fill();const g=x.createLinearGradient(0,base-150,0,base);g.addColorStop(0,"#b9ad9c");g.addColorStop(1,"#7c6f5e");x.fillStyle=g;x.strokeStyle="#5d5244";x.lineWidth=3;
     x.beginPath();x.moveTo(cx-104,base);x.quadraticCurveTo(cx-116,base-80,cx-70,base-128);x.quadraticCurveTo(cx-10,base-160,cx+50,base-130);x.quadraticCurveTo(cx+110,base-96,cx+104,base);x.closePath();x.fill();x.stroke();x.fillStyle="rgba(255,255,255,.18)";x.beginPath();x.ellipse(cx-30,base-118,40,10,-.2,0,7);x.fill();x.restore()},
   draw(x,S,A){const f=S.f,W=A.W,H=A.H,L=this.LOG;const tt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);const al=S.locked?Math.max(0,1-tt/40):1;
-    if(f.mode==="frac"){const n=f.vis,per=3,vw=52;for(let i=0;i<n;i++){const c=i%per,rw=Math.floor(i/per);SB_D(x,40+c*50+(rw%2)*18,L.gnd-rw*44,vw,i%6,false)}
-      const rcx=W-112;if(S.locked&&tt>14){const hid=f.total-n;for(let i=0;i<hid;i++){const c=i%4,rw=Math.floor(i/4);SB_D(x,rcx-66+c*44+(rw%2)*14,L.gnd-rw*40,46,(i+2)%6,true,Math.min(1,(tt-14)/20))}}
+    if(f.mode==="frac"){const n=f.vis,per=3,vw=52;for(let i=n-1;i>=0;i--){const c=i%per,rw=Math.floor(i/per),sc=1-rw*.14;SB_D(x,40+c*50*sc+(rw%2)*18,L.gnd-rw*22,vw*sc,i%6,false)}
+      const rcx=W-112;if(S.locked&&tt>14){const hid=f.total-n;for(let i=hid-1;i>=0;i--){const c=i%4,rw=Math.floor(i/4),sc=1-rw*.13;SB_D(x,rcx-66+c*44*sc+(rw%2)*14,L.gnd-rw*20,46*sc,(i+2)%6,true,Math.min(1,(tt-14)/20))}}
       this.rock(x,rcx,L.gnd,al);if(al>0){x.save();x.globalAlpha=al;x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.roundRect(rcx-44,L.gnd-104,88,40,12);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();label(x,f.hidTxt,rcx,L.gnd-84,20,"#5a3a14");x.restore()}
       x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(18,L.gnd+10,150,30,10);x.fill();label(x,`görünen: ${n} dino`,93,L.gnd+25,15,"#1e7a45");sbSign(x,W/2,44,f.sign,14)}
-    else{if(f.mode==="legs"||S.locked)this.legs(x,f,W,S.t);if(f.mode==="heads"&&!S.locked)this.heads(x,f,W,S.t);
+    else{if(f.mode==="legs"&&!S.locked)this.legs(x,f,W,S.t);else if(S.locked&&al>0){x.save();x.globalAlpha=al;this.legs(x,f,W,S.t);x.restore()}if(f.mode==="heads"&&!S.locked)this.heads(x,f,W,S.t);
       if(S.locked){const tot=f.groups.reduce((s,g)=>s+g.n,0);let k=0;const span=W-110,x0=55;f.groups.forEach(gp=>{for(let i=0;i<gp.n;i++){const cx=x0+span*(k+.5)/tot;SB_D(x,cx,L.gnd,Math.min(gp.lp===4?78:56,(W-60)/tot*1.3),(k+(gp.lp===2?3:0))%6,k%2===1,Math.min(1,tt/30));k++}})}
       this.log(x,W,al);sbSign(x,W/2,44,f.sign,14)}
     if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14)}};
@@ -16112,7 +16112,7 @@ const SPEC_KIMD={H:450,
   draw(x,S,A){const f=S.f,W=A.W;const cb=this.clueBox(f,A);x.fillStyle="rgba(255,252,240,.95)";x.beginPath();x.roundRect(cb.x,cb.y,cb.w,cb.h,12);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();
     f.clues.forEach((c,i)=>{x.fillStyle="#b8894e";x.beginPath();x.arc(cb.x+16,cb.y+19+i*22,4,0,7);x.fill();x.font="700 15px Nunito,sans-serif";x.textAlign="left";x.textBaseline="middle";x.fillStyle="#3b2a14";let s=15;while(s>12&&x.measureText(c).width>cb.w-36){s--;x.font=`700 ${s}px Nunito,sans-serif`}x.fillText(c,cb.x+28,cb.y+19+i*22)});x.textAlign="center";
     f.cards.forEach((c,i)=>{const b=this.card(f,A,i),sel=S.sel===i,ok=S.locked&&i===f.ai,xx=S.x[i]||(S.locked&&i!==f.ai);const bad=S.bad===i&&S.t-S.badT<40,sh=bad?Math.sin((S.t-S.badT)*.9)*6:0;const bb={...b,x:b.x+sh};
-      kCard(x,bb,"",{bg:ok?"#dcfce7":sel?"#fff4c9":"#fff",line:ok?"#3dbb8a":sel?"#f2a20c":"#c9b89a",lw:sel||ok?3.5:2.5});x.save();if(xx)x.globalAlpha=.35;SB_D(x,bb.x+bb.w/2,bb.y+bb.h-26,Math.min(bb.w-10,74),c.pi,i%2===1);{const t=sbNF(c.v);x.font="700 15px Baloo2, Nunito, sans-serif";const tw=Math.min(bb.w-6,Math.max(44,x.measureText(t).width+14));x.fillStyle="#fff";x.beginPath();x.roundRect(bb.x+bb.w/2-tw/2,bb.y+bb.h-24,tw,20,8);x.fill();x.strokeStyle="#b8894e";x.lineWidth=1.5;x.stroke();label(x,t,bb.x+bb.w/2,bb.y+bb.h-14,15,"#3b2a14")}x.restore();
+      kCard(x,bb,"",{bg:ok?"#dcfce7":sel?"#fff4c9":"#fff",line:ok?"#3dbb8a":sel?"#f2a20c":"#c9b89a",lw:sel||ok?3.5:2.5});x.save();if(xx)x.globalAlpha=.35;SB_D(x,bb.x+bb.w/2,bb.y+bb.h-26,Math.min(bb.w-10,74),c.pi,i%2===1);{const t=sbNF(c.v);let fz=15;x.font=`700 ${fz}px Baloo2, Nunito, sans-serif`;while(fz>11&&x.measureText(t).width>bb.w-18){fz--;x.font=`700 ${fz}px Baloo2, Nunito, sans-serif`}const tw=Math.min(bb.w-6,Math.max(44,x.measureText(t).width+14));x.fillStyle="#fff";x.beginPath();x.roundRect(bb.x+bb.w/2-tw/2,bb.y+bb.h-24,tw,20,8);x.fill();x.strokeStyle="#b8894e";x.lineWidth=1.5;x.stroke();label(x,t,bb.x+bb.w/2,bb.y+bb.h-14,fz,"#3b2a14")}x.restore();
       if(xx){x.strokeStyle="#c0392b";x.lineWidth=4;x.lineCap="round";x.beginPath();x.moveTo(bb.x+10,bb.y+10);x.lineTo(bb.x+bb.w-10,bb.y+bb.h-10);x.moveTo(bb.x+bb.w-10,bb.y+10);x.lineTo(bb.x+10,bb.y+bb.h-10);x.stroke();x.lineCap="butt"}});
     if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,"Bir kez dokun: seç · yine dokun: çarpı koy",W/2,22,W,13)}};
 // ipucu havuzu: her ipucu {txt, ok:(card)=>bool}
@@ -16158,7 +16158,7 @@ const SPEC_VITR={H:440,
     const R=f.H.length,C=f.H[0].length,mh=Math.max(...f.H.flat());const s=Math.min(42,(vb.w-40)/(C+(R-1)*.5),(vb.h-60)/(mh+(R-1)*.5));const cx=W/2-(C+(R-1)*.5)*s/2,cy=vb.y+vb.h-(f.mode==='front'?44:22);
     let order=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(let z=0;z<f.H[r][c];z++)order.push([r,c,z]);
     const k=S.locked&&f.mode==="count"?Math.floor(tt/12):-1;s2Iso(x,f.H,cx,cy,s,{hl:(r,c,z)=>{const i=order.findIndex(q=>q[0]===r&&q[1]===c&&q[2]===z);return k>=0&&i<=k}});
-    if(f.mode==="count"&&S.locked){label(x,String(Math.min(order.length,k+1)),W/2,vb.y+22,22,"#1e7a45")}
+    if(f.mode==="count"&&S.locked){sbSign(x,W/2,vb.y+8,`Sayıyoruz: ${Math.min(order.length,k+1)} küp`,15)}
     if(f.mode!=="count"){const ar=f.mode==="top"?"👁 üstten":f.mode==="front"?"👁 önden":"👁 sağdan";sbSign(x,W/2,vb.y+6,f.mode==="top"?"Yukarıdan bakınca":f.mode==="front"?"Önden bakınca":"Sağdan bakınca",13);
       if(f.mode==="front"){x.fillStyle="#fff";x.beginPath();x.roundRect(cx+C*s/2-44,cy+5,88,20,8);x.fill();label(x,"⬆ önden bak",cx+C*s/2,cy+15,13,"#c0392b")}if(f.mode==="side"){const ax=Math.min(W-40,cx+C*s+(R-1)*s*.5+22);x.fillStyle="#fff";x.beginPath();x.arc(ax,cy-mh*s/2,16,0,7);x.fill();label(x,"⬅",ax,cy-mh*s/2+1,18,"#c0392b")}
       s2Pick.cards(x,S,A,(x,o,b)=>s2Grid(x,o,{x:b.x+4,y:b.y+16,w:b.w-8,h:b.h-20},f.mode==="top"&&f.num))}
@@ -16221,7 +16221,6 @@ const SPEC_DTREN={H:360,
       else{x.fillStyle=gap?"#dcfce7":col;x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,8);x.fill();x.strokeStyle=gap?"#3dbb8a":"rgba(60,40,20,.45)";x.lineWidth=gap?3:2;x.stroke();x.fillStyle="#fff";x.beginPath();x.roundRect(b.x+4,b.y+6,b.w-8,b.h-16,6);x.fill();
         const t=s3T(v);if(/\//.test(t))s3Frac(x,t,b.x+b.w/2,b.y+b.h/2-4,19,"#3b2a14");else{const s=s3Fit(x,t,b.w-10,19);label(x,t,b.x+b.w/2,b.y+b.h/2-4,s,"#3b2a14")}}
       [b.x+10,b.x+b.w-10].forEach(cx=>{x.fillStyle="#2b2a33";x.beginPath();x.arc(cx,b.y+b.h+6,7,0,7);x.fill();x.fillStyle="#9aa0ad";x.beginPath();x.arc(cx,b.y+b.h+6,2.5,0,7);x.fill()})});
-    if(S.locked)sbSign(x,W/2,236,f.rule,14);
     s2Pick.cards(x,S,A,(x,o,b)=>{const t=s3T(o);if(/\//.test(t))s3Frac(x,t,b.x+b.w/2,b.y+b.h/2+2,24,"#3b2a14");else{const s=s3Fit(x,t,b.w-14,24);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s,"#3b2a14")}});
     if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,"Boş vagona hangi sayı gelir? Karta dokun, sonra Tamam",W/2,22,W,13)}};
 function s3trFact(r,o){for(let g=0;g<200;g++){const n=o.n||5,st=o.step(r),s0=o.start(r,st);const cars=[];for(let i=0;i<n;i++)cars.push(o.val?o.val(s0,st,i):s0+st*i);if(cars.some(v=>typeof v==="number"&&(v<0||v>(o.max||1e9))))continue;
@@ -16320,8 +16319,8 @@ const SPEC_DHIK={H:400,
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W;const ls=s3Lines(x,f.story,W-48,15);const sb={x:12,y:40,w:W-24,h:20+ls.length*20};s3Panel(x,sb);ls.forEach((l,i)=>{x.font="700 15px Nunito,sans-serif";x.textAlign="left";x.textBaseline="middle";x.fillStyle="#3b2a14";x.fillText(l,sb.x+12,sb.y+18+i*20)});x.textAlign="center";
     const pt=sb.y+sb.h+8,pb=A.H-(f.cardH||66)-20;const P=f.pic;
-    if(P.kind==="eggs"){const n=P.n,cols=Math.min(10,n),rows=Math.ceil(n/cols),sz=Math.min(1.1,(W-40)/cols/24,(pb-pt-10)/rows/34);const gw=cols*24*sz;for(let i=0;i<n;i++){const ex=W/2-gw/2+12*sz+(i%cols)*24*sz,ey=pt+10+(Math.floor(i/cols)+1)*34*sz;if(window.dinoEgg)dinoEgg(x,ex,ey,P.c!=null?P.c:i%3,sz);if(P.cross&&i>=n-P.cross&&S.locked||P.cross&&i>=n-P.cross&&P.show){x.strokeStyle="#c0392b";x.lineWidth=3;x.beginPath();x.moveTo(ex-8*sz,ey-26*sz);x.lineTo(ex+8*sz,ey-4*sz);x.stroke()}}}
-    else if(P.kind==="nests"){const n=P.n,k=P.k,w=Math.min(70,(W-30)/n-6),gx=W/2-(n*(w+6)-6)/2;for(let i=0;i<n;i++){const nx=gx+i*(w+6)+w/2,ny=pb-6;x.fillStyle="#b58a52";x.beginPath();x.ellipse(nx,ny,w/2,10,0,0,7);x.fill();x.strokeStyle="#7a5a2a";x.lineWidth=2;x.stroke();const s=Math.min(.8,w/(Math.min(k,4)*22));for(let j=0;j<k;j++){const ex=nx-(Math.min(k,4)-1)*11*s+(j%4)*22*s,ey=ny-4-Math.floor(j/4)*28*s;if(window.dinoEgg)dinoEgg(x,ex,ey,i%3,s)}}}
+    if(P.kind==="eggs"){const n=P.n,cols=Math.min(10,n),rows=Math.ceil(n/cols),sz=Math.min(1.1,(W-40)/cols/24,(pb-pt-10)/rows/34);const gw=cols*24*sz;for(let i=0;i<n;i++){const ex=W/2-gw/2+12*sz+(i%cols)*24*sz,ey=pt+10+(Math.floor(i/cols)+1)*34*sz;if(window.dinoEgg)dinoEgg(x,ex,ey,P.c!=null?P.c:i%3,sz*.86);if(P.cross&&i>=n-P.cross&&S.locked||P.cross&&i>=n-P.cross&&P.show){x.strokeStyle="#c0392b";x.lineWidth=3;x.beginPath();x.moveTo(ex-8*sz,ey-26*sz);x.lineTo(ex+8*sz,ey-4*sz);x.stroke()}}}
+    else if(P.kind==="nests"){const n=P.n,k=P.k,w=Math.min(70,(W-30)/n-6),gx=W/2-(n*(w+6)-6)/2;for(let i=0;i<n;i++){const nx=gx+i*(w+6)+w/2,ny=pb-6;x.fillStyle="#b58a52";x.beginPath();x.ellipse(nx,ny,w/2,10,0,0,7);x.fill();x.strokeStyle="#7a5a2a";x.lineWidth=2;x.stroke();const per=Math.min(k,k>6?5:4),s=Math.min(.8,(w-6)/(per*21));for(let j=0;j<k;j++){const ex=nx-(per-1)*10.5*s+(j%per)*21*s,ey=ny-4-Math.floor(j/per)*24*s;if(window.dinoEgg)dinoEgg(x,ex,ey,i%3,s)}}}
     else if(P.kind==="dinos"){P.list.forEach((d,i)=>{const n=P.list.length,cx=W/2+(i-(n-1)/2)*Math.min(130,(W-40)/n);SB_D(x,cx,pb-24,Math.min(80,(W-40)/n-10),d.pi,i%2===1);sbSign(x,cx,pb-20,d.lab,14)})}
     s2Pick.cards(x,S,A,(x,o,b)=>{label(x,o,b.x+b.w/2,b.y+b.h/2+3,s3Fit(x,o,b.w-12,19),"#3b2a14")});
     if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,"Hikâyeye uyan işlemi seç, sonra Tamam",W/2,22,W,13)}};
@@ -16359,7 +16358,7 @@ const SPEC_FKART={H:430,
       sbSign(x,b.x+b.w/2,b.y+10,"Toplam "+bx.tt,15);
       for(let j=0;j<f.per;j++){const sl=this.slot(f,A,i,j);x.save();x.setLineDash([4,4]);x.strokeStyle="rgba(120,90,50,.5)";x.lineWidth=2;x.beginPath();x.roundRect(sl.x,sl.y,sl.w,sl.h,8);x.stroke();x.restore();if(j<f.per-1)label(x,"+",sl.x+sl.w+2,sl.y+sl.h/2,16,"#7a5a2a")}});
     f.cards.forEach((c,k)=>{const b=this.pos(f,S,A,k),sel=S.sel===k;kCard(x,b,"",{bg:sel?"#fff4c9":"#fffaf0",line:sel?"#f2a20c":"#b8894e",lw:sel?3.5:2.5});x.save();x.globalAlpha=.25;x.strokeStyle="#8c7b63";x.lineWidth=2;x.beginPath();x.arc(b.x+b.w/2,b.y+b.h/2,Math.min(b.w,b.h)*.36,0,5.2);x.stroke();x.restore();
-      if(/\//.test(c.t))s3Frac(x,c.t,b.x+b.w/2,b.y+b.h/2,24,"#3b2a14");else label(x,c.t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,c.t,b.w-8,24),"#3b2a14")});
+      if(/\//.test(c.t))s3Frac(x,c.t,b.x+b.w/2,b.y+b.h/2,24,"#3b2a14");else label(x,c.t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,c.t,b.w-16,22),"#3b2a14")});
     if(!S.locked&&S.place.every(p=>p>=0))label(x,"Hepsi yerleşti. Tamam'a bas",W/2,A.H-104,13,"#5a3a14");else if(!S.locked)label(x,"Fosil kartları",W/2,A.H-104,13,"#5a3a14");
     if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,"Karta dokun, sonra kutuya dokun. Her kart bir kez",W/2,22,W,13)}};
 function s3fkFact(r,groups,o){const cards=[];const boxes=[];groups.forEach(g=>{boxes.push({tv:g.tv,tt:g.tt});g.parts.forEach(p=>cards.push(p))});const tset=new Set(cards.map(c=>c.t));if(tset.size<cards.length)return null;
@@ -16415,12 +16414,13 @@ const SPEC_KEMENT={H:470,
     // yuvalar (saman halkası)
     E.forEach(e=>{x.fillStyle="#b07a3e";x.beginPath();x.ellipse(e.x,e.y+2,18*e.sc,6*e.sc,0,0,7);x.fill();x.strokeStyle="#8a5a28";x.lineWidth=1.2;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(e.x+k*5*e.sc,e.y-2*e.sc);x.lineTo(e.x+k*5*e.sc+4,e.y+6*e.sc);x.stroke()}});
     // kementler
-    S.groups.forEach((g,gi)=>kmRope(x,g.map(i=>({x:E[i].x,y:E[i].y-17*E[i].sc})),GC[gi%GC.length],24*E[0].sc));
+    let GR=S.groups;if(S.locked){const used=new Set(GR.flat().concat(S.cur));const rest=[...Array(f.n).keys()].filter(i=>!used.has(i));GR=GR.slice();for(let i=0;i+f.k<=rest.length;i+=f.k)GR.push(rest.slice(i,i+f.k))}
+    GR.forEach((g,gi)=>kmRope(x,g.map(i=>({x:E[i].x,y:E[i].y-17*E[i].sc})),GC[gi%GC.length],24*E[0].sc));
     if(S.cur.length)kmRope(x,S.cur.map(i=>({x:E[i].x,y:E[i].y-17*E[i].sc})),"#ffb800",24*E[0].sc);
-    E.forEach((e,i)=>{const gi=S.groups.findIndex(g=>g.includes(i)),inCur=S.cur.includes(i);const pt=S.pop[i]!=null?Math.min(1,(S.t-S.pop[i])/14):1;const hop=pt<1?Math.sin(Math.PI*pt)*10:0;
+    E.forEach((e,i)=>{const gi=GR.findIndex(g=>g.includes(i)),inCur=S.cur.includes(i);const pt=S.pop[i]!=null?Math.min(1,(S.t-S.pop[i])/14):1;const hop=pt<1?Math.sin(Math.PI*pt)*10:0;
       const rot=gi<0&&!inCur&&!S.locked?Math.sin(S.t/22+i*1.7)*.06:0;kmEgg(x,e.x,e.y-hop,(f.ec+i)%KM_EC.length,e.sc,{rot,seed:i,glow:inCur?"#ffd85c":null,face:gi>=0})});
-    S.groups.forEach((g,gi)=>{const e=E[g[0]];const bx=Math.min(...g.map(i=>E[i].x))-16*e.sc,by=Math.min(...g.map(i=>E[i].y))-40*e.sc;x.fillStyle=GC[gi%GC.length];x.beginPath();x.arc(bx,by,10,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.stroke();label(x,String(gi+1),bx,by+1,13,"#fff")});
-    const info=S.groups.length+" kement"+(S.cur.length?` · ${S.cur.length}/${f.k} seçili`:"");sbSign(x,W/2,fd.y+fd.h+8,info,13);
+    GR.forEach((g,gi)=>{const e=E[g[0]];const bx=Math.min(...g.map(i=>E[i].x))-16*e.sc,by=Math.min(...g.map(i=>E[i].y))-40*e.sc;x.fillStyle=GC[gi%GC.length];x.beginPath();x.arc(bx,by,10,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.stroke();label(x,String(gi+1),bx,by+1,13,"#fff")});
+    const info=GR.length+" kement"+(S.cur.length?` · ${S.cur.length}/${f.k} seçili`:"");sbSign(x,W/2,fd.y+fd.h+8,info,13);
     s2Pick.cards(x,S,A,(x,o,b)=>{const t=s3T(o);const ps=t.split("|");if(ps.length>1){label(x,ps[0],b.x+b.w/2+4,b.y+b.h/2-6,s3Fit(x,ps[0],b.w-24,16),"#3b2a14");label(x,ps[1],b.x+b.w/2+4,b.y+b.h/2+14,s3Fit(x,ps[1],b.w-24,14),"#7a5a2a")}else label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-14,24),"#3b2a14")});
     if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,f.tipTxt||`Yumurtalara dokun: ${f.k} tanede kement kapanır`,W/2,22,W,13)}};
 function kmF(r,n,k,ans,alts,o){const P=s3Opts(r,ans,alts);if(!P)return null;return Object.assign({n,k,ec:ri(r,0,2),opts:P.opts,ai:P.ai,a:"kement-"+ans,keepOrder:1,cardH:62,ask:"Yumurta Kement",failMsg:"Kementleri sayarak kontrol et",pickMsg:"Önce bir cevap kartına dokun"},o)}
