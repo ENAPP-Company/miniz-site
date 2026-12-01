@@ -16606,10 +16606,10 @@ const SPEC_MPARA={H:420,
   down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.purse.length;i++){if(S.plate.includes(i))continue;const q=this.pslot(f,A,i);if(Math.hypot(p.x-q.x,p.y-q.y)<q.r+4){S.plate.push(i);sfx.pop();return}}
     for(let k=S.plate.length-1;k>=0;k--){const q=this.tslot(S,A,k);if(Math.hypot(p.x-q.x,p.y-q.y)<q.r+4){S.plate.splice(k,1);sfx.step();return}}},
   draw(x,S,A){const f=S.f,W=A.W;
-    uiPanel(x,14,82,132,122,"Satıcı","🏪");M1E(x,f.emo,80,160,50,{bottom:true});label(x,f.urun,80,172,14,"#2b2a33");x.fillStyle="#ffe8e4";x.beginPath();x.roundRect(22,180,116,20,8);x.fill();label(x,m1PT(f.price),80,190,s3Fit(x,m1PT(f.price),110,14),"#c0392b");
+    uiPanel(x,14,82,132,122,"Satıcı");M1E(x,f.emo,80,160,50,{bottom:true});label(x,f.urun,80,172,14,"#2b2a33");x.fillStyle="#ffe8e4";x.beginPath();x.roundRect(22,180,116,20,8);x.fill();label(x,m1PT(f.price),80,190,s3Fit(x,m1PT(f.price),110,14),"#c0392b");
     uiPanel(x,158,82,W-172,122,"Ödeme");x.strokeStyle="rgba(124,92,255,.45)";x.lineWidth=2;x.setLineDash([6,5]);x.beginPath();x.roundRect(170,110,W-196,84,14);x.stroke();x.setLineDash([]);if(!S.plate.length)label(x,"Paraları buraya koy",158+(W-172)/2,152,12,"#8a7fb8");
     S.plate.forEach((i,k)=>{const q=this.tslot(S,A,k);m1Coin(x,q.x,q.y,f.purse[i],q.r)});
-    uiPanel(x,14,A.H-150,W-28,138,"Cüzdan","👛");
+    uiPanel(x,14,A.H-150,W-28,138,"Cüzdan");
     f.purse.forEach((v,i)=>{if(S.plate.includes(i))return;const q=this.pslot(f,A,i);m1Coin(x,q.x,q.y,v,q.r)});
     sbSign(x,W/2,40,S.locked?f.ansTxt:`Tam ${m1PT(f.price)} öde`,15);
     if(S.msg&&S.t-S.msg.t<170)tip(x,S.msg.m,W/2,222,W,14)}};
@@ -17031,7 +17031,7 @@ const SPEC_MSAAT={H:440,
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,gy=312;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
     const cp=VPPM("🐄",76);put(x,"🐄",W*.8,gy,cp);put(x,"🪣",W*.8-52,gy,cp);
-    const m=S.locked?f.s+(f.e-f.s)*Math.min(1,lt/70):f.s;const cx=W*.28,cy=gy-110;uiPanel(x,cx-70,cy-74,140,150,"Ahır saati","⏰");jClock(x,cx,cy+8,52,Math.floor(m/60),Math.round(m%60));
+    const m=S.locked?f.s+(f.e-f.s)*Math.min(1,lt/70):f.s;const cx=W*.28,cy=gy-110;uiPanel(x,cx-70,cy-74,140,150,"Ahır saati");jClock(x,cx,cy+8,52,Math.floor(m/60),Math.round(m%60));
     x.fillStyle="#fff";x.beginPath();x.roundRect(W*.56,gy-196,150,26,9);x.fill();x.strokeStyle="#ef8a3c";x.lineWidth=1.5;x.stroke();label(x,`Başladı: ${m4T(f.s)}`,W*.56+75,gy-183,13,"#c0571a");
     x.fillStyle="#fff";x.beginPath();x.roundRect(W*.56,gy-162,150,26,9);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=1.5;x.stroke();label(x,`Sürdü: ${f.d} dakika`,W*.56+75,gy-149,s3Fit(x,`Sürdü: ${f.d} dakika`,140,13),"#4b2bb8");
     x.fillStyle=S.locked?"#dcfce7":"#fff";x.beginPath();x.roundRect(W*.56,gy-128,150,26,9);x.fill();x.strokeStyle="#3dbb8a";x.lineWidth=1.5;x.stroke();label(x,S.locked?`Bitti: ${m4T(f.e)}`:"Bitti: ?",W*.56+75,gy-115,13,"#1e7a45");
@@ -17049,7 +17049,7 @@ const SPEC_MPAZAR={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=70;f.noABC=0;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W;
-    uiPanel(x,14,184,W-28,124,"Pazar","🏪");
+    uiPanel(x,14,184,W-28,124,"Pazar");
     [f.p1,f.p2].forEach((p,i)=>{const cx=W*(i?.7:.3);x.fillStyle="#fff";x.beginPath();x.roundRect(cx-60,200,120,96,12);x.fill();x.strokeStyle="#e6d3b3";x.lineWidth=1.5;x.stroke();M1E(x,p.e,cx,262,54,{bottom:true});x.fillStyle="#ffe8e4";x.beginPath();x.roundRect(cx-48,268,96,22,8);x.fill();label(x,`${p.n} ${p.v} TL`,cx,279,s3Fit(x,`${p.n} ${p.v} TL`,90,13),"#c0392b")});
     if(S.locked&&f.ways){x.fillStyle="#dcfce7";x.beginPath();x.roundRect(20,96,W-40,60,10);x.fill();f.ways.forEach((w,j)=>label(x,w,W/2,108+j*17,12,"#1e7a45"))}
     x.fillStyle="rgba(255,255,255,.9)";x.beginPath();if(!(S.locked&&f.ways)){x.roundRect(W/2-110,80,220,26,10);x.fill();label(x,`Cebinde ${f.T} TL var`,W/2,93,14,"#2f5a1e")}
@@ -17100,7 +17100,7 @@ GFACT.mhav1=[r=>mkHavF(r,3,10,"E"),r=>mkHavF(r,8,16,"N"),r=>mkHavF(r,11,20,"F")]
 const SPEC_MORD={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,100,W-28,200,"Gölet","💧");x.fillStyle="rgba(120,190,240,.45)";x.beginPath();x.ellipse(W/2,210,W/2-36,76,0,0,7);x.fill();
+  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,100,W-28,200,"Gölet");x.fillStyle="rgba(120,190,240,.45)";x.beginPath();x.ellipse(W/2,210,W/2-36,76,0,0,7);x.fill();
     const n=f.n,per=Math.min(6,Math.ceil(n/2)),pp=Math.min(S.locked?36:44,(W-70)/per)/VW("🦆",1);
     for(let i=0;i<n;i++){let cx,gy;if(S.locked){const pr=Math.floor(i/2),cols=Math.min(4,Math.ceil(n/2/2)+1),pc=pr%cols,rr=Math.floor(pr/cols);cx=W/2+(pc-(cols-1)/2)*86+(i%2?19:-19);gy=172+rr*58}else{const r=Math.floor(i/per),c=i%per,inR=Math.min(per,n-r*per);cx=W/2+(c-(inR-1)/2)*((W-70)/per);gy=176+r*58}
       if(S.locked&&f.kind==="cift"&&i===n-1&&n%2){x.strokeStyle="#ef8a3c";x.lineWidth=2.5;x.setLineDash([4,3]);x.beginPath();x.arc(cx,gy-16,24,0,7);x.stroke();x.setLineDash([])}
@@ -17122,7 +17122,7 @@ const SPEC_MKOL={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W;
-    [[f.pa,126],[f.pb,240]].forEach(([k,y])=>{uiPanel(x,14,y-8,W-28,96,`${m5Lu(k)} koliler`,"🥚");
+    [[f.pa,126],[f.pb,240]].forEach(([k,y])=>{uiPanel(x,14,y-8,W-28,96,`${m5Lu(k)} koliler`);
       const n=S.locked?f.ans:k,boxes=n/k,bw=Math.min(84,(W-44)/Math.max(boxes,1)-6),sc=Math.min(1,bw/(k*14+8));
       for(let b=0;b<boxes;b++){const bx=W/2+(b-(boxes-1)/2)*(bw+6);x.fillStyle="#f6e7cf";x.strokeStyle="#c9a26a";x.lineWidth=1.5;x.beginPath();x.roundRect(bx-bw/2,y+18,bw,58,10);x.fill();x.stroke();
         const per=k>4?Math.ceil(k/2):k,rows=Math.ceil(k/per);for(let e=0;e<k;e++){const r=Math.floor(e/per),c=e%per,es=Math.min(18,(bw-8)/per);M1E(x,"🥚",bx+(c-(per-1)/2)*es,y+46+(r-(rows-1)/2)*20+9,es*1.15,{bottom:true})}}
@@ -17140,9 +17140,9 @@ GFACT.mkol3=[r=>{const [p,q]=pick(r,[[2,3],[2,5],[3,4]]);return mkKolF(r,p,q,"E"
 const SPEC_MKES={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,d=f.d,q=f.N/d;uiPanel(x,14,112,W-28,206,"Bahçe","🌱");
+  draw(x,S,A){const f=S.f,W=A.W,d=f.d,q=f.N/d;uiPanel(x,14,112,W-28,206,"Bahçe");
     const cw=(W-48)/d;for(let g=0;g<d;g++){const gx=24+g*cw,hl=S.locked&&g<f.m;x.fillStyle=hl?"rgba(255,216,92,.45)":"rgba(255,255,255,.35)";x.strokeStyle="#b8a6e8";x.lineWidth=1.5;x.setLineDash([4,3]);x.beginPath();x.roundRect(gx+2,124,cw-4,184,10);x.fill();x.stroke();x.setLineDash([]);
-      const per=Math.min(2,q),rows=Math.ceil(q/per);for(let k=0;k<q;k++){const r=Math.floor(k/per),c=k%per,cx=gx+cw/2+(c-(per-1)/2)*Math.min(30,cw/2.2),gy=186+r*Math.min(54,110/Math.max(1,rows-1))-(rows>2?30:0);put(x,hl?"🥕":"🌱",cx,gy,Math.min(34,cw/2.2)/VW("🥕",1),{boy:hl?.5:.45})}}
+      const per=Math.min(2,q),rows=Math.ceil(q/per),rh=Math.min(70,150/rows),top=216-(rows-1)*rh/2;for(let k=0;k<q;k++){const r=Math.floor(k/per),c=k%per,inR=Math.min(per,q-r*per),cx=gx+cw/2+(c-(inR-1)/2)*Math.min(30,cw/2.2),gy=top+r*rh+16;put(x,hl?"🥕":"🌱",cx,gy,Math.min(34,cw/2.2)/VW("🥕",1),{boy:hl?.5:.45})}}
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
     x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-130,66,260,22,9);x.fill();label(x,`Bahçede ${f.N} fide, ${d} eşit sıra`,W/2,77,13,"#2f5a1e");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
@@ -17157,7 +17157,7 @@ GFACT.mkes4=[r=>mkKesF(r,"E"),r=>mkKesF(r,"N"),r=>mkKesF(r,"F")];
 const SPEC_MAGAC={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,112,W-28,206,"Fidanlık","🌳");
+  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,112,W-28,206,"Fidanlık");
     const max=f.s+2*f.d,pp=Math.min(30,(W-150)/max)*.95/VW("🌳",1);
     for(let r=0;r<3;r++){const n=f.s+r*f.d,gy=178+r*50;x.fillStyle="#fff";x.beginPath();x.roundRect(22,gy-30,52,22,8);x.fill();label(x,`${r+1}. sıra`,48,gy-19,11,"#2f5a1e");
       const sp=Math.min(30,(W-150)/max);for(let k=0;k<n;k++)put(x,"🌳",90+k*sp+sp/2,gy,pp);if(S.locked){x.fillStyle="#fff";x.beginPath();x.roundRect(W-54,gy-30,32,22,8);x.fill();label(x,String(n),W-38,gy-19,12,"#4b2bb8")}}
