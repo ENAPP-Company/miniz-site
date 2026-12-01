@@ -16528,27 +16528,37 @@ GFACT.mkoli1=[r=>{const N=ri(r,6,10),k=ri(r,2,N-2);return mkKoliF(r,N,k,"E")},
   r=>{const N=ri(r,11,15),k=ri(r,N-9,9);return mkKoliF(r,N,k,"N")},
   r=>{const N=ri(r,14,20),k=pick(r,[10,ri(r,N-9,9)]);return mkKoliF(r,N,Math.max(N-10,k),"F")}];
 
+// ortak: tahta çiftlik kapısı (iki direk, Z destekli kanat, menteşe), zemine oturur
+function m1Gate(x,X,gy,w,h){const post=(px)=>{x.fillStyle="rgba(60,40,20,.25)";x.beginPath();x.ellipse(px,gy+2,11,4,0,0,7);x.fill();const g=x.createLinearGradient(px-7,0,px+7,0);g.addColorStop(0,"#9a6233");g.addColorStop(1,"#6b4220");x.fillStyle=g;x.beginPath();x.roundRect(px-7,gy-h-14,14,h+16,3);x.fill();x.strokeStyle="#4e2f14";x.lineWidth=1.5;x.stroke();x.fillStyle="#5a3818";x.beginPath();x.roundRect(px-9,gy-h-20,18,8,3);x.fill()};
+  const L=X,R=X+w;x.fillStyle="rgba(60,40,20,.18)";x.beginPath();x.ellipse((L+R)/2,gy+3,w/2,4,0,0,7);x.fill();
+  const top=gy-h+4,bot=gy-6,pl=(y)=>{const g=x.createLinearGradient(0,y-6,0,y+6);g.addColorStop(0,"#e0a868");g.addColorStop(1,"#b77a3e");x.fillStyle=g;x.beginPath();x.roundRect(L+6,y-6,w-12,12,3);x.fill();x.strokeStyle="#7a4a1e";x.lineWidth=1.5;x.stroke();x.strokeStyle="rgba(122,74,30,.35)";x.lineWidth=1;x.beginPath();x.moveTo(L+14,y-1);x.lineTo(R-18,y+1);x.stroke()};
+  [0,1,2,3].forEach(k=>pl(top+k*(bot-top)/3));
+  x.save();x.beginPath();x.rect(L+6,top-6,w-12,bot-top+12);x.clip();x.strokeStyle="#7a4a1e";x.lineWidth=11;x.lineCap="butt";x.beginPath();x.moveTo(L+8,bot);x.lineTo(R-8,top);x.stroke();x.strokeStyle="#d29a5a";x.lineWidth=8;x.beginPath();x.moveTo(L+8,bot);x.lineTo(R-8,top);x.stroke();x.restore();
+  x.fillStyle="#3b3f4a";[top,bot].forEach(y=>{x.beginPath();x.roundRect(L+2,y-4,16,8,2);x.fill()});x.fillStyle="#c9ced8";[top,bot].forEach(y=>{x.beginPath();x.arc(L+12,y,1.6,0,7);x.fill()});
+  post(L);post(R)}
 // ---------------------------------------------------------------- M2) KUZU SIRASI (sıra sayıları, önden/arkadan)
 // f: on (önden kaçıncı), ar (arkadan kaçıncı), a (toplam), mode:"sira"|"say"
 const SPEC_MKUZU={H:380,
   init(f,S,A){A.c.noTheme=true;f.cardH=64;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,n=f.a,gy=226;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
-    // ağıl kapısı (ön taraf solda)
-    x.fillStyle="#a0622d";x.fillRect(10,gy-76,8,80);x.fillRect(46,gy-76,8,80);x.fillStyle="#c58a4a";x.fillRect(6,gy-82,52,9);x.fillStyle="#fff";x.beginPath();x.roundRect(10,gy-104,44,18,6);x.fill();label(x,"KAPI",32,gy-95,11,"#6b4520");
+    m1Gate(x,8,gy,52,62);x.fillStyle="#fff";x.beginPath();x.roundRect(8,gy-102,52,18,6);x.fill();x.strokeStyle="#c9a26a";x.lineWidth=1.5;x.stroke();label(x,"Ağıl",34,gy-93,11,"#6b4520");
     const sp=Math.min(38,(W-84)/n),x0=72,pos=i=>x0+i*sp+sp/2,pi=f.on-1;
-    x.strokeStyle="#7c5cff";x.lineWidth=2.5;x.setLineDash([5,4]);
-    for(let i=0;i<n;i++){const cx=pos(i),show=S.locked&&lt>i*5;if(i===pi||show){if(!M1E(x,"🐑",cx,gy,Math.min(42,sp*1.05),{bottom:true,flip:true})){x.fillStyle="#fff";x.beginPath();x.arc(cx,gy-14,14,0,7);x.fill()}
-        if(i===pi){M1E(x,"🎀",cx+2,gy-38,20,{})||(x.fillStyle="#ff6fa8",x.beginPath(),x.arc(cx,gy-38,6,0,7),x.fill())}
-        if(show){x.fillStyle="#fff";x.beginPath();x.arc(cx,gy+18,11,0,7);x.fill();x.strokeStyle=i===pi?"#ff6fa8":"#7c5cff";x.lineWidth=2;x.stroke();label(x,String(i+1),cx,gy+19,12,"#2b2a33")}}}
-    x.setLineDash([]);
-    if(!S.locked){const hb=(a,b)=>{if(b<=a)return;const X=pos(a)-sp/2+2,Wd=(b-a)*sp-4;const g=x.createLinearGradient(0,gy-44,0,gy);g.addColorStop(0,"#f6d36b");g.addColorStop(1,"#d9a93a");x.fillStyle=g;x.beginPath();x.roundRect(X,gy-44,Wd,46,8);x.fill();x.strokeStyle="#a5781e";x.lineWidth=2;x.stroke();x.strokeStyle="rgba(165,120,30,.5)";x.lineWidth=1.5;for(let yy=gy-34;yy<gy;yy+=9){x.beginPath();x.moveTo(X+5,yy);x.lineTo(X+Wd-5,yy);x.stroke()}label(x,"?",X+Wd/2,gy-22,20,"#7a5410")};hb(0,pi);hb(pi+1,n)}
+    for(let i=0;i<n;i++){const cx=pos(i),show=S.locked&&lt>i*5;if(i===pi||show){const sw=Math.min(48,sp*1.25);
+        if(i===pi){x.fillStyle="rgba(255,111,168,.35)";x.beginPath();x.ellipse(cx,gy+1,sw*.62,6,0,0,7);x.fill();x.strokeStyle="#ff6fa8";x.lineWidth=2;x.stroke()}
+        else{x.fillStyle="rgba(60,40,20,.2)";x.beginPath();x.ellipse(cx,gy+1,sw*.45,4,0,0,7);x.fill()}
+        if(!M1E(x,"🐑",cx,gy,sw,{bottom:true})){x.fillStyle="#fff";x.beginPath();x.arc(cx,gy-14,14,0,7);x.fill()}
+        if(i===pi&&!show){x.fillStyle="#ff6fa8";x.beginPath();x.roundRect(cx-24,gy+10,48,18,8);x.fill();label(x,"Pamuk",cx,gy+19,11,"#fff")}
+        if(show){x.fillStyle=i===pi?"#ff6fa8":"#fff";x.beginPath();x.arc(cx,gy+19,11,0,7);x.fill();x.strokeStyle=i===pi?"#ff6fa8":"#7c5cff";x.lineWidth=2;x.stroke();label(x,String(i+1),cx,gy+20,12,i===pi?"#fff":"#2b2a33")}}}
+    if(!S.locked){const hb=(a,b)=>{if(b<=a)return;const X=pos(a)-sp/2+2,Wd=(b-a)*sp-4,T=gy-40;x.fillStyle="rgba(60,40,20,.25)";x.beginPath();x.ellipse(X+Wd/2,gy+2,Wd/2,4,0,0,7);x.fill();const g=x.createLinearGradient(0,T,0,gy);g.addColorStop(0,"#f7dc7c");g.addColorStop(1,"#d4a332");x.fillStyle=g;x.beginPath();x.roundRect(X,T,Wd,40,10);x.fill();x.strokeStyle="#9c741c";x.lineWidth=2;x.stroke();
+      x.strokeStyle="rgba(156,116,28,.45)";x.lineWidth=1.2;for(let k=0;k<Wd/5;k++){const sx=X+4+k*5,sy=T+4+((k*7)%10);x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+3,sy+10);x.stroke()}
+      x.fillStyle="#8a5a2b";x.fillRect(X+Wd*.25-2,T,4,40);x.fillRect(X+Wd*.75-2,T,4,40);x.fillStyle="#fff";x.beginPath();x.arc(X+Wd/2,T+20,11,0,7);x.fill();label(x,"?",X+Wd/2,T+21,15,"#9c741c")};hb(0,pi);hb(pi+1,n)}
     // önden / arkadan okları
     const ar=(x1,x2,y,t)=>{x.strokeStyle="#7c5cff";x.lineWidth=2.5;x.beginPath();x.moveTo(x1,y);x.lineTo(x2,y);x.stroke();const d=Math.sign(x2-x1);x.fillStyle="#7c5cff";x.beginPath();x.moveTo(x2,y);x.lineTo(x2-d*8,y-5);x.lineTo(x2-d*8,y+5);x.fill();x.beginPath();x.arc(x1,y,3.5,0,7);x.fill();
       const cx=Math.min(W-52,Math.max(52,(x1+x2)/2));x.fillStyle="#fff";x.beginPath();x.roundRect(cx-46,y-26,92,20,9);x.fill();x.strokeStyle="#c9b8ff";x.lineWidth=1.5;x.stroke();label(x,t,cx,y-16,13,"#4b2bb8")};
     if(f.mode==="sira"){ar(pos(0)-sp/2+2,pos(pi)-8,gy-62,`önden ${f.on}.`);ar(pos(n-1)+sp/2-2,pos(pi)+8,gy-100,`arkadan ${f.ar}.`)}
     else{if(pi>0)ar(pos(0)-sp/2+2,pos(pi)-sp/2,gy-62,`önünde ${pi}`);if(n-1-pi>0)ar(pos(n-1)+sp/2-2,pos(pi)+sp/2,gy-100,`arkasında ${n-1-pi}`)}
-    sbSign(x,W/2,40,S.locked?f.ansTxt:"Pamuk 🎀 kuyrukta. Kuyrukta kaç kuzu var?",14);
+    sbSign(x,W/2,40,S.locked?f.ansTxt:"Pamuk kuyrukta. Kaç kuzu var?",14);
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,gy+46,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkKuzuF=(r,on,ar,mode,lv)=>{const a=on+ar-1,b=mode==="say"?on-1:on,c=mode==="say"?ar-1:ar,a2=mode==="say"?b+c+1:a;const o=m1Opts(r,a2,[b+c,a2+1,a2-1,b+c+2]);
