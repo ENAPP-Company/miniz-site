@@ -15670,7 +15670,7 @@ const SB_DP=[["#5cae4a","#2f7a34","#9be07a","#e6f0b0","#3b8a3a"],["#3d8fe0","#1f
 const SB_DI={};const SB_D=(x,cx,base,w,pi,flip,al)=>{pi=((pi%6)+6)%6;let im=SB_DI[pi];if(!im&&window.dinoSVG){im=SB_DI[pi]=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(dinoSVG(SB_DP[pi]))}if(!im||!im.complete||!im.naturalWidth)return window.dinoDraw&&dinoDraw(x,cx,base,w,pi,flip,al);const h=w*.8;x.save();if(al!=null)x.globalAlpha*=al;x.translate(cx,base);if(flip)x.scale(-1,1);x.drawImage(im,-w/2,-h*.95,w,h);x.restore();return true};
 const SB_PAL=[["#5cae4a","#2f7a34"],["#3d8fe0","#1f5fa8"],["#f08a32","#b3561a"],["#9b6ad8","#6a3fa8"],["#f2c230","#b38a12"],["#e0574f","#a5302a"]];
 const SB_CN=["yeşil","mavi","turuncu","mor","sarı","kırmızı"];
-const sbSign=(x,cx,y,t,sz)=>{t=mSep(t);x.font=`900 ${sz||15}px Nunito,sans-serif`;const tw=Math.min(x.measureText(t).width+28,360);x.save();x.fillStyle="rgba(60,35,10,.25)";x.beginPath();x.roundRect(cx-tw/2+1,y+3,tw,30,9);x.fill();const g=x.createLinearGradient(0,y,0,y+30);g.addColorStop(0,"#fff8e6");g.addColorStop(1,"#f3dfb4");x.fillStyle=g;x.beginPath();x.roundRect(cx-tw/2,y,tw,30,9);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();x.restore();label(x,t,cx,y+16,sz||15,"#5a3a14")};
+const sbSign=(x,cx,y,t,sz)=>{t=mSep(t);const MX=Math.min(360,cx*2-10);let s=sz||15;const F=v=>`700 ${v}px Baloo2, Nunito, sans-serif`;x.font=F(s);while(s>12&&x.measureText(t).width+24>MX){s--;x.font=F(s)}const w0=x.measureText(t).width;if(w0+24>MX&&window._vUyari&&window._vUyari.indexOf("TABELA TAŞIYOR: "+t)<0)window._vUyari.push("TABELA TAŞIYOR: "+t);const tw=Math.min(w0+28,MX);x.save();x.fillStyle="rgba(60,35,10,.25)";x.beginPath();x.roundRect(cx-tw/2+1,y+3,tw,30,9);x.fill();const g=x.createLinearGradient(0,y,0,y+30);g.addColorStop(0,"#fff8e6");g.addColorStop(1,"#f3dfb4");x.fillStyle=g;x.beginPath();x.roundRect(cx-tw/2,y,tw,30,9);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();x.font=F(s);x.textAlign="center";x.textBaseline="middle";x.fillStyle="#5a3a14";x.fillText(t,cx,y+16);x.restore()};
 const sbRing=(x,b,col)=>{x.save();x.strokeStyle=col||"#ffb800";x.lineWidth=4;x.beginPath();x.roundRect(b.x-3,b.y-3,b.w+6,b.h+6,12);x.stroke();x.restore()};
 const sbStone=(x,b,o={})=>{x.save();x.fillStyle="rgba(60,40,20,.28)";x.beginPath();x.roundRect(b.x+2,b.y+5,b.w,b.h,14);x.fill();const g=x.createLinearGradient(0,b.y,0,b.y+b.h);g.addColorStop(0,o.c1||"#e9e1d2");g.addColorStop(1,o.c2||"#bfb3a0");x.fillStyle=g;x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,14);x.fill();x.strokeStyle=o.line||"#8c7b63";x.lineWidth=o.lw||2.5;x.stroke();
   if(!o.noCrack&&b.w>80){x.strokeStyle="rgba(120,100,70,.35)";x.lineWidth=1.5;x.beginPath();x.moveTo(b.x+12,b.y+b.h*.3);x.lineTo(b.x+24,b.y+b.h*.42);x.lineTo(b.x+20,b.y+b.h*.6);x.moveTo(b.x+b.w-16,b.y+b.h*.68);x.lineTo(b.x+b.w-28,b.y+b.h*.78);x.stroke()}x.restore()};
@@ -17212,7 +17212,7 @@ function m6Lines(x,t,maxW,sz){x.font=`700 ${sz}px Baloo2, Nunito, sans-serif`;co
   if(L.length>1&&L[L.length-1].split(" ").length===1){const p=L[L.length-2].split(" ");L[L.length-1]=p.pop()+" "+L[L.length-1];L[L.length-2]=p.join(" ")}return L}
 function m6Wrap(x,t,cx,y,maxW,sz,col,lh){const L=m6Lines(x,t,maxW,sz);
   L.forEach((l,i)=>label(x,l,cx,y+i*(lh||sz*1.35),sz,col||"#2b2a33"));return L.length}
-const m6Pill=(x,t,cx,cy,sz,col,bg)=>{x.font=`700 ${sz}px Baloo2, Nunito, sans-serif`;const w=x.measureText(t).width+20;x.fillStyle=bg||"#fff";x.beginPath();x.roundRect(cx-w/2,cy-12,w,24,9);x.fill();label(x,t,cx,cy+1,sz,col||"#2b2a33")};
+const m6Pill=(x,t,cx,cy,sz,col,bg)=>{x.font=`700 ${Math.max(14,sz)}px Baloo2, Nunito, sans-serif`;const w=x.measureText(t).width+20,CW=x.canvas.clientWidth||9999;if((cx-w/2<2||cx+w/2>CW-2)&&window._vUyari&&window._vUyari.indexOf("YAZI TAŞIYOR: "+t)<0)window._vUyari.push("YAZI TAŞIYOR: "+t);x.fillStyle=bg||"#fff";x.beginPath();x.roundRect(cx-w/2,cy-12,w,24,9);x.fill();label(x,t,cx,cy+1,sz,col||"#2b2a33")};
 const m6Sign=(x,W,t)=>{x.font="900 14px Nunito,sans-serif";const s=x.measureText(t).width>W-60?13:14;sbSign(x,W/2,40,t,s)};
 
 // ---------------------------------------------------------------- M25) KÜMES BİLMECESİ (sayıyı tarif et: "6'dan 1 az, 4'ten 1 fazla")
@@ -17228,10 +17228,10 @@ const SPEC_MSAYI={H:440,
     if(S.locked){[[f.ca,"#ef8a3c",`−${f.k}`],[f.cb,"#3d8cc0",`+${f.k}`]].forEach(([v,c,t])=>{const p0=pos(v),p1=pos(f.n),mx=(p0+p1)/2;x.strokeStyle=c;x.lineWidth=2.2;x.beginPath();x.moveTo(p0,ly-8);x.quadraticCurveTo(mx,ly-30,p1,ly-9);x.stroke();
         x.fillStyle=c;x.beginPath();x.arc(p1,ly-9,3,0,7);x.fill();label(x,t,p0+(p0>p1?13:-13),ly-24,14,c)});
       x.strokeStyle="#2fa05a";x.lineWidth=3;x.beginPath();x.arc(pos(f.n),ly,10,0,7);x.stroke()}
-    put(x,"🛖",64,350,52,{boy:1.4});
-    if(S.locked&&f.n<=10){const pp=VPPM("🐓",34),per=f.n>5?Math.ceil(f.n/2):f.n,rows=Math.ceil(f.n/per),sp=Math.min(36,(W-150)/per);
-      for(let r=rows-1;r>=0;r--){const cnt=r?f.n-per:Math.min(per,f.n),gy=352-r*30;for(let c=0;c<cnt;c++)put(x,"🐓",(W+120)/2+(c-(cnt-1)/2)*sp+(r?sp/2:0),gy,pp,{flip:c%2===1})}}
-    else m6Pill(x,S.locked?`${f.n} tavuk`:"? tavuk",(W+120)/2,316,16,"#4b2bb8");
+    put(x,"🛖",74,352,52,{boy:2.0});
+    if(S.locked&&f.n<=10){const pp=VPPM("🐓",34),per=f.n>5?Math.ceil(f.n/2):f.n,rows=Math.ceil(f.n/per),sp=Math.min(36,(W-170)/per);
+      for(let r=rows-1;r>=0;r--){const cnt=r?f.n-per:Math.min(per,f.n),gy=352-r*30;for(let c=0;c<cnt;c++)put(x,"🐓",(W+150)/2+(c-(cnt-1)/2)*sp+(r?sp/2:0),gy,pp,{flip:c%2===1})}}
+    else m6Pill(x,S.locked?`${f.n} tavuk`:"? tavuk",(W+150)/2,316,16,"#4b2bb8");
     m6Sign(x,W,S.locked?f.ansTxt:"Kümeste kaç tavuk var?");
     m6Pill(x,f.clue,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,236,W,14);
@@ -17295,7 +17295,8 @@ const mkDemF=(r,lv,kk,qlo,qhi,mlo,mhi,rev)=>{const k=pick(r,kk),q=ri(r,qlo,qhi);
   else{a=T;o=m1Opts(r,T,[S+m,S*m>100?T+q:S*m,T+q,T-q,m*k]);q2=`${k} demette ${S} havuç var. Bütün demetlerde eşit sayıda havuç var. ${m} demette kaç havuç olur?`;sign=`${m} demette kaç havuç?`;ansTxt=`${S} ÷ ${k} = ${q}  →  ${m} × ${q} = ${T} havuç`}
   return{t:"Bilinmeyenli çarpma",k,pq:q,m,S,T,rev:!!rev,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:q2,sign,hint:`Önce bir demette kaç havuç olduğunu bul: ${S} ÷ ${k}.`,failMsg:"Önce bir demette kaç havuç olduğunu bul",ansTxt,lvl:lv}};
 GFACT.mdem2=[r=>mkDemF(r,"E",[2],2,5,3,4),r=>mkDemF(r,"N",[2,3],3,5,4,5),r=>mkDemF(r,"F",[3],4,6,5,6)];
-GFACT.mdem3=[r=>mkDemF(r,"E",[2],4,7,5,7),r=>mkDemF(r,"N",[3],5,8,6,9),r=>mkDemF(r,"F",[4],6,9,7,9,1)];
+// 3. sınıfta Elma Sepetleri (mkasa3) aynı kazanımı veriyor; tekrar olmasın diye 3. sınıf yok.
+const _mdem3=[r=>mkDemF(r,"E",[2],4,7,5,7),r=>mkDemF(r,"N",[3],5,8,6,9),r=>mkDemF(r,"F",[4],6,9,7,9,1)];
 GFACT.mdem4=[r=>mkDemF(r,"E",[3],6,9,7,10),r=>mkDemF(r,"N",[4],6,9,8,10),r=>mkDemF(r,"F",[3,4],6,9,6,9,1)];
 
 // ---------------------------------------------------------------- M28) HANGİ İŞLEM? (aynı sayılar, farklı hikâye)
@@ -17326,11 +17327,11 @@ const mkHangF=(r,lv,pool,klo,khi,qlo,qhi)=>{const kind=pick(r,pool),k=ri(r,klo,k
 GFACT.mhang3=[r=>mkHangF(r,"E",["kumes","agil","sepet"],3,5,3,6),r=>mkHangF(r,"N",["demet","koli","kumes","agil"],3,6,4,8),r=>mkHangF(r,"F",["koli","kolies","kaz","sira"],4,8,4,9)];
 GFACT.mhang4=[r=>mkHangF(r,"E",["demet","koli","kumes","sepet"],4,8,5,9),r=>mkHangF(r,"N",["kolies","kaz","sira","demet"],6,9,6,12),r=>mkHangF(r,"F",["kolies","kaz","sira","koli"],6,9,8,12)];
 
-// ---------------------------------------------------------------- M29) TAVUK MU ÖRDEK Mİ (toplam-fark, şerit model)
+// ---------------------------------------------------------------- M29) KUZU MU KEÇİ Mİ (toplam-fark, şerit model)
 const SPEC_MTFS={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,X0=74,maxW=W-14-X0-64,sc=maxW/f.tv,bh=30,rows=[[f.d,0,"🦆",160],[f.tv,f.fk,"🐓",222]];
+  draw(x,S,A){const f=S.f,W=A.W,X0=74,maxW=W-14-X0-76,sc=maxW/f.tv,bh=30,rows=[[f.d,0,"🐐",160],[f.tv,f.fk,"🐑",222]];
     uiPanel(x,14,114,W-28,S.locked?196:160,"Şerit model");
     rows.forEach(([v,fk,e,y],i)=>{put(x,e,44,y+bh/2+2,VPPM(e,34));const dw=f.d*sc;
       x.fillStyle="#cfe6fb";x.strokeStyle="#3d8cc0";x.lineWidth=2;x.beginPath();x.roundRect(X0,y,dw,bh,6);x.fill();x.stroke();
@@ -17339,24 +17340,25 @@ const SPEC_MTFS={H:440,
         x.setLineDash([3,3]);x.strokeStyle="#9aa7b8";x.beginPath();x.moveTo(X0+dw,y-32);x.lineTo(X0+dw,y+bh+2);x.stroke();x.setLineDash([]);
         m6Pill(x,`${f.f} fazla`,X0+dw+fw/2,y+bh+16,12,"#c0571a","#fff4e6")}});
     const bx=X0+f.tv*sc+12;x.strokeStyle="#7c5cff";x.lineWidth=2.2;x.beginPath();x.moveTo(bx,160);x.quadraticCurveTo(bx+10,160,bx+10,172);x.lineTo(bx+10,205);x.lineTo(bx+16,211);x.lineTo(bx+10,217);x.lineTo(bx+10,240);x.quadraticCurveTo(bx+10,252,bx,252);x.stroke();
-    m6Pill(x,String(f.T),bx+34,211,14,"#4b2bb8");
+    m6Pill(x,String(f.T),bx+30,211,14,"#4b2bb8");
     if(S.locked){x.font="700 14px Baloo2, Nunito, sans-serif";const sz=s3Fit(x,f.steps,W-50,14);label(x,f.steps,W/2,290,sz,"#2f7a3a")}
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
-    m6Pill(x,`Toplam ${f.T} hayvan, tavuklar ${f.f} fazla`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    m6Pill(x,`Toplam ${f.T} hayvan, kuzular ${f.f} fazla`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,336,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkTfsF=(r,lv,dlo,dhi,flo,fhi,askT)=>{const d=ri(r,dlo,dhi),fk=ri(r,flo,fhi),t=d+fk,T=d+t;const ask=askT===2?(r()<.5?"t":"d"):askT?"t":"d",a=ask==="t"?t:d;
   const o=m1Opts(r,a,[ask==="t"?d:t,T-fk,Math.round(T/2),a+fk,T-a]);
   const s1=`${T} − ${fk} = ${T-fk}  →  ${T-fk} ÷ 2 = ${d}`;
-  return{t:"Toplam ve fark",d,f:fk,fk,tv:t,T,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:ask==="t"?"Kaç tavuk var?":"Kaç ördek var?",
-    q:`Çiftlikte toplam ${T} tavuk ve ördek var. Tavuklar ördeklerden ${fk} fazla. Kaç ${ask==="t"?"tavuk":"ördek"} var?`,
-    hint:`Önce tavukların fazlasını çıkar: ${T} − ${fk}. Kalan sayıyı ikiye eşit böl.`,failMsg:"Önce fazla olan tavukları ayır, sonra ikiye böl",
-    steps:ask==="t"?`${s1}  →  ${d} + ${fk} = ${t}`:s1,ansTxt:`${t} tavuk, ${d} ördek`,lvl:lv}};
+  return{t:"Toplam ve fark",d,f:fk,fk,tv:t,T,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:ask==="t"?"Kaç kuzu var?":"Kaç keçi var?",
+    q:`Çiftlikte toplam ${T} kuzu ve keçi var. Kuzular keçilerden ${fk} fazla. Kaç ${ask==="t"?"kuzu":"keçi"} var?`,
+    hint:`Önce kuzuların fazlasını çıkar: ${T} − ${fk}. Kalan sayıyı ikiye eşit böl.`,failMsg:"Önce fazla olan kuzuları ayır, sonra ikiye böl",
+    steps:ask==="t"?`${s1}  →  ${d} + ${fk} = ${t}`:s1,ansTxt:`${t} kuzu, ${d} keçi`,lvl:lv}};
 GFACT.mtfs3=[r=>mkTfsF(r,"E",5,12,2,6,1),r=>mkTfsF(r,"N",8,18,3,9,0),r=>mkTfsF(r,"F",12,25,4,12,2)];
-GFACT.mtfs4=[r=>mkTfsF(r,"E",15,30,5,15,2),r=>mkTfsF(r,"N",25,60,8,24,2),r=>mkTfsF(r,"F",40,90,12,40,2)];
+// 4. sınıfta Kümes Şeridi (mser4) aynı kazanımı veriyor; tekrar olmasın diye yalnız 3. sınıf.
+const _mtfs4=[r=>mkTfsF(r,"E",15,30,5,15,2),r=>mkTfsF(r,"N",25,60,8,24,2),r=>mkTfsF(r,"F",40,90,12,40,2)];
 
 // ---------------------------------------------------------------- KAYIT
-const DEFM6={msayi:["Kümes Bilmecesi","🐓","İpuçlarından tavuk sayısını bul"],msep:["Eşit Sepetler","🍎","Sepetleri eşitle"],mdem:["Havuç Demetleri","🥕","Bir demetten yola çık"],mhang:["Hangi İşlem?","🐑","Hikâyeye uyan işlemi seç"],mtfs:["Tavuk mu Ördek mi","🐓","Toplam ve farktan iki sayıyı bul"]};
+const DEFM6={msayi:["Kümes Bilmecesi","🐓","İpuçlarından tavuk sayısını bul"],msep:["Eşit Sepetler","🍎","Sepetleri eşitle"],mdem:["Havuç Demetleri","🥕","Bir demetten yola çık"],mhang:["Hangi İşlem?","🐑","Hikâyeye uyan işlemi seç"],mtfs:["Kuzu mu Keçi mi","🐑","Toplam ve farktan iki sayıyı bul"]};
 const ENGM6={};Object.entries({msayi:SPEC_MSAYI,msep:SPEC_MSEP,mdem:SPEC_MDEM,mhang:SPEC_MHANG,mtfs:SPEC_MTFS}).forEach(([k,v])=>ENGM6[k]=sbEngine(Object.assign({},v,{bg:M1BG})));
 const EVM6={msayi:HCx("Sayı Bilmecesi","Sayıyı tarif etme","Hiçbir şey gerekmez",["'6'dan 1 az, 4'ten 1 fazla olan sayı hangisi?' diye sorun.","Parmaklarla ya da merdiven basamaklarıyla gösterin.","Sonra çocuk size bir sayı bilmecesi sorsun."],"Bilmeceyi nasıl kurdun?"),
   msep:HCx("Eşit Tabaklar","Eşit paylaştırma","Düğme ya da kuru fasulye, 3 tabak",["Tabaklara 7, 2 ve 6 düğme koyun.","Tabakları eşitlemesini isteyin.","Kaç düğme taşıdığını sayın, daha azıyla olur mu konuşun."],"Her tabakta kaç olacağını nasıl buldun?"),
@@ -17364,6 +17366,164 @@ const EVM6={msayi:HCx("Sayı Bilmecesi","Sayıyı tarif etme","Hiçbir şey gere
   mhang:HCx("Hikâye Kartları","İşlem seçme","Kâğıt, kalem",["Aynı iki sayıyla (12 ve 3) dört kısa hikâye anlatın.","Her hikâye için hangi işlem olduğunu söylesin.","Sonra o bir hikâye anlatsın, siz işlemi bulun."],"Hangi kelimeler işlemi anlamana yardım etti?"),
   mtfs:HCx("Bilye Şeridi","Toplam ve fark","Bilye ya da düğme",["20 bilyeyi ikiye ayırın: biri öbüründen 4 fazla olsun.","Önce 4 bilyeyi kenara koyun.","Kalanı ikiye bölüp 4'ü geri ekleyin."],"Neden önce farkı ayırdın?")};
 Object.keys(DEFM6).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFM6[b][0],ico:DEFM6[b][1],task:DEFM6[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGM6[b];if(typeof HOME!=="undefined")HOME[id]=EVM6[b];if(SETS[3]&&SETS[3][g]&&!SETS[3][g].includes(id))SETS[3][g].push(id)}});
+
+// ============ MART · HER GÜNE 1 OYUN · 7. grup (Onluk Yumurta, Kim Nerede?, Ahır Numaraları, Ambar Sayacı, Traktör Saati) ============
+// Fikir kaynakları: think! Mathematics (üç sayıyı toplarken 10 yap, Konum Tarifi / İpuçlu sıralama, Rakam Kurucu, Örüntü Kâhini, Film Yeter mi? / saat-dakika) + MEB TYMM. GÖRSEL KALIP v3 + ZEMİN KURALI.
+
+const m7Sp=(n,a)=>{const s=[...a];for(let i=s.length-1;i>0;i--){const j=Math.floor(n()*(i+1));[s[i],s[j]]=[s[j],s[i]]}return s};
+
+// ---------------------------------------------------------------- M30) ONLUK YUMURTA (üç-dört sayıyı toplarken önce 10 yap)
+const SPEC_MON10={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,n=f.v.length,gap=8,pw=(W-28-(n-1)*gap)/n,top=128,ph=166;
+    f.v.forEach((v,i)=>{const X=14+i*(pw+gap),cx=X+pw/2,hl=S.locked&&f.pair.includes(i);uiPanel(x,X,top,pw,ph,`${i+1}. tavuk`);
+      if(hl){x.fillStyle="rgba(255,216,92,.35)";x.beginPath();x.roundRect(X+3,top+3,pw-6,ph-6,14);x.fill()}
+      put(x,"🐓",cx,top+64,VPPM("🐓",46));
+      if(v<=10){const cols=v>6?4:3,cs=Math.min(18,(pw-10)/cols),pp=VPPM("🥚",cs*.85),rows=Math.ceil(v/cols);for(let k=0;k<v;k++){const c=k%cols,r=Math.floor(k/cols),inR=Math.min(cols,v-r*cols);put(x,"🥚",cx+(c-(inR-1)/2)*cs,top+ph-34-(rows-1-r)*cs,pp)}}
+      else{put(x,"🥚",cx,top+ph-40,VPPM("🥚",24))}
+      m6Pill(x,`${v} yumurta`,cx,top+ph+16,13,hl?"#c0571a":"#2b2a33")});
+    if(S.locked){const [i,j]=f.pair,xa=14+i*(pw+gap)+pw/2,xb=14+j*(pw+gap)+pw/2,y=top+ph+36;x.strokeStyle="#ef8a3c";x.lineWidth=2.5;x.beginPath();x.moveTo(xa,y-8);x.lineTo(xa,y);x.lineTo(xb,y);x.lineTo(xb,y-8);x.stroke();m6Pill(x,"10",(xa+xb)/2,y+2,14,"#c0571a","#fff4e6")}
+    m6Sign(x,W,S.locked?f.ansTxt:"Toplam kaç yumurta var?");
+    m6Pill(x,"Önce toplamı 10 olan iki tavuğu bul",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,236,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkOn10F=(r,lv,clo,chi,tens)=>{const p=ri(r,1,9),q=10-p;let c;do{c=ri(r,clo,chi)}while(c===p||c===q);let v=[p,q,c];if(tens){v=[p+10*(tens-1),q,c];}
+  const order=m7Sp(r,[0,1,2]),vals=order.map(k=>v[k]),pair=[order.indexOf(0),order.indexOf(1)].sort((a,b)=>a-b),sum=v[0]+v[1]+v[2],ten=v[0]+v[1];
+  const o=m1Opts(r,sum,[sum+1,sum-1,sum+10,sum-10,ten]);
+  return{t:"Toplama",v:vals,pair,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Üç tavuk ${m6Ve(vals)} yumurta yumurtladı. Toplam kaç yumurta var? Önce toplamı ${ten} olan iki sayıyı topla.`,
+    hint:`Hangi iki sayı birlikte ${ten} eder? Önce onları topla.`,failMsg:`Önce ${ten} yapan iki sayıyı topla`,ansTxt:`${v[0]} + ${v[1]} = ${ten}  →  ${ten} + ${c} = ${sum} yumurta`,lvl:lv}};
+GFACT.mon101=[r=>mkOn10F(r,"E",1,5),r=>mkOn10F(r,"N",4,9),r=>mkOn10F(r,"F",6,9)];
+GFACT.mon102=[r=>mkOn10F(r,"E",5,9),r=>mkOn10F(r,"N",11,19),r=>mkOn10F(r,"F",12,29,2)];
+
+// ---------------------------------------------------------------- M31) KİM NEREDE? (ipuçlarıyla sıralama, sol-sağ-orta)
+const M7HAY=[["🐑","Kuzu","kuzunun"],["🐓","Tavuk","tavuğun"],["🐐","Keçi","keçinin"],["🦆","Ördek","ördeğin"],["🐄","İnek","ineğin"]];
+function m7Clues(n,perm){const C=[];const pos=a=>perm.indexOf(a);
+  perm.forEach((a,i)=>{if(i===0)C.push({t:`${M7HAY[a][1]} en solda.`,f:p=>p[0]===a,k:"uc"});if(i===n-1)C.push({t:`${M7HAY[a][1]} en sağda.`,f:p=>p[n-1]===a,k:"uc"});
+    if(n===3&&i===1)C.push({t:`${M7HAY[a][1]} ortada.`,f:p=>p[1]===a,k:"uc"});
+    if(n===3&&i!==1)C.push({t:`${M7HAY[a][1]} ortada değil.`,f:p=>p[1]!==a,k:"degil"});
+    if(i!==0)C.push({t:`${M7HAY[a][1]} en solda değil.`,f:p=>p[0]!==a,k:"degil"});
+    if(i<n-1){const b=perm[i+1];C.push({t:`${M7HAY[a][1]}, ${M7HAY[b][2]} hemen solunda.`,f:p=>p.indexOf(b)-p.indexOf(a)===1,k:"yan"});C.push({t:`${M7HAY[b][1]}, ${M7HAY[a][2]} hemen sağında.`,f:p=>p.indexOf(b)-p.indexOf(a)===1,k:"yan"})}});
+  return C}
+function m7Perms(a){if(a.length<2)return[a];const o=[];a.forEach((v,i)=>m7Perms(a.filter((_,j)=>j!==i)).forEach(p=>o.push([v,...p])));return o}
+const SPEC_MKIM={H:440,
+  init(f,S,A){A.c.noTheme=true;f.grid2=1;f.noABC=1;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,n=f.perm.length,ph=f.clues.length*28+30;uiPanel(x,14,114,W-28,ph,"İpuçları");
+    f.clues.forEach((c,i)=>label(x,c,W/2,142+i*28,16,"#2b2a33"));
+    const sp=(W-60)/n,gy=298,pp=Math.min(VPPM("🐄",70),sp*.85/VW("🐄",1));
+    for(let i=0;i<n;i++){const cx=30+sp*(i+.5);x.fillStyle=S.locked?"rgba(255,255,255,.35)":"rgba(255,255,255,.5)";x.strokeStyle="#7c5cff";x.lineWidth=2;x.setLineDash([5,4]);x.beginPath();x.ellipse(cx,gy,sp*.36,12,0,0,7);x.fill();x.stroke();x.setLineDash([]);
+      if(S.locked)put(x,M7HAY[f.perm[i]][0],cx,gy,pp);else label(x,"?",cx,gy-30,26,"#7c5cff");
+      m6Pill(x,i===0?"en sol":i===n-1?"en sağ":(n===3?"orta":`${i+1}.`),cx,gy+24,12,"#4a3a6e")}
+    m6Sign(x,W,S.locked?"Hepsi doğru yerde!":"Hayvanlar nasıl sıralanmış?");
+    m6Pill(x,"İpuçlarını oku, doğru sırayı seç",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,236,W,14);
+    s2Pick.cards(x,S,A,(x,o,b)=>{const ids=o.split("-").map(Number),k=ids.length,cw=(b.w-8)/k;ids.forEach((a,i)=>M1E(x,M7HAY[a][0],b.x+4+cw*(i+.5),b.y+b.h/2+2,Math.min(cw*.9,34)))})}};
+const mkKimF=(r,lv,n,kinds)=>{for(let t=0;t<300;t++){const animals=m7Sp(r,[0,1,2,3,4]).slice(0,n),perm=m7Sp(r,animals),all=m7Perms(animals),C=m7Sp(r,m7Clues(n,perm)).filter(c=>kinds.includes(c.k));
+    const need=n===3?2:3;for(let a=0;a<C.length;a++)for(let b=a+1;b<C.length;b++)for(let c=need===3?b+1:C.length;c<=(need===3?C.length-1:C.length);c++){const set=need===3?[C[a],C[b],C[c]]:[C[a],C[b]];if(need===3&&!C[c])continue;
+      const ok=all.filter(p=>set.every(z=>z.f(p)));if(ok.length===1&&(lv!=="F"||set.some(z=>z.k==="degil"))){
+        const key=p=>p.join("-"),wrong=m7Sp(r,all.filter(p=>key(p)!==key(perm))).sort((p,q)=>set.filter(z=>z.f(q)).length-set.filter(z=>z.f(p)).length).slice(0,3),opts=m7Sp(r,[perm,...wrong].map(key)),ai=opts.indexOf(key(perm));
+        const names=perm.map(a=>M7HAY[a][1].toLocaleLowerCase("tr"));
+        return{t:"Konum ve sıralama",perm,clues:set.map(z=>z.t),a:key(perm),opts,ai,q:`İpuçları: ${set.map(z=>z.t).join(" ")} Hayvanlar soldan sağa nasıl sıralanmış?`,
+          hint:"Önce yeri kesin olan hayvanı yerleştir. Sonra öbür ipuçlarına bak.",failMsg:"İpuçlarını tek tek kontrol et",ansTxt:`Soldan sağa: ${names.join(", ")}`,lvl:lv}}}}
+  return mkKimF(r,lv,n,["uc","yan","degil"])};
+GFACT.mkim1=[r=>mkKimF(r,"E",3,["uc"]),r=>mkKimF(r,"N",3,["uc","yan"]),r=>mkKimF(r,"F",3,["uc","yan","degil"])];
+GFACT.mkim2=[r=>mkKimF(r,"E",3,["uc","yan"]),r=>mkKimF(r,"N",4,["uc","yan"]),r=>mkKimF(r,"F",4,["uc","yan","degil"])];
+
+// ---------------------------------------------------------------- M32) AHIR NUMARALARI (rakam kartlarıyla sayı kurma)
+function m7Card(x,cx,cy,d,w,h,hl){x.fillStyle="rgba(60,35,10,.18)";x.beginPath();x.roundRect(cx-w/2+2,cy-h/2+3,w,h,10);x.fill();x.fillStyle=hl?"#fff4c9":"#fffaf0";x.strokeStyle="#c9a26b";x.lineWidth=2;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,10);x.fill();x.stroke();label(x,String(d),cx,cy+2,Math.round(h*.55),"#5a3a14")}
+const SPEC_MAHIR={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,96,"Rakam kartları");
+    f.dg.forEach((d,i)=>m7Card(x,W/2+(i-(f.dg.length-1)/2)*70,168,d,54,66));
+    uiPanel(x,14,234,W-28,96,f.mode==="say"?"Kurulan numaralar":"En büyük ve en küçük");
+    if(S.locked){const L=f.list,per=Math.min(L.length,3),rows=Math.ceil(L.length/per);L.forEach((v,i)=>{const r=Math.floor(i/per),c=i%per,inR=Math.min(per,L.length-r*per);m6Pill(x,String(v),W/2+(c-(inR-1)/2)*96,270+r*30-(rows-1)*10,16,"#4b2bb8","#f1ecff")})}
+    else label(x,"?",W/2,282,30,"#b8a6e8");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.mode==="say"?"Her kart bir kez kullanılır":"Üç kartın hepsi kullanılır",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,350,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+function m7Nums(dg){const s=new Set();m7Perms([0,1,2]).forEach(p=>{if(dg[p[0]]!==0)s.add(dg[p[0]]*100+dg[p[1]]*10+dg[p[2]])});return[...s].sort((a,b)=>b-a)}
+const mkAhirF=(r,lv,kind)=>{let dg;
+  if(kind==="fark3")do{dg=[ri(r,1,9),ri(r,1,9),ri(r,1,9)]}while(new Set(dg).size<3);
+  else if(kind==="tekrar"){const a=ri(r,1,9);let b;do{b=ri(r,1,9)}while(b===a);dg=m7Sp(r,[a,a,b])}
+  else if(kind==="sifir"){let a,b;do{a=ri(r,1,9);b=ri(r,1,9)}while(a===b);dg=m7Sp(r,[a,b,0])}
+  else if(kind==="sifirtek"){const a=ri(r,1,9);dg=m7Sp(r,[a,a,0])}
+  else{do{dg=[ri(r,0,9),ri(r,1,9),ri(r,1,9)]}while(new Set(dg).size<3);dg=m7Sp(r,dg)}
+  const L=m7Nums(dg);
+  if(kind==="buyukkucuk"){const B=L[0],K=L[L.length-1],a=B-K;const o=m1Opts(r,a,[B+K,a+10,a-10,a+100,a-9]);
+    return{t:"Sayı kurma",dg,mode:"fark",list:[B,K],a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"En büyük − en küçük = ?",q:`${m6Ve(dg)} rakam kartlarıyla üç basamaklı en büyük ve en küçük ahır numarasını yaz. İkisinin farkı kaç?`,
+      hint:"En büyük sayı için büyük rakamı başa koy. En küçük sayı için 0 başa gelemez.",failMsg:"Önce en büyük ve en küçük sayıyı yaz",ansTxt:`${B} − ${K} = ${a}`,lvl:lv}}
+  const a=L.length,o=m1Opts(r,a,[6,3,4,2,9,a+1]);
+  return{t:"Sayı kurma",dg,mode:"say",list:L,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Kaç farklı numara yazılır?",q:`Ahırın kapısına ${m6Ve(dg)} rakam kartlarıyla üç basamaklı numara yazılacak. Kaç farklı numara yazılır?`,
+    hint:dg.includes(0)?"0 sayının başına gelemez. Önce başa gelecek rakamı seç.":dg[0]===dg[1]||dg[1]===dg[2]||dg[0]===dg[2]?"Aynı rakamlar yer değiştirince yeni sayı çıkmaz.":"Önce başa gelecek rakamı seç, sonra kalan iki kartı sırala.",
+    failMsg:"Sayıları sırayla yaz, hiçbirini atlama",ansTxt:`${a} farklı numara`,lvl:lv}};
+GFACT.mahir2=[r=>mkAhirF(r,"E","fark3"),r=>mkAhirF(r,"N","tekrar"),r=>mkAhirF(r,"F","sifir")];
+GFACT.mahir3=[r=>mkAhirF(r,"E","sifir"),r=>mkAhirF(r,"N","sifirtek"),r=>mkAhirF(r,"F","buyukkucuk")];
+
+// ---------------------------------------------------------------- M33) AMBAR SAYACI (azalan örüntü: bu sayı dizide çıkar mı?)
+const SPEC_MAMB={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,110,"Ambardaki balya");
+    const seq=[0,1,2,3].map(i=>f.s-i*f.d),sp=(W-60)/4.6;
+    seq.forEach((v,i)=>{const cx=34+sp*(i+.5);m6Pill(x,String(v),cx,176,17,"#5a3a14","#fff4c9");if(i<3){const nx=34+sp*(i+1.5);x.strokeStyle="#ef8a3c";x.lineWidth=2;x.beginPath();x.moveTo(cx+12,160);x.quadraticCurveTo((cx+nx)/2,138,nx-12,160);x.stroke();label(x,`−${f.d}`,(cx+nx)/2,140,13,"#c0571a")}});
+    label(x,"…",34+sp*4.25,178,22,"#5a3a14");
+    m6Pill(x,`Her gün ${f.d} balya azalıyor`,W/2,208,13,"#2f5a1e");
+    if(S.locked){uiPanel(x,14,246,W-28,70,"Kontrol");const sz=s3Fit(x,f.chk,W-50,15);label(x,f.chk,W/2,284,sz,"#2f7a3a")}
+    m6Sign(x,W,S.locked?f.ansTxt:"Hangi sayı bu dizide çıkar?");
+    m6Pill(x,`Ambarda ${f.s} balya saman vardı`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,262,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkAmbF=(r,lv,slo,shi,dlo,dhi)=>{const d=ri(r,dlo,dhi),s=ri(r,slo,shi),k=ri(r,5,Math.floor((s-d)/d)),v=s-k*d;const wr=[];for(let z=v-2*d;z<=v+2*d;z++)if(z>0&&z<s&&(s-z)%d&&z!==v)wr.push(z);
+  const o=m1Opts(r,v,m7Sp(r,wr));
+  return{t:"Örüntüler",s,d,k,v,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Ambarda ${s} balya saman vardı. Her gün ${d} balya kullanılıyor. Balya sayıları ${s}, ${s-d}, ${s-2*d}… diye azalıyor. Hangi sayı bu dizide çıkar?`,
+    hint:`Seçenekteki sayıyı ${s} sayısından çıkar. Sonuç ${d} sayısının katı mı, bak.`,failMsg:`Fark ${d} sayısının katı olmalı`,chk:`${s} − ${v} = ${s-v}  →  ${s-v} ÷ ${d} = ${k}`,ansTxt:`${k} gün sonra ${v} balya kalır`,lvl:lv}};
+GFACT.mamb3=[r=>mkAmbF(r,"E",40,60,2,3),r=>mkAmbF(r,"N",70,99,3,5),r=>mkAmbF(r,"F",100,150,4,6)];
+GFACT.mamb4=[r=>mkAmbF(r,"E",100,160,5,7),r=>mkAmbF(r,"N",200,320,6,9),r=>mkAmbF(r,"F",400,900,8,12)];
+
+// ---------------------------------------------------------------- M34) TRAKTÖR SAATİ (saat-dakika dönüşümü, bitiş saati)
+const m7SD=m=>{const h=Math.floor(m/60),d=m%60;return d?`${h} saat ${d} dakika`:`${h} saat`};
+const m7Clk=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,"0")}`;
+const m7Da=m=>{const h=Math.floor(m/60),d=m%60,u=d?d%10:h%10,t=d?Math.floor(d/10):Math.floor(h/10);const L={1:"de",2:"de",3:"te",4:"te",5:"te",6:"da",7:"de",8:"de",9:"da"},T={1:"da",2:"de",3:"da",4:"ta",5:"de"};return m7Clk(m)+"'"+(u?L[u]:T[t])};
+const SPEC_MTRAK={H:440,
+  init(f,S,A){A.c.noTheme=true;f.grid2=1;f.noABC=1;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,X0=30,X1=W-30,top=126;uiPanel(x,14,top,W-28,150,"Dakika şeridi");
+    if(f.mode==="kars"){const mx=Math.max(f.m,f.bas)+20,sc=(X1-X0-10)/mx;[["Kırmızı",f.bas,"#ffd9b3","#ef8a3c",top+38],["Mavi",f.m,"#cfe6fb","#3d8cc0",top+82]].forEach(([nm,v,fc,sc2,y])=>{x.fillStyle=fc;x.strokeStyle=sc2;x.lineWidth=2;x.beginPath();x.roundRect(X0,y,v*sc,30,6);x.fill();x.stroke();
+        label(x,nm==="Kırmızı"?`Kırmızı: ${v} dakika`:(S.locked?`Mavi: ${m7SD(v)} = ${v} dakika`:`Mavi: ${m7SD(v)}`),X0+v*sc/2,y+16,13,"#2b2a33")});
+      if(S.locked){const sz=s3Fit(x,f.st,W-50,14);m6Pill(x,f.st,W/2,top+134,sz,"#2f7a3a","#e9f8ec")}
+      m6Sign(x,W,S.locked?f.ansTxt:f.sign);m6Pill(x,"1 saat = 60 dakika",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,296,W,14);s2Pick.cards(x,S,A,m1Opt);return}
+    const tot=f.m,sc=(X1-X0)/Math.max(tot,f.h*60+60),y=top+44,bh=34;
+    let px=X0;if(S.locked)for(let i=0;i<f.h;i++){const w=60*sc;x.fillStyle=S.locked?"#cfe6fb":"#eef3f8";x.strokeStyle="#3d8cc0";x.lineWidth=2;x.beginPath();x.roundRect(px,y,w,bh,6);x.fill();x.stroke();label(x,S.locked?"60 dk":"",px+w/2,y+bh/2+1,13,"#245f8a");if(S.locked)label(x,"1 saat",px+w/2,y+bh+16,13,"#245f8a");px+=w}
+    if(f.d&&S.locked){const w=f.d*sc;x.fillStyle=S.locked?"#ffd9b3":"#eef3f8";x.strokeStyle=S.locked?"#ef8a3c":"#3d8cc0";x.lineWidth=2;x.beginPath();x.roundRect(px,y,w,bh,6);x.fill();x.stroke();if(S.locked){const lx=w<30?px+w+16:px+w/2;label(x,`${f.d}`,lx,y+bh/2+1,13,"#c0571a");label(x,"dk",lx,y+bh+16,13,"#c0571a")}}
+    if(!S.locked){x.strokeStyle="#3d8cc0";x.lineWidth=2;x.beginPath();x.roundRect(X0,y,tot*sc,bh,6);x.stroke();label(x,f.mode==="geri"?"? dakika":`${tot} dakika`,X0+tot*sc/2,y+bh/2+1,15,"#245f8a")}
+    if(S.locked){const sz=s3Fit(x,f.st,W-50,14);m6Pill(x,f.st,W/2,top+124,sz,"#2f7a3a","#e9f8ec")}else if(f.mode==="bitis"){m6Pill(x,`Başlangıç ${m7Clk(f.bas)}`,X0+50,top+124,13,"#2f5a1e");m6Pill(x,S.locked?`Bitiş ${m7Clk(f.bas+tot)}`:"Bitiş ?",X1-46,top+124,13,"#c0571a")}
+    else m6Pill(x,f.mode==="geri"?`${m7SD(tot)} = ? dakika`:`${tot} dakika = ? saat ? dakika`,W/2,top+124,13,"#4b2bb8");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"1 saat = 60 dakika",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,296,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkTrakF=(r,lv,mode,hlo,hhi)=>{const h=ri(r,hlo,hhi),d=pick(r,[5,10,15,20,25,30,35,40,45,50]),m=h*60+d;let a,alts,q,sign,ans,st,bas=0;
+  if(mode==="ileri"){a=m7SD(m);alts=[`${h} saat ${d+10} dakika`,`${h+1} saat ${d} dakika`,`${h-1>0?h-1:h+2} saat ${d} dakika`,`1 saat ${m-60} dakika`,`${h} saat ${d+5} dakika`,`${h+1} saat ${d+10} dakika`];q=`Traktör tarlayı ${m} dakikada sürdü. Bu süre kaç saat kaç dakikadır?`;sign=`${m} dakika kaç saat kaç dakika?`;ans=`${m} dakika = ${a}`;st=`${m} − ${h*60} = ${d}  →  ${a}`}
+  else if(mode==="geri"){a=`${m} dakika`;alts=[`${h*100+d} dakika`,`${m+10} dakika`,`${m-10} dakika`,`${h+d} dakika`];q=`Traktör tarlayı ${m7SD(m)}da sürdü. Bu süre kaç dakikadır?`;sign=`${m7SD(m)} kaç dakika?`;ans=`${m7SD(m)} = ${m} dakika`;st=`${h} × 60 = ${h*60}  →  ${h*60} + ${d} = ${m} dakika`}
+  else if(mode==="kars"){const m2=m+pick(r,[-10,-5,0,5,10]);bas=m2;a=m2>m?"Kırmızı traktör":m2<m?"Mavi traktör":"İkisi eşit";alts=["Kırmızı traktör","Mavi traktör","İkisi eşit"];q=`Kırmızı traktör ${m2} dakika, mavi traktör ${m7SD(m)} çalıştı. Hangisi daha uzun çalıştı?`;sign="Hangisi daha uzun çalıştı?";ans=a==="İkisi eşit"?"İkisi de eşit süre çalıştı":`${a} daha uzun çalıştı`;st=`${h*60} + ${d} = ${m}  →  ${m2} ${m2>m?">":m2<m?"<":"="} ${m}`}
+  else{bas=ri(r,7,10)*60+pick(r,[0,10,15,20,30,40,45]);const e=bas+m;a=m7Clk(e);alts=[m7Clk(e+60),m7Clk(e-60),m7Clk(bas+h*100+d<24*60?bas+h*60+d+40:e+30),m7Clk(e-10)];q=`Traktör saat ${m7Da(bas)} çalışmaya başladı. ${m} dakika çalıştı. Saat kaçta durdu?`;sign="Traktör kaçta durdu?";ans=`Traktör saat ${m7Da(e)} durdu`;st=`${m7Clk(bas)} + ${h} saat = ${m7Clk(bas+h*60)}  →  ${d} dakika sonra ${a}`}
+  const o=m1Opts(r,a,alts);
+  return{t:"Zaman ölçme",h,d,m,bas,mode,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:"Her 60 dakika 1 saattir. 60'lık parçaları say, kalan dakikayı ekle.",failMsg:"60 dakikalık parçaları say",ansTxt:ans,st,lvl:lv}};
+GFACT.mtrak3=[r=>mkTrakF(r,"E","ileri",1,1),r=>mkTrakF(r,"N","ileri",2,2),r=>mkTrakF(r,"F","geri",1,2)];
+GFACT.mtrak4=[r=>mkTrakF(r,"E","ileri",2,3),r=>mkTrakF(r,"N","geri",2,3),r=>mkTrakF(r,"F","kars",2,3)];
+
+// ---------------------------------------------------------------- KAYIT
+const DEFM7={mon10:["Onluk Yumurta","🥚","Önce 10 yap, sonra topla"],mkim:["Kim Nerede?","🐑","İpuçlarıyla hayvanları sırala"],mahir:["Ahır Numaraları","🐄","Rakam kartlarıyla sayı kur"],mamb:["Ambar Sayacı","🌾","Azalan örüntüde sayı ara"],mtrak:["Traktör Saati","🚜","Dakikayı saate çevir"]};
+const ENGM7={};Object.entries({mon10:SPEC_MON10,mkim:SPEC_MKIM,mahir:SPEC_MAHIR,mamb:SPEC_MAMB,mtrak:SPEC_MTRAK}).forEach(([k,v])=>ENGM7[k]=sbEngine(Object.assign({},v,{bg:M1BG})));
+const EVM7={mon10:HCx("Onluk Avı","Toplama: önce 10 yap","Bir avuç fasulye, 3 kap",["Kaplara 4, 7 ve 6 fasulye koyun.","Hangi iki kap birlikte 10 eder? Önce onları birleştirsin.","Kalanı ekleyip toplamı söylesin."],"Neden önce 10 yaptın?"),
+  mkim:HCx("Oyuncak Sırası","Konum: sol, sağ, orta","3 oyuncak",["Oyuncakları sıraya dizin, çocuk görmesin.","İki ipucu verin: 'Ayı en solda. Araba topun hemen sağında.'","Çocuk ipuçlarıyla sırayı kursun, sonra kontrol edin."],"Hangi ipucuyla başladın?"),
+  mahir:HCx("Kart Numaraları","Sayı kurma","3 kâğıda yazılmış rakam",["Kâğıtlara 3, 5 ve 0 yazın.","Üç basamaklı kaç sayı yapabildiğini yazsın.","0 başa gelirse ne olur, konuşun."],"Hepsini bulduğundan nasıl emin oldun?"),
+  mamb:HCx("Merdiven Sayısı","Azalan örüntü","Kâğıt, kalem",["50'den başlayıp 4'er geri sayın: 50, 46, 42…","'30 bu dizide çıkar mı?' diye sorun.","Saymadan nasıl anlayabileceğinizi konuşun."],"50 − 30 kaç ediyor, 4'e bölünüyor mu?"),
+  mtrak:HCx("Çizgi Film Süresi","Saat ve dakika","Saat ya da telefon",["Bir çizgi filmin kaç dakika sürdüğüne bakın.","Bunu saat ve dakika olarak söylesin.","Başlama saatine ekleyip bitiş saatini bulun."],"60 dakikayı neden ayırdın?")};
+Object.keys(DEFM7).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFM7[b][0],ico:DEFM7[b][1],task:DEFM7[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGM7[b];if(typeof HOME!=="undefined")HOME[id]=EVM7[b];if(SETS[3]&&SETS[3][g]&&!SETS[3][g].includes(id))SETS[3][g].push(id)}});
 
 window.K30={SPEC_ASANS,SPEC_TUP,SPEC_KRATER,SPEC_MOTOR,SPEC_PARCA};
 })();
