@@ -17089,7 +17089,7 @@ const SPEC_MHAV={H:440,
     [[f.a1,"Tavşan Bıdık",128],[f.a2,"Tavşan Pofuduk",240]].forEach(([n,nm,y],i)=>{uiPanel(x,14,y-14,W-28,2*cell+40,nm,"🐇");m5Frame(x,X,y+4,n,"🥕",cell,S.locked&&f.ans!=="="&&((f.ans===">")===(i===0)));
       if(S.locked){x.fillStyle="#fff";x.beginPath();x.roundRect(W-58,y+cell-8,36,22,8);x.fill();label(x,String(n),W-40,y+cell+3,14,"#2b2a33")}});
     sbSign(x,W/2,40,S.locked?f.ansTxt:"Kimin havucu daha çok?",15);
-    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-110,70,220,22,9);x.fill();label(x,`Bıdık  ○  Pofuduk`,W/2,81,13,"#4a3420");
+    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-110,72,220,22,9);x.fill();label(x,`Bıdık  ○  Pofuduk`,W/2,83,13,"#4a3420");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,318,W,14);
     s2Pick.cards(x,S,A,(x,o,b)=>label(x,o,b.x+b.w/2,b.y+b.h/2+2,30,"#4b2bb8"))}};
 const mkHavF=(r,lo,hi,lv)=>{let a1=ri(r,lo,hi),a2=ri(r,lo,hi);if(lv!=="E"&&r()<.25)a2=a1;const ans=a1>a2?">":a1<a2?"<":"=";const opts=[">","<","="],ai=opts.indexOf(ans);
@@ -17128,7 +17128,7 @@ const SPEC_MKOL={H:440,
         const per=k>4?Math.ceil(k/2):k,rows=Math.ceil(k/per);for(let e=0;e<k;e++){const r=Math.floor(e/per),c=e%per,es=Math.min(18,(bw-8)/per);M1E(x,"🥚",bx+(c-(per-1)/2)*es,y+46+(r-(rows-1)/2)*20+9,es*1.15,{bottom:true})}}
       if(!S.locked){x.fillStyle="#fff";x.beginPath();x.roundRect(W-80,y+38,56,22,8);x.fill();label(x,"… ?",W-52,y+49,13,"#c0571a")}});
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
-    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-150,74,300,22,9);x.fill();{const t=`${m5Lu(f.pa)} de ${m5Lu(f.pb)} de artmadan yerleşiyor`;label(x,t,W/2,85,s3Fit(x,t,290,13),"#4a3420")}
+    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-150,76,300,22,9);x.fill();{const t=`${m5Lu(f.pa)} de ${m5Lu(f.pb)} de artmadan yerleşiyor`;label(x,t,W/2,87,s3Fit(x,t,290,13),"#4a3420")}
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,326,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkKolF=(r,p,q,lv)=>{let lcm=p;while(lcm%q)lcm+=p;const ans=lcm*(lv==="F"?2:1);
@@ -17144,13 +17144,13 @@ const SPEC_MKES={H:440,
     const cw=(W-48)/d;for(let g=0;g<d;g++){const gx=24+g*cw,hl=S.locked&&g<f.m;x.fillStyle=hl?"rgba(255,216,92,.45)":"rgba(255,255,255,.35)";x.strokeStyle="#b8a6e8";x.lineWidth=1.5;x.setLineDash([4,3]);x.beginPath();x.roundRect(gx+2,124,cw-4,184,10);x.fill();x.stroke();x.setLineDash([]);
       const per=Math.min(2,q),rows=Math.ceil(q/per),rh=Math.min(70,150/rows),top=216-(rows-1)*rh/2;for(let k=0;k<q;k++){const r=Math.floor(k/per),c=k%per,inR=Math.min(per,q-r*per),cx=gx+cw/2+(c-(inR-1)/2)*Math.min(30,cw/2.2),gy=top+r*rh+16;put(x,hl?"🥕":"🌱",cx,gy,Math.min(34,cw/2.2)/VW("🥕",1),{boy:hl?.5:.45})}}
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
-    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-130,66,260,22,9);x.fill();label(x,`Bahçede ${f.N} fide, ${d} eşit sıra`,W/2,77,13,"#2f5a1e");
+    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-130,72,260,22,9);x.fill();label(x,`${f.N} fide, ${d} eşit tarhta`,W/2,83,13,"#2f5a1e");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const KDEN={2:"yarısı",3:"üçte",4:"dörtte",5:"beşte",6:"altıda"},KNUM={1:"biri",2:"ikisi",3:"üçü",4:"dördü",5:"beşi"};
 const m5Fr=(m,d)=>d===2?"yarısı":`${KDEN[d]} ${KNUM[m]}`;
 const mkKesF=(r,lv)=>{const d=lv==="E"?pick(r,[2,3,4]):pick(r,[3,4,5,6]),q=ri(r,2,lv==="F"?4:3),N=d*q,m=lv==="F"?ri(r,2,d-1):1,a=m*q;const fw=m5Fr(m,d);
-  const o=m1Opts(r,a,[q,N-a,a+q,m+d,a+1]);return{t:"Çokluğun kesri",N,d,m,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Bahçedeki ${N} fidenin ${fw} havuç. Kaç fide havuç?`,sign:`${N} fidenin ${fw} kaç?`,hint:`Önce ${N} fideyi ${d} eşit sıraya böl. Sonra ${m} sırayı say.`,failMsg:`Önce bir sırada kaç fide var bul`,ansTxt:`${N} ÷ ${d} = ${q}${m>1?`  →  ${m} × ${q} = ${a}`:""} havuç`,lvl:lv}};
+  const o=m1Opts(r,a,[q,N-a,a+q,m+d,a+1]);return{t:"Çokluğun kesri",N,d,m,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Bahçede ${N} fide var, ${d} eşit tarha dikildi. Fidelerin ${fw} havuç. Kaç fide havuç?`,sign:`${N} fidenin ${fw} kaç?`,hint:`Önce bir tarhta kaç fide var bul: ${N} ÷ ${d}. Sonra ${m} tarhı say.`,failMsg:`Önce bir tarhta kaç fide var bul`,ansTxt:m>1?`Bir tarh ${q} fide, ${m} tarh ${a} havuç`:`Bir tarh ${q} fide: ${a} havuç`,lvl:lv}};
 GFACT.mkes4=[r=>mkKesF(r,"E"),r=>mkKesF(r,"N"),r=>mkKesF(r,"F")];
 
 // ---------------------------------------------------------------- M24) AĞAÇ SIRALARI (örüntüde n. adım)
@@ -17163,7 +17163,7 @@ const SPEC_MAGAC={H:440,
       const sp=Math.min(30,(W-150)/max);for(let k=0;k<n;k++)put(x,"🌳",90+k*sp+sp/2,gy,pp);if(S.locked){x.fillStyle="#fff";x.beginPath();x.roundRect(W-54,gy-30,32,22,8);x.fill();label(x,String(n),W-38,gy-19,12,"#4b2bb8")}}
     x.fillStyle="#fff4e0";x.beginPath();x.roundRect(W/2-90,288,180,22,8);x.fill();label(x,S.locked?`${f.k}. sıra: ${f.ans} fidan`:`${f.k}. sıra: ? fidan`,W/2,299,13,"#c0571a");
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
-    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-130,66,260,22,9);x.fill();label(x,`Her sırada ${f.d} fidan fazla`,W/2,77,13,"#2f5a1e");
+    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-130,72,260,22,9);x.fill();label(x,`Her sırada ${f.d} fidan fazla`,W/2,83,13,"#2f5a1e");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkAgacF=(r,lv)=>{const s=ri(r,1,3),d=lv==="E"?2:ri(r,2,4),k=lv==="E"?ri(r,5,8):lv==="N"?ri(r,10,15):pick(r,[20,25,30]);const ans=s+(k-1)*d;
