@@ -2519,6 +2519,7 @@ function jTablet(x,cx,cy,w,h,txt,hl){x.fillStyle="rgba(0,0,0,.18)";x.beginPath()
 const PIP={0:[],1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};
 function jDomino(x,px,py,w,h,a,b,hl){x.fillStyle="rgba(0,0,0,.18)";x.beginPath();x.roundRect(px+3,py+4,w,h,10);x.fill();x.fillStyle=hl==="ok"?"#d6f5df":hl==="bad"?"#ffd6cc":hl==="ref"?"#fff3b8":"#fffdf6";x.beginPath();x.roundRect(px,py,w,h,10);x.fill();x.strokeStyle="#2b2a33";x.lineWidth=2;x.stroke();x.beginPath();x.moveTo(px+w/2,py+8);x.lineTo(px+w/2,py+h-8);x.stroke();
   [[a,px],[b,px+w/2]].forEach(([n,hx])=>{const cs=(w/2)/4;PIP[n].forEach(([i,j])=>{x.fillStyle="#2b2a33";x.beginPath();x.arc(hx+cs*(i+1),py+h/2+(j-1)*(h/4),Math.min(6,cs*.38),0,7);x.fill()})})}
+function bLeaf(x,cx,cy,s=1,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(s,s);x.strokeStyle="#3d6b1f";x.lineWidth=1.6;x.lineCap="round";x.beginPath();x.moveTo(-13,0);x.lineTo(-9,0);x.stroke();const g=x.createLinearGradient(0,-7,0,7);g.addColorStop(0,"#7ed957");g.addColorStop(1,"#3f9a2f");x.fillStyle=g;x.strokeStyle="#2a6a1e";x.lineWidth=1.4;x.beginPath();x.moveTo(-9,0);x.bezierCurveTo(-6,-8,6,-9,13,0);x.bezierCurveTo(6,9,-6,8,-9,0);x.closePath();x.fill();x.stroke();x.strokeStyle="rgba(230,255,200,.85)";x.lineWidth=1;x.beginPath();x.moveTo(-8,0);x.quadraticCurveTo(2,-.6,12,0);x.stroke();x.lineWidth=.8;[-3,2,7].forEach(v=>{x.beginPath();x.moveTo(v,0);x.lineTo(v+3,-4);x.moveTo(v,0);x.lineTo(v+3,4);x.stroke()});x.restore()}
 function jLeaf(x,...a){return window.ART&&ART.call?ART.call("jLeaf",jLeaf__o,x,a):jLeaf__o(x,...a)}
 function jLeaf__o(x,cx,cy,s=1,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle="#4fae55";x.beginPath();x.moveTo(-9*s,0);x.quadraticCurveTo(0,-7*s,9*s,0);x.quadraticCurveTo(0,7*s,-9*s,0);x.fill();x.strokeStyle="#2e7d3a";x.lineWidth=1;x.beginPath();x.moveTo(-8*s,0);x.lineTo(8*s,0);x.stroke();x.restore()}
 function jBone(x,...a){return window.ART&&ART.call?ART.call("jBone",jBone__o,x,a):jBone__o(x,...a)}
@@ -2698,7 +2699,7 @@ yuva(area){
 },
 // YAPRAK PAYLAŞ (2. sınıf)
 yaprak(area){
-  const W=380,H=320;const{c,x}=makeCanvas(area,W,H);const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,pile=0,got=[],groups=0,log=[];
+  const W=380,H=370;const{c,x}=makeCanvas(area,W,H);const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,pile=0,got=[],groups=0,log=[];
   const dx=(i,n)=>W/2+(i-(n-1)/2)*Math.min(78,(W-40)/n);
   game.round=ff=>{f=ff;locked=false;parts=[];bar.innerHTML="";bar.className="";log=[];groups=0;
     const nD=f.mode==="paylas"||f.mode==="kontrol"?f.d:0;pile=f.mode==="kontrol"?0:f.n;got=Array(nD).fill(f.mode==="kontrol"?f.qq:0);
@@ -2708,12 +2709,11 @@ yaprak(area){
     const ch=document.createElement("div");bar.appendChild(ch);choices(ch,f.r,f.a,f.wrong,v=>{if(locked)return null;if(judge(v)){locked=true;sfx.goal();confetti(parts,W/2,140,30);return true}return false})};
   function loop(){t++;if(!f){raf=requestAnimationFrame(loop);return}dinoBg(x,W,H,t);
     // yığın
-    if(pile){const rows=Math.ceil(pile/10);x.fillStyle="#7a4a2a";x.beginPath();x.roundRect(W-46,40,26,H-80,8);x.fill();for(let r=0;r<rows;r++){const by=72+r*30;x.strokeStyle="#7a4a2a";x.lineCap="round";x.lineWidth=6-r;x.beginPath();x.moveTo(W-34,by+9);x.quadraticCurveTo(W/2,by+12,W/2-140,by+6);x.stroke()}x.lineCap="butt";x.fillStyle="#5aa64a";x.beginPath();x.ellipse(W-34,46,40,26,0,0,7);x.fill()}
-    for(let i=0;i<pile;i++){const px=W/2-120+(i%10)*26.5,py=72+Math.floor(i/10)*30;jLeaf(x,px,py,1.5,((i*37)%10-5)*.08)}
-    if(pile)tip(x,`Yaprak: ${pile}`,W/2,30,140,14);
-    if(f.mode==="grupla"){for(let gI=0;gI<groups;gI++){const px=dx(gI,Math.max(groups,f.a)),py=232;jDino(x,px,py+6,.78,DCOL[gI%5]);for(let k=0;k<f.k;k++)jLeaf(x,px-(f.k-1)*7.5+k*15,py-58,1.05)}
+    if(pile){const rows=Math.ceil(pile/10);const ph=rows*30+40;x.fillStyle="rgba(80,50,20,.18)";x.beginPath();x.roundRect(17,59,W-30,ph,14);x.fill();x.fillStyle="#fff8e6";x.beginPath();x.roundRect(14,55,W-28,ph,14);x.fill();x.strokeStyle="#c9a26a";x.lineWidth=2.5;x.stroke();
+      label(x,`Yaprak: ${pile}`,W/2,72,15,"#2a6a1e");for(let i=0;i<pile;i++){const c=i%10,px=W/2-148+c*31+(c>=5?14:0),py=100+Math.floor(i/10)*30;bLeaf(x,px,py,1.05,-.35+((i*37)%7-3)*.04)}}
+    if(f.mode==="grupla"){for(let gI=0;gI<groups;gI++){const px=dx(gI,Math.max(groups,f.a)),py=232;jDino(x,px,py+6,.78,DCOL[gI%5]);{const per=Math.max(2,Math.min(4,Math.floor(Math.min(78,(W-40)/Math.max(groups,f.a))/21))),nr=Math.ceil(f.k/per);for(let k=0;k<f.k;k++){const rw=Math.floor(k/per),cc=k%per,inR=Math.min(per,f.k-rw*per);bLeaf(x,px+(cc-(inR-1)/2)*20,py+56+nr*7-rw*10-6,.9,-.25)}}}
       if(log.length)tip(x,log[log.length-1],W/2,H-14,W,13);else tip(x,`Her dinozora ${f.k} yaprak`,W/2,H-14,W,13)}
-    else{got.forEach((n,i)=>{const px=dx(i,got.length),py=236;jDino(x,px,py,.78,DCOL[i%5]);for(let k=0;k<n;k++)jLeaf(x,px-30+(k%5)*15,py-62-Math.floor(k/5)*14,1);if(n&&(f.mode!=="kontrol"||locked))tip(x,String(n),px,py+38,40,14)});
+    else{got.forEach((n,i)=>{const px=dx(i,got.length),py=236;jDino(x,px,py,.78,DCOL[i%5]);const per=Math.max(2,Math.min(4,Math.floor(Math.min(78,(W-40)/got.length)/21)));const nr=Math.max(1,Math.ceil(n/per));x.fillStyle="rgba(60,40,20,.2)";x.beginPath();x.ellipse(px,py+52+nr*7,30,6,0,0,7);x.fill();for(let k=0;k<n;k++){const rw=Math.floor(k/per),cc=k%per,inR=Math.min(per,n-rw*per);bLeaf(x,px+(cc-(inR-1)/2)*20,py+50+nr*7-rw*10-6,.9,-.25)}if(n&&(f.mode!=="kontrol"||locked))tip(x,String(n),px,py+92,40,14)});
       if(f.mode==="kontrol")tip(x,locked?`${f.d} dinozor · her birinde ${f.qq} yaprak · ${f.d} × ${f.qq} = ${f.n}`:`${f.n} yaprak · ${f.d} dinozor · her birine kaç?`,W/2,40,W,13);else tip(x,pile?`${f.d} dinozor eşit paylaşacak`:"Yapraklar bitti!",W/2,H-14,W,13)}
     drawParts(x,parts);raf=requestAnimationFrame(loop)}
   loop();return()=>cancelAnimationFrame(raf)
@@ -15672,7 +15672,7 @@ const sbEk=(n,t)=>(typeof SUF==="function"?SUF(n,t):n+"'"+t);
 
 // ---------------------------------------------------------------- Ş1) T-REX AĞZI (Mousematics: timsah > <)
 // f: rows:[{L,R,lv,rv}]  S.st[i]: null | ">" | "<" | "="
-const SPEC_TREX={H:330,
+const SPEC_TREX={H:400,
   init(f,S,A){A.c.noTheme=true;S.st=f.rows.map(()=>null);S.bad=null;S.msg=null;
     A.btn("Tamam",()=>{if(S.locked)return;if(S.st.some(v=>v==null)){msg(S,"Önce bütün dinolara dokun: ağız hangi yana açılsın?");return}const bi=f.rows.findIndex((r,i)=>S.st[i]!==this.rel(r));if(bi<0)A.done();else{A.fail();S.bad=bi;S.badT=S.t;msg(S,"Kırmızı dinonun ağzı yanlış: ağız büyük olana açılır")}},"")},
   rel(r){const d=r.lv-r.rv;return Math.abs(d)<1e-9?"=":d>0?">":"<"},
@@ -15709,7 +15709,7 @@ const SPEC_TREX={H:330,
     f.rows.forEach((r,i)=>{const y=this.rowY(f,A,i),bw=118;const L={x:12,y:y-30,w:bw,h:60},R={x:W-12-bw,y:y-30,w:bw,h:60};const red=S.bad===i&&S.t-S.badT<160;
       [[L,r.L,r.lv],[R,r.R,r.rv]].forEach(([b,t,v])=>{sbStone(x,b);label(x,t,b.x+b.w/2,b.y+(S.locked&&String(v)!==t&&r.show!==false?24:31),sbFit(x,t,b.w-14,24),"#3b2a14");if(S.locked&&r.vt&&r.vt[b===L?0:1]!==t)label(x,"= "+r.vt[b===L?0:1],b.x+b.w/2,b.y+46,15,"#1e7a45")});
       this.jaws(x,W/2,y,S.st[i],S.t+i*20,red,S.locked);
-      if(S.st[i]!=null){x.fillStyle="rgba(255,255,255,.92)";x.beginPath();x.roundRect(W/2-14,y+30,28,22,8);x.fill();label(x,S.st[i],W/2,y+42,18,"#2e7d32")}});
+      if(S.st[i]!=null){x.fillStyle="rgba(255,255,255,.92)";x.beginPath();x.roundRect(W/2-14,y+24,28,22,8);x.fill();x.strokeStyle="#bfe3c8";x.lineWidth=1.5;x.stroke();label(x,S.st[i],W/2,y+36,18,"#2e7d32")}});
     if(!S.locked&&!(S.msg&&S.t-S.msg.t<150))tip(x,"Dinoya dokun: ağız büyük olana açılsın",W/2,22,W,14);topTip(x,S,A,f,false);if(S.locked)tip(x,f.ansTxt,W/2,22,W,14)}};
 const trFr=(p,q)=>({t:`${p}/${q}`,v:p/q});
 function trFact(r,mk,n,needEq,o){for(let g=0;g<300;g++){const rows=[];const seen=new Set();for(let i=0;i<n;i++){const z=mk(r,needEq&&i===0);if(!z)break;const k=z.L+"|"+z.R;if(seen.has(k))break;seen.add(k);rows.push(z)}if(rows.length<n)continue;if(needEq&&!rows.some(z=>Math.abs(z.lv-z.rv)<1e-9))continue;const sh=shuffle(r,rows);
@@ -16273,20 +16273,38 @@ GFACT.dtren4[2]=r=>{const d=pick(r,[6,8,10,12]),s=ri(r,1,d-6),n=5;const cars=[..
 const SPEC_ATAS={H:440,
   init(f,S,A){A.c.noTheme=true;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,cx=W/2,py=78;const wr=S.bad!=null&&S.t-S.badT<60;const ang=S.locked?0:wr?(f.wrongTilt(f.opts[S.bad])):.09*Math.sin(S.t/30)*0+.07;
-    x.fillStyle="#8a6a44";x.fillRect(cx-5,py,10,232);x.beginPath();x.moveTo(cx-40,316);x.lineTo(cx+40,316);x.lineTo(cx+26,298);x.lineTo(cx-26,298);x.closePath();x.fill();
-    x.save();x.translate(cx,py);x.rotate(-ang);x.fillStyle="#6b4f2e";x.beginPath();x.roundRect(-150,-5,300,10,5);x.fill();x.restore();
-    x.fillStyle="#f2a20c";x.beginPath();x.arc(cx,py,8,0,7);x.fill();
-    [-1,1].forEach(sd=>{const ex=cx+sd*140*Math.cos(ang),ey=py+sd*(-140)*Math.sin(ang);const panY=ey+122;x.strokeStyle="#8a6a44";x.lineWidth=1.5;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex-54,panY);x.moveTo(ex,ey);x.lineTo(ex+54,panY);x.stroke();
-      x.fillStyle="#c9a26a";x.beginPath();x.ellipse(ex,panY,56,9,0,0,7);x.fill();x.strokeStyle="#7a5a2a";x.lineWidth=2;x.stroke();
-      const L=sd<0?f.L:f.R;L.forEach((t,k)=>{const sw=Math.min(88,30+String(t).length*10),b={x:ex-sw/2,y:panY-10-(k+1)*32,w:sw,h:30};const isQ=/\?/.test(t);
-        if(isQ&&!S.locked){x.save();x.setLineDash([5,4]);sbStone(x,b,{c1:"#fff8e6",c2:"#f3dfb4",line:"#e0a43a",noCrack:1});x.restore();const sv=S.sel!=null?s3T(f.opts[S.sel]):null;label(x,sv!=null?t.replace("?",sv):t,ex,b.y+16,s3Fit(x,t,sw-8,17),sv!=null?"#b07a12":"#e0a43a")}
-        else{const neg=/^−/.test(t);sbStone(x,b,isQ?{c1:"#dcfce7",c2:"#a7e8c4",line:"#3dbb8a",noCrack:1}:neg?{c1:"#ffd9d9",c2:"#f2a8a8",line:"#c0392b",noCrack:1}:{noCrack:1});const tt=isQ?t.replace("?",s3T(f.ans)):t;label(x,tt,ex,b.y+16,s3Fit(x,tt,sw-8,17),"#3b2a14")}})});
+  rock(x,cx,base,w,h,seed,st){const N=11,pts=[];for(let i=0;i<N;i++){const a=Math.PI+i/(N-1)*Math.PI,j=.86+.14*Math.abs(Math.sin(seed*7.3+i*2.1));pts.push([cx+Math.cos(a)*w/2*j,base+Math.sin(a)*h*j])}
+    x.save();x.fillStyle="rgba(40,25,10,.25)";x.beginPath();x.ellipse(cx,base+1,w/2,4,0,0,7);x.fill();
+    const g=x.createLinearGradient(0,base-h,0,base);g.addColorStop(0,st.c1);g.addColorStop(1,st.c2);x.fillStyle=g;x.strokeStyle=st.line;x.lineWidth=2.5;if(st.dash)x.setLineDash([5,4]);
+    x.beginPath();x.moveTo(cx-w/2,base);pts.forEach(([px,py],i)=>{const [nx,ny]=pts[Math.min(N-1,i+1)];x.quadraticCurveTo(px,py,(px+nx)/2,(py+ny)/2)});x.lineTo(cx+w/2,base);x.closePath();x.fill();x.stroke();x.setLineDash([]);
+    if(!st.dash){x.fillStyle="rgba(255,255,255,.28)";x.beginPath();x.ellipse(cx-w*.16,base-h*.72,w*.2,h*.12,-.25,0,7);x.fill();x.fillStyle="rgba(60,45,30,.18)";[[.28,.35],[-.3,.25],[.1,.18]].forEach(([u,v])=>{x.beginPath();x.arc(cx+u*w,base-v*h,1.8,0,7);x.fill()})}x.restore()},
+  draw(x,S,A){const f=S.f,W=A.W,cx=W/2,py=70;const wr=S.bad!=null&&S.t-S.badT<60;const ang=S.locked?0:wr?(f.wrongTilt(f.opts[S.bad])):.07;
+    const PH=150,BW=68;
+    // direk ve ayak
+    const pg=x.createLinearGradient(cx-6,0,cx+6,0);pg.addColorStop(0,"#9a7a4f");pg.addColorStop(1,"#6b4f2e");x.fillStyle=pg;x.fillRect(cx-6,py,12,236);
+    x.fillStyle="#6b4f2e";x.beginPath();x.moveTo(cx-48,316);x.lineTo(cx+48,316);x.quadraticCurveTo(cx+40,296,cx+14,294);x.lineTo(cx-14,294);x.quadraticCurveTo(cx-40,296,cx-48,316);x.closePath();x.fill();
+    x.save();x.translate(cx,py);x.rotate(-ang);x.fillStyle="#7a5a34";x.strokeStyle="#4e361c";x.lineWidth=2;x.beginPath();x.roundRect(-124,-6,248,12,6);x.fill();x.stroke();x.restore();
+    x.fillStyle="#f2a20c";x.strokeStyle="#a56b00";x.lineWidth=2;x.beginPath();x.arc(cx,py,9,0,7);x.fill();x.stroke();
+    [-1,1].forEach(sd=>{const ex=cx+sd*112*Math.cos(ang),ey=py-sd*112*Math.sin(ang);const panY=ey+PH;
+      x.fillStyle="#4e361c";x.beginPath();x.arc(ex,ey,4,0,7);x.fill();
+      x.strokeStyle="#8a6a44";x.lineWidth=2;x.setLineDash([3,3]);x.beginPath();x.moveTo(ex,ey);x.lineTo(ex-BW+4,panY);x.moveTo(ex,ey);x.lineTo(ex+BW-4,panY);x.stroke();x.setLineDash([]);
+      // kefe arka kenarı
+      x.fillStyle="#a8814a";x.beginPath();x.ellipse(ex,panY,BW,9,0,0,7);x.fill();
+      let L=sd<0?f.L:f.R;if(L.some(t=>/^−/.test(t)))L=[L.map(t=>t.replace(/^−/,"− ")).join(" ")];const n=L.length;const ws=L.map(t=>Math.max(54,Math.min(n>1?66:BW*1.9,30+String(t).length*11)));const tot=ws.reduce((a,b)=>a+b,0)+(n-1)*4;let xx=ex-tot/2;
+      L.forEach((t,k)=>{const sw=ws[k],sx=xx+sw/2;xx+=sw+4;const isQ=/\?/.test(t),neg=false,h=46;const base=panY+4;
+        let st={c1:"#cfc6b6",c2:"#8f8371",line:"#5d5244"};let txt=t,col="#2b2117";
+        if(isQ&&!S.locked){const sv=S.sel!=null?s3T(f.opts[S.sel]):null;st={c1:"#fff8e6",c2:"#f3dfb4",line:"#e0a43a",dash:1};txt=sv!=null?t.replace("?",sv):t;col=sv!=null?"#b07a12":"#d08a1a"}
+        else if(isQ){st={c1:"#d4f5dd",c2:"#8fd3a6",line:"#2f8f57"};txt=t.replace("?",s3T(f.ans))}
+        else if(neg)st={c1:"#f6c9c4",c2:"#d98f86",line:"#a5302a"};
+        this.rock(x,sx,base,sw,h,k+sd*3+f.ans,st);label(x,txt,sx,base-h*.42,s3Fit(x,txt,sw-12,20),col)});
+      // kefe ön yüzü
+      const kg=x.createLinearGradient(0,panY,0,panY+20);kg.addColorStop(0,"#d9b27a");kg.addColorStop(1,"#a8814a");x.fillStyle=kg;x.strokeStyle="#6b4a22";x.lineWidth=2;
+      x.beginPath();x.moveTo(ex-BW,panY);x.quadraticCurveTo(ex-BW+6,panY+22,ex,panY+22);x.quadraticCurveTo(ex+BW-6,panY+22,ex+BW,panY);x.quadraticCurveTo(ex,panY+10,ex-BW,panY);x.closePath();x.fill();x.stroke()});
     s3Panel(x,{x:20,y:326,w:W-40,h:34});label(x,S.locked?f.eq.replace("?",s3T(f.ans)):f.eq,W/2,343,s3Fit(x,f.eq,W-60,20),"#3b2a14");
     s2Pick.cards(x,S,A,(x,o,b)=>{const t=s3T(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-14,24),"#3b2a14")});
-    if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,"İki kule eşit olsun: eksik taşı seç, sonra Tamam",W/2,22,W,13)}};
+    if(S.locked)tip(x,f.ansTxt,W/2,22,W,14);else if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,22,W,14);else tip(x,"İki kefe eşit olsun: eksik taşı seç",W/2,22,W,13)}};
 function atFact(r,mk,o){for(let g=0;g<300;g++){const z=mk(r);if(!z)continue;const{L,R,eq,ans,val}=z;if(ans<0||!Number.isInteger(ans))continue;const alts=z.alts||[ans+1,ans-1,ans+10,ans-10,ans+2];const P=s3Opts(r,ans,alts.filter(v=>v>=0));if(!P)continue;
-    return Object.assign({L,R,eq,ans,a:"atas-"+ans,opts:P.opts,ai:P.ai,keepOrder:1,cardH:66,wrongTilt:v=>{const d=val(v);return Math.max(-.18,Math.min(.18,d*.03))},failMsg:"Kuleler eşit olmadı. İki yanı yeniden hesapla",ask:"Aynı Taşlı Kuleler",q:"Terazinin iki kefesi eşit olsun. Eksik taşta hangi sayı var?",ansTxt:"Kefeler dengede! "+eq.replace("?",s3T(ans))},o)}return null}
+    return Object.assign({L,R,eq,ans,a:"atas-"+ans,opts:P.opts,ai:P.ai,keepOrder:1,cardH:66,wrongTilt:v=>{const d=val(v);return Math.max(-.18,Math.min(.18,d*.03))},failMsg:"Kuleler eşit olmadı. İki yanı yeniden hesapla",ask:"Aynı Taşlı Kuleler",q:"Terazinin iki kefesi eşit olsun. Eksik taşta hangi sayı var?",ansTxt:"Kefeler dengede! "+eq.replace("?",s3T(ans)).replace(/ ([×÷+−=]) /g,"\u00a0$1\u00a0")},o)}return null}
 const s3at=(r,mk,o)=>{let f=null;while(!f)f=atFact(r,mk,o);return f};
 const atAdd=(a,b,c)=>{const ans=a+b-c;return{L:[String(a),String(b)],R:[String(c),"?"],eq:`${a} + ${b} = ${c} + ?`,ans,val:v=>(a+b)-(c+v)}};
 const S3ATH=["Önce sol kuleyi topla. Sağdaki taşa kaç eklenince aynı olur?","Taşlar değişse de toplam aynı kalmalı.","Sol tarafı hesapla, sonra sağ tarafta eksiği bul."];
