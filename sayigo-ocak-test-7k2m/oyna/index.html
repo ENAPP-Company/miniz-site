@@ -16502,6 +16502,163 @@ const EV3={dtren:HCx("Sayı Treni","Örüntü ve ritmik sayma","Kâğıt şeritl
   kement:HCx("Makarna Grupları","Eşit gruplama, bölme, kalan","Kuru makarna ya da fasulye, ip halkaları",["20 makarnayı 3'erli gruplara ayırın.","Kaç grup oldu, kaç arttı?","Grup sayısını değiştirip yeniden deneyin."],"Artan sayı neden gruptaki sayıdan küçük?")};
 Object.keys(DEF3).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEF3[b][0],ico:DEF3[b][1],task:DEF3[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENG3[b];if(typeof HOME!=="undefined")HOME[id]=EV3[b];if(SETS[2]&&SETS[2][g]&&!SETS[2][g].includes(id))SETS[2][g].push(id)}});
 
+// ============ MART · HER GÜNE 1 OYUN · 1. grup (Kapalı Koli, Kuzu Sırası, Tam Para, Çit Direkleri, Gece Süt Kamyonu) ============
+// Fikir kaynakları: think! Mathematics + Barış'ın etkinlik PDF'leri (fikir notları, kendi uyarlamamız) + MEB TYMM. Çizimler ve sorular özgün; program üretir.
+const M1E=(x,e,cx,cy,w,o)=>!!(window.SPR&&SPR.EMO&&SPR.EMO[e]&&SPR.d(x,SPR.EMO[e],cx,cy,w,o||{}));
+const M1BG=(x,W,H,t)=>farmBg(x,W,H,t);
+function m1Opts(r,a,alts){const o=[a];for(const v of shuffle(r,alts))if(o.length<4&&v!=null&&v!==""&&!(typeof v==="number"&&v<=0)&&!o.some(z=>String(z)===String(v)))o.push(v);let k=1;while(o.length<4&&typeof a==="number"){for(const v of [a+k,a-k])if(o.length<4&&v>0&&!o.includes(v))o.push(v);k++}const sh=shuffle(r,o);return{opts:sh,ai:sh.findIndex(z=>String(z)===String(a))}}
+const m1Opt=(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,String(o),b.w-14,24),"#2b2a33");
+
+// ---------------------------------------------------------------- M1) KAPALI KOLİ (parça-bütün, eksik toplanan)
+// f: N, k (görünen), a (kapalıdaki), opts, ai
+function m1Koli(x,cx,cy,n,lidUp,t){const w=150,h=70,X=cx-w/2,Y=cy-h/2;
+  x.fillStyle="rgba(60,40,20,.22)";x.beginPath();x.ellipse(cx,Y+h+6,w*.52,6,0,0,7);x.fill();
+  const g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,"#e9c48e");g.addColorStop(1,"#c99a5c");x.fillStyle=g;x.beginPath();x.roundRect(X,Y,w,h,10);x.fill();x.strokeStyle="#8a6232";x.lineWidth=2;x.stroke();
+  for(let i=0;i<10;i++){const c=i%5,r=Math.floor(i/5),ex=X+17+c*29,ey=Y+19+r*32;x.fillStyle="#b4844a";x.beginPath();x.ellipse(ex,ey+4,11,8,0,0,7);x.fill();if(i<n)jEgg(x,ex,ey-2,11,"#fff7e6")}
+  x.strokeStyle="rgba(120,80,40,.35)";x.lineWidth=1.5;x.beginPath();x.moveTo(X+w/2,Y+4);x.lineTo(X+w/2,Y+h-4);x.stroke();
+  if(lidUp<1){const dy=-lidUp*90,al=1-lidUp;x.save();x.globalAlpha=al;const lg=x.createLinearGradient(0,Y-6+dy,0,Y+h+dy);lg.addColorStop(0,"#f3d7a6");lg.addColorStop(1,"#d4a86a");x.fillStyle=lg;x.beginPath();x.roundRect(X-6,Y-8+dy,w+12,h+10,12);x.fill();x.strokeStyle="#8a6232";x.lineWidth=2.5;x.stroke();
+    x.fillStyle="#e2574c";x.fillRect(cx-7,Y-8+dy,14,h+10);x.fillRect(X-6,cy-4+dy,w+12,10);x.fillStyle="#fff";x.beginPath();x.arc(cx,cy+1+dy,17,0,7);x.fill();x.strokeStyle="#e2574c";x.lineWidth=3;x.stroke();label(x,"?",cx,cy+2+dy,22,"#c0392b");x.restore()}}
+const SPEC_MKOLI={H:360,
+  init(f,S,A){A.c.noTheme=true;f.cardH=64;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);const up=S.locked?Math.min(1,lt/30):0;
+    sbSign(x,W/2,44,S.locked?f.ansTxt:`Toplam ${f.N} yumurta`,17);
+    
+    m1Koli(x,W/2-74,180,f.k,1,S.t);m1Koli(x,W/2+86,180,f.a,up,S.t);
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,92,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkKoliF=(r,N,k,lv)=>{const a=N-k;const o=m1Opts(r,a,[a+1,a-1,a+2,N,k,a-2]);return{t:"Parça-bütün",N,k,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`İki kolide toplam ${N} yumurta var. Kapalı kolide kaç yumurta var?`,hint:`Açık kolideki yumurtaları say. ${N}'e tamamlamak için kaç tane gerekir?`,failMsg:"Açık kolideki yumurtaları say, toplama tamamla",ansTxt:`${k} + ${a} = ${N}`,lvl:lv}};
+GFACT.mkoli1=[r=>{const N=ri(r,6,10),k=ri(r,2,N-2);return mkKoliF(r,N,k,"E")},
+  r=>{const N=ri(r,11,15),k=ri(r,N-9,9);return mkKoliF(r,N,k,"N")},
+  r=>{const N=ri(r,14,20),k=pick(r,[10,ri(r,N-9,9)]);return mkKoliF(r,N,Math.max(N-10,k),"F")}];
+
+// ---------------------------------------------------------------- M2) KUZU SIRASI (sıra sayıları, önden/arkadan)
+// f: on (önden kaçıncı), ar (arkadan kaçıncı), a (toplam), mode:"sira"|"say"
+const SPEC_MKUZU={H:380,
+  init(f,S,A){A.c.noTheme=true;f.cardH=64;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,n=f.a,gy=226;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
+    // ağıl kapısı (ön taraf solda)
+    x.fillStyle="#a0622d";x.fillRect(10,gy-86,10,90);x.fillRect(46,gy-86,10,90);x.fillStyle="#c58a4a";x.fillRect(6,gy-92,54,10);label(x,"KAPI",33,gy-104,12,"#6b4520");
+    const sp=Math.min(36,(W-90)/n),x0=82,pos=i=>x0+i*sp+sp/2,pi=f.on-1;
+    x.strokeStyle="#7c5cff";x.lineWidth=2.5;x.setLineDash([5,4]);
+    for(let i=0;i<n;i++){const cx=pos(i),show=S.locked&&lt>i*5;if(i===pi||show){if(!M1E(x,"🐑",cx,gy,Math.min(46,sp*1.3),{bottom:true,flip:true})){x.fillStyle="#fff";x.beginPath();x.arc(cx,gy-14,14,0,7);x.fill()}
+        if(i===pi){M1E(x,"🎀",cx+2,gy-38,20,{})||(x.fillStyle="#ff6fa8",x.beginPath(),x.arc(cx,gy-38,6,0,7),x.fill())}
+        if(show){x.fillStyle="#fff";x.beginPath();x.arc(cx,gy+18,11,0,7);x.fill();x.strokeStyle=i===pi?"#ff6fa8":"#7c5cff";x.lineWidth=2;x.stroke();label(x,String(i+1),cx,gy+19,12,"#2b2a33")}}}
+    x.setLineDash([]);
+    if(!S.locked){const hb=(a,b)=>{if(b<=a)return;const X=pos(a)-sp/2+2,Wd=(b-a)*sp-4;const g=x.createLinearGradient(0,gy-44,0,gy);g.addColorStop(0,"#f6d36b");g.addColorStop(1,"#d9a93a");x.fillStyle=g;x.beginPath();x.roundRect(X,gy-44,Wd,46,8);x.fill();x.strokeStyle="#a5781e";x.lineWidth=2;x.stroke();x.strokeStyle="rgba(165,120,30,.5)";x.lineWidth=1.5;for(let yy=gy-34;yy<gy;yy+=9){x.beginPath();x.moveTo(X+5,yy);x.lineTo(X+Wd-5,yy);x.stroke()}label(x,"?",X+Wd/2,gy-22,20,"#7a5410")};hb(0,pi);hb(pi+1,n)}
+    // önden / arkadan okları
+    const ar=(x1,x2,y,t)=>{x.strokeStyle="#7c5cff";x.lineWidth=2.5;x.beginPath();x.moveTo(x1,y);x.lineTo(x2,y);x.stroke();const d=Math.sign(x2-x1);x.fillStyle="#7c5cff";x.beginPath();x.moveTo(x2,y);x.lineTo(x2-d*8,y-5);x.lineTo(x2-d*8,y+5);x.fill();x.fillStyle="#fff";const tw=x.measureText?0:0;x.beginPath();x.roundRect((x1+x2)/2-58,y-12,116,24,10);x.fill();label(x,t,(x1+x2)/2,y+1,13,"#4b2bb8")};
+    if(f.mode==="sira"){ar(pos(0)-sp/2,pos(pi),gy-70,`önden ${f.on}.`);ar(pos(n-1)+sp/2,pos(pi),gy-100,`arkadan ${f.ar}.`)}
+    else{if(pi>0)ar(pos(0)-sp/2,pos(pi)-sp/2,gy-70,`önünde ${pi}`);if(n-1-pi>0)ar(pos(n-1)+sp/2,pos(pi)+sp/2,gy-100,`arkasında ${n-1-pi}`)}
+    sbSign(x,W/2,40,S.locked?f.ansTxt:"Pamuk 🎀 kuyrukta. Kuyrukta kaç kuzu var?",14);
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,gy+46,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkKuzuF=(r,on,ar,mode,lv)=>{const a=on+ar-1,b=mode==="say"?on-1:on,c=mode==="say"?ar-1:ar,a2=mode==="say"?b+c+1:a;const o=m1Opts(r,a2,[b+c,a2+1,a2-1,b+c+2]);
+  return{t:"Sıra sayıları",mode,on,ar,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:mode==="sira"?`Pamuk önden ${on}., arkadan ${ar}. sırada. Kuyrukta kaç kuzu var?`:`Pamuk'un önünde ${b}, arkasında ${c} kuzu var. Kuyrukta kaç kuzu var?`,hint:mode==="sira"?"Pamuk'u iki kez sayma! Önden sayınca da arkadan sayınca da Pamuk sayılıyor.":"Önündekiler, arkasındakiler ve Pamuk'un kendisi.",failMsg:"Pamuk'u unutma, iki kez de sayma",ansTxt:mode==="sira"?`${on} + ${ar} − 1 = ${a2} kuzu`:`${b} + 1 + ${c} = ${a2} kuzu`,lvl:lv}};
+GFACT.mkuzu1=[r=>{const on=ri(r,2,3),ar=ri(r,2,3);return mkKuzuF(r,on,ar,"say","E")},
+  r=>{const on=ri(r,3,5),ar=ri(r,2,4);return mkKuzuF(r,on,ar,"sira","N")},
+  r=>{const on=ri(r,4,6),ar=ri(r,3,5);return mkKuzuF(r,on,ar,"sira","F")}];
+
+// ---------------------------------------------------------------- M3) TAM PARA (kuruş ve lira, tam ödeme)
+// f: price (kuruş), purse:[değer], urun, a:"ok"
+const m1PT=v=>v>=100?(v%100?`${Math.floor(v/100)} lira ${v%100} kuruş`:`${v/100} lira`):`${v} kuruş`;
+function m1Coin(x,cx,cy,v,r){const big=v>=100,gold=v===50||v===100;x.save();x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.ellipse(cx+1,cy+3,r,r*.95,0,0,7);x.fill();
+  const g=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);if(big){g.addColorStop(0,"#fff4c4");g.addColorStop(1,"#c9a227")}else if(gold){g.addColorStop(0,"#f4f6fa");g.addColorStop(1,"#9aa3b2")}else{g.addColorStop(0,"#ffe9b0");g.addColorStop(1,"#c08a2c")}x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+  if(big){x.fillStyle="#d9dde6";x.beginPath();x.arc(cx,cy,r*.66,0,7);x.fill()}x.strokeStyle="rgba(90,60,20,.55)";x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,r-1,0,7);x.stroke();
+  label(x,big?"1":String(v),cx,cy-r*.16,Math.round(r*(big?.78:.62)),"#3b2a10");const u=big?"lira":"kuruş";label(x,u,cx,cy+r*.42,s3Fit(x,u,r*1.25,Math.round(r*.36)),"#3b2a10");x.restore()}
+const SPEC_MPARA={H:400,
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.plate=[];A.btn("Geri al",()=>{if(S.locked)return;S.plate.pop();sfx.pop()},"ghost");
+    A.btn("Tamam ✓",()=>{if(S.locked)return;if(!S.plate.length){msg(S,"Önce cüzdandan paraya dokun");return}const s=S.plate.reduce((a,i)=>a+f.purse[i],0);if(s===f.price)A.done();else{A.fail();msg(S,s<f.price?`Tabakta ${m1PT(s)} var. Biraz daha ekle`:`Tabakta ${m1PT(s)} var. Fazla verdin, birini geri al`)}},"")},
+  pslot(f,A,i){const n=f.purse.length,per=Math.min(n,5),row=Math.floor(i/per),c=i%per,inRow=Math.min(per,n-row*per);return{x:A.W/2+(c-(inRow-1)/2)*64,y:A.H-98+row*56,r:26}},
+  tslot(S,A,k){const n=S.plate.length,per=Math.min(4,Math.max(1,n));return{x:A.W/2+60+((k%4)-(Math.min(per,n-Math.floor(k/4)*4)-1)/2)*48,y:168-Math.floor(k/4)*24,r:22}},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.purse.length;i++){if(S.plate.includes(i))continue;const q=this.pslot(f,A,i);if(Math.hypot(p.x-q.x,p.y-q.y)<q.r+4){S.plate.push(i);sfx.pop();return}}
+    for(let k=S.plate.length-1;k>=0;k--){const q=this.tslot(S,A,k);if(Math.hypot(p.x-q.x,p.y-q.y)<q.r+4){S.plate.splice(k,1);sfx.step();return}}},
+  draw(x,S,A){const f=S.f,W=A.W;
+    // tezgâh
+    x.fillStyle="#c98b4a";x.beginPath();x.roundRect(14,70,W-28,130,12);x.fill();x.fillStyle="#e8743b";for(let i=0;i<8;i++){x.beginPath();x.moveTo(14+i*(W-28)/8,70);x.lineTo(14+(i+.5)*(W-28)/8,90);x.lineTo(14+(i+1)*(W-28)/8,70);x.fill()}
+    x.fillStyle="#fff8ea";x.beginPath();x.roundRect(28,104,120,84,12);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();
+    M1E(x,f.emo,88,154,48,{bottom:true});label(x,f.urun,88,166,14,"#2b2a33");x.fillStyle="#fff";x.beginPath();x.roundRect(36,170,104,22,8);x.fill();label(x,m1PT(f.price),88,181,s3Fit(x,m1PT(f.price),98,15),"#c0392b");
+    // tabak
+    x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.ellipse(W/2+64,186,84,14,0,0,7);x.fill();x.fillStyle="#f2f4f8";x.beginPath();x.ellipse(W/2+60,184,90,16,0,0,7);x.fill();x.strokeStyle="#c4cad6";x.lineWidth=2;x.stroke();
+    label(x,"Ödeme tabağı",W/2+60,118,13,"#fff8ea");
+    S.plate.forEach((i,k)=>{const q=this.tslot(S,A,k);m1Coin(x,q.x,q.y,f.purse[i],q.r)});
+    // cüzdan
+    x.fillStyle="rgba(255,252,240,.95)";x.beginPath();x.roundRect(14,A.H-148,W-28,136,14);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();label(x,"Cüzdan",48,A.H-134,13,"#6b4520");
+    f.purse.forEach((v,i)=>{if(S.plate.includes(i))return;const q=this.pslot(f,A,i);m1Coin(x,q.x,q.y,v,q.r)});
+    sbSign(x,W/2,40,S.locked?f.ansTxt:`Tam ${m1PT(f.price)} öde`,15);
+    if(S.msg&&S.t-S.msg.t<170)tip(x,S.msg.m,W/2,222,W,14)}};
+const mkParaF=(r,price,sol,extra,urun,emo,lv,q)=>{const purse=shuffle(r,[...sol,...extra]);return{t:"Paralarımız",price,purse,urun,emo,a:"ok",q:q||`${urun} ${m1PT(price)}. Cüzdandaki paralarla tam ${m1PT(price)} öde.`,hint:"Önce büyük paraları koy, sonra küçüklerle tamamla.",ansTxt:`${sol.slice().sort((a,b)=>b-a).map(m1PT).join(" + ")} = ${m1PT(price)}`,lvl:lv}};
+GFACT.mpara2=[r=>{const c=pick(r,[[[10,10,5],[25,5]],[[10,10,10],[25,5,5]],[[25,10],[5,5,50]],[[10,5,5],[25,10]]]);const pr=c[0].reduce((a,b)=>a+b,0);return mkParaF(r,pr,c[0],c[1],"Yumurta","🥚","E")},
+  r=>{const c=pick(r,[[[50,25],[10,10,5]],[[50,10,5],[25,10,25]],[[25,25,10,5],[50,5]],[[50,25,10],[5,5,10]]]);const pr=c[0].reduce((a,b)=>a+b,0);return mkParaF(r,pr,c[0],c[1],"Süt","🥛","N")},
+  r=>{const c=pick(r,[[[100,25,10],[50,5,5]],[[100,50,5],[25,10,10]],[[100,10,10,5],[50,25]],[[100,50,25],[10,5,5]]]);const pr=c[0].reduce((a,b)=>a+b,0);return mkParaF(r,pr,c[0],c[1],"Peynir","🧀","F")}];
+
+// ---------------------------------------------------------------- M4) ÇİT DİREKLERİ (aralık problemi, n+1)
+// f: mode:"direk"|"uzun", L (m), d (aralık), n (direk), a
+const SPEC_MDIREK={H:380,
+  init(f,S,A){A.c.noTheme=true;f.cardH=64;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,gy=214,x0=34,x1=W-34,n=f.n,gap=(x1-x0)/(n-1);const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
+    const post=(px,k,lab)=>{x.fillStyle="rgba(60,40,20,.25)";x.beginPath();x.ellipse(px,gy+2,8,3,0,0,7);x.fill();const g=x.createLinearGradient(px-5,0,px+5,0);g.addColorStop(0,"#b47a3e");g.addColorStop(1,"#7a4f22");x.fillStyle=g;x.beginPath();x.moveTo(px-5,gy);x.lineTo(px-5,gy-50);x.lineTo(px,gy-58);x.lineTo(px+5,gy-50);x.lineTo(px+5,gy);x.closePath();x.fill();
+      if(lab){x.fillStyle="#fff";x.beginPath();x.arc(px,gy-72,10,0,7);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=2;x.stroke();label(x,String(lab),px,gy-71,11,"#2b2a33")}};
+    const shownPosts=f.mode==="uzun"?n:(S.locked?Math.min(n,Math.floor(lt/7)+2):2);
+    // raylar
+    const railTo=f.mode==="uzun"||S.locked?x0+Math.min(n-1,(f.mode==="uzun"?n-1:Math.floor(lt/7)))*gap:x0;
+    if(railTo>x0){x.fillStyle="#c58a4a";x.fillRect(x0,gy-44,railTo-x0,6);x.fillRect(x0,gy-24,railTo-x0,6)}
+    for(let k=0;k<n;k++){const px=x0+k*gap;const vis=f.mode==="uzun"||k===0||(S.locked?k<shownPosts:k===n-1&&false);if(vis)post(px,k,S.locked||f.mode==="uzun"?k+1:0)}
+    if(f.mode==="direk"&&!S.locked)post(x1,0,0);
+    // ölçü
+    x.strokeStyle="#4b2bb8";x.lineWidth=2;x.beginPath();x.moveTo(x0,gy+22);x.lineTo(x1,gy+22);x.stroke();[x0,x1].forEach(px=>{x.beginPath();x.moveTo(px,gy+15);x.lineTo(px,gy+29);x.stroke()});
+    const Ltxt=f.mode==="uzun"&&!S.locked?"? m":`${f.L} m`;x.fillStyle="#fff";x.beginPath();x.roundRect(W/2-34,gy+12,68,22,9);x.fill();label(x,Ltxt,W/2,gy+23,14,"#4b2bb8");
+    if(f.mode==="uzun"){for(let k=0;k<n-1;k++){const mx=x0+(k+.5)*gap;label(x,`${f.d}`,mx,gy-8,11,"#6b4520")}label(x,`her aralık ${f.d} m`,W/2,gy+48,13,"#6b4520")}
+    else{label(x,`${f.d} metrede bir direk`,W/2,gy+48,13,"#6b4520")}
+    if(S.locked&&lt>n*7+10)M1E(x,"🐑",W/2,gy-4,40,{bottom:true});
+    sbSign(x,W/2,40,S.locked?f.ansTxt:(f.mode==="direk"?`${f.L} m çit, ${f.d} m arayla direk`:`${n} direk, ${f.d} m arayla`),14);
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,92,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkDirekF=(r,mode,L,d,lv)=>{const n=L/d+1,a=mode==="direk"?n:L,o=mode==="direk"?m1Opts(r,a,[n-1,n+1,L/d+2,d]):m1Opts(r,a,[n*d,L-d,L+d,n+d]);
+  return{t:"Aralık problemi",mode,L,d,n,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:mode==="direk"?`${L} metrelik çitin başına ve sonuna da direk dikilecek. Direkler ${d}'er metre arayla. Kaç direk gerekir?`:`${n} direk ${d}'er metre arayla dikildi. Baştaki ile sondaki direk arası kaç metre?`,hint:mode==="direk"?`Önce aralıkları say: ${L} ÷ ${d}. Direk sayısı aralıktan 1 fazladır.`:`${n} direk arasında ${n-1} aralık vardır.`,failMsg:mode==="direk"?"Aralık sayısı ile direk sayısı aynı mı? Resmi düşün":"Direk sayısı ile aralık sayısı aynı mı?",ansTxt:mode==="direk"?`${L} ÷ ${d} = ${L/d} aralık → ${n} direk`:`${n-1} aralık × ${d} m = ${L} m`,lvl:lv}};
+GFACT.mdirek3=[r=>{const d=pick(r,[2,3,5]),k=ri(r,3,5);return mkDirekF(r,"direk",d*k,d,"E")},
+  r=>{const d=pick(r,[4,5,6]),k=ri(r,5,7);return mkDirekF(r,"direk",d*k,d,"N")},
+  r=>{const d=pick(r,[3,4,5]),k=ri(r,5,8);return mkDirekF(r,"uzun",d*k,d,"F")}];
+
+// ---------------------------------------------------------------- M5) GECE SÜT KAMYONU (gece yarısını geçen süre)
+// f: mode:"varis"|"sure", s (dk), e (dk, 24 sonrası +1440), a, opts
+const m1T=m=>{m=((m%1440)+1440)%1440;return`${String(Math.floor(m/60)).padStart(2,"0")}.${String(m%60).padStart(2,"0")}`};
+const m1D=m=>Math.floor(m/60)&&m%60?`${Math.floor(m/60)} sa ${m%60} dk`:Math.floor(m/60)?`${Math.floor(m/60)} saat`:`${m} dk`;
+const SPEC_MGECE={H:390,
+  init(f,S,A){A.c.noTheme=true;f.cardH=60;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  bg:(x,W,H,t)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#1d2457");g.addColorStop(1,"#3b3f86");x.fillStyle=g;x.fillRect(0,0,W,H);for(let q=0;q<30;q++){x.fillStyle=`rgba(255,255,255,${.35+.4*Math.abs(Math.sin(t/40+q))})`;x.fillRect((q*89)%W,(q*37)%170,1.8,1.8)}x.fillStyle="#2f5a3a";x.beginPath();x.moveTo(0,240);x.quadraticCurveTo(W*.3,214,W*.6,232);x.quadraticCurveTo(W*.85,246,W,226);x.lineTo(W,H);x.lineTo(0,H);x.fill();M1E(x,"🌙",W-40,70,34,{})},
+  draw(x,S,A){const f=S.f,W=A.W;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
+    const h0=Math.floor(f.s/60),h1=Math.ceil(f.e/60),X0=40,X1=W-40,px=m=>X0+(m-h0*60)/((h1-h0)*60)*(X1-X0),Y=184;
+    x.fillStyle="rgba(255,252,240,.96)";x.beginPath();x.roundRect(12,104,W-24,124,12);x.fill();x.strokeStyle="#b8894e";x.lineWidth=2;x.stroke();
+    x.fillStyle="#cfd6ea";x.fillRect(X0,Y-3,X1-X0,6);
+    for(let h=h0;h<=h1;h++){const xx=px(h*60),mid=h%24===0;x.fillStyle=mid?"#7c5cff":"#4a5070";x.fillRect(xx-1.5,Y-10,3,20);label(x,m1T(h*60),xx,Y+20,11,mid?"#7c5cff":"#2b2a33");if(mid)label(x,"gece yarısı",xx,Y+34,11,"#7c5cff")}
+    const showE=f.mode==="sure"||S.locked;
+    [[f.s,"çıkış"],[f.e,"varış"]].forEach(([m,t],k)=>{if(k&&!showE&&f.mode==="varis")return;const xx=px(m);x.fillStyle=k?"#3dbb8a":"#ef8a3c";x.beginPath();x.arc(xx,Y,6,0,7);x.fill();x.fillStyle=k?"#dcfce7":"#ffe8d6";x.beginPath();x.roundRect(xx-28,112,56,20,7);x.fill();label(x,m1T(m),xx,122,13,k?"#1e7a45":"#c0571a");x.strokeStyle=k?"#3dbb8a":"#ef8a3c";x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(xx,132);x.lineTo(xx,Y-6);x.stroke();x.setLineDash([])});
+    if(f.mode==="varis"&&!S.locked){const xx=px(f.e);x.fillStyle="#ffe1e1";x.beginPath();x.roundRect(xx-16,112,32,20,7);x.fill();label(x,"?",xx,122,15,"#c0392b")}
+    if(S.locked){const p=Math.min(1,lt/50);const m=f.s+(f.e-f.s)*p;x.strokeStyle="#3dbb8a";x.lineWidth=5;x.beginPath();x.moveTo(px(f.s),Y);x.lineTo(px(m),Y);x.stroke()}
+    const tm=S.locked?f.s+(f.e-f.s)*Math.min(1,lt/50):f.s;if(!M1E(x,"🚛",Math.min(W-30,Math.max(30,px(tm))),Y-4,36,{bottom:true})){x.fillStyle="#fff";x.fillRect(px(tm)-14,Y-28,28,14)}
+    sbSign(x,W/2,40,S.locked?f.ansTxt:(f.mode==="varis"?`Çıkış ${m1T(f.s)}, yol ${m1D(f.e-f.s)}`:`Çıkış ${m1T(f.s)}, varış ${m1T(f.e)}`),14);
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,84,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkGeceF=(r,mode,s,d,lv)=>{const e=s+d;let o;if(mode==="varis"){const a=m1T(e);const wrong24=`${Math.floor(e/60)}.${String(e%60).padStart(2,"0")}`;o=m1Opts(r,a,[wrong24,m1T(e+60),m1T(e-60),m1T(e+30),m1T(e-30)])}else{const a=m1D(d);o=m1Opts(r,a,[m1D(d+60),m1D(d-60),m1D(d+30),m1D(d+(d%60?-(d%60):20))].filter(Boolean))}
+  return{t:"Zaman ölçme",mode,s,e,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:mode==="varis"?`Süt kamyonu ${m1T(s)}'da çiftlikten çıktı. Yol ${m1D(d)} sürdü. Mandıraya kaçta vardı?`:`Süt kamyonu ${m1T(s)}'da çıktı, ${m1T(e)}'da vardı. Yol ne kadar sürdü?`,hint:"Önce gece yarısına (00.00) kadar say, sonra gece yarısından sonrasını ekle.",failMsg:"Gece yarısında saat 24.00 yerine 00.00 olur",ansTxt:`${m1T(s)} + ${m1D(d)} = ${m1T(e)}`,lvl:lv}};
+GFACT.mgece4=[r=>{const s=pick(r,[21,22,23])*60,d=ri(r,2,4)*60;return mkGeceF(r,"varis",s,d,"E")},
+  r=>{const s=pick(r,[21,22,23])*60+pick(r,[15,30,45]),d=ri(r,2,4)*60+pick(r,[15,30,45]);return mkGeceF(r,"varis",s,d,"N")},
+  r=>{const s=pick(r,[21,22,23])*60+pick(r,[10,20,40,50]),d=ri(r,2,4)*60+pick(r,[20,30,40]);return mkGeceF(r,"sure",s,d,"F")}];
+
+// ---------------------------------------------------------------- KAYIT (Mart = SETS[3])
+const DEFM1={mkoli:["Kapalı Koli","🥚","Toplamdan kapalı kolideki yumurtayı bul"],mkuzu:["Kuzu Sırası","🐑","Önden ve arkadan sıraya bakarak kuzuları say"],mpara:["Tam Para","🪙","Cüzdandaki paralarla tam öde"],mdirek:["Çit Direkleri","🪵","Aralıkları ve direkleri say"],mgece:["Gece Süt Kamyonu","🚛","Gece yarısını geçen süreyi bul"]};
+const ENGM1={mkoli:sbEngine(Object.assign({},SPEC_MKOLI,{bg:M1BG})),mkuzu:sbEngine(Object.assign({},SPEC_MKUZU,{bg:M1BG})),mpara:sbEngine(Object.assign({},SPEC_MPARA,{bg:M1BG})),mdirek:sbEngine(Object.assign({},SPEC_MDIREK,{bg:M1BG})),mgece:sbEngine(SPEC_MGECE)};
+const EVM1={mkoli:HCx("Yumurta Kutusu","Parça-bütün, eksik toplanan","Yumurta kolisi ya da 10 gözlü bir kap, düğmeler",["Kaba 7 düğme koyun, çocuğunuz görsün.","'Toplam 12 düğme var, kaç tanesi cebimde?' diye sorun.","Cevabı bulduktan sonra cebinizdekileri gösterin, birlikte sayın."],"12'ye tamamlamak için nasıl düşündün?"),
+  mkuzu:HCx("Oyuncak Kuyruğu","Sıra sayıları","Oyuncaklar ya da aile bireyleri",["Oyuncakları bir sıraya dizin, birinin başına kurdele bağlayın.","'Kurdeleli önden kaçıncı, arkadan kaçıncı?' diye sorun.","Sonra sadece bu iki bilgiyi söyleyip toplamı tahmin ettirin."],"Kurdeleliyi neden iki kez saymadın?"),
+  mpara:HCx("Ev Bakkalı","Paralarımız, tam ödeme","Bozuk paralar, birkaç ürün",["Ürünlere fiyat etiketi koyun (ör. 75 kuruş).","Çocuğunuz bozuk paralarla tam ödeme yapsın.","Aynı fiyatı başka paralarla ödemenin yolunu birlikte arayın."],"Aynı fiyatı kaç farklı yolla ödeyebildin?"),
+  mdirek:HCx("Kürdan Çiti","Aralık ve direk sayısı","Kürdan, oyun hamuru, cetvel",["Masaya 20 cm'lik bir çizgi çizin.","Her 5 cm'de bir hamurdan direk dikin, başa ve sona da.","Kaç direk kullandınız? Aralık sayısıyla karşılaştırın."],"Direkler neden aralıklardan 1 fazla?"),
+  mgece:HCx("Gece Yolculuğu","Gece yarısını geçen süre","Saat ya da kâğıt saat şeridi",["Kâğıda 21.00'den 03.00'e kadar bir saat şeridi çizin.","'22.30'da yola çıktık, 3 saat 45 dakika sürdü' deyin.","Çocuğunuz şeritte atlayarak varış saatini bulsun."],"Gece yarısından sonra saat neden 00 ile başlıyor?")};
+Object.keys(DEFM1).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFM1[b][0],ico:DEFM1[b][1],task:DEFM1[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGM1[b];if(typeof HOME!=="undefined")HOME[id]=EVM1[b];if(SETS[3]&&SETS[3][g]&&!SETS[3][g].includes(id))SETS[3][g].push(id)}});
+
 window.K30={SPEC_ASANS,SPEC_TUP,SPEC_KRATER,SPEC_MOTOR,SPEC_PARCA};
 })();
 
