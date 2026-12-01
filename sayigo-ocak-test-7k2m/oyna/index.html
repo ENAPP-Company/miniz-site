@@ -756,7 +756,7 @@ function makeCanvas(area,W,H){area.innerHTML="";const c=document.createElement("
     orig(a,b,w,h)};
   c.themeKind=()=>T&&(T.space?"uzay":T===THEMES[12]?"kis":T===THEMES[1]?"deniz":"");c.pt=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};return{c,x}}
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){if(Array.isArray(r))r=Math.max(0,...r.map(Number).filter(v=>!isNaN(v)));r=Math.max(0,Math.min(Number(r)||0,Math.abs(w)/2,Math.abs(h)/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
 // 4 şık: cevap + yakın çeldiriciler (±1, ±2, tipik hata); yanlış şık sönüyor, puan sadece ilk denemede
 function nearWrongs(r,a,lo,hi){const cand=[a-1,a+1,a-2,a+2,a+10,a-10,a*2,Math.floor(a/2)].filter(v=>v!==a&&v>=lo&&v<=hi&&Number.isInteger(v));const pick=shuffle(r,[...new Set(cand)]).slice(0,3);let k=3;while(pick.length<3){const v=a+k;if(v<=hi&&!pick.includes(v))pick.push(v);else if(a-k>=lo&&!pick.includes(a-k))pick.push(a-k);k++;if(k>50)break}return pick}
 function choices(area,r,a,wrong,onPick,fmt=v=>String(v)){const row=document.createElement("div");row.className="tiles-row";row.style.padding="10px";shuffle(r,[a,...wrong]).forEach(v=>{const b=document.createElement("button");b.className="opt";b.style.minWidth="70px";b.textContent=fmt(v);b.onclick=()=>{if(b.disabled)return;const ok=onPick(v);if(ok===false){b.disabled=true;b.classList.add("wrong")}else if(ok===true){b.classList.add("right");[...row.children].forEach(o=>o.disabled=true)}};row.appendChild(b)});if([...row.children].some(o=>o.textContent.length>13))row.classList.add("two");area.appendChild(row);return row}
@@ -8079,7 +8079,7 @@ function trSay(text){let t=String(text||"");
   t=t.replace(/[“”"]/g,"").replace(/…|\.\.\./g," ").replace(/_{2,}/g," boşluk ").replace(/[□○]/g," boşluk ");
   t=t.replace(/(\d)\/([A-ZÇĞİÖŞÜ])\b/g,"$1 $2");                                            // 3/A sınıfı
   t=t.replace(/([a-zçğıöşü])\/([a-zçğıöşü])/g,"$1 ya da $2");                                  // onluk/yüzlük
-  t=t.replace(/(?<!\p{L})([A-ZÇĞİÖŞÜ]{3,})(?!\p{L})/gu,w=>w==="UFO"?w:w.toLocaleLowerCase("tr"));               // BÜYÜK → büyük (harf harf okunmasın)
+  t=t.replace(/(^|[^\p{L}])([A-ZÇĞİÖŞÜ]{3,})(?!\p{L})/gu,(m,p,w)=>p+(w==="UFO"?w:w.toLocaleLowerCase("tr")));               // BÜYÜK → büyük (harf harf okunmasın)
   t=t.replace(/\b(\d{1,3})((?: \d{3})+)\b/g,(_,a,b)=>a+b.replace(/ /g,""));                    // 12 469 → 12469
   // saat 8.30 / 13.27'de
   t=t.replace(/\b(\d{1,2})\.(\d{2})\b('([a-zçğıöşü]+))?/g,(_,h,mm,_2,suf)=>{let s=trNum(+h);const m=+mm;if(m)s+=" "+(m<10?"sıfır ":"")+trNum(m);return suf?trHarm(s,suf):s});
@@ -12577,7 +12577,7 @@ const RULES=[
 const VT=f=>{const o=[f.q,f.ansTxt,f.a,f.tip,f.after,f.ask,f.fixQ,f.leftLab];["wrong","opts","seq","next","N","vals"].forEach(k=>{if(Array.isArray(f[k]))o.push(f[k].join(" ; "))});
   if(Array.isArray(f.items))f.items.forEach(i=>o.push(i&&typeof i==="object"?(i.s||i.txt||""):i));if(Array.isArray(f.pairs))f.pairs.forEach(p=>o.push(p.join(" ; ")));if(Array.isArray(f.rows))f.rows.forEach(r=>o.push((r&&r.txt||"")+" "+(r&&r.right||"")));
   if(Array.isArray(f.S))f.S.forEach(x=>o.push(x.q||""));return o.filter(v=>v!==undefined&&v!==null).map(String).join(" | ").replace(/saat(in)? (yönünde|tersine)|(çeyrek|yarım) tur/gi,"döndür")};
-const NUMS=t=>(t.replace(/(?<![\d ])(\d{1,3}) (\d{3})(?![\d])/g,"$1$2").match(/(?<![\d/.,:])\d+(?![\d/.,:])/g)||[]).map(Number);
+const NUMS=t=>(t.replace(/(^|[^\d ])(\d{1,3}) (\d{3})(?![\d])/g,"$1$2$3").match(/(^|[^\d/.,:])\d+(?![\d/.,:])/g)||[]).map(z=>Number(z.replace(/^\D/,"")));
 const MUL=/×|çarp/i,DIV=/÷|bölü\b|bölün|paylaştır|eşit dağıt/i,FRC=/\b\d+\/\d+\b|yarım|çeyrek|kesir/i,CLK=/\bsaat|dakika|\bdk\b|saniye|clock:/i,
   UNIT=/\b\d+ ?(cm|m|km|mm|kg|g|L|mL)\b|metre|gram|litre/i,KMMM=/\b\d+ ?(km|mm|mL)\b|kilometre|milimetre|mililitre/i;
 const ERKEN=[9,10,11,12,1];
