@@ -16963,27 +16963,28 @@ function m4Pen(x,X,gy,w,h,div){x.fillStyle="rgba(60,40,20,.22)";x.beginPath();x.
   const rail=(y)=>{const g=x.createLinearGradient(0,y,0,y+6);g.addColorStop(0,"#d29a5a");g.addColorStop(1,"#9a6233");x.fillStyle=g;x.fillRect(X-3,y,w+6,6)};
   const post=(px,top)=>{const g=x.createLinearGradient(px-4,0,px+4,0);g.addColorStop(0,"#9a6233");g.addColorStop(1,"#6b4220");x.fillStyle=g;x.beginPath();x.roundRect(px-4,top,8,gy-top+2,2);x.fill()};
   post(X,gy-h-4);post(X+w,gy-h-4);if(div)post(X+w/2,gy-h-4);rail(gy-h);rail(gy-h+16);return{rail:()=>{rail(gy-8);post(X,gy-12);post(X+w,gy-12);if(div)post(X+w/2,gy-12)}}}
-function m4Flock(x,cx,gy,n,w){const per=Math.min(3,n),rows=Math.ceil(n/per);for(let r=rows-1;r>=0;r--){const cnt=Math.min(per,n-r*per);for(let c=0;c<cnt;c++){const sx=cx+(c-(cnt-1)/2)*(w*.98)+(r%2?w*.22:0),sy=gy-12-r*22;M1E(x,"🐑",sx,sy,w,{bottom:true})}}}
+function m4Flock(x,cx,gy,n,w){const per=Math.min(3,n),rows=Math.ceil(n/per);for(let r=rows-1;r>=0;r--){const cnt=Math.min(per,n-r*per);for(let c=0;c<cnt;c++){const sx=cx+(c-(cnt-1)/2)*(w*.92),sy=gy-10-r*28;M1E(x,"🐑",sx,sy,w,{bottom:true})}}}
 
 // ---------------------------------------------------------------- M15) İKİ AĞIL (eşitliğin iki yanı)
 const SPEC_MESIT={H:430,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,gy=300,pw=170,h=100;
-    [[14,f.l1,f.l2,false],[W-14-pw,f.qv,f.c,true]].forEach(([X,l,r,hide])=>{const P=m4Pen(x,X,gy,pw,h,true);
-      if(!(hide&&!S.locked))m4Flock(x,X+pw/4,gy,l,27);
-      if(hide&&!S.locked){const bx=X+6,bw=pw/2-12;x.fillStyle="rgba(60,40,20,.25)";x.beginPath();x.ellipse(bx+bw/2,gy+1,bw/2,4,0,0,7);x.fill();const g=x.createLinearGradient(0,gy-56,0,gy);g.addColorStop(0,"#f7dc7c");g.addColorStop(1,"#d4a332");x.fillStyle=g;x.beginPath();x.roundRect(bx,gy-56,bw,56,10);x.fill();x.strokeStyle="#9c741c";x.lineWidth=2;x.stroke();x.fillStyle="#8a5a2b";x.fillRect(bx+bw*.3-2,gy-56,4,56);x.fillRect(bx+bw*.7-2,gy-56,4,56);x.fillStyle="#fff";x.beginPath();x.arc(bx+bw/2,gy-28,12,0,7);x.fill();label(x,"?",bx+bw/2,gy-27,16,"#9c741c")}
-      m4Flock(x,X+pw*3/4,gy,r,27);
-      P.rail();
+  draw(x,S,A){const f=S.f,W=A.W,gy=300,pw=168;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
+    [[10,f.l1,f.l2,false,"1. çayır"],[W-10-pw,f.qv,f.c,true,"2. çayır"]].forEach(([X,l,r,hide,nm])=>{
+      x.fillStyle="rgba(255,255,255,.45)";x.beginPath();x.roundRect(X,gy-128,pw,138,16);x.fill();x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=2;x.stroke();
+      x.fillStyle="#fff";x.beginPath();x.roundRect(X+pw/2-38,gy-140,76,22,9);x.fill();label(x,nm,X+pw/2,gy-129,12,"#2f5a1e");
+      x.strokeStyle="rgba(255,255,255,.8)";x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();x.moveTo(X+pw/2,gy-110);x.lineTo(X+pw/2,gy);x.stroke();x.setLineDash([]);
+      m4Flock(x,X+pw/4,gy,l,30);m4Flock(x,X+pw*3/4,gy,r,30);
+      if(hide){const al=S.locked?Math.max(0,1-lt/30):1;if(al>0){x.save();x.globalAlpha=al;x.fillStyle="rgba(40,70,20,.25)";x.beginPath();x.ellipse(X+pw/4,gy+2,40,6,0,0,7);x.fill();M1E(x,"🌳",X+pw/4,gy+6,108,{bottom:true});x.restore()}}
       const t=hide?(S.locked?`${f.qv} + ${f.c}`:`? + ${f.c}`):`${l} + ${r}`;x.fillStyle="#fff";x.beginPath();x.roundRect(X+pw/2-44,gy+14,88,26,10);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=1.8;x.stroke();label(x,t,X+pw/2,gy+27,16,"#4b2bb8")});
     x.fillStyle="#fff";x.beginPath();x.arc(W/2,gy+27,16,0,7);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=2;x.stroke();label(x,"=",W/2,gy+28,22,"#4b2bb8");
-    sbSign(x,W/2,40,S.locked?f.ansTxt:"İki ağılda eşit sayıda kuzu var",14);
-    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-120,70,240,24,10);x.fill();label(x,"Samanın arkasında kaç kuzu var?",W/2,82,13,"#4a3420");
+    sbSign(x,W/2,40,S.locked?f.ansTxt:"İki çayırda eşit sayıda kuzu var",14);
+    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-120,70,240,24,10);x.fill();label(x,"Ağacın arkasında kaç kuzu var?",W/2,82,13,"#4a3420");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,112,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkEsitF=(r,max,lv)=>{let a,b,c,q;do{a=ri(r,2,Math.min(9,max-2));b=ri(r,2,Math.min(9,max-a));c=ri(r,1,Math.min(8,a+b-1));q=a+b-c}while(q<1||q>9||c===b);
   const o=m1Opts(r,q,[a+b,a+b+c,q+1,q-1,c]);return{t:"Eşitlik",l1:a,l2:b,c,qv:q,ai:o.ai,opts:o.opts,a:o.opts[o.ai],
-    q:`İki ağılda eşit sayıda kuzu var. Soldaki ağılda ${a} + ${b} kuzu, sağdakinde ? + ${c} kuzu. Samanın arkasında kaç kuzu var?`,hint:`Önce soldaki ağılı say: ${a} + ${b}. Sağda ${c} kuzu görünüyor; kaç tane daha olmalı?`,failMsg:"İki ağıl eşit olmalı. Soldakini say",ansTxt:`${a} + ${b} = ${q} + ${c}`,lvl:lv}};
+    q:`İki çayırda eşit sayıda kuzu var. Birinci çayırda ${a} + ${b} kuzu, ikincide ? + ${c} kuzu. Ağacın arkasında kaç kuzu var?`,hint:`Önce birinci çayırı say: ${a} + ${b}. İkincide ${c} kuzu görünüyor; kaç tane daha olmalı?`,failMsg:"İki çayır eşit olmalı. Birinciyi say",ansTxt:`${a} + ${b} = ${q} + ${c}`,lvl:lv}};
 GFACT.mesit1=[r=>mkEsitF(r,10,"E"),r=>mkEsitF(r,14,"N"),r=>mkEsitF(r,18,"F")];
 
 // ---------------------------------------------------------------- M16) BİLMECE KUZU (sayıyı tarif etme, sayı doğrusu)
@@ -17091,7 +17092,7 @@ const mkPazarF=(r,kind,lv)=>{for(;;){const pr=shuffle(r,PZR).slice(0,2);const v1
 GFACT.mpazar4=[r=>mkPazarF(r,"bir","E"),r=>mkPazarF(r,"bir","N"),r=>mkPazarF(r,"kac","F")];
 
 // ---------------------------------------------------------------- KAYIT
-const DEFM4={mesit:["İki Ağıl","🐑","İki ağıl eşit; samanın arkasındaki kuzuları bul"],mbilm:["Bilmece Kuzu","🐑","İpuçlarından sayıyı bul"],mrakam:["Kümes Numarası","🔢","Rakam kartlarıyla sayı oluştur"],msaat:["Sağım Saati","⏰","Başlangıç ve süreden bitişi bul"],mpazar:["Pazar Tezgâhı","🧀","Parayı tam harcamanın yolunu bul"]};
+const DEFM4={mesit:["İki Çayır","🐑","İki çayır eşit; ağacın arkasındaki kuzuları bul"],mbilm:["Bilmece Kuzu","🐑","İpuçlarından sayıyı bul"],mrakam:["Kümes Numarası","🔢","Rakam kartlarıyla sayı oluştur"],msaat:["Sağım Saati","⏰","Başlangıç ve süreden bitişi bul"],mpazar:["Pazar Tezgâhı","🧀","Parayı tam harcamanın yolunu bul"]};
 const ENGM4={mesit:sbEngine(Object.assign({},SPEC_MESIT,{bg:M1BG})),mbilm:sbEngine(Object.assign({},SPEC_MBILM,{bg:M1BG})),mrakam:sbEngine(Object.assign({},SPEC_MRAKAM,{bg:M1BG})),msaat:sbEngine(Object.assign({},SPEC_MSAAT,{bg:M1BG})),mpazar:sbEngine(Object.assign({},SPEC_MPAZAR,{bg:M1BG}))};
 const EVM4={mesit:HCx("İki Tabak","Eşitliğin iki yanı","Düğme ya da fasulye, iki tabak",["Bir tabağa 4 ve 3 düğmeyi iki grup halinde koyun.","Öbür tabağa 2 düğme koyun, birkaçını avucunuzda saklayın.","'Tabaklar eşit, avucumda kaç tane var?' diye sorun."],"Avuçtakini nasıl buldun?"),
   mbilm:HCx("Sayı Bilmecesi","Sayıları tanıma, 1 fazla ve 1 eksik","Yok",["'Ben 7'den 1 fazlayım, kimim?' diye bilmece sorun.","Sonra çocuğunuz size bilmece sorsun.","İpuçlarını zorlaştırın: 'İki ipucu: 5'ten 2 fazla, 9'dan 2 eksik.'"],"Hangi ipucu en çok işine yaradı?"),
