@@ -16558,8 +16558,8 @@ const SPEC_MKUZU={H:380,
   init(f,S,A){A.c.noTheme=true;f.cardH=64;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,n=f.a,gy=226;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
-    const sp=Math.min(38,(W-112)/n),sw0=Math.min(48,sp*1.25),ppm=VPPM("🐑",sw0),hutW=Math.max(44,VBOY["🧍"]*ppm*.55),x0=hutW+18,pos=i=>x0+i*sp+sp/2,pi=f.on-1;
-    put(x,"🧍",8+hutW/2,gy,ppm);x.fillStyle="#fff";x.beginPath();x.roundRect(8+hutW/2-26,gy+10,52,18,7);x.fill();label(x,"Çoban",8+hutW/2,gy+19,11,"#2f5a1e");
+    const sp=Math.min(38,(W-112)/n),sw0=Math.min(48,sp*1.25),ppm=VPPM("🐑",sw0),hutW=Math.max(40,.85*ppm*1.15),x0=hutW+20,pos=i=>x0+i*sp+sp/2,pi=f.on-1;
+    put(x,"🪣",10+hutW/2,gy,ppm,{boy:.85});x.fillStyle="#fff";x.beginPath();x.roundRect(10+hutW/2-16,gy+10,32,18,7);x.fill();label(x,"Su",10+hutW/2,gy+19,11,"#1e5aa8");
     for(let i=0;i<n;i++){const cx=pos(i),show=S.locked&&lt>i*5;if(i===pi||show){const sw=sw0;
         if(i===pi){x.fillStyle="rgba(255,111,168,.35)";x.beginPath();x.ellipse(cx,gy+1,sw*.62,6,0,0,7);x.fill();x.strokeStyle="#ff6fa8";x.lineWidth=2;x.stroke()}
         else{x.fillStyle="rgba(60,40,20,.2)";x.beginPath();x.ellipse(cx,gy+1,sw*.45,4,0,0,7);x.fill()}
@@ -16573,11 +16573,11 @@ const SPEC_MKUZU={H:380,
       const cx=Math.min(W-52,Math.max(52,(x1+x2)/2));x.fillStyle="#fff";x.beginPath();x.roundRect(cx-46,y-26,92,20,9);x.fill();x.strokeStyle="#c9b8ff";x.lineWidth=1.5;x.stroke();label(x,t,cx,y-16,13,"#4b2bb8")};
     if(f.mode==="sira"){ar(pos(0)-sp/2+2,pos(pi)-8,gy-62,`önden ${f.on}.`);ar(pos(n-1)+sp/2-2,pos(pi)+8,gy-100,`arkadan ${f.ar}.`)}
     else{if(pi>0)ar(pos(0)-sp/2+2,pos(pi)-sp/2,gy-62,`önünde ${pi}`);if(n-1-pi>0)ar(pos(n-1)+sp/2-2,pos(pi)+sp/2,gy-100,`arkasında ${n-1-pi}`)}
-    sbSign(x,W/2,40,S.locked?f.ansTxt:"Pamuk kuyrukta. Kaç kuzu var?",14);
+    sbSign(x,W/2,40,S.locked?f.ansTxt:"Kuzular su için sıraya girdi. Kaç kuzu var?",14);
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,gy+46,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkKuzuF=(r,on,ar,mode,lv)=>{const a=on+ar-1,b=mode==="say"?on-1:on,c=mode==="say"?ar-1:ar,a2=mode==="say"?b+c+1:a;const o=m1Opts(r,a2,[b+c,a2+1,a2-1,b+c+2]);
-  return{t:"Sıra sayıları",mode,on,ar,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:mode==="sira"?`Pamuk önden ${on}., arkadan ${ar}. sırada. Kuyrukta kaç kuzu var?`:`Pamuk'un önünde ${b}, arkasında ${c} kuzu var. Kuyrukta kaç kuzu var?`,hint:mode==="sira"?"Pamuk'u iki kez sayma! Önden sayınca da arkadan sayınca da Pamuk sayılıyor.":"Önündekiler, arkasındakiler ve Pamuk'un kendisi.",failMsg:"Pamuk'u unutma, iki kez de sayma",ansTxt:mode==="sira"?`${on} + ${ar} − 1 = ${a2} kuzu`:`${b} + 1 + ${c} = ${a2} kuzu`,lvl:lv}};
+  return{t:"Sıra sayıları",mode,on,ar,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:mode==="sira"?`Kuzular su içmek için sıraya girdi. Pamuk önden ${on}., arkadan ${ar}. sırada. Sırada kaç kuzu var?`:`Kuzular su içmek için sıraya girdi. Pamuk'un önünde ${b}, arkasında ${c} kuzu var. Sırada kaç kuzu var?`,hint:mode==="sira"?"Pamuk'u iki kez sayma! Önden sayınca da arkadan sayınca da Pamuk sayılıyor.":"Önündekiler, arkasındakiler ve Pamuk'un kendisi.",failMsg:"Pamuk'u unutma, iki kez de sayma",ansTxt:mode==="sira"?`${on} + ${ar} − 1 = ${a2} kuzu`:`${b} + 1 + ${c} = ${a2} kuzu`,lvl:lv}};
 GFACT.mkuzu1=[r=>{const on=ri(r,2,3),ar=ri(r,2,3);return mkKuzuF(r,on,ar,"say","E")},
   r=>{const on=ri(r,3,5),ar=ri(r,2,4);return mkKuzuF(r,on,ar,"sira","N")},
   r=>{const on=ri(r,4,6),ar=ri(r,3,5);return mkKuzuF(r,on,ar,"sira","F")}];
