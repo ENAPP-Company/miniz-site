@@ -16513,11 +16513,25 @@ Object.keys(DEF3).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])c
   const d0=SPR.d;SPR.d=function(x,k,cx,cy,w,o){if(o&&o.bottom&&faceKey[k])k=faceKey[k];return d0.call(this,x,k,cx,cy,w,o)};
   window.VFACE=FACE})();
 // Resimli kitap ölçeği (metre benzeri birim): sıralama gerçekçi, çocuk için okunur. Yapı > insan > büyük hayvan > küçük hayvan > eşya.
-const VBOY={"🛖":2.0,"🏠":2.8,"🏡":2.8,"🏪":2.6,"🏫":3.2,"🌳":3.0,"🌲":3.0,"🌴":3.2,"🪴":.5,"🌱":.3,"🌻":1.0,"🌷":.45,"🌼":.4,"🌾":.9,
+const VBOY={"🛖":2.0,"🏠":2.8,"🏡":2.8,"🏪":2.6,"🏫":3.2,"🌳":3.0,"🌲":3.0,"🌴":3.2,"🪴":.5,"🌱":.3,"🌻":.75,"🌷":.6,"🌼":.55,"🌾":.9,
   "🐄":1.3,"🐎":1.4,"🐐":.85,"🐑":.9,"🐏":.95,"🐕":.65,"🐈":.45,"🐓":.6,"🐤":.3,"🐣":.3,"🦆":.5,"🦃":.8,"🐇":.45,"🧍":1.4,"🧍‍♀️":1.35,"🧍‍♂️":1.45,
   "🚜":2.0,"🚚":2.2,"🚛":2.4,"🧺":.45,"🪣":.45,"🥛":.25,"🪵":.5,"🪨":.5};
-const VPPM=(e,px)=>px/((VBOY[e]||1)*1.15);
-function put(x,e,cx,gy,ppm,o){o=o||{};const h=(o.boy||VBOY[e]||1)*ppm;x.fillStyle="rgba(40,70,20,.22)";x.beginPath();x.ellipse(cx,gy+1,h*.42,Math.max(3,h*.06),0,0,7);x.fill();return M1E(x,e,cx,gy+h*.04,h*1.15,Object.assign({bottom:true},o))}
+// Görünen içerik kutusu: her resmin saydam boşluğu ölçülür (bir kez), boy GÖRÜNEN çizime göre verilir.
+const VBB={};
+function vbb(e){const k=SPR.EMO[e];if(!k)return null;if(VBB[k])return VBB[k];const im=SPR.IM[k];if(!im||!im.complete||!im.naturalWidth)return null;
+  const N=96,c=document.createElement("canvas");c.width=N;c.height=N;const g=c.getContext("2d");g.drawImage(im,0,0,N,N);const d=g.getImageData(0,0,N,N).data;let x0=N,y0=N,x1=0,y1=0;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<x0)return null;return VBB[k]={x0:x0/N,y0:y0/N,x1:(x1+1)/N,y1:(y1+1)/N,ar:im.naturalHeight/im.naturalWidth}}
+// ppm = 1 boy biriminin piksel karşılığı. VPPM(e, istenenGörünenYükseklikPx)
+const VPPM=(e,px)=>px/(VBOY[e]||1);
+// içerik genişliği (px) — yerleşim için
+function VW(e,ppm){const b=vbb(e),h=(VBOY[e]||1)*ppm;return b?h*(b.x1-b.x0)/((b.y1-b.y0)*b.ar):h}
+function put(x,e,cx,gy,ppm,o){o=o||{};const h=(o.boy||VBOY[e]||1)*ppm,b=vbb(e);
+  if(!b){return M1E(x,e,cx,gy,h*1.3,Object.assign({bottom:true},o))}
+  const bw=h/((b.y1-b.y0)*b.ar),bh=bw*b.ar,cw=bw*(b.x1-b.x0);
+  x.fillStyle="rgba(40,70,20,.22)";x.beginPath();x.ellipse(cx,gy+1,cw*.45,Math.max(3,h*.07),0,0,7);x.fill();
+  const sx=(o.flip?-1:1)*bw*((b.x0+b.x1)/2-.5);
+  return M1E(x,e,cx-sx,gy+bh*(1-b.y1),bw,Object.assign({bottom:true},o))}
 
 // ============ MART · HER GÜNE 1 OYUN · 1. grup (Kapalı Koli, Kuzu Sırası, Tam Para, Çit Direkleri, Gece Süt Kamyonu) ============
 // Fikir kaynakları: think! Mathematics + Barış'ın etkinlik PDF'leri (fikir notları, kendi uyarlamamız) + MEB TYMM. Çizimler ve sorular özgün; program üretir.
@@ -16558,15 +16572,14 @@ const SPEC_MKUZU={H:380,
   init(f,S,A){A.c.noTheme=true;f.cardH=64;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,n=f.a,gy=226;const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
-    const sp=Math.min(38,(W-112)/n),sw0=Math.min(48,sp*1.25),ppm=VPPM("🐑",sw0),hutW=Math.max(40,.85*ppm*1.15),x0=hutW+20,pos=i=>x0+i*sp+sp/2,pi=f.on-1;
-    put(x,"🪣",10+hutW/2,gy,ppm,{boy:.85});x.fillStyle="#fff";x.beginPath();x.roundRect(10+hutW/2-16,gy+10,32,18,7);x.fill();label(x,"Su",10+hutW/2,gy+19,11,"#1e5aa8");
+    const sp=Math.min(62,(W-74)/n),ppm=Math.min(64,sp*.92/VW("🐑",1)),sw0=VW("🐑",ppm),kw=Math.max(32,VW("🪣",ppm)),x0=kw+22,pos=i=>x0+i*sp+sp/2,pi=f.on-1;
+    put(x,"🪣",10+kw/2,gy,ppm);x.fillStyle="#fff";x.beginPath();x.roundRect(10+kw/2-16,gy+10,32,18,7);x.fill();label(x,"Su",10+kw/2,gy+19,11,"#1e5aa8");
     for(let i=0;i<n;i++){const cx=pos(i),show=S.locked&&lt>i*5;if(i===pi||show){const sw=sw0;
         if(i===pi){x.fillStyle="rgba(255,111,168,.35)";x.beginPath();x.ellipse(cx,gy+1,sw*.62,6,0,0,7);x.fill();x.strokeStyle="#ff6fa8";x.lineWidth=2;x.stroke()}
-        else{x.fillStyle="rgba(60,40,20,.2)";x.beginPath();x.ellipse(cx,gy+1,sw*.45,4,0,0,7);x.fill()}
-        if(!M1E(x,"🐑",cx,gy,sw,{bottom:true})){x.fillStyle="#fff";x.beginPath();x.arc(cx,gy-14,14,0,7);x.fill()}
+                put(x,"🐑",cx,gy,ppm);
         if(i===pi&&!show){x.fillStyle="#ff6fa8";x.beginPath();x.roundRect(cx-24,gy+10,48,18,8);x.fill();label(x,"Pamuk",cx,gy+19,11,"#fff")}
         if(show){x.fillStyle=i===pi?"#ff6fa8":"#fff";x.beginPath();x.arc(cx,gy+19,11,0,7);x.fill();x.strokeStyle=i===pi?"#ff6fa8":"#7c5cff";x.lineWidth=2;x.stroke();label(x,String(i+1),cx,gy+20,12,i===pi?"#fff":"#2b2a33")}}}
-    if(!S.locked){const hb=(a,b)=>{if(b<=a)return;const X=pos(a)-sp/2+2,Wd=(b-a)*sp-4,T=gy-sw0*.9;x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.roundRect(X,T,Wd,gy-T+4,12);x.fill();x.strokeStyle="#9a86d8";x.lineWidth=2;x.setLineDash([6,4]);x.stroke();x.setLineDash([]);
+    if(!S.locked){const hb=(a,b)=>{if(b<=a)return;const X=pos(a)-sp/2+2,Wd=(b-a)*sp-4,T=gy-VBOY["🐑"]*ppm-6;x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.roundRect(X,T,Wd,gy-T+4,12);x.fill();x.strokeStyle="#9a86d8";x.lineWidth=2;x.setLineDash([6,4]);x.stroke();x.setLineDash([]);
       const qt=Wd<66?"?":"? kuzu";label(x,qt,X+Wd/2,(T+gy)/2+2,s3Fit(x,qt,Wd-8,15),"#4b2bb8")};hb(0,pi);hb(pi+1,n)}
     // önden / arkadan okları
     const ar=(x1,x2,y,t)=>{x.strokeStyle="#7c5cff";x.lineWidth=2.5;x.beginPath();x.moveTo(x1,y);x.lineTo(x2,y);x.stroke();const d=Math.sign(x2-x1);x.fillStyle="#7c5cff";x.beginPath();x.moveTo(x2,y);x.lineTo(x2-d*8,y-5);x.lineTo(x2-d*8,y+5);x.fill();x.beginPath();x.arc(x1,y,3.5,0,7);x.fill();
@@ -16615,7 +16628,7 @@ const SPEC_MDIREK={H:410,
   init(f,S,A){A.c.noTheme=true;f.cardH=64;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,gy=236,x0=34,x1=W-34,n=f.n,gap=(x1-x0)/(n-1);const lt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
-    const tree=(px,lab)=>{x.fillStyle="rgba(40,70,20,.25)";x.beginPath();x.ellipse(px,gy+2,12,3.5,0,0,7);x.fill();M1E(x,"🌳",px,gy+4,Math.min(46,gap*1.15),{bottom:true});
+    const tree=(px,lab)=>{x.fillStyle="rgba(40,70,20,.25)";x.beginPath();x.ellipse(px,gy+2,12,3.5,0,0,7);x.fill();put(x,"🌳",px,gy,Math.min(44,gap*1.05)/VW("🌳",1));
       if(lab){x.fillStyle="#fff";x.beginPath();x.arc(px,gy-60,10,0,7);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=2;x.stroke();label(x,String(lab),px,gy-59,11,"#2b2a33")}};
     const shown=f.mode==="uzun"?n:(S.locked?Math.min(n,Math.floor(lt/7)+1):0);
     if(f.mode==="direk"&&!S.locked){[x0,x1].forEach(px=>{x.fillStyle="#fff";x.beginPath();x.arc(px,gy-18,13,0,7);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=2;x.setLineDash([3,3]);x.stroke();x.setLineDash([]);label(x,"?",px,gy-17,14,"#4b2bb8")})}
@@ -16847,7 +16860,7 @@ const SPEC_MCVC={H:420,
   draw(x,S,A){const f=S.f,W=A.W,n=f.n,gy=246,sp=(W-30)/n;
     for(let i=0;i<n;i++){const cx=15+sp*(i+.5),win=S.locked&&i===f.ai;
       x.fillStyle=win?"rgba(255,216,92,.6)":"rgba(60,40,20,.22)";x.beginPath();x.ellipse(cx,gy+2,win?30:20,win?7:5,0,0,7);x.fill();
-      if(!M1E(x,"🐤",cx,gy,Math.min(54,sp*.8),{bottom:true}))jHen(x,cx,gy-14,.7,1,"#ffe27a");
+      put(x,"🐤",cx,gy,Math.min(54,sp*.7)/VW("🐤",1));
       x.fillStyle=CVC[i];x.beginPath();x.roundRect(cx-30,gy+10,60,20,8);x.fill();label(x,CVN[i],cx,gy+20,12,"#2b2a33");
       // konuşma balonu: bu civcivin söylediği ilk iki sayı
       const said=[f.st+i*f.step,f.st+(i+n)*f.step],txt=S.locked&&i===f.ai?`${f.T}!`:`${said[0]}, ${said[1]}…`;const bw=Math.min(sp-6,74),by=gy-104;
@@ -16873,7 +16886,7 @@ const SPEC_MTAR={H:420,
     this.bed(x,X0-6,gy,cw*N+12,22);
     for(let i=0;i<N;i++){const cx=X0+cw*(i+.5),e=f.core[i%f.core.length],hl=S.locked&&(f.kind==="pos"?i===f.pos-1:i<f.pos&&e===f.core[f.cnt]);
       if(hl){x.fillStyle="rgba(255,216,92,.6)";x.beginPath();x.ellipse(cx,gy+2,cw*.5,6,0,0,7);x.fill()}
-      x.save();if(i>=f.show)x.globalAlpha=.92;M1E(x,e,cx,gy+8,cw*1.25,{bottom:true});x.restore();
+      x.save();if(i>=f.show)x.globalAlpha=.92;put(x,e,cx,gy+2,cw*.95/VW("🌻",1));x.restore();
       if(S.locked||i<f.show){label(x,String(i+1),cx,gy+36,Math.min(13,cw*.42),hl?"#c0571a":"#6b4520")}}
     if(!S.locked){const cx=X0+cw*N+20;label(x,"…",cx,gy-10,22,"#6b4520")}
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,15);
@@ -16892,9 +16905,9 @@ const SPEC_MKASA={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W;
-    const bk=(cx,gy,sz,n,known)=>{x.fillStyle="rgba(40,70,20,.25)";x.beginPath();x.ellipse(cx,gy+2,sz*.42,4,0,0,7);x.fill();
-      if(known){const k=Math.min(n,3);for(let q=0;q<k;q++)M1E(x,"🍎",cx+(q-(k-1)/2)*sz*.24,gy-sz*.52,sz*.34,{bottom:true})}
-      M1E(x,"🧺",cx,gy+4,sz,{bottom:true});x.fillStyle=known?"#fff":"#fff4e0";x.beginPath();x.roundRect(cx-sz*.32,gy-sz*.36,sz*.64,20,7);x.fill();x.strokeStyle=known?"#3dbb8a":"#ef8a3c";x.lineWidth=1.5;x.stroke();label(x,known?String(n):"?",cx,gy-sz*.36+10,13,known?"#1e7a45":"#c0571a")};
+    const bk=(cx,gy,sz,n,known)=>{const pp=sz*.9/VW("🧺",1),bh=VBOY["🧺"]*pp;
+      if(known){const k=Math.min(n,3);for(let q=0;q<k;q++)M1E(x,"🍎",cx+(q-(k-1)/2)*sz*.24,gy-bh*.62,sz*.34,{bottom:true})}
+      put(x,"🧺",cx,gy,pp);x.fillStyle=known?"#fff":"#fff4e0";x.beginPath();x.roundRect(cx-sz*.32,gy-sz*.36,sz*.64,20,7);x.fill();x.strokeStyle=known?"#3dbb8a":"#ef8a3c";x.lineWidth=1.5;x.stroke();label(x,known?String(n):"?",cx,gy-sz*.36+10,13,known?"#1e7a45":"#c0571a")};
     const row=(k,gy,show,lab,title)=>{const sp=Math.min(86,(W-36)/Math.max(k,1)),sz=Math.min(68,sp*.9);uiPanel(x,12,gy-sz-22,W-24,sz+54,title);for(let i=0;i<k;i++)bk(W/2+(i-(k-1)/2)*sp,gy,sz,f.per,show);
       x.fillStyle="#fff";x.beginPath();x.roundRect(W/2-90,gy+8,180,20,8);x.fill();label(x,lab,W/2,gy+18,12,"#2f5a1e")};
     row(f.k,176,S.locked,`${f.k} sepette ${f.tot} elma`,"Bilinen");
@@ -16947,7 +16960,7 @@ Object.keys(DEFM3).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])
 // Fikir kaynakları: think! Mathematics (Eşitliğin İki Yanı, Sayıyı Tarif Et, Rakam Kurucu, Zaman Şeridi, Kase Hesabı) + MEB TYMM. Çizimler ve sorular özgün.
 // GÖRSEL KALIP: yere basan her nesnenin tabanı çimende (y ≥ %62 H) ya da ayaklı yapı üstünde.
 
-function m4Flock(x,cx,gy,n,w){const per=Math.min(3,n),rows=Math.ceil(n/per);for(let r=rows-1;r>=0;r--){const cnt=Math.min(per,n-r*per);for(let c=0;c<cnt;c++){const sx=cx+(c-(cnt-1)/2)*(w*.92),sy=gy-10-r*28;M1E(x,"🐑",sx,sy,w,{bottom:true})}}}
+function m4Flock(x,cx,gy,n,w){const per=Math.min(3,n),rows=Math.ceil(n/per);for(let r=rows-1;r>=0;r--){const cnt=Math.min(per,n-r*per);for(let c=0;c<cnt;c++){const pp=w/VW("🐑",1),sh=VBOY["🐑"]*pp,sx=cx+(c-(cnt-1)/2)*(w*1.02),sy=gy-8-r*(sh+4);put(x,"🐑",sx,sy,pp)}}}
 
 // ---------------------------------------------------------------- M15) İKİ AĞIL (eşitliğin iki yanı)
 const SPEC_MESIT={H:430,
@@ -16959,7 +16972,7 @@ const SPEC_MESIT={H:430,
       x.fillStyle="#fff";x.beginPath();x.roundRect(X+pw/2-38,gy-140,76,22,9);x.fill();label(x,nm,X+pw/2,gy-129,12,"#2f5a1e");
       x.strokeStyle="rgba(255,255,255,.8)";x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();x.moveTo(X+pw/2,gy-110);x.lineTo(X+pw/2,gy);x.stroke();x.setLineDash([]);
       m4Flock(x,X+pw/4,gy,l,30);m4Flock(x,X+pw*3/4,gy,r,30);
-      if(hide){const al=S.locked?Math.max(0,1-lt/30):1;if(al>0){x.save();x.globalAlpha=al;x.fillStyle="rgba(40,70,20,.25)";x.beginPath();x.ellipse(X+pw/4,gy+2,40,6,0,0,7);x.fill();put(x,"🌳",X+pw/4,gy,VPPM("🐑",30));x.restore()}}
+      if(hide){const al=S.locked?Math.max(0,1-lt/30):1;if(al>0){x.save();x.globalAlpha=al;x.fillStyle="rgba(40,70,20,.25)";x.beginPath();x.ellipse(X+pw/4,gy+2,40,6,0,0,7);x.fill();put(x,"🌳",X+pw/4,gy,27/VW("🐑",1));x.restore()}}
       const t=hide?(S.locked?`${f.qv} + ${f.c}`:`? + ${f.c}`):`${l} + ${r}`;x.fillStyle="#fff";x.beginPath();x.roundRect(X+pw/2-44,gy+14,88,26,10);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=1.8;x.stroke();label(x,t,X+pw/2,gy+27,16,"#4b2bb8")});
     x.fillStyle="#fff";x.beginPath();x.arc(W/2,gy+27,16,0,7);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=2;x.stroke();label(x,"=",W/2,gy+28,22,"#4b2bb8");
     sbSign(x,W/2,40,S.locked?f.ansTxt:"İki çayırda eşit sayıda kuzu var",14);
@@ -16980,7 +16993,7 @@ const SPEC_MBILM={H:440,
     for(let i=0;i<n;i++){const px=x0+i*sp,v=lo+i,hl=S.locked&&v===f.ans;x.fillStyle=hl?"#ffd86b":"#fff";x.beginPath();x.roundRect(px-14,gy+10,28,22,7);x.fill();x.strokeStyle=hl?"#e0a020":"#9a86d8";x.lineWidth=1.5;x.stroke();label(x,String(v),px,gy+21,13,"#2b2a33")}
     const sy=gy+84,tx=S.locked?x0+(f.ans-lo)*sp:38,mv=S.locked?Math.min(1,lt/40):0,kx=38+(tx-38)*mv;
     if(S.locked){x.strokeStyle="#ffd86b";x.lineWidth=3;x.setLineDash([4,3]);x.beginPath();x.moveTo(kx,sy-44);x.lineTo(tx,gy+34);x.stroke();x.setLineDash([])}
-    x.fillStyle="rgba(60,40,20,.25)";x.beginPath();x.ellipse(kx,sy+1,18,4,0,0,7);x.fill();M1E(x,"🐑",kx,sy,44,{bottom:true});
+    put(x,"🐑",kx,sy,44/VW("🐑",1));
     // konuşma balonu
     const L=s3Lines(x,f.clue,W-80,14),bh=L.length*20+16,by=110;x.fillStyle="#fff";x.strokeStyle="#b8a6e8";x.lineWidth=2;x.beginPath();x.roundRect(30,by,W-60,bh,14);x.fill();x.stroke();
     L.forEach((l,j)=>label(x,l,W/2,by+18+j*20,14,"#2b2a33"));
