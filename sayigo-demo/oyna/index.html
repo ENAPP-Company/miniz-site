@@ -1590,7 +1590,7 @@ ciftlik(area){
       else{hens.filter(h=>h.home===i).forEach(h=>hen(h.x,h.y,.75));x.fillStyle="#fff";x.beginPath();x.roundRect(X+pw/2-16,Y-8,32,20,6);x.fill();label(x,String(coops[i]),X+pw/2,Y+2,14,"#1b4d2b")}}
     if(dag){hens.filter(h=>h.home<0&&h!==(fly&&fly.h)).forEach(h=>hen(h.x,h.y+Math.sin(t/20+h.x)*1.5,1.25));if(fly){fly.p+=reduced?1:.1;const p=Math.min(1,fly.p);const hx=fly.h.x+(fly.tx-fly.h.x)*p,hy=fly.h.y+(fly.ty-fly.h.y)*p-Math.sin(p*Math.PI)*50;hen(hx,hy,.9);if(p>=1){fly.h.home=fly.target;fly.h.x=fly.tx;fly.h.y=fly.ty;coops[fly.target]++;fly=null}}
       tip(x,`Bahçede ${hens.filter(h=>h.home<0).length} tavuk`,W/2,104,W)}
-    else tip(x,tapped.length?`${tapped.map((_,i)=>(i+1)*f.n).join(", ")}`:`Ağıllara sırayla dokun, ${nd(f.n,"er")} say`,W/2,H-26,W);
+    else tip(x,tapped.length?`${tapped.map((_,i)=>(i+1)*f.n).join(", ")}`:`${f.animal==="tavuk"?"Kümeslere":"Ağıllara"} sırayla dokun, ${nd(f.n,"er")} say`,W/2,H-26,W);
     drawParts(x,parts);raf=requestAnimationFrame(loop)}
   loop();return()=>cancelAnimationFrame(raf)
 },
@@ -2982,7 +2982,7 @@ Object.assign(ENGINES,{
 // KÜMESTEN ÇIKIŞ (1. sınıf)
 cikar1(area){
   const W=380,H=300;const{c,x}=makeCanvas(area,W,H);c.noTheme=true;const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,t0=0,shown=false;
-  const slot=i=>({x:84+(i%5)*60,y:196+Math.floor(i/5)*46});
+  const slot=i=>({x:84+(i%5)*60,y:(f&&f.n>10?164:196)+Math.floor(i/5)*(f&&f.n>10?42:46)});
   function show(){if(shown)return;shown=true;choices(bar,f.r,f.a,f.wrong,v=>{if(locked)return null;if(judge(v)){locked=true;sfx.goal();confetti(parts,W/2,140,30);return true}return false})}
   game.round=ff=>{f=ff;locked=false;parts=[];t0=t;shown=false;bar.innerHTML="";bar.className=""};
   game.dbg={ready:()=>shown};
@@ -2999,16 +2999,16 @@ cikar1(area){
 },
 // SAYI ÇİTİ (1. sınıf)
 geri(area){
-  const W=380,H=260;const{c,x}=makeCanvas(area,W,H);c.noTheme=true;const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,st={j:0},bad=-1,badT=0;
+  const W=380,H=260;const{c,x}=makeCanvas(area,W,H);c.noTheme=true;const bar=document.createElement("div");area.appendChild(bar);let f=null,parts=[],locked=false,t=0,st={j:0},bad=-1,badT=0,sel=-1,lt=0;
   let lo=0;const PX=n=>44+(n-lo)*42;
   game.round=ff=>{f=ff;locked=false;parts=[];st={j:0,done:false};bad=-1;bar.innerHTML="";bar.className="";
-    if(f.mode==="geri"){lo=Math.max(0,f.s-7)}else if(f.S)stepChoices(bar,f,f.S,st,null,()=>{locked=true;sfx.goal();confetti(parts,W/2,120,30)})};
+    sel=-1;if(f.mode==="geri"){lo=Math.max(0,f.s-7);bar.className="hopbar";jBtn(bar,"Tamam ✓",()=>{if(locked||!f)return;if(sel<0){setMsg("Önce bir direğe dokun.","");return}if(judge(sel)){locked=true;lt=t;sfx.goal();confetti(parts,PX(sel),140,30)}else{bad=sel;badT=40;sel=-1}},"")}else if(f.S)stepChoices(bar,f,f.S,st,null,()=>{locked=true;sfx.goal();confetti(parts,W/2,120,30)})};
   game.dbg={post:n=>({x:PX(n),y:170})};
-  c.addEventListener("pointerdown",e=>{if(locked||!f||f.mode!=="geri")return;const p=c.pt(e);const n=Math.round((p.x-44)/42)+lo;if(n<lo||n>lo+7||p.y<120||p.y>220)return;if(judge(n)){locked=true;sfx.goal();confetti(parts,PX(n),140,30)}else{bad=n;badT=40}});
+  c.addEventListener("pointerdown",e=>{if(locked||!f||f.mode!=="geri")return;const p=c.pt(e);const n=Math.round((p.x-44)/42)+lo;if(n<lo||n>lo+7||p.y<120||p.y>220)return;sel=sel===n?-1:n;sfx.step()});
   function loop(){t++;if(!f){raf=requestAnimationFrame(loop);return}farmBg(x,W,H,t);
     if(f.mode==="geri"){x.fillStyle="#b07a45";x.fillRect(14,152,W-28,8);x.fillRect(14,180,W-28,8);
-      for(let n=lo;n<=lo+7;n++){const px=PX(n);const hl=bad===n&&badT>0?"#ef4b4b":locked&&n===f.a?"#3dbb8a":n===f.s?"#f6c445":"#d9a066";x.fillStyle=hl;x.beginPath();x.roundRect(px-17,138,34,66,6);x.fill();x.strokeStyle="#7a4f25";x.lineWidth=1.5;x.stroke();label(x,String(n),px,172,18,"#2b2a33")}
-      const cx=locked?PX(f.a):PX(f.s);if(!(window.SPR&&SPR.EMO&&SPR.d(x,SPR.EMO["🐤"],cx,139,40,{bottom:true})))jHen(x,cx,112+Math.sin(t/8)*2,.55,-1,"#ffe27a");
+      for(let n=lo;n<=lo+7;n++){const px=PX(n);const hl=bad===n&&badT>0?"#ef4b4b":locked&&n===f.a?"#3dbb8a":n===sel?"#a98bff":n===f.s?"#f6c445":"#d9a066";x.fillStyle=hl;x.beginPath();x.roundRect(px-17,138,34,66,6);x.fill();x.strokeStyle=n===sel?"#5b3fd0":"#7a4f25";x.lineWidth=n===sel?3:1.5;x.stroke();label(x,String(n),px,172,18,"#2b2a33")}
+      const hop=locked?Math.min(f.k,Math.floor((t-lt)/10)):0,cx=PX(f.s-hop)+(locked&&hop<f.k?-((t-lt)%10)/10*42:0);if(!(window.SPR&&SPR.EMO&&SPR.d(x,SPR.EMO["🐤"],cx,139,40,{bottom:true})))jHen(x,cx,112+Math.sin(t/8)*2,.55,-1,"#ffe27a");
       tip(x,`${f.s}'dan ${f.k} geri`.replace(`${f.s}'dan`,nd(f.s,"dan")),W/2,26,W,15);tip(x,"Bulunduğun direği sayma!",W/2,H-14,W,12);if(badT>0)badT--}
     else if(f.mode==="parcala"){const n=f.s;const crossed=st.j>=1?f.s-10:0,crossed2=st.j>=3||st.done?f.k:crossed;for(let i=0;i<20;i++){const cx=60+(i%10)*28+(i>=10?0:0),cy=i<10?80:116;x.strokeStyle="#8b5a2b";x.lineWidth=1;x.strokeRect(cx-13,cy-16,26,32);if(i<n){jEgg(x,cx,cy,11);const back=n-1-i;if(back<crossed2){x.strokeStyle="#ef4b4b";x.lineWidth=3;x.beginPath();x.moveTo(cx-8,cy-10);x.lineTo(cx+8,cy+10);x.stroke()}}}
       tip(x,st.done?f.ansTxt:`Adım ${st.j+1}/3: ${f.S[st.j].q}`,W/2,H-24,W,14);label(x,`${f.s} − ${f.k} = ?`,W/2,30,22,"#2b2a33")}
@@ -3026,8 +3026,8 @@ sepet(area){
   game.dbg={egg:i=>pos(i)};
   c.addEventListener("pointerdown",e=>{if(locked||!f||f.mode==="fark")return;const p=c.pt(e);for(let i=0;i<f.n;i++){const q=pos(i);if(Math.abs(p.x-q.x)<17&&Math.abs(p.y-q.y)<24){const j=cr.indexOf(i);if(j>=0)cr.splice(j,1);else cr.push(i);sfx.step();return}}});
   function loop(){t++;if(!f){raf=requestAnimationFrame(loop);return}farmBg(x,W,H,t,false);
-    if(f.mode==="fark"){[[f.n1,"Ayşe","#ff6fa8",90],[f.n2,"Ali","#2f8fd8",170]].forEach(([n,nm,col,py])=>{label(x,nm,34,py,15,col);for(let i=0;i<n;i++)jEgg(x,74+i*29,py,12,"#fff4d6")});
-      for(let i=0;i<Math.min(f.n1,f.n2);i++){x.strokeStyle="rgba(124,92,255,.5)";x.lineWidth=2;x.setLineDash([3,3]);x.beginPath();x.moveTo(74+i*29,104);x.lineTo(74+i*29,156);x.stroke();x.setLineDash([])}
+    if(f.mode==="fark"){const mx=Math.max(f.n1,f.n2),sp=Math.min(30,(W-110)/mx);[[f.n1,"Ayşe","#ff6fa8",86],[f.n2,"Ali","#2f8fd8",178]].forEach(([n,nm,col,py])=>{x.fillStyle="#fff";x.beginPath();x.roundRect(8,py-14,50,26,10);x.fill();label(x,nm,33,py-1,14,col);x.fillStyle="rgba(60,40,20,.2)";x.beginPath();x.roundRect(66,py+16,mx*sp+20,10,5);x.fill();x.fillStyle="#b9844a";x.strokeStyle="#7a4f22";x.lineWidth=2;x.beginPath();x.roundRect(64,py+12,mx*sp+20,10,5);x.fill();x.stroke();for(let i=0;i<n;i++)jEgg(x,84+i*sp,py-1,13,"#fff4d6")});
+      for(let i=0;i<Math.min(f.n1,f.n2);i++){x.strokeStyle="rgba(124,92,255,.55)";x.lineWidth=2;x.setLineDash([3,3]);x.beginPath();x.moveTo(84+i*sp,86+26);x.lineTo(84+i*sp,178-18);x.stroke();x.setLineDash([])}
       tip(x,"Kesik çizgiler eşleşenleri gösterir",W/2,H-20,W,13)}
     else{x.fillStyle="#c99a5b";x.beginPath();x.roundRect(10,60,W-20,f.n>10?122:70,14);x.fill();for(let i=0;i<f.n;i++){const q=pos(i);jEgg(x,q.x,q.y,15);if(cr.includes(i)){x.strokeStyle="#ef4b4b";x.lineWidth=4;x.beginPath();x.moveTo(q.x-11,q.y-14);x.lineTo(q.x+11,q.y+14);x.moveTo(q.x+11,q.y-14);x.lineTo(q.x-11,q.y+14);x.stroke()}}
       tip(x,f.mode==="eksik"?`Kalan: ${f.n-cr.length}  ·  Çizilen: ${cr.length}`:`Çizilen: ${cr.length}`,W/2,26,W,15);tip(x,"Yumurtaya dokun: çiz / geri al",W/2,H-20,W,12)}
