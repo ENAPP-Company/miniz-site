@@ -16529,8 +16529,11 @@ function VW(e,ppm){const b=vbb(e),h=(VBOY[e]||1)*ppm;return b?h*(b.x1-b.x0)/((b.
 function put(x,e,cx,gy,ppm,o){o=o||{};const h=(o.boy||VBOY[e]||1)*ppm,b=vbb(e);
   if(!b){return M1E(x,e,cx,gy,h*1.3,Object.assign({bottom:true},o))}
   const bw=h/((b.y1-b.y0)*b.ar),bh=bw*b.ar,cw=bw*(b.x1-b.x0);
-  x.fillStyle="rgba(40,70,20,.22)";x.beginPath();x.ellipse(cx,gy+1,cw*.45,Math.max(3,h*.07),0,0,7);x.fill();
   const sx=(o.flip?-1:1)*bw*((b.x0+b.x1)/2-.5);
+  if(o.su){const dy=h*.12;x.save();x.beginPath();x.rect(cx-bw,gy-h*1.5,bw*2,h*1.5);x.clip();M1E(x,e,cx-sx,gy+dy+bh*(1-b.y1),bw,Object.assign({bottom:true},o));x.restore();
+    x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=2;x.beginPath();x.ellipse(cx,gy,cw*.55,Math.max(3,h*.09),0,0,7);x.stroke();
+    x.strokeStyle="rgba(255,255,255,.4)";x.beginPath();x.ellipse(cx,gy+2,cw*.75,Math.max(4,h*.13),0,0,7);x.stroke();return}
+  x.fillStyle="rgba(40,70,20,.22)";x.beginPath();x.ellipse(cx,gy+1,cw*.45,Math.max(3,h*.07),0,0,7);x.fill();
   return M1E(x,e,cx-sx,gy+bh*(1-b.y1),bw,Object.assign({bottom:true},o))}
 
 // ============ MART · HER GÜNE 1 OYUN · 1. grup (Kapalı Koli, Kuzu Sırası, Tam Para, Çit Direkleri, Gece Süt Kamyonu) ============
@@ -16948,7 +16951,7 @@ const mkSerF=(r,ask,lv)=>{const P=pick(r,SERP);const small=lv==="E"?ri(r,8,20):r
 GFACT.mser4=[r=>mkSerF(r,"az","E"),r=>mkSerF(r,"az","N"),r=>mkSerF(r,"cok","F")];
 
 // ---------------------------------------------------------------- KAYIT
-const DEFM3={mcvc:["Civciv Sayışı","🐤","Sırayla sayan civcivlerden kim söyler?"],mtar:["Çiçek Tarhı","🌷","Tekrar eden çiçek örüntüsünü sürdür"],mkasa:["Elma Sepetleri","🧺","Bir sepetteki elmayı bul, sonra hesapla"],mser:["Kümes Şeridi","📏","Şeritle toplam ve farktan sayıları bul"]};
+const DEFM3={mcvc:["Civciv Sayışı","🐤","Sırayla sayan civcivlerden kim söyler?"],mtar:["Çiçek Bahçesi","🌷","Tekrar eden çiçek örüntüsünü sürdür"],mkasa:["Elma Sepetleri","🧺","Bir sepetteki elmayı bul, sonra hesapla"],mser:["Kümes Şeridi","📏","Şeritle toplam ve farktan sayıları bul"]};
 const ENGM3={mcvc:sbEngine(Object.assign({},SPEC_MCVC,{bg:M1BG})),mtar:sbEngine(Object.assign({},SPEC_MTAR,{bg:M1BG})),mkasa:sbEngine(Object.assign({},SPEC_MKASA,{bg:M1BG})),mser:sbEngine(Object.assign({},SPEC_MSER,{bg:M1BG}))};
 const EVM3={mcvc:HCx("Sırayla Sayalım","Ritmik sayma, örüntü","Aile bireyleri",["Aile olarak bir çember olun.","Sırayla 1, 2, 3… diye sayın.","Saymadan önce tahmin edin: 10'u kim söyleyecek?"],"Tahminini nasıl yaptın?"),
   mtar:HCx("Düğme Dizisi","Tekrarlayan örüntü","Farklı renkte düğmeler ya da makarna",["Kırmızı, kırmızı, mavi diye bir dizi yapın.","Çocuğunuz diziyi sürdürsün.","'12. düğme hangi renk?' diye sorun, saymadan bulsun."],"Saymadan nasıl buldun?"),
@@ -17065,7 +17068,7 @@ const mkPazarF=(r,kind,lv)=>{for(;;){const pr=shuffle(r,PZR).slice(0,2);const v1
     if(kind==="bir"&&sols.length!==1)continue;if(kind==="kac"&&(sols.length<2||sols.length>4))continue;
     const p1={e:pr[0][0],n:pr[0][1],v:v1},p2={e:pr[1][0],n:pr[1][1],v:v2};
     if(kind==="bir"){const [a,c]=sols[0];const wr=[];for(let x=1;x<=6&&wr.length<8;x++)for(let y=1;y<=6;y++){if(x*v1+y*v2!==T&&Math.abs(x*v1+y*v2-T)<=v2+2)wr.push([x,y])}const pickW=shuffle(r,wr).slice(0,3);if(pickW.length<3)continue;const opts=shuffle(r,[[a,c],...pickW]);const ai=opts.findIndex(z=>z[0]===a&&z[1]===c);
-      return{t:"Para problemleri",p1,p2,T,a:`${a}+${c}`,opts,ai,sign:`Tam ${T} TL harca: hangisi?`,q:`${p1.n[0].toUpperCase()+p1.n.slice(1)} ${v1} TL, ${p2.n} ${v2} TL. İkisinden de alıp tam ${T} TL harcamak için hangisini almalısın?`,hint:"Her seçeneği hesapla: adet × fiyat, sonra topla.",failMsg:"Bu seçenek tam tutmuyor. Adet × fiyatı topla",ansTxt:`${a} × ${v1} + ${c} × ${v2} = ${T} TL`,lvl:lv}}
+      return{t:"Para problemleri",p1,p2,T,a:`${a}+${c}`,opts,ai,sign:`Tam ${T} TL harca: hangisi?`,q:`${p1.n[0].toUpperCase()+p1.n.slice(1)} ${v1} TL, ${p2.n} ${v2} TL. İkisinden de alıp tam ${T} TL harcamak için hangisini almalısın?`,hint:"Her seçeneği hesapla: adet × fiyat, sonra topla.",failMsg:"Bu seçenek tam tutmuyor. Adet × fiyatı topla",ansTxt:`${a} × ${v1} = ${a*v1} ve ${c} × ${v2} = ${c*v2}  →  ${a*v1} + ${c*v2} = ${T} TL`,lvl:lv}}
     const n=sols.length;const o=m1Opts(r,n,[n+1,n-1,n+2]);return{t:"Para problemleri",p1,p2,T,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`Tam ${T} TL kaç farklı yolla?`,q:`${p1.n[0].toUpperCase()+p1.n.slice(1)} ${v1} TL, ${p2.n} ${v2} TL. İkisinden de en az bir tane alarak tam ${T} TL kaç farklı yolla harcayabilirsin?`,hint:`${p1.n} sayısını 1, 2, 3… diye dene; kalan para ${v2}'e tam bölünüyor mu?`,failMsg:"Yolları tek tek yaz, kaçırma",ways:sols.map(([a,c])=>`${a} ${p1.n} + ${c} ${p2.n} = ${T} TL`),ansTxt:`${n} farklı yol var`,lvl:lv}}};
 GFACT.mpazar4=[r=>mkPazarF(r,"bir","E"),r=>mkPazarF(r,"bir","N"),r=>mkPazarF(r,"kac","F")];
 
@@ -17104,12 +17107,18 @@ GFACT.mhav1=[r=>mkHavF(r,3,10,"E"),r=>mkHavF(r,8,16,"N"),r=>mkHavF(r,11,20,"F")]
 const SPEC_MORD={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,100,W-28,200,"Gölet");x.fillStyle="rgba(120,190,240,.45)";x.beginPath();x.ellipse(W/2,210,W/2-36,76,0,0,7);x.fill();
-    const n=f.n,per=Math.min(6,Math.ceil(n/2)),pp=Math.min(S.locked?36:44,(W-70)/per)/VW("🦆",1);
-    for(let i=0;i<n;i++){let cx,gy;if(S.locked){const pr=Math.floor(i/2),cols=Math.min(4,Math.ceil(n/2/2)+1),pc=pr%cols,rr=Math.floor(pr/cols);cx=W/2+(pc-(cols-1)/2)*86+(i%2?19:-19);gy=172+rr*58}else{const r=Math.floor(i/per),c=i%per,inR=Math.min(per,n-r*per);cx=W/2+(c-(inR-1)/2)*((W-70)/per);gy=176+r*58}
-      if(S.locked&&f.kind==="cift"&&i===n-1&&n%2){x.strokeStyle="#ef8a3c";x.lineWidth=2.5;x.setLineDash([4,3]);x.beginPath();x.arc(cx,gy-16,24,0,7);x.stroke();x.setLineDash([])}
-      put(x,"🦆",cx,gy,pp,{flip:S.locked?i%2===1:i%2===0})}
-    if(S.locked){const pairs=Math.floor(n/2),cols=Math.min(4,Math.ceil(n/2/2)+1);for(let p=0;p<pairs;p++){const pc=p%cols,rr=Math.floor(p/cols);x.strokeStyle="#7c5cff";x.lineWidth=2;x.beginPath();x.roundRect(W/2+(pc-(cols-1)/2)*86-41,172+rr*58-40,82,48,14);x.stroke()}}
+  draw(x,S,A){const f=S.f,W=A.W,n=f.n,pcx=W/2,pcy=226,prx=W/2-16,pry=102;
+    x.fillStyle="#8cc866";x.beginPath();x.ellipse(pcx,pcy+4,prx+8,pry+8,0,0,7);x.fill();
+    const g=x.createRadialGradient(pcx,pcy-30,10,pcx,pcy,prx);g.addColorStop(0,"#9fdcff");g.addColorStop(1,"#4fa6dc");x.fillStyle=g;x.beginPath();x.ellipse(pcx,pcy,prx,pry,0,0,7);x.fill();
+    x.strokeStyle="#3d8cc0";x.lineWidth=3;x.stroke();
+    x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=2;for(const [a,b,w] of [[-.55,-.45,40],[.5,-.5,30],[.1,.62,46]]){x.beginPath();x.moveTo(pcx+a*prx-w/2,pcy+b*pry);x.quadraticCurveTo(pcx+a*prx,pcy+b*pry-5,pcx+a*prx+w/2,pcy+b*pry);x.stroke()}
+    const pp=42/VW("🦆",1);
+    if(!S.locked){const per=Math.min(5,Math.ceil(n/Math.ceil(n/5))),rows=Math.ceil(n/per),sp=Math.min(60,(prx*2-60)/per);
+      for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per,inR=Math.min(per,n-r*per);put(x,"🦆",pcx+(c-(inR-1)/2)*sp,pcy+18+(r-(rows-1)/2)*54,pp,{su:1})}}
+    else{const pairs=Math.floor(n/2),units=pairs+(n%2),cols=units>4?3:2,rows=Math.ceil(units/cols),uw=Math.min(116,(prx*2-30)/cols);
+      for(let u=0;u<units;u++){const r=Math.floor(u/cols),c=u%cols,inR=Math.min(cols,units-r*cols),ux=pcx+(c-(inR-1)/2)*uw,uy=pcy+18+(r-(rows-1)/2)*58,single=u>=pairs;
+        x.fillStyle=single?"rgba(255,180,90,.35)":"rgba(255,255,255,.3)";x.strokeStyle=single?"#ef8a3c":"#7c5cff";x.lineWidth=2.5;x.setLineDash(single?[5,4]:[]);x.beginPath();x.ellipse(ux,uy-14,single?28:46,28,0,0,7);x.fill();x.stroke();x.setLineDash([]);
+        if(single)put(x,"🦆",ux,uy,pp,{su:1});else{put(x,"🦆",ux-19,uy,pp,{su:1});put(x,"🦆",ux+19,uy,pp,{su:1})}}}
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,80,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
@@ -17149,13 +17158,13 @@ const SPEC_MKES={H:440,
     const cw=(W-48)/d;for(let g=0;g<d;g++){const gx=24+g*cw,hl=S.locked&&g<f.m;x.fillStyle=hl?"rgba(255,216,92,.45)":"rgba(255,255,255,.35)";x.strokeStyle="#b8a6e8";x.lineWidth=1.5;x.setLineDash([4,3]);x.beginPath();x.roundRect(gx+2,124,cw-4,184,10);x.fill();x.stroke();x.setLineDash([]);
       const per=Math.min(2,q),rows=Math.ceil(q/per),rh=Math.min(70,150/rows),top=216-(rows-1)*rh/2;for(let k=0;k<q;k++){const r=Math.floor(k/per),c=k%per,inR=Math.min(per,q-r*per),cx=gx+cw/2+(c-(inR-1)/2)*Math.min(30,cw/2.2),gy=top+r*rh+16;put(x,hl?"🥕":"🌱",cx,gy,Math.min(34,cw/2.2)/VW("🥕",1),{boy:hl?.5:.45})}}
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
-    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-130,77,260,22,9);x.fill();label(x,`${f.N} fide, ${d} tarha eşit dikildi`,W/2,88,13,"#2f5a1e");
+    x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-130,77,260,22,9);x.fill();label(x,`${f.N} fide, ${d} sıraya eşit dikildi`,W/2,88,13,"#2f5a1e");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const KDEN={2:"yarısı",3:"üçte",4:"dörtte",5:"beşte",6:"altıda"},KNUM={1:"biri",2:"ikisi",3:"üçü",4:"dördü",5:"beşi"};
 const m5Fr=(m,d)=>d===2?"yarısı":`${KDEN[d]} ${KNUM[m]}`;
 const mkKesF=(r,lv)=>{const d=lv==="E"?pick(r,[2,3,4]):pick(r,[3,4,5,6]),q=ri(r,2,lv==="F"?4:3),N=d*q,m=lv==="F"?pick(r,{3:[2],4:[3],5:[2,3,4],6:[5]}[d]):1,a=m*q;const fw=m5Fr(m,d);
-  const o=m1Opts(r,a,[q,N-a,a+q,m+d,a+1]);return{t:"Çokluğun kesri",N,d,m,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Bahçedeki ${N} fide ${d} tarha eşit olarak dikildi. Fidelerin ${fw} havuç. Kaç fide havuç?`,sign:`${N} fidenin ${fw} kaç?`,hint:m>1?`Önce bir tarhtaki fideleri bul: ${N} ÷ ${d}. Sonra ${m} tarhtaki fideleri topla.`:`Bir tarhtaki fideleri bul: ${N} ÷ ${d}.`,failMsg:`Önce bir tarhta kaç fide olduğunu bul`,ansTxt:m>1?`${(b=>b[0].toUpperCase()+b.slice(1))(m5Fr(1,d))} ${q} fide  →  ${fw} ${a} fide havuç`:`${N} fidenin ${fw} = ${a} fide havuç`,lvl:lv}};
+  const o=m1Opts(r,a,[q,N-a,a+q,m+d,a+1]);return{t:"Çokluğun kesri",N,d,m,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Bahçedeki ${N} fide ${d} sıraya eşit olarak dikildi. Fidelerin ${fw} havuç. Kaç fide havuç?`,sign:`${N} fidenin ${fw} kaç?`,hint:m>1?`Önce bir sıradaki fideleri bul: ${N} ÷ ${d}. Sonra ${m} sıradaki fideleri topla.`:`Bir sıradaki fideleri bul: ${N} ÷ ${d}.`,failMsg:`Önce bir sırada kaç fide olduğunu bul`,ansTxt:m>1?`${(b=>b[0].toUpperCase()+b.slice(1))(m5Fr(1,d))} ${q} fide  →  ${fw} ${a} fide havuç`:`${N} fidenin ${fw} = ${a} fide havuç`,lvl:lv}};
 GFACT.mkes4=[r=>mkKesF(r,"E"),r=>mkKesF(r,"N"),r=>mkKesF(r,"F")];
 
 // ---------------------------------------------------------------- M24) AĞAÇ SIRALARI (örüntüde n. adım)
