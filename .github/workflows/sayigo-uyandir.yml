@@ -1,20 +1,22 @@
 name: Sayigo veritabani uyandirma
-# Supabase ucretsiz planda 7 gun kullanilmayan projeyi duraklatir.
-# Bu gorev 3 gunde bir salt-okuma bir sorgu atar. Yalnizca acik (publishable) anahtar kullanir.
+# Supabase ucretsiz planda 7 gun yeterli etkinlik olmayan projeyi duraklatir.
+# Bu gorev HER GUN once bir okuma, sonra tek bir sabit uyandirma kaydini yeniden yazar (gercek veritabani etkinligi).
+# Yalnizca acik (publishable) anahtar kullanir; gizli anahtar veya sifre YOK.
 on:
   schedule:
-    - cron: "17 5 */3 * *"
+    - cron: "17 5 * * *"
+    - cron: "43 16 * * *"
   workflow_dispatch:
 jobs:
   uyandir:
     runs-on: ubuntu-latest
     steps:
-      - name: Salt-okuma sorgu
+      - name: Okuma + sabit uyandirma kaydi
         run: |
-          kod=$(curl -sS -m 30 -o /tmp/yanit.txt -w "%{http_code}" \
-            -X POST "https://qnqatbaactsamurotxml.supabase.co/rest/v1/rpc/yedek_getir" \
-            -H "apikey: sb_publishable_diFvP6xx0vDiJlqi5ckU9w_oE4SEJ0Q" \
-            -H "Content-Type: application/json" \
-            -d '{"p_kod":"UYANDIRMA"}')
-          echo "HTTP $kod"; head -c 300 /tmp/yanit.txt; echo
-          test "$kod" = "200"
+          U="https://qnqatbaactsamurotxml.supabase.co/rest/v1/rpc"
+          K="sb_publishable_diFvP6xx0vDiJlqi5ckU9w_oE4SEJ0Q"
+          k1=$(curl -sS -m 30 -o /tmp/a.txt -w "%{http_code}" -X POST "$U/yedek_getir" -H "apikey: $K" -H "Content-Type: application/json" -d '{"p_kod":"UYANDIRMA1"}')
+          echo "okuma HTTP $k1"; head -c 200 /tmp/a.txt; echo
+          k2=$(curl -sS -m 30 -o /tmp/b.txt -w "%{http_code}" -X POST "$U/yedek_kaydet" -H "apikey: $K" -H "Content-Type: application/json" -d "{\"p_kod\":\"UYANDIRMA1\",\"p_veri\":{\"uyandirma\":\"$(date -u +%FT%TZ)\"}}")
+          echo "yazma HTTP $k2"; head -c 200 /tmp/b.txt; echo
+          test "$k1" = "200"
