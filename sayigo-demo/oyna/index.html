@@ -18025,6 +18025,183 @@ const EVM10={mtav:HCx("Merdiven Zıplama","Ritmik sayma","Tebeşirle çizilmiş 
   maci:HCx("Köşe Avı","Açılar","Bir kâğıt",["Kâğıdın köşesini dik açı ölçeri yapın.","Evde masa, kapı ve kitap köşelerine tutun.","Dar ve geniş açı da arayın."],"Hangi eşyalarda dik açı var?")};
 Object.keys(DEFM10).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFM10[b][0],ico:DEFM10[b][1],task:DEFM10[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGM10[b];if(typeof HOME!=="undefined")HOME[id]=EVM10[b];if(SETS[3]&&SETS[3][g]&&!SETS[3][g].includes(id))SETS[3][g].push(id)}});
 
+// ============ MART · TEMAYA UYMAYAN ESKİ OYUNLARIN YERİNE (Kaç Ayak?, Herkese Bir Kova, Kümes Numaraları, Kümes Kapısı, Koliyi Doldur, Tahmin Tarlası, Tabeladaki Sayı) ============
+// Fikir kaynakları: think! Mathematics (tavuk-tavşan baş/ayak tablosu, bire bir eşleme, sayı komşuları, eksik terim, tahmin, sayı okuma-yazma) + MEB TYMM. GÖRSEL KALIP v3 + ZEMİN + YAZI + EK KURALI.
+
+const M11ESKI={1:["kusbalon","geri","sepet","ciftlik","say1","koli","agil"],2:["pazar","lira","bakkal","parahaf","kumbararitim"],3:["kafa"],4:["tank","kamyon","surehaf"]};
+function m11Yaz(n){if(n===0)return"sıfır";const B=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],O=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];
+  const uc=k=>{const y=Math.floor(k/100),o=Math.floor(k%100/10),b=k%10;return[y?(y>1?B[y]+" ":"")+"yüz":"",O[o],B[b]].filter(Boolean).join(" ")};
+  const bin=Math.floor(n/1000),r=n%1000;return[bin?(bin>1?uc(bin)+" ":"")+"bin":"",uc(r)].filter(Boolean).join(" ")}
+
+// ---------------------------------------------------------------- M53) KAÇ AYAK? (2'şer, 4'er sayma; baş-ayak problemi)
+const M11HAY={t:["🐓","tavuk",2],k:["🐑","kuzu",4]};
+const SPEC_MBAC={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,list=[...Array(f.k).fill("k"),...Array(f.tn).fill("t")],n=list.length,show=f.hide&&!S.locked?0:n;
+    if(f.tablo&&S.locked){uiPanel(x,14,116,W-28,132,"Deneme tablosu");const cw=(W-48)/4;["Kuzu","Tavuk","Baş","Ayak"].forEach((h,i)=>label(x,h,24+cw*(i+.5),144,13,"#4a3420"));f.rows.forEach((rw,j)=>rw.forEach((v,i)=>{const ok=j===f.rows.length-1;label(x,String(v),24+cw*(i+.5),168+j*24,14,ok?"#2f7a3a":"#8a80a6")}))}
+    else if(f.tablo){uiPanel(x,14,116,W-28,132,"Bilinenler");label(x,`Baş sayısı: ${f.tn+f.k}`,W/2,160,17,"#4a3420");label(x,`Ayak sayısı: ${f.legs}`,W/2,196,17,"#4a3420")}
+    if(show){const sp=Math.min(46,(W-40)/n),pp=VPPM("🐑",40);list.forEach((c,i)=>{const cx=W/2+(i-(n-1)/2)*sp;put(x,M11HAY[c][0],cx,f.tablo?340:322,pp,{flip:i%2===1});if(S.locked&&!f.tablo)m6Pill(x,String(M11HAY[c][2]),cx,f.tablo?356:342,12,"#4b2bb8")})}
+    else{put(x,"🛖",W/2,352,52,{boy:2.2});m6Pill(x,"Hayvanlar ahırın arkasında",W/2,f.tablo?262:250,13,"#4a3420","rgba(255,255,255,.9)")}
+    if(S.locked&&!f.tablo){const sz=s3Fit(x,f.st,W-44,14);m6Pill(x,f.st,W/2,262,sz,"#2f7a3a","#e9f8ec")}
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,226,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkBacF=(r,lv,mode,lo,hi)=>{let t=0,k=0,a,o,sign,q,ans,st="",sub,hide=0,tablo=0,rows=[],legs;
+  if(mode==="t"){t=ri(r,lo,hi);legs=2*t;a=legs;o=m1Opts(r,a,[t,a+2,a-2,t+2]);sign="Tavukların kaç ayağı var?";q=`Bahçede ${t} tavuk var. Tavukların toplam kaç ayağı var?`;st=[...Array(t)].map((_,i)=>2*(i+1)).join(", ");ans=`${t} tavuk, ${legs} ayak`;sub="Her tavuğun 2 ayağı var"}
+  else if(mode==="k"){k=ri(r,lo,hi);legs=4*k;a=legs;o=m1Opts(r,a,[k,a+4,a-4,2*k]);sign="Kuzuların kaç ayağı var?";q=`Bahçede ${k} kuzu var. Kuzuların toplam kaç ayağı var?`;st=[...Array(k)].map((_,i)=>4*(i+1)).join(", ");ans=`${k} kuzu, ${legs} ayak`;sub="Her kuzunun 4 ayağı var"}
+  else if(mode==="tters"){t=ri(r,lo,hi);legs=2*t;hide=1;a=t;o=m1Opts(r,a,[legs,t+1,t-1,t+2]);sign="Kaç tavuk var?";q=`Ahırın arkasında yalnız tavuklar var. ${legs} ayak sayıldı. Kaç tavuk var?`;st=`${legs} ÷ 2 = ${t}`;ans=`${legs} ayak ÷ 2 = ${t} tavuk`;sub=`${legs} ayak sayıldı, hepsi tavuk`}
+  else if(mode==="kters"){k=ri(r,lo,hi);legs=4*k;hide=1;a=k;o=m1Opts(r,a,[legs,k+1,k-1,2*k]);sign="Kaç kuzu var?";q=`Ahırın arkasında yalnız kuzular var. ${legs} ayak sayıldı. Kaç kuzu var?`;st=`${legs} ÷ 4 = ${k}`;ans=`${legs} ayak ÷ 4 = ${k} kuzu`;sub=`${legs} ayak sayıldı, hepsi kuzu`}
+  else if(mode==="kar"){t=ri(r,lo,hi);k=ri(r,lo,hi);legs=2*t+4*k;a=legs;o=m1Opts(r,a,[2*(t+k),4*(t+k),a+2,a-2]);sign="Toplam kaç ayak var?";q=`Bahçede ${t} tavuk ve ${k} kuzu var. Toplam kaç ayak var?`;st=`${t} × 2 = ${2*t} ve ${k} × 4 = ${4*k}  →  ${2*t} + ${4*k} = ${legs}`;ans=`${legs} ayak`;sub="Tavuğun 2, kuzunun 4 ayağı var"}
+  else if(mode==="eksik"){t=ri(r,lo,hi);k=ri(r,2,5);legs=2*t+4*k;a=t;o=m1Opts(r,a,[2*t,t+1,t-1,legs-4*k]);sign="Kaç tavuk var?";q=`Bahçede ${k} kuzu ve birkaç tavuk var. Toplam ${legs} ayak sayıldı. Kaç tavuk var?`;st=`${k} × 4 = ${4*k}  →  ${legs} − ${4*k} = ${2*t}  →  ${2*t} ÷ 2 = ${t}`;ans=`${t} tavuk`;sub=`${k} kuzu var, toplam ${legs} ayak`;hide=1}
+  else{const H=ri(r,lo,hi);k=ri(r,1,H-1);t=H-k;legs=2*t+4*k;tablo=1;hide=1;a=k;o=m1Opts(r,a,[t,k+1,k-1,Math.round(legs/4)]);const all=[];for(let i=0;i<=k;i++)all.push([i,H-i,H,2*(H-i)+4*i]);rows=all.length<=4?all:[all[0],...all.slice(-3)];
+    sign="Kaç kuzu var?";q=`Bahçede tavuklar ve kuzular var. Toplam ${H} baş ve ${legs} ayak sayıldı. Kaç kuzu var?`;ans=`${k} kuzu ve ${t} tavuk: ${H} baş, ${legs} ayak`;sub=`${H} baş, ${legs} ayak`}
+  return{t:"Çarpma ve bölme",tn:t,k,legs,hide,tablo,rows,st,sub,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:mode==="tablo"?"Hepsi tavuk olsaydı kaç ayak olurdu? Her kuzu 2 ayak daha ekler. Tabloyla dene.":"Tavukları 2'şer, kuzuları 4'er say.",failMsg:"Tavuk 2, kuzu 4 ayaklı",ansTxt:ans,lvl:lv}};
+GFACT.mbac1=[r=>mkBacF(r,"E","t",2,5),r=>mkBacF(r,"N","t",4,8),r=>mkBacF(r,"F","tters",3,7)];
+GFACT.mbac2=[r=>mkBacF(r,"E","k",2,5),r=>mkBacF(r,"N","kar",2,4),r=>mkBacF(r,"F","kters",3,9)];
+GFACT.mbac3=[r=>mkBacF(r,"E","kar",3,6),r=>mkBacF(r,"N","eksik",3,8),r=>mkBacF(r,"F","kters",6,12)];
+GFACT.mbac4=[r=>mkBacF(r,"E","eksik",5,12),r=>mkBacF(r,"N","tablo",5,8),r=>mkBacF(r,"F","tablo",8,12)];
+
+// ---------------------------------------------------------------- M54) HERKESE BİR KOVA (bire bir eşleme, kaç fazla)
+const SPEC_MESLE={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,m=Math.max(f.nk,f.nb),sp=Math.min(48,(W-40)/m),pk=VPPM("🐑",44),pb=VPPM("🪣",28),X=i=>W/2+(i-(m-1)/2)*sp;
+    uiPanel(x,14,118,W-28,94,"Kuzular ve kovalar");label(x,`Kuzu: ${S.locked||f.show?f.nk:"?"}`,W/2-70,164,17,"#4a3420");label(x,`Kova: ${S.locked||f.show?f.nb:"?"}`,W/2+70,164,17,"#245f8a");
+    const kx=[...Array(f.nk)].map((_,i)=>X(i)),bx=f.mix&&!S.locked?f.bpos.map(p=>W/2+(p-(m-1)/2)*sp):[...Array(f.nb)].map((_,i)=>X(i));
+    kx.forEach((cx,i)=>put(x,"🐑",cx,300,pk,{flip:i%2===1}));bx.forEach(cx=>put(x,"🪣",cx,352,pb));
+    if(S.locked){x.strokeStyle="#7c5cff";x.lineWidth=2;x.setLineDash([4,3]);for(let i=0;i<Math.min(f.nk,f.nb);i++){x.beginPath();x.moveTo(kx[i],304);x.lineTo(bx[i],324);x.stroke()}x.setLineDash([]);
+      const big=f.nk>f.nb?kx:bx;for(let i=Math.min(f.nk,f.nb);i<big.length;i++){x.strokeStyle="#ef8a3c";x.lineWidth=2.5;x.beginPath();x.arc(big[i],f.nk>f.nb?282:340,22,0,7);x.stroke()}}
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Her kuzuya bir kova",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,236,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkEsleF=(r,lv,mode)=>{let nk,nb;do{nk=ri(r,3,7);nb=ri(r,2,7)}while(nk===nb&&mode!=="cok"||Math.abs(nk-nb)>3);const bpos=m7Sp(r,[...Array(Math.max(nk,nb))].map((_,i)=>i)).slice(0,nb);let a,o,sign,q,ans;
+  if(mode==="cok"){a=nk>nb?"Kuzu çok":nk<nb?"Kova çok":"Eşit";o={opts:["Kuzu çok","Kova çok","Eşit"]};o.ai=o.opts.indexOf(a);sign="Kuzu mu çok, kova mu?";q="Her kuzuya bir kova verelim. Kuzular mı çok, kovalar mı, yoksa eşit mi?";ans=nk===nb?"Herkese bir kova düştü: eşit":`${a}: ${Math.abs(nk-nb)} tane fazla`}
+  else{a=Math.abs(nk-nb);o=m1Opts(r,a,[a+1,a+2,nk,nb]);const kf=nk>nb;sign=kf?"Kaç kuzu kovasız kaldı?":"Kaç kova boşta kaldı?";q=kf?"Her kuzuya bir kova verelim. Kaç kuzu kovasız kalır?":"Her kuzuya bir kova verelim. Kaç kova boşta kalır?";ans=kf?`${nk} − ${nb} = ${a} kuzu kovasız`:`${nb} − ${nk} = ${a} kova boşta`}
+  return{t:"Karşılaştırma",nk,nb,bpos,mix:mode==="mix"?1:0,show:0,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:"Her kuzuyu bir kovayla eşleştir. Eşi olmayanları say.",failMsg:"Kuzuları ve kovaları birer birer eşle",ansTxt:ans,lvl:lv}};
+GFACT.mesle1=[r=>mkEsleF(r,"E","cok"),r=>mkEsleF(r,"N","fark"),r=>mkEsleF(r,"F","mix")];
+
+// ---------------------------------------------------------------- M55) KÜMES NUMARALARI (sayı komşuları, onluk komşular, 10 fazlası)
+const SPEC_MKOMSU={H:440,
+  init(f,S,A){A.c.noTheme=true;f.grid2=f.onl?1:0;f.noABC=f.grid2;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,n=f.v.length,sp=(W-40)/n,pp=VPPM("🛖",78);
+    if(!f.onl)f.v.forEach((v,i)=>{const cx=20+sp*(i+.5);put(x,"🛖",cx,338,Math.min(pp,sp*.9/VW("🛖",1)));const q=v===null,t=q?(S.locked?String(f.ans):"?"):String(v);m6Pill(x,t,cx,300,18,q?(S.locked?"#2f7a3a":"#7c5cff"):"#5a3a14",q?(S.locked?"#e9f8ec":"#f1ecff"):"#fff4c9")});
+    if(f.onl){uiPanel(x,14,118,W-28,92,"Onluk komşular");const X0=40,X1=W-40,lo=f.lo,hi=lo+10,ly=172,pos=v=>X0+(v-lo)/10*(X1-X0);x.strokeStyle="#6b5a8e";x.lineWidth=2.5;x.beginPath();x.moveTo(X0,ly);x.lineTo(X1,ly);x.stroke();for(let i=0;i<=10;i++){const px=pos(lo+i);x.lineWidth=i%10?1.5:2.5;x.beginPath();x.moveTo(px,ly-(i%10?5:9));x.lineTo(px,ly+(i%10?5:9));x.stroke()}
+      label(x,S.locked?String(lo):"?",X0,ly+20,14,"#4a3a6e");label(x,S.locked?String(hi):"?",X1,ly+20,14,"#4a3a6e");x.fillStyle="#ef8a3c";x.beginPath();x.arc(pos(f.n),ly,6,0,7);x.fill();label(x,String(f.n),pos(f.n),ly-18,14,"#c0571a")}
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,226,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkKomsuF=(r,lv,mode,lo,hi)=>{let v,a,o,sign,q,ans,sub,onl=0,lo2=0,n=0;
+  if(mode==="once"||mode==="sonra"){n=ri(r,lo,hi);const ans2=mode==="once"?n-1:n+1;v=mode==="once"?[null,n,n+1]:[n-1,n,null];a=ans2;o=m1Opts(r,a,[mode==="once"?n+1:n-1,a+10,a-10>0?a-10:a+2,n]);sign=mode==="once"?"Soldaki kümesin numarası kaç?":"Sağdaki kümesin numarası kaç?";q=`Kümes numaraları sırayla artıyor. Ortadaki kümesin numarası ${n}. ${mode==="once"?"Soldaki":"Sağdaki"} kümesin numarası kaç?`;sub="Numaralar birer birer artıyor";ans=mode==="once"?`${n} sayısından önce ${a} gelir`:`${n} sayısından sonra ${a} gelir`}
+  else if(mode==="ara"){n=ri(r,lo,hi);v=[n-1,null,n+1];a=n;o=m1Opts(r,a,[n-2,n+2,n+10,n-10]);sign="Ortadaki kümesin numarası kaç?";q=`Kümes numaraları sırayla artıyor: ${n-1}, ?, ${n+1}. Ortadaki numara kaç?`;sub="Numaralar birer birer artıyor";ans=`${n-1} ile ${n+1} arasında ${n} var`}
+  else if(mode==="on"){n=ri(r,lo,hi);const st=pick(r,[10,10,1]);v=[n,n+10,null];a=n+20;o=m1Opts(r,a,[n+12,n+3,a+10,a-1]);sign="Üçüncü kümesin numarası kaç?";q=`Kümes numaraları onar onar artıyor: ${n}, ${n+10}, ?. Üçüncü numara kaç?`;sub="Numaralar onar onar artıyor";ans=`${n+10} + 10 = ${a}`}
+  else{n=ri(r,lo,hi);if(n%10===0)n++;lo2=Math.floor(n/10)*10;onl=1;v=[n];a=`${lo2} ile ${lo2+10}`;o=m1Opts(r,a,[`${lo2-10>0?lo2-10:lo2+20} ile ${lo2>0?lo2:lo2+30}`,`${lo2+10} ile ${lo2+20}`,`${n-1} ile ${n+1}`]);sign=`${n} hangi iki onluk arasında?`;q=`Kümesin numarası ${n}. Bu sayı hangi iki onluk arasında?`;sub="Onluklar: 10, 20, 30, 40…";ans=`${n}, ${lo2} ile ${lo2+10} arasında`}
+  return{t:"Sayılar",v,ans:a,onl,lo:lo2,n,sub,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:mode==="on"?"Her kümes 10 fazla. Onlar basamağı bir artar.":"Sayıları sırayla söyle: önceki, kendisi, sonraki.",failMsg:"Sayıları sırayla say",ansTxt:ans,lvl:lv}};
+GFACT.mkomsu1=[r=>mkKomsuF(r,"E","sonra",2,19),r=>mkKomsuF(r,"N","once",11,99),r=>mkKomsuF(r,"F","ara",21,98)];
+GFACT.mkomsu2=[r=>mkKomsuF(r,"E","ara",21,98),r=>mkKomsuF(r,"N","on",11,59),r=>mkKomsuF(r,"F","onl",11,98)];
+
+// ---------------------------------------------------------------- M56) KÜMES KAPISI (toplama-çıkarma hikâyesi, eksik terim)
+const SPEC_MGIR={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,pp=VPPM("🐓",36);put(x,"🛖",64,350,52,{boy:2.0});
+    const gA=f.mode==="git"?f.a1-f.b1:f.a1,showB=f.mode!=="eks"||S.locked,gB=f.b1;
+    for(let i=0;i<gA;i++){const c=i%5,rw=Math.floor(i/5);put(x,"🐓",136+c*26,348-rw*28,pp,{flip:1})}
+    uiPanel(x,14,118,W-28,92,"Kümes defteri");label(x,f.line1,W/2,152,15,"#4a3420");label(x,S.locked?f.line2b:f.line2,W/2,180,15,S.locked?"#2f7a3a":"#4a3420");
+    if(showB){const x0=W-130;for(let i=0;i<gB;i++){const c=i%4,rw=Math.floor(i/4);put(x,"🐓",x0+c*28,348-rw*28,pp,{flip:f.mode==="git"?0:1})}
+      x.strokeStyle=f.mode==="git"?"#c0571a":"#2f7a3a";x.lineWidth=3;x.beginPath();const ay=262;if(f.mode==="git"){x.moveTo(x0-40,ay);x.lineTo(x0+50,ay);x.lineTo(x0+40,ay-8);x.moveTo(x0+50,ay);x.lineTo(x0+40,ay+8)}else{x.moveTo(x0+70,ay);x.lineTo(x0-20,ay);x.lineTo(x0-10,ay-8);x.moveTo(x0-20,ay);x.lineTo(x0-10,ay+8)}x.stroke();m6Pill(x,f.mode==="git"?"gidenler":"gelenler",x0+25,ay-18,12,f.mode==="git"?"#c0571a":"#2f7a3a")}
+    else m6Pill(x,"? tavuk geldi",W-90,300,14,"#7c5cff","#f1ecff");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,236,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkGirF=(r,lv,mode,hi)=>{let a1,b1,a,o,sign,q,ans,l1,l2,l2b,sub;
+  if(mode==="gel"){a1=ri(r,2,hi-2);b1=ri(r,1,Math.min(4,hi-a1));a=a1+b1;o=m1Opts(r,a,[a+1,a-1,a1-b1>0?a1-b1:a+2,b1]);l1=`Kümeste ${a1} tavuk vardı.`;l2=`${b1} tavuk daha geldi.`;l2b=`${a1} + ${b1} = ${a}`;sign="Şimdi kümeste kaç tavuk var?";q=`Kümeste ${a1} tavuk vardı. ${b1} tavuk daha geldi. Şimdi kaç tavuk var?`;ans=`${a1} + ${b1} = ${a} tavuk`;sub="Gelen tavuklar kümese ekleniyor"}
+  else if(mode==="git"){a1=ri(r,4,hi);b1=ri(r,1,Math.min(4,a1-1));a=a1-b1;o=m1Opts(r,a,[a1+b1,a+1,a-1,b1]);l1=`Kümeste ${a1} tavuk vardı.`;l2=`${b1} tavuk bahçeye çıktı.`;l2b=`${a1} − ${b1} = ${a}`;sign="Kümeste kaç tavuk kaldı?";q=`Kümeste ${a1} tavuk vardı. ${b1} tavuk bahçeye çıktı. Kümeste kaç tavuk kaldı?`;ans=`${a1} − ${b1} = ${a} tavuk`;sub="Giden tavuklar kümesten çıkıyor"}
+  else{a1=ri(r,2,hi-3);b1=ri(r,1,Math.min(4,hi-a1));const T=a1+b1;a=b1;o=m1Opts(r,a,[T,a+1,a-1>0?a-1:a+2,a1]);l1=`Kümeste ${a1} tavuk vardı. Birkaç tavuk geldi.`;l2=`Şimdi ${T} tavuk var.`;l2b=`${a1} + ${b1} = ${T}`;sign="Kaç tavuk geldi?";q=`Kümeste ${a1} tavuk vardı. Birkaç tavuk geldi, şimdi ${T} tavuk var. Kaç tavuk geldi?`;ans=`${T} − ${a1} = ${b1} tavuk geldi`;sub=`Önce ${a1}, sonra ${T} tavuk`}
+  return{t:"Toplama ve çıkarma",a1,b1,mode,line1:l1,line2:l2,line2b:l2b,sub,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:mode==="eks"?`${a1} sayısından ${a1+b1} sayısına kadar ileri say.`:"Tavukları say, gelenleri ekle ya da gidenleri çıkar.",failMsg:"Hikâyeyi yeniden oku",ansTxt:ans,lvl:lv}};
+GFACT.mgir1=[r=>mkGirF(r,"E","gel",9),r=>mkGirF(r,"N","git",10),r=>mkGirF(r,"F","eks",10)];
+
+// ---------------------------------------------------------------- M57) KOLİYİ DOLDUR (10'a ve 100'e tamamlama)
+function m11Tray(x,cx,cy,w,h,full){x.fillStyle="#f3dfb4";x.strokeStyle="#b8894e";x.lineWidth=2;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,6);x.fill();x.stroke();const cs=w/5,ch=h/2,pp=VPPM("🥚",Math.min(cs,ch)*.72);
+  for(let k=0;k<10;k++){const c=k%5,rw=Math.floor(k/5),ex=cx-w/2+cs*(c+.5),ey=cy-h/2+ch*(rw+.5);x.fillStyle="rgba(120,80,40,.18)";x.beginPath();x.ellipse(ex,ey,cs*.34,ch*.36,0,0,7);x.fill();if(k<full)put(x,"🥚",ex,ey+ch*.3,pp)}}
+const SPEC_MTAM={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,nT=f.big?10:f.trays,per=f.big?5:nT,tw=f.big?Math.min(62,(W-60)/5-6):Math.min(150,(W-50)/nT-10),th=tw*.46;uiPanel(x,14,118,W-28,f.big?176:120,f.big?"10 koli = 100 yumurta":"Koliler");
+    for(let i=0;i<nT;i++){const c=i%per,rw=Math.floor(i/per),cx=W/2+(c-(per-1)/2)*(tw+8),cy=(f.big?170:178)+rw*(th+20);const full=Math.max(0,Math.min(10,f.have-i*10));m11Tray(x,cx,cy,tw,th,full);if(S.locked&&full<10){x.strokeStyle="#2fa05a";x.lineWidth=2.5;x.beginPath();x.roundRect(cx-tw/2-3,cy-th/2-3,tw+6,th+6,8);x.stroke()}}
+    m6Pill(x,S.locked?f.st:`Kolide ${f.have} yumurta var`,W/2,f.big?316:262,14,S.locked?"#2f7a3a":"#5a3a14",S.locked?"#e9f8ec":"#fff4c9");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.big?"Bir kolide 10 yumurta var":"Bir koli 10 yumurta alır",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,340,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkTamF=(r,lv,mode)=>{let have,goal,trays=1,big=0,a,o,sign,q,ans,st;
+  if(mode==="10"){have=ri(r,2,9);goal=10}else if(mode==="20"){have=ri(r,11,19);goal=20;trays=2}else if(mode==="100t"){have=ri(r,2,9)*10;goal=100;big=1}else{have=ri(r,21,89);if(have%10===0)have+=3;goal=100;big=1}
+  a=goal-have;o=m1Opts(r,a,[a+1,a-1,a+10,have,goal-have%10]);st=`${have} + ${a} = ${goal}`;sign=`Kaç yumurta daha gerekir?`;q=`Kolilerde ${have} yumurta var. ${goal} yumurta olması için kaç yumurta daha gerekir?`;ans=`${have} + ${a} = ${goal}: ${a} yumurta daha`;
+  return{t:"Tamamlama",have,goal,trays,big,st,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:big?"Önce bir sonraki onluğa tamamla, sonra 100'e kadar onar onar say.":"Boş yerleri say.",failMsg:"Boş yerleri say",ansTxt:ans,lvl:lv}};
+GFACT.mtam1=[r=>mkTamF(r,"E","10"),r=>mkTamF(r,"N","10"),r=>mkTamF(r,"F","20")];
+GFACT.mtam2=[r=>mkTamF(r,"E","100t"),r=>mkTamF(r,"N","100"),r=>mkTamF(r,"F","100")];
+
+// ---------------------------------------------------------------- M58) TAHMİN TARLASI (çokluk tahmini, yuvarlayarak işlem tahmini)
+const SPEC_MTAH={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;
+    if(f.mode==="islem"){uiPanel(x,14,118,W-28,150,"Hasat çuvalları");f.nums.forEach((v,i)=>{const cx=W/2+(i-.5)*150;put(x,"🌾",cx,212,VPPM("🌾",50));m6Pill(x,`${m8Num(v)} kg`,cx,232,15,"#5a3a14","#fff4c9");if(S.locked)m6Pill(x,`≈ ${m8Num(f.rd[i])}`,cx,256,14,"#2f7a3a","#e9f8ec")});label(x,"+",W/2,212,26,"#5a3a14")}
+    else{x.fillStyle="rgba(120,90,50,.22)";x.beginPath();x.ellipse(W/2,312,W/2-14,52,0,0,7);x.fill();const pp=VPPM("🌼",18);f.pos.forEach(([px,py])=>put(x,"🌼",24+px*(W-48),py,pp));
+      if(S.locked){m6Pill(x,`Tam sayı: ${f.n} papatya`,W/2,236,15,"#2f7a3a","#e9f8ec")}}
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,206,W,14);
+    s2Pick.cards(x,S,A,(x,o,b)=>{const t=typeof o==="number"?(f=>f)(m8Num(o)):String(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-12,22),"#2b2a33")})}};
+const mkTahF=(r,lv,mode,lo,hi)=>{
+  if(mode==="islem"){const st=lo,a1=ri(r,hi[0],hi[1]),a2=ri(r,hi[0],hi[1]),rd=[a1,a2].map(v=>Math.round(v/st)*st),a=rd[0]+rd[1];const o=m1Opts(r,a,[a+st,a-st,a+2*st,a1+a2]);
+    return{t:"Tahmin",mode,nums:[a1,a2],rd,sub:`En yakın ${st===1000?"binliğe":st===100?"yüzlüğe":"onluğa"} yuvarla, sonra topla`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Toplam yaklaşık kaç kilogram?",q:`Ambara ${m8Num(a1)} kg ve ${m8Num(a2)} kg buğday geldi. Toplam yaklaşık kaç kilogramdır?`,hint:`Her sayıyı en yakın ${st===1000?"binliğe":st===100?"yüzlüğe":"onluğa"} yuvarla, sonra yuvarlanmış sayıları topla.`,failMsg:"Önce yuvarla, sonra topla",ansTxt:`${m8Num(rd[0])} + ${m8Num(rd[1])} = ${m8Num(a)} kg`,lvl:lv}}
+  const n=ri(r,lo,hi),cells=[];for(let row=0;row<5;row++)for(let col=0;col<14;col++)cells.push([(col+.5+(row%2)*.5)/14.5,276+row*18]);const pos=m7Sp(r,cells).slice(0,n).map(([a,b])=>[a+(r()-.5)*.02,b+(r()-.5)*6]).sort((p,q)=>p[1]-q[1]);
+  const a=Math.round(n/10)*10||10,alt=[a+20,a-20>0?a-20:a+40,a+40,a+30].filter(z=>z!==a);const opts=m7Sp(r,[a,...alt.slice(0,2)]),ai=opts.indexOf(a);
+  return{t:"Tahmin",mode,n,pos,sub:"Tek tek sayma, göz kararı tahmin et",a,opts,ai,sign:"Tarlada yaklaşık kaç papatya var?",q:"Tarlada yaklaşık kaç papatya var? Tek tek saymadan tahmin et.",hint:"Önce 10 papatyalık bir küme bul. Tarlada böyle kaç küme var?",failMsg:"10'luk kümelerle tahmin et",ansTxt:`${n} papatya, yaklaşık ${a}`,lvl:lv}};
+GFACT.mtah1=[r=>mkTahF(r,"E","say",8,22),r=>mkTahF(r,"N","say",15,35),r=>mkTahF(r,"F","say",25,45)];
+GFACT.mtah2=[r=>mkTahF(r,"E","say",25,45),r=>mkTahF(r,"N","say",35,58),r=>mkTahF(r,"F","islem",10,[12,48])];
+GFACT.mtah4=[r=>mkTahF(r,"E","islem",100,[110,490]),r=>mkTahF(r,"N","islem",100,[210,890]),r=>mkTahF(r,"F","islem",1000,[1200,4800])];
+
+// ---------------------------------------------------------------- M59) TABELADAKİ SAYI (okuma-yazma)
+const SPEC_MOKUN={H:440,
+  init(f,S,A){A.c.noTheme=true;f.grid2=f.ters?1:0;f.noABC=f.grid2;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,150,"Ambar tabelası");
+    x.fillStyle="#f3dfb4";x.strokeStyle="#b8894e";x.lineWidth=3;x.beginPath();x.roundRect(36,150,W-72,90,12);x.fill();x.stroke();
+    const t=f.ters?m8Num(f.n):f.yaz;const L=m6Lines(x,t,W-100,f.ters?40:22);L.forEach((l,i)=>label(x,l,W/2,196+(i-(L.length-1)/2)*30,f.ters?40:22,"#5a3a14"));
+    if(S.locked)m6Pill(x,f.ters?f.yaz:m8Num(f.n),W/2,292,16,"#2f7a3a","#e9f8ec");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
+    s2Pick.cards(x,S,A,(x,o,b)=>{const t=typeof o==="number"?m8Num(o):String(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-12,20),"#2b2a33")})}};
+const mkOkunF=(r,lv,lo,hi,ters,zero)=>{let n;do{n=ri(r,lo,hi)}while(zero&&!String(n).slice(1).includes("0")||n%10===0&&n<100);const s=String(n),yaz=m11Yaz(n);let a,o;
+  const rev=Number(s.split("").reverse().join(""))||n+1,alts=[rev,Number(s.replace(/0/g,""))||n+2,Number(s.slice(0,-1)+"0"+s.slice(-1)),n+10,n+1].filter(z=>z!==n&&z>0);
+  if(ters){a=yaz;o=m1Opts(r,a,alts.map(m11Yaz))}else{a=n;o=m1Opts(r,a,alts)}
+  return{t:"Sayılar",n,yaz,ters:ters?1:0,sub:ters?"Tabeladaki sayının okunuşu hangisi?":"Tabelada sayı yazıyla yazılmış",a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:ters?"Bu sayı nasıl okunur?":"Tabelada hangi sayı yazıyor?",q:ters?`Ambar tabelasında ${m8Num(n)} yazıyor. Bu sayı nasıl okunur?`:`Ambar tabelasında "${yaz}" yazıyor. Bu hangi sayıdır?`,
+    hint:n>=1000?"Önce binleri, sonra yüzleri, onları ve birleri oku. Okunmayan basamağa 0 yaz.":n>=100?"Önce yüzleri, sonra onları ve birleri oku. Okunmayan basamağa 0 yaz.":"Önce onları, sonra birleri oku.",failMsg:"Basamakları tek tek oku",ansTxt:`${m8Num(n)}: ${yaz}`,lvl:lv}};
+GFACT.mokun1=[r=>mkOkunF(r,"E",11,20,0),r=>mkOkunF(r,"N",21,99,0),r=>mkOkunF(r,"F",21,99,1)];
+GFACT.mokun2=[r=>mkOkunF(r,"E",21,99,0),r=>mkOkunF(r,"N",101,999,0),r=>mkOkunF(r,"F",101,999,1,1)];
+GFACT.mokun4=[r=>mkOkunF(r,"E",10001,99999,0),r=>mkOkunF(r,"N",10001,99999,0,1),r=>mkOkunF(r,"F",10001,99999,1,1)];
+
+// ---------------------------------------------------------------- KAYIT (eskileri Mart listesinden çıkar, yenileri ekle)
+const DEFM11={mbac:["Kaç Ayak?","🐓","Ayakları 2'şer, 4'er say"],mesle:["Herkese Bir Kova","🪣","Kuzuları kovalarla eşle"],mkomsu:["Kümes Numaraları","🛖","Sayı komşularını bul"],mgir:["Kümes Kapısı","🐓","Gelen ve giden tavukları say"],mtam:["Koliyi Doldur","🥚","10'a ve 100'e tamamla"],mtah:["Tahmin Tarlası","🌼","Saymadan tahmin et"],mokun:["Tabeladaki Sayı","🌾","Sayıyı oku ve yaz"]};
+const ENGM11={};Object.entries({mbac:SPEC_MBAC,mesle:SPEC_MESLE,mkomsu:SPEC_MKOMSU,mgir:SPEC_MGIR,mtam:SPEC_MTAM,mtah:SPEC_MTAH,mokun:SPEC_MOKUN}).forEach(([k,v])=>ENGM11[k]=sbEngine(Object.assign({},v,{bg:M1BG})));
+const EVM11={mbac:HCx("Ayak Sayma","2'şer ve 4'er sayma","Oyuncak hayvanlar ya da resimler",["Masaya 3 iki ayaklı, 2 dört ayaklı oyuncak koyun.","Ayakları 2'şer ve 4'er sayarak toplasın.","'10 ayak gördüm, kaç tavuk var?' diye tersini sorun."],"Neden 2'şer saydın?"),
+  mesle:HCx("Tabak ve Kaşık","Bire bir eşleme","Tabaklar, kaşıklar",["Masaya 5 tabak, 3 kaşık koyun.","Her tabağa bir kaşık koysun.","Kaç tabak kaşıksız kaldı, sayın."],"Saymadan hangisinin çok olduğunu nasıl anladın?"),
+  mkomsu:HCx("Kapı Numaraları","Sayı komşuları","Sokaktaki kapı numaraları",["Yürürken kapı numaralarına bakın.","'Bir sonraki kapı kaç olur?' diye sorun.","Numaraların 2'şer arttığını fark edin."],"Komşu sayıyı nasıl buldun?"),
+  mgir:HCx("Oyuncak Kümes","Toplama ve çıkarma","Bir kutu, oyuncaklar",["Kutuya 4 oyuncak koyun, 3 tane daha ekleyin.","Kaç oldu? Sonra 2 tanesini çıkarın.","Bir hikâye anlatıp işlemi o yazsın."],"Gelen mi, giden mi, nasıl anladın?"),
+  mtam:HCx("Yumurta Kolisi","10'a tamamlama","Boş yumurta kolisi, toplar",["Koliye 6 top koyun.","Kaç yer boş kaldı, söylesin.","6 + 4 = 10 cümlesini birlikte yazın."],"Boş yerleri saymadan bulabilir misin?"),
+  mtah:HCx("Kavanoz Tahmini","Tahmin","Kavanoz, makarna",["Kavanoza bir avuç makarna koyun.","Saymadan tahmin etsin, sonra sayın.","Tahminle gerçek sayı ne kadar yakın?"],"Tahminini neye göre yaptın?"),
+  mokun:HCx("Sayı Yazdırma","Sayı okuma-yazma","Kâğıt, kalem",["Bir sayıyı yazıyla söyleyin: 'kırk yedi'.","Rakamla yazsın: 47.","Tersini o yapsın: siz rakam yazın, o okusun."],"Sıfırlı sayıları nasıl okudun?")};
+Object.keys(DEFM11).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFM11[b][0],ico:DEFM11[b][1],task:DEFM11[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGM11[b];if(typeof HOME!=="undefined")HOME[id]=EVM11[b];if(SETS[3]&&SETS[3][g]&&!SETS[3][g].includes(id))SETS[3][g].push(id)}});
+if(typeof SETS!=="undefined"&&SETS[3])for(const g in M11ESKI){if(SETS[3][g])SETS[3][g]=SETS[3][g].filter(id=>!M11ESKI[g].includes(id))}
+
 window.K30={SPEC_ASANS,SPEC_TUP,SPEC_KRATER,SPEC_MOTOR,SPEC_PARCA};
 })();
 
