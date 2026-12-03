@@ -19097,29 +19097,37 @@ const N6NOT={5:"#c3a3e6",10:"#ef8f88",20:"#79c995",50:"#f3b06a",100:"#7fb3e6",20
 const n6Para=(x,v,cx,cy)=>{if(v<5){x.fillStyle="#f2c94c";x.strokeStyle="#c79a1e";x.lineWidth=2.5;x.beginPath();x.arc(cx,cy,20,0,Math.PI*2);x.fill();x.stroke();label(x,`${v} TL`,cx,cy+1,14,"#5a3a00")}
   else{x.fillStyle=N6NOT[v]||"#ccc";x.strokeStyle="rgba(0,0,0,.25)";x.lineWidth=1.5;x.beginPath();x.roundRect(cx-33,cy-17,66,34,5);x.fill();x.stroke();x.strokeStyle="rgba(255,255,255,.7)";x.beginPath();x.roundRect(cx-29,cy-13,58,26,3);x.stroke();label(x,`${v} TL`,cx,cy+1,14,"#2b2a33")}};
 const n6ParaW=v=>v<5?40:66;
-const n6ParaSira=(x,L,cx,y0,maxW)=>{const rows=[[]];let w=0;L.forEach(v=>{const d=n6ParaW(v)+8;if(w+d>maxW&&rows[rows.length-1].length){rows.push([]);w=0}rows[rows.length-1].push(v);w+=d});
-  rows.forEach((R,i)=>{const tw=R.reduce((s,v)=>s+n6ParaW(v)+8,-8);let px=cx-tw/2;R.forEach(v=>{n6Para(x,v,px+n6ParaW(v)/2,y0+i*46);px+=n6ParaW(v)+8})})};
+const n6ParaYer=(L,cx,y0,maxW)=>{const rows=[[]];let w=0;L.forEach((v,k)=>{const d=n6ParaW(v)+8;if(w+d>maxW&&rows[rows.length-1].length){rows.push([]);w=0}rows[rows.length-1].push(k);w+=d});const P=[];
+  rows.forEach((R,i)=>{const tw=R.reduce((s,k)=>s+n6ParaW(L[k])+8,-8);let px=cx-tw/2;R.forEach(k=>{P[k]={v:L[k],x:px+n6ParaW(L[k])/2,y:y0+i*44,w:n6ParaW(L[k]),h:L[k]<5?40:34};px+=n6ParaW(L[k])+8})});return P};
+const n6Kasa=(x,cx,y,w,txt,alt)=>{x.fillStyle="#5fb3a6";x.strokeStyle="#2f7a6e";x.lineWidth=2.5;x.beginPath();x.roundRect(cx-w/2,y,w,48,10);x.fill();x.stroke();
+  x.fillStyle="#1f3b2d";x.beginPath();x.roundRect(cx-w/2+10,y+7,w-20,26,6);x.fill();x.font="700 16px Baloo2, Nunito, sans-serif";const t=txt;let sz=17;x.font=`700 ${sz}px Baloo2, Nunito, sans-serif`;while(x.measureText(t).width>w-34&&sz>13){sz--;x.font=`700 ${sz}px Baloo2, Nunito, sans-serif`}x.textAlign="center";x.textBaseline="middle";x.fillStyle="#9cf59c";x.fillText(t,cx,y+21);
+  x.fillStyle="#2f7a6e";for(let i=0;i<5;i++){x.beginPath();x.roundRect(cx-w/2+14+i*(w-28)/5,y+37,(w-28)/5-6,7,2);x.fill()}if(alt){x.fillStyle="#d9b07a";x.strokeStyle="#8b5e34";x.lineWidth=2;x.beginPath();x.roundRect(cx-w/2-20,y+48,w+40,alt,8);x.fill();x.stroke()}};
 const n6Parcala=(r,T,kup)=>{const L=[];let k=T;for(const v of kup){while(k>=v){L.push(v);k-=v}}if(L.includes(10)&&kup[0]===10&&r()<.5){const i=L.indexOf(10);L.splice(i,1,5,5)}return L};
 
 // ---------------------------------------------------------------- N43) ÇİÇEKÇİ KASASI (para)
 const SPEC_N6PAR={H:440,
-  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
-  down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,170,f.pt);
-    if(f.mode==="say")n6ParaSira(x,f.L,W/2,170,W-60);
-    else{const n=f.it.length,cw=(W-40)/(n+1);f.it.forEach((it,i)=>{const X=20+cw*(i+.5);x.fillStyle="rgba(139,94,52,.25)";x.fillRect(X-cw/2+6,224,cw-12,5);put(x,it[0],X,224,VPPM(it[0],46));m6Pill(x,`${it[1]} TL`,X,246,14,"#5a3a14","#fff4c9")});label(x,"Ödenen",20+cw*(n+.5),160,14,"#4a3420");n6Para(x,f.B,20+cw*(n+.5),196)}
-    if(S.locked&&f.st){const sz=s3Fit(x,f.st,W-44,14);m6Pill(x,f.st,W/2,272,sz,"#2f7a3a","#e9f8ec")}
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.say=[];s2Pick.init(f,S,A)},
+  yer(f,A){const W=A.W;if(f.mode==="say")return n6ParaYer(f.L,W/2,222,W-76);const n=f.it.length,cw=(W-150)/n;return f.it.map((it,i)=>({x:24+cw*(i+.5),y:226,w:cw-8,h:70}))},
+  down(p,S,A){const f=S.f;if(!S.locked){const P=this.yer(f,A);for(let k=0;k<P.length;k++){const q=P[k];if(!S.say.includes(k)&&Math.abs(p.x-q.x)<q.w/2+4&&Math.abs(p.y-q.y)<q.h/2+4){S.say.push(k);if(typeof sfx!=="undefined")sfx.pop();return}}}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,P=this.yer(f,A),tum=S.locked?P.map((_,k)=>k):S.say;
+    if(f.mode==="say"){uiPanel(x,14,118,W-28,170,"Çiçekçinin kasası");const top=tum.reduce((s,k)=>s+f.L[k],0),son=S.say.length?f.L[S.say[S.say.length-1]]:0;
+      const dy=Math.max(...P.map(q=>q.y))+26;x.fillStyle="#d9b07a";x.strokeStyle="#8b5e34";x.lineWidth=2.5;x.beginPath();x.roundRect(26,190,W-52,dy-190,8);x.fill();x.stroke();x.fillStyle="rgba(90,58,20,.25)";x.fillRect(30,194,W-60,5);n6Kasa(x,W/2,142,190,S.locked?`${top} TL`:f.gizli?(son?`+${son} TL`:"Dokun ve say"):`${top} TL`,0);
+      P.forEach((q,k)=>{const ok=tum.includes(k);x.globalAlpha=ok?.45:1;n6Para(x,q.v,q.x,q.y);x.globalAlpha=1;if(ok){x.fillStyle="#2f9a4a";x.beginPath();x.arc(q.x+q.w/2-4,q.y-q.h/2+4,8,0,Math.PI*2);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();x.moveTo(q.x+q.w/2-8,q.y-q.h/2+4);x.lineTo(q.x+q.w/2-5,q.y-q.h/2+7);x.lineTo(q.x+q.w/2,q.y-q.h/2);x.stroke()}})}
+    else{uiPanel(x,14,118,W-28,170,"Çiçekçi tezgâhı");const top=tum.reduce((s,k)=>s+f.it[k][1],0);n6Kasa(x,(W-130)/2+14,140,Math.min(200,W-170),`Tutar ${top} TL`,0);
+      x.fillStyle="#d9b07a";x.strokeStyle="#8b5e34";x.lineWidth=2;x.beginPath();x.roundRect(22,250,W-150,12,4);x.fill();x.stroke();
+      P.forEach((q,k)=>{const it=f.it[k],ok=tum.includes(k);put(x,it[0],q.x,250,VPPM(it[0],52));m6Pill(x,`${it[1]} TL`,q.x,272,14,ok?"#2f7a3a":"#5a3a14",ok?"#e9f8ec":"#fff4c9")});
+      label(x,"Müşteri verdi",W-66,168,14,"#4a3420");n6Para(x,f.B,W-66,204);label(x,"Para üstü",W-66,246,14,"#4a3420");m6Pill(x,S.locked?`${f.ans} TL`:"?",W-66,272,15,S.locked?"#2f7a3a":"#7c5cff",S.locked?"#e9f8ec":"#f1ecff")}
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
-    m6Pill(x,f.mode==="say"?"Büyük paradan başlayarak say":"Para üstü = ödenen − tutar",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    m6Pill(x,f.mode==="say"?(f.gizli?"Paralara dokun, aklından ekle":"Paralara dokun, kasa toplasın"):"Çiçeklere dokun, kasaya ekle",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const N6CIC=[["🌷","Lale"],["🌼","Papatya"],["🌻","Ayçiçeği"],["🌸","Kiraz çiçeği"]];
 const mkN6Par=(r,lv,mode,lo,hi,kup,B)=>{
   if(mode==="say"){const T=ri(r,lo,hi),L=n6Parcala(r,T,kup);const o=m1Opts(r,T,[T+1,T-1,T+5,T-5,L.length]);
-    return{t:"Paralarımız",mode,L,pt:"Çiçekçinin kasası",a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Kasada kaç TL var?",q:"Çiçekçinin kasasında kaç TL var?",hint:"Önce kâğıt paraları, sonra madeni paraları say.",failMsg:"Büyük paradan başla",ansTxt:`Kasada ${T} TL var`,lvl:lv}}
+    return{t:"Paralarımız",mode,L,gizli:lv==="F",pt:"Çiçekçinin kasası",a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Kasada kaç TL var?",q:"Çiçekçinin kasasında kaç TL var?",hint:"Önce kâğıt paralara dokun, sonra madeni paralara. Her dokunuşta üstüne ekle.",failMsg:"Büyük paradan başla",ansTxt:`Kasada ${T} TL var`,lvl:lv}}
   const n=mode==="ustu1"?1:3,it=m7Sp(r,N6CIC).slice(0,n).map(c=>[c[0],ri(r,lo,hi),c[1]]),t=it.reduce((s,c)=>s+c[1],0),u=B-t;
-  const st=n===1?`${B} − ${t} = ${u}`:`${it.map(c=>c[1]).join(" + ")} = ${t}  →  ${B} − ${t} = ${u}`;const o=m1Opts(r,u,[t,u+10,u-10>0?u-10:u+20,B-it[0][1]]);
-  return{t:"Para",mode,it,B,st,pt:"Çiçekçi tezgâhı",a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Para üstü kaç TL?",q:n===1?`${it[0][2]} ${t} TL. ${B} TL ile ödedik. Para üstü kaç TL?`:`${m10Cap(m6Ve(it.map(c=>c[2].toLocaleLowerCase("tr"))))} aldık. ${B} TL ile ödedik. Para üstü kaç TL?`,hint:n===1?`${B} TL'den ${t} TL çıkar.`:"Önce tutarı topla, sonra ödenen paradan çıkar.",failMsg:"Tutarı ödenenden çıkar",ansTxt:`Para üstü ${u} TL`,lvl:lv}};
+  const st=`${B} − ${t} = ${u}`;const o=m1Opts(r,u,[t,u+10,u-10>0?u-10:u+20,B-it[0][1]]);
+  return{t:"Para",mode,it,B,st,ans:u,pt:"Çiçekçi tezgâhı",a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Para üstü kaç TL?",q:n===1?`${it[0][2]} ${t} TL. ${B} TL ile ödedik. Para üstü kaç TL?`:`${m10Cap(m6Ve(it.map(c=>c[2].toLocaleLowerCase("tr"))))} aldık. ${B} TL ile ödedik. Para üstü kaç TL?`,hint:n===1?`${B} TL'den ${t} TL çıkar.`:"Önce tutarı topla, sonra ödenen paradan çıkar.",failMsg:"Tutarı ödenenden çıkar",ansTxt:`Para üstü: ${B} − ${t} = ${u} TL`,lvl:lv}};
 GFACT.n6par1=[r=>mkN6Par(r,"E","say",6,12,[10,5,1]),r=>mkN6Par(r,"N","say",11,17,[10,5,1]),r=>mkN6Par(r,"F","say",15,20,[10,5,1])];
 GFACT.n6par2=[r=>mkN6Par(r,"E","say",21,48,[20,10,5,1]),r=>mkN6Par(r,"N","say",45,99,[50,20,10,5,1]),r=>mkN6Par(r,"F","ustu1",21,89,null,100)];
 GFACT.n6par4=[r=>mkN6Par(r,"E","ustu3",10,30,null,100),r=>mkN6Par(r,"N","ustu3",25,60,null,200),r=>mkN6Par(r,"F","ustu3",40,65,null,200)];
