@@ -18382,6 +18382,177 @@ Object.keys(DEFN1).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])
 const N1ESKI={1:["aile1","isik","balon"],2:["takvim2","yildiz","gunbolum"],3:["kosu3","labirent"],4:["vinc","istasyon"]};
 if(typeof SETS!=="undefined"&&SETS[4])for(const g in N1ESKI){if(SETS[4][g])SETS[4][g]=SETS[4][g].filter(id=>!N1ESKI[g].includes(id))}
 
+// ============ NİSAN · ÇİÇEK BAHÇESİ · 2. grup (Boy Ölçümü, Çiçek Grafiği, Sayı Ailesi, Bal Damlası Örüntüsü, Fide Kesirleri, Tohum Paketleri, Kesir Yolu, Arıcının Hesabı) ============
+// Fikir kaynakları: think! Mathematics (birimle ölçme ve fark, resimli grafik, işlem ailesi, sayı örüntüsü ve kural, çokluğun kesri, 10-100 ile çarpma, sayı doğrusunda kesir, iki adımlı problem) + MEB TYMM. GÖRSEL KALIP v3 + ZEMİN + YAZI + EK KURALI.
+
+// ---------------------------------------------------------------- N8) BOY ÖLÇÜMÜ (küp ve santimetre ile uzunluk karşılaştırma)
+const SPEC_NBOY={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;f.noABC=f.mode==="hangi"?1:0;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,gy=330,cs=Math.min(16,150/Math.max(f.h1,f.h2));
+    [[W*.3,f.e1,f.h1],[W*.7,f.e2,f.h2]].forEach(([cx,e,h])=>{{const pp=h*cs/VBOY[e];put(x,e,cx-VW(e,pp)/2-6,gy,pp)}
+      if(f.cm){x.fillStyle="#fff6d6";x.strokeStyle="#c9a26b";x.lineWidth=1.5;x.beginPath();x.roundRect(cx+2,gy-Math.max(f.h1,f.h2)*cs-6,26,Math.max(f.h1,f.h2)*cs+6,4);x.fill();x.stroke();for(let i=0;i<=Math.max(f.h1,f.h2);i++){const y=gy-i*cs;x.strokeStyle="#5a3a14";x.lineWidth=1.2;x.beginPath();x.moveTo(cx+2,y);x.lineTo(cx+(i%5?10:16),y);x.stroke();if(i%5===0&&i)label(x,String(i),cx+22,y,10,"#5a3a14")}
+        if(S.locked){x.strokeStyle="#c0571a";x.setLineDash([3,3]);x.beginPath();x.moveTo(cx-36,gy-h*cs);x.lineTo(cx+38,gy-h*cs);x.stroke();x.setLineDash([])}}
+      else for(let i=0;i<h;i++){x.fillStyle=S.locked||f.mode!=="hangi"?"#ffe08a":"rgba(255,224,138,.0)";x.strokeStyle=S.locked||f.mode!=="hangi"?"#e0a400":"rgba(0,0,0,0)";x.lineWidth=1.5;x.beginPath();x.roundRect(cx+2,gy-(i+1)*cs+1,cs-2,cs-2,3);x.fill();x.stroke()}
+      if(S.locked)m6Pill(x,`${h} ${f.cm?"cm":"küp"}`,cx,gy+20,13,"#4b2bb8")});
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,124,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const N2BOYC=[["🌻","ayçiçeği","Ayçiçeği"],["🌷","lale","Lale"],["🌼","papatya","Papatya"]];
+const mkBoyF=(r,lv,mode,lo,hi,cm)=>{const ks=m7Sp(r,[0,1]);let h1,h2;do{h1=ri(r,lo,hi);h2=ri(r,lo,hi)}while(Math.abs(h1-h2)<(mode==="hangi"?2:1));const [i1,i2]=ks,big=h1>h2?i1:i2,sm=h1>h2?i2:i1,d=Math.abs(h1-h2),u=cm?"cm":"küp";let a,o,sign,q,ans,sub;
+  if(mode==="hangi"){a=N2BOYC[big][2];o={opts:[N2BOYC[i1][2],N2BOYC[i2][2]]};o.ai=o.opts.indexOf(a);sign="Hangisi daha uzun?";q=`İki çiçeğin boyunu karşılaştır. Hangisi daha uzun?`;ans=`${N2BOYC[big][2]} daha uzun`;sub="Çiçekler aynı yerden başlıyor"}
+  else if(mode==="kac"){const which=r()<.5?0:1,h=which?h2:h1,e=which?i2:i1;a=h;o=m1Opts(r,a,[h+1,h-1,which?h1:h2]);sign=`${N2BOYC[e][2]} kaç ${u} boyunda?`;q=`${N2BOYC[e][2]} kaç ${cm?"santimetre":"küp"} boyunda?`;ans=`${N2BOYC[e][2]} ${h} ${u}`;sub=cm?"Cetvel 0'dan başlıyor":"Küpleri alttan say"}
+  else{a=d;o=m1Opts(r,a,[d+1,d-1>0?d-1:d+2,h1,h2,h1+h2]);sign=`${N2BOYC[big][2]} kaç ${u} daha uzun?`;q=`${N2BOYC[big][2]} ${{lale:"laleden",papatya:"papatyadan",ayçiçeği:"ayçiçeğinden"}[N2BOYC[sm][1]]} kaç ${cm?"santimetre":"küp"} daha uzun?`;ans=`${Math.max(h1,h2)} − ${Math.min(h1,h2)} = ${d} ${u}`;sub=cm?"İki cetvel de 0'dan başlıyor":"Küpleri alttan say"}
+  return{t:"Uzunluk ölçme",e1:N2BOYC[i1][0],e2:N2BOYC[i2][0],h1,h2,cm:cm?1:0,mode,sub,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:cm?"Çiçeğin tepesinin cetveldeki sayısını oku.":"Küpleri tek tek say.",failMsg:"Ölçmeye alttan başla",ansTxt:ans,lvl:lv}};
+GFACT.nboy1=[r=>mkBoyF(r,"E","hangi",3,8),r=>mkBoyF(r,"N","kac",3,9),r=>mkBoyF(r,"F","fark",3,9)];
+GFACT.nboy2=[r=>mkBoyF(r,"E","kac",6,15,1),r=>mkBoyF(r,"N","fark",6,15,1),r=>mkBoyF(r,"F","fark",8,19,1)];
+
+// ---------------------------------------------------------------- N9) ÇİÇEK GRAFİĞİ (resimli grafik)
+const SPEC_NGRF={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;f.noABC=f.mode==="cok"?1:0;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,186,"Resimli grafik");
+    f.c.forEach((n,i)=>{const y=162+i*44,ic=n/f.k;label(x,N2BOYC[i][2],60,y,14,"#4a3420");x.strokeStyle="rgba(124,92,255,.25)";x.beginPath();x.moveTo(104,y+20);x.lineTo(W-28,y+20);x.stroke();
+      for(let j=0;j<ic;j++)put(x,N2BOYC[i][0],122+j*28,y+16,VPPM(N2BOYC[i][0],30));if(S.locked)m6Pill(x,String(n),W-44,y,13,"#4b2bb8")});
+    m6Pill(x,f.k>1?`Her resim ${f.k} çiçek`:"Her resim 1 çiçek",W/2,290,13,"#c0571a","#fff4e6");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Bahçedeki çiçekler sayıldı",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkGrfF=(r,lv,k,lo,hi,mode)=>{let c;do{c=[ri(r,lo,hi)*k,ri(r,lo,hi)*k,ri(r,lo,hi)*k]}while(new Set(c).size<3);const ix=ri(r,0,2),jx=(ix+1+ri(r,0,1))%3;let a,o,sign,q,ans;
+  if(mode==="kac"){a=c[ix];o=m1Opts(r,a,[c[ix]/k,a+k,a-k>0?a-k:a+2*k,c[jx]]);sign=`Kaç ${N2BOYC[ix][1]} var?`;q=`Grafiğe bak. Bahçede kaç ${N2BOYC[ix][1]} var?`;ans=k>1?`${c[ix]/k} resim × ${k} = ${a} ${N2BOYC[ix][1]}`:`${a} ${N2BOYC[ix][1]}`}
+  else if(mode==="cok"){const m=c.indexOf(Math.max(...c));a=N2BOYC[m][2];o={opts:N2BOYC.map(z=>z[2]),ai:m};sign="Hangi çiçek en çok?";q="Grafiğe bak. Bahçede en çok hangi çiçek var?";ans=`En çok ${N2BOYC[m][1]}: ${c[m]}`}
+  else if(mode==="fark"){const b=c[ix]>c[jx]?ix:jx,s=b===ix?jx:ix;a=c[b]-c[s];o=m1Opts(r,a,[a+k,a-k>0?a-k:a+2*k,c[b],c[s]]);sign=`${N2BOYC[b][2]} kaç fazla?`;q=`Grafiğe bak. ${N2BOYC[b][2]} sayısı ${N2BOYC[s][1]} sayısından kaç fazla?`;ans=`${c[b]} − ${c[s]} = ${a}`}
+  else{a=c[0]+c[1]+c[2];o=m1Opts(r,a,[a+k,a-k,c[0]+c[1],(c[0]+c[1]+c[2])/k]);sign="Bahçede toplam kaç çiçek var?";q="Grafiğe bak. Bahçede toplam kaç çiçek var?";ans=`${c[0]} + ${c[1]} = ${c[0]+c[1]}  →  ${c[0]+c[1]} + ${c[2]} = ${a}`}
+  return{t:"Veri",c,k,mode,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:k>1?`Her resim ${k} çiçek: resimleri ${TRs(k,"er")} say.`:"Resimleri tek tek say.",failMsg:k>1?`Her resim ${k} çiçek`:"Resimleri yeniden say",ansTxt:ans,lvl:lv}};
+GFACT.ngrf1=[r=>mkGrfF(r,"E",1,1,6,"kac"),r=>mkGrfF(r,"N",1,1,7,"cok"),r=>mkGrfF(r,"F",1,2,8,"fark")];
+GFACT.ngrf2=[r=>mkGrfF(r,"E",2,1,6,"kac"),r=>mkGrfF(r,"N",2,1,7,"fark"),r=>mkGrfF(r,"F",5,1,6,"top")];
+
+// ---------------------------------------------------------------- N10) SAYI AİLESİ (toplama-çıkarma işlem ailesi)
+const SPEC_NAIL={H:440,
+  init(f,S,A){A.c.noTheme=true;f.grid2=1;f.noABC=1;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,cx=W/2,cy=212;uiPanel(x,14,118,W-28,180,"Sayı ailesi");
+    const pts=[[cx,cy-50,f.c],[cx-74,cy+40,f.a1],[cx+74,cy+40,f.b1]];x.strokeStyle="#c9a26b";x.lineWidth=2.5;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);x.lineTo(pts[1][0],pts[1][1]);x.lineTo(pts[2][0],pts[2][1]);x.closePath();x.stroke();
+    pts.forEach(([px,py,v],i)=>{put(x,i?"🌼":"🌻",px,py+20,VPPM(i?"🌼":"🌻",46));m6Pill(x,String(v),px,py+32,16,"#5a3a14","#fff4c9")});
+    m6Sign(x,W,S.locked?f.ansTxt:"Hangisi bu ailede değil?");
+    m6Pill(x,"Üç sayıyla dört işlem yazılır",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkAilF=(r,lv,lo,hi)=>{let a1,b1;do{a1=ri(r,lo,hi);b1=ri(r,lo,hi)}while(a1===b1);const c=a1+b1;const good=[`${a1} + ${b1} = ${c}`,`${b1} + ${a1} = ${c}`,`${c} − ${a1} = ${b1}`,`${c} − ${b1} = ${a1}`];
+  const bad=pick(r,[`${Math.max(a1,b1)} − ${Math.min(a1,b1)} = ${c}`,`${a1} + ${c} = ${b1}`,`${c} + ${b1} = ${a1}`,`${b1} − ${c} = ${a1}`]);
+  const opts=m7Sp(r,[...m7Sp(r,good).slice(0,3),bad]),ai=opts.indexOf(bad);
+  return{t:"İşlem ailesi",a1,b1,c,a:bad,opts,ai,q:`${a1}, ${b1} ve ${c} sayılarıyla yazılan işlemlerden hangisi bu aileye ait değil?`,hint:"İki küçük sayının toplamı büyük sayıdır. Büyük sayıdan biri çıkınca öbürü kalır.",failMsg:"İşlemi kontrol et: doğru mu?",ansTxt:`${bad} yanlış bir işlem`,lvl:lv}};
+GFACT.nail1=[r=>mkAilF(r,"E",1,5),r=>mkAilF(r,"N",2,9),r=>mkAilF(r,"F",5,12)];
+GFACT.nail2=[r=>mkAilF(r,"E",11,40),r=>mkAilF(r,"N",15,60),r=>mkAilF(r,"F",25,75)];
+
+// ---------------------------------------------------------------- N11) BAL DAMLASI ÖRÜNTÜSÜ (sayı örüntüsü, kural)
+const SPEC_NORT={H:440,
+  init(f,S,A){A.c.noTheme=true;f.grid2=f.mode==="kural"?1:0;f.noABC=f.grid2;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,n=f.v.length,sp=(W-30)/n,gy=300;uiPanel(x,14,118,W-28,190,"Bal kavanozları");
+    f.v.forEach((v,i)=>{const cx=15+sp*(i+.5),q=i===f.gap&&!S.locked;put(x,"🍯",cx,gy-28,VPPM("🍯",Math.min(46,sp*.8)));m6Pill(x,q?"?":m8Num(v),cx,gy-6,15,q?"#7c5cff":i===f.gap?"#2f7a3a":"#5a3a14",q?"#f1ecff":i===f.gap?"#e9f8ec":"#fff4c9");
+      if(S.locked&&i<n-1){const nx=15+sp*(i+1.5);x.strokeStyle="#ef8a3c";x.lineWidth=2;x.beginPath();x.moveTo(cx+10,gy-80);x.quadraticCurveTo((cx+nx)/2,gy-104,nx-10,gy-80);x.stroke();label(x,f.d>0?`+${f.d}`:`−${-f.d}`,(cx+nx)/2,gy-100,12,"#c0571a")}});
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Kavanoz numaraları bir kurala göre",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkOrtF=(r,lv,ds,lo,hi,mode)=>{const d=pick(r,ds),n=5;let s=ri(r,lo,hi);if(Math.abs(d)>=10)s=Math.round(s/5)*5;if(d<0)s=Math.max(s,-d*(n-1)+ri(r,0,9));const v=[...Array(n)].map((_,i)=>s+i*d);let gap,a,o,sign,q,ans;
+  if(mode==="kural"){gap=-1;a=d>0?`${d} artıyor`:`${-d} azalıyor`;const ad=Math.abs(d);o=m1Opts(r,a,[d>0?`${ad} azalıyor`:`${ad} artıyor`,`${ad+1} ${d>0?"artıyor":"azalıyor"}`,`${ad*2} ${d>0?"artıyor":"azalıyor"}`,`${Math.max(1,ad-1)} ${d>0?"artıyor":"azalıyor"}`].filter(z=>z!==a));sign="Kural ne?";q=`Kavanoz numaraları ${v.join(", ")} diye gidiyor. Kural ne?`;ans=`Her kavanozda ${Math.abs(d)} ${d>0?"artıyor":"azalıyor"}`}
+  else{gap=mode==="son"?n-1:ri(r,1,n-2);a=v[gap];o=m1Opts(r,a,[a+d,a-d,a+1,a+10]);sign=mode==="son"?"Sıradaki numara kaç?":"Eksik numara kaç?";const shown=v.map((z,i)=>i===gap?"?":z);q=`Kavanoz numaraları bir kurala göre: ${shown.join(", ")}. ? yerine hangi sayı gelir?`;ans=`Kural: ${d>0?"+":"−"}${Math.abs(d)}  →  ${a}`}
+  return{t:"Örüntüler",v,d,gap,mode,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:"Yan yana iki sayının farkını bul. Hep aynı mı?",failMsg:"Önce kuralı bul",ansTxt:ans,lvl:lv}};
+GFACT.nort1=[r=>mkOrtF(r,"E",[1,2],1,8,"son"),r=>mkOrtF(r,"N",[2,5,10],0,20,"ara"),r=>mkOrtF(r,"F",[-1,-2,-5],12,30,"ara")];
+GFACT.nort2=[r=>mkOrtF(r,"E",[5,10],10,50,"ara"),r=>mkOrtF(r,"N",[-5,-10,3,4],20,60,"ara"),r=>mkOrtF(r,"F",[3,4,5,-3,-4],20,70,"kural")];
+GFACT.nort3=[r=>mkOrtF(r,"E",[25,50],100,500,"ara"),r=>mkOrtF(r,"N",[-25,-50,100],300,800,"ara"),r=>mkOrtF(r,"F",[6,7,8,9,-6,-7],40,90,"kural")];
+
+// ---------------------------------------------------------------- N12) FİDE KESİRLERİ (bir çokluğun kesri)
+const SPEC_NFKES={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,g=f.N/f.d,gw=(W-40)/f.d;uiPanel(x,14,118,W-28,176,`${f.N} fide, ${f.d} eşit grup`);
+    for(let i=0;i<f.d;i++){const X=20+gw*i,hl=S.locked&&i<f.m;x.fillStyle=hl?"rgba(255,216,92,.5)":"rgba(255,255,255,.45)";x.strokeStyle=hl?"#e0a400":"#b8a6e8";x.lineWidth=2;x.setLineDash(S.locked?[]:[4,3]);x.beginPath();x.roundRect(X+3,150,gw-6,120,10);x.fill();x.stroke();x.setLineDash([]);
+      const cols=Math.min(g,gw>70?3:2),rws=Math.ceil(g/cols),cs=Math.min(24,(gw-12)/cols,100/rws);for(let k=0;k<g;k++){const c=k%cols,rw=Math.floor(k/cols);put(x,hl?"🌷":"🌱",X+gw/2+(c-(cols-1)/2)*cs,166+(rw+1)*cs-(rws*cs-100)/2,VPPM(hl?"🌷":"🌱",cs*.9))}}
+    m6Frac(x,W-44,316,f.m,f.d);
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const m6Frac=(x,cx,cy,p,q)=>{x.fillStyle="#fff";x.beginPath();x.roundRect(cx-24,cy-30,48,60,10);x.fill();m8Frac(x,cx,cy,p,q,18,"#4b2bb8")};
+const mkFkesF=(r,lv,ds,glo,ghi,mmax)=>{const d=pick(r,ds),g=ri(r,glo,ghi),N=d*g,m=mmax?ri(r,2,d-1):1,a=m*g;const o=m1Opts(r,a,[g,N-a,a+1,N/m===Math.floor(N/m)&&N/m!==a?N/m:a+g]);
+  return{t:"Kesirler",N,d,m,g,sub:`${N} fidenin ${m}/${d} kadarına lale dikilecek`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Kaç fideye lale dikilir?",q:`${N} fidenin ${m}/${d} kadarına lale dikilecek. Kaç fideye lale dikilir?`,
+    hint:`Fideleri ${d} eşit gruba ayır. ${m>1?`${m} grubu`:"Bir grubu"} say.`,failMsg:`Önce ${d} eşit gruba ayır`,ansTxt:m>1?`${N} ÷ ${d} = ${g}  →  ${m} × ${g} = ${a} fide`:`${N} ÷ ${d} = ${a} fide`,lvl:lv}};
+GFACT.nkes3=[r=>mkFkesF(r,"E",[2,3,4],2,4),r=>mkFkesF(r,"N",[3,4,5],2,5),r=>mkFkesF(r,"F",[4,5,6],2,4)];
+GFACT.nkes4=[r=>mkFkesF(r,"E",[3,4],3,6,1),r=>mkFkesF(r,"N",[4,5,6],3,5,1),r=>mkFkesF(r,"F",[5,6,8],3,5,1)];
+
+// ---------------------------------------------------------------- N13) TOHUM PAKETLERİ (10, 100 ve 1 000 ile çarpma-bölme)
+const SPEC_NTOH={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,170,"Tohum paketleri");
+    const hideP=f.mode==="bol"&&!S.locked,show=hideP?10:Math.min(f.p,10),sp=Math.min(52,(W-60)/show);for(let i=0;i<show;i++){const cx=W/2+(i-(show-1)/2)*sp;x.fillStyle="#f3dfb4";x.strokeStyle="#b8894e";x.lineWidth=2;x.beginPath();x.roundRect(cx-sp*.4,170,sp*.8,62,6);x.fill();x.stroke();put(x,"🌻",cx,206,VPPM("🌻",Math.min(30,sp*.6)));{const t=m8Num(f.k);label(x,t,cx,222,s3Fit(x,t,sp*.75,12),"#5a3a14")}}
+    if(hideP)label(x,"… kaç paket?",W/2,256,14,"#7c5cff");else if(f.p>10)label(x,`… toplam ${f.p} paket`,W/2,256,14,"#5a3a14");
+    if(S.locked){const sz=s3Fit(x,f.st,W-44,14);m6Pill(x,f.st,W/2,306,sz,"#2f7a3a","#e9f8ec")}
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
+    s2Pick.cards(x,S,A,(x,o,b)=>{const t=m8Num(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-12,22),"#2b2a33")})}};
+const mkTohF=(r,lv,ks,plo,phi,mode)=>{const k=pick(r,ks),p=ri(r,plo,phi),T=k*p;let a,o,sign,q,st,sub;
+  if(mode==="carp"){a=T;o=m1Opts(r,a,[T*10,T/10>=1&&T%10===0?T/10:T+k,p+k,T+p]);sign="Toplam kaç tohum var?";q=`Her pakette ${m8Num(k)} tohum var. ${p} pakette kaç tohum vardır?`;st=`${p} × ${m8Num(k)} = ${m8Num(T)}: ${p} sayısının sağına ${String(k).length-1} sıfır`;sub=`Her pakette ${m8Num(k)} tohum`}
+  else{a=p;o=m1Opts(r,a,[T,p*10,Math.max(1,Math.floor(p/10)),p+1]);sign="Kaç paket gerekir?";q=`${m8Num(T)} tohum ${m8Num(k)}'${TRe(TRw(k),"li")} paketlere konacak. Kaç paket gerekir?`;st=`${m8Num(T)} ÷ ${m8Num(k)} = ${p}: sağdan ${String(k).length-1} sıfır silinir`;sub=`${m8Num(T)} tohum, her pakete ${m8Num(k)}`}
+  return{t:"Zihinden işlem",k,p,mode,st,sub,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q,sign,hint:mode==="carp"?"10 ile çarparken sağa bir sıfır, 100 ile çarparken iki sıfır eklenir.":"10'a bölerken sağdaki bir sıfır silinir, 100'e bölerken iki sıfır.",failMsg:"Sıfırları say",ansTxt:mode==="carp"?`${m8Num(T)} tohum`:`${p} paket`,lvl:lv}};
+GFACT.ntoh3=[r=>mkTohF(r,"E",[10],2,9,"carp"),r=>mkTohF(r,"N",[10],11,59,"carp"),r=>mkTohF(r,"F",[10],12,48,"bol")];
+GFACT.ntoh4=[r=>mkTohF(r,"E",[100],3,49,"carp"),r=>mkTohF(r,"N",[100,1000],4,40,"carp"),r=>mkTohF(r,"F",[100,1000],4,60,"bol")];
+
+// ---------------------------------------------------------------- N14) KESİR YOLU (sayı doğrusunda kesir)
+const SPEC_NKDG={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=64;f.noABC=1;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,X0=40,X1=W-40,ly=226,pos=v=>X0+v*(X1-X0);uiPanel(x,14,118,W-28,170,"Bahçe yolu: 0'dan 1'e");
+    x.strokeStyle="#b99a6b";x.lineWidth=8;x.lineCap="round";x.beginPath();x.moveTo(X0,ly);x.lineTo(X1,ly);x.stroke();x.lineCap="butt";
+    for(let i=0;i<=f.d;i++){const px=pos(i/f.d);x.strokeStyle="#5a3a14";x.lineWidth=2;x.beginPath();x.moveTo(px,ly-10);x.lineTo(px,ly+10);x.stroke();if(i===0||i===f.d)label(x,i?"1":"0",px,ly+26,15,"#5a3a14");else if(S.locked)m8Frac(x,px,ly+32,i,f.d,12,i===f.m?"#2f7a3a":"#8a80a6")}
+    const bx=pos(f.m/f.d);put(x,"🐝",bx,ly-12,VPPM("🐝",32),{ucar:1});x.strokeStyle="#ef8a3c";x.lineWidth=2;x.beginPath();x.moveTo(bx,ly-8);x.lineTo(bx,ly+8);x.stroke();
+    m6Sign(x,W,S.locked?f.ansTxt:"Arı hangi kesirde?");
+    m6Pill(x,`Yol ${f.d} eşit parçaya bölündü`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
+    s2Pick.cards(x,S,A,m8OptFrac)}};
+const mkKdgF=(r,lv,ds,unit)=>{const d=pick(r,ds),m=unit?1:ri(r,1,d-1),a=`${m}/${d}`;const alts=[`${m}/${d+1}`,`${d-m}/${d}`,`${m+1}/${d}`,`${d}/${m}`,`${m}/${d-1}`].filter(z=>z!==a&&!/\/1$|\/0$|^0\//.test(z)&&new Set([z]).size);const opts=m7Sp(r,[a,...[...new Set(alts)].slice(0,3)]),ai=opts.indexOf(a);
+  return{t:"Kesirler",d,m,a,opts,ai,q:`0 ile 1 arasındaki yol ${d} eşit parçaya bölündü. Arı 0'dan başlayıp ${m} parça ilerledi. Arı hangi kesirde?`,hint:"Payda: yol kaç eşit parçaya bölündü? Pay: arı 0'dan kaç parça ilerledi?",failMsg:"0'dan başlayarak parçaları say",ansTxt:`Arı ${m}/${d} noktasında`,lvl:lv}};
+GFACT.nkdg3=[r=>mkKdgF(r,"E",[2,4],1),r=>mkKdgF(r,"N",[3,5,6],1),r=>mkKdgF(r,"F",[4,5],0)];
+GFACT.nkdg4=[r=>mkKdgF(r,"E",[4,5,6],0),r=>mkKdgF(r,"N",[6,8],0),r=>mkKdgF(r,"F",[8,10],0)];
+
+// ---------------------------------------------------------------- N15) ARICININ HESABI (iki adımlı problemler)
+const SPEC_NBAL={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;s2Pick.init(f,S,A)},
+  down(p,S,A){s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W;const nl=m6Lines(x,f.story,W-60,17).length,ph=nl*26+60,top=Math.max(116,200-ph/2);uiPanel(x,14,top,W-28,ph,"Arıcının defteri");m6Wrap(x,f.story,W/2,top+34,W-60,17,"#2b2a33",26);
+        if(S.locked){const sz=s3Fit(x,f.st,W-44,14);m6Pill(x,f.st,W/2,top+ph+22,sz,"#2f7a3a","#e9f8ec")}
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Önce ilk adımı bul, sonra ikinciyi",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,340,W,14);
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkBalF=(r,lv,kind,big)=>{let story,a,st,sign,ans,alts;
+  if(kind==="carpcik"){const kv=ri(r,big?6:3,big?9:6),k=ri(r,big?6:4,big?12:8),T=kv*k,s=ri(r,Math.floor(T/4),Math.floor(T*3/4));a=T-s;story=`Arıcının ${kv} kovanı var. Her kovandan ${k} kavanoz bal çıktı. ${s} kavanoz satıldı. Kaç kavanoz bal kaldı?`;st=`${kv} × ${k} = ${T}  →  ${T} − ${s} = ${a}`;sign="Kaç kavanoz kaldı?";ans=`${a} kavanoz kaldı`;alts=[T,T+s,a+k,a-k]}
+  else if(kind==="topbol"){const raf=ri(r,big?4:2,big?8:5),per=ri(r,big?6:3,big?12:8),T=raf*per,x1=ri(r,Math.floor(T/3),Math.floor(T*2/3)),x2=T-x1;a=per;story=`Sabah ${x1}, akşam ${x2} kavanoz bal dolduruldu. Kavanozlar ${raf} rafa eşit dizildi. Bir rafta kaç kavanoz var?`;st=`${x1} + ${x2} = ${T}  →  ${T} ÷ ${raf} = ${per}`;sign="Bir rafta kaç kavanoz var?";ans=`Bir rafta ${per} kavanoz`;alts=[T,per+1,per-1,raf]}
+  else{const p=ri(r,big?25:10,big?60:30),n=ri(r,big?4:2,big?9:5),c=pick(r,[5,10,20,big?50:15]),T=p*n;a=T+c;story=`Bir kavanoz bal ${p} TL. Ayşe ${n} kavanoz bal ve ${c} TL'lik bir bal kaşığı aldı. Kaç TL ödedi?`;st=`${n} × ${p} = ${T}  →  ${T} + ${c} = ${a}`;sign="Kaç TL ödedi?";ans=`${a} TL ödedi`;alts=[T,p+c,a+p,a-c-p]}
+  const o=m1Opts(r,a,alts.filter(z=>z>0));
+  return{t:"Problem çözme",story,st,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:story,sign,hint:"Önce birinci adımı hesapla, sonucunu ikinci adımda kullan.",failMsg:"İki adım var: ilkini unutma",ansTxt:ans,lvl:lv}};
+GFACT.nbal3=[r=>mkBalF(r,"E","carpcik",0),r=>mkBalF(r,"N","topbol",0),r=>mkBalF(r,"F","para",0)];
+GFACT.nbal4=[r=>mkBalF(r,"E","carpcik",1),r=>mkBalF(r,"N","topbol",1),r=>mkBalF(r,"F","para",1)];
+
+// ---------------------------------------------------------------- KAYIT
+const DEFN2={nboy:["Boy Ölçümü","🌻","Çiçeklerin boyunu ölç"],ngrf:["Çiçek Grafiği","🌷","Resimli grafiği oku"],nail:["Sayı Ailesi","🌼","Yanlış işlemi bul"],nort:["Bal Kavanozları","🍯","Sayı örüntüsünü sürdür"],nkes:["Fide Kesirleri","🌱","Bir çokluğun kesri"],ntoh:["Tohum Paketleri","🌻","10 ve 100 ile işlem"],nkdg:["Kesir Yolu","🐝","Arı hangi kesirde?"],nbal:["Arıcının Hesabı","🍯","İki adımlı problem"]};
+const ENGN2={};Object.entries({nboy:SPEC_NBOY,ngrf:SPEC_NGRF,nail:SPEC_NAIL,nort:SPEC_NORT,nkes:SPEC_NFKES,ntoh:SPEC_NTOH,nkdg:SPEC_NKDG,nbal:SPEC_NBAL}).forEach(([k,v])=>ENGN2[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
+const EVN2={nboy:HCx("Kim Daha Uzun?","Uzunluk ölçme","Legolar ya da kalem",["İki oyuncağın boyunu legolarla ölçün.","Hangisinin kaç lego daha uzun olduğunu bulun.","Sonra cetvelle ölçüp karşılaştırın."],"Ölçmeye nereden başladın?"),
+  ngrf:HCx("Meyve Grafiği","Resimli grafik","Kâğıt, kalem",["Evdeki meyveleri sayın.","Her meyve için bir resim çizerek grafik yapın.","En çok ve en az olanı konuşun."],"Grafik saymayı nasıl kolaylaştırdı?"),
+  nail:HCx("Sayı Üçgeni","İşlem ailesi","Kâğıt",["Bir üçgenin köşelerine 3, 5 ve 8 yazın.","Bu sayılarla dört işlem yazsın.","Yanlış bir işlem yazın, bulsun."],"Neden 3 − 5 = 8 olamaz?"),
+  nort:HCx("Sayı Merdiveni","Örüntü","Kâğıt",["5, 10, 15, … diye bir dizi yazın.","Kuralı söylesin, sonraki iki sayıyı yazsın.","Azalan bir dizi de deneyin."],"Kuralı nasıl buldun?"),
+  nkes:HCx("Fasulye Kesirleri","Çokluğun kesri","12 fasulye",["12 fasulyeyi 3 eşit gruba ayırın.","Bir grup kaç fasulye? Bu 12'nin 1/3'ü.","2/3'ünü de bulun."],"Payda neyi gösteriyor?"),
+  ntoh:HCx("Onluk Paketler","10 ve 100 ile çarpma","Kâğıt",["'Her pakette 10 kalem, 7 paket' deyin.","Toplamı bulsun: 70.","Sıfırın nereden geldiğini konuşun."],"100 ile çarparken ne oluyor?"),
+  nkdg:HCx("Kesir Şeridi","Sayı doğrusunda kesir","Kâğıt şerit",["Şeridi 4 eşit parçaya katlayın.","Katları 0, 1/4, 2/4, 3/4, 1 diye adlandırın.","Bir noktayı gösterip kesrini sorun."],"Payda kaç parçaya bölündüğünü mü söylüyor?"),
+  nbal:HCx("Alışveriş Hesabı","İki adımlı problem","Market fişi",["Fişten iki ürün seçin.","Birini 3 tane aldığınızı düşünüp toplamı bulsun.","Hangi işlemi önce yaptığını anlatsın."],"İlk adımın sonucunu nerede kullandın?")};
+Object.keys(DEFN2).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFN2[b][0],ico:DEFN2[b][1],task:DEFN2[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGN2[b];if(typeof HOME!=="undefined")HOME[id]=EVN2[b];if(SETS[4]&&SETS[4][g]&&!SETS[4][g].includes(id))SETS[4][g].push(id)}});
+
 window.K30={SPEC_ASANS,SPEC_TUP,SPEC_KRATER,SPEC_MOTOR,SPEC_PARCA};
 })();
 
