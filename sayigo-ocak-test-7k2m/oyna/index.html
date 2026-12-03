@@ -18598,16 +18598,21 @@ GFACT.ncik2=[r=>mkYolF(r,"E","−",21,49),r=>mkYolF(r,"N","−",41,79),r=>mkYolF
 const SPEC_NKIY={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=70;f.noABC=1;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,190,"İki kovan");
-    [[W*.27,f.n1],[W*.73,f.n2]].forEach(([cx,v])=>{put(x,"🐝",cx,236,VPPM("🐝",50),{ucar:1});m6Pill(x,`${m8Num(v)} arı`,cx,262,17,"#5a3a14","#fff4c9")});
-    x.fillStyle=S.locked?"#e9f8ec":"#f1ecff";x.strokeStyle=S.locked?"#2fa05a":"#7c5cff";x.lineWidth=2.5;x.beginPath();x.roundRect(W/2-24,210,48,48,10);x.fill();x.stroke();label(x,S.locked?f.a:"?",W/2,236,28,S.locked?"#2f7a3a":"#7c5cff");
+  draw(x,S,A){const f=S.f,W=A.W,mx=Math.max(f.n1,f.n2);
+    if(mx<=20){uiPanel(x,14,118,W-28,190,"İki arı kümesi");[[W*.25,f.n1],[W*.75,f.n2]].forEach(([cx,v])=>{const per=5,rows=Math.ceil(v/per),cs=Math.min(34,(W/2-40)/per);for(let k=0;k<v;k++){const c=k%per,rw=Math.floor(k/per),inR=Math.min(per,v-rw*per);put(x,"🐝",cx+(c-(inR-1)/2)*cs,150+(rw+1)*cs*.92,VPPM("🐝",cs*.85),{ucar:1})}m6Pill(x,`${v} arı`,cx,290,16,"#5a3a14","#fff4c9")})}
+    else if(mx<100){uiPanel(x,14,118,W-28,190,"Onluk arı kümeleri: her çubuk 10 arı");[[W*.25,f.n1],[W*.75,f.n2]].forEach(([cx,v])=>{const t=Math.floor(v/10),u=v%10,bw=Math.min(W/2-70,120),cs=bw/10;const rw2=13,gp=3,tw=t*(rw2+gp)-gp;for(let k=0;k<t;k++){const X=cx-tw/2+k*(rw2+gp);x.fillStyle="#ffd75e";x.strokeStyle="#c98d1a";x.lineWidth=1.5;x.beginPath();x.roundRect(X,146,rw2,82,4);x.fill();x.stroke();for(let m=1;m<10;m++){x.strokeStyle="rgba(201,141,26,.45)";x.lineWidth=1;x.beginPath();x.moveTo(X+2,146+m*8.2);x.lineTo(X+rw2-2,146+m*8.2);x.stroke()}}
+        const us=Math.min(20,(W/2-50)/5);for(let k=0;k<u;k++)put(x,"🐝",cx+((k%5)-2)*us,246+Math.floor(k/5)*us,VPPM("🐝",us*.9),{ucar:1});m6Pill(x,`${t} onluk ${u} birlik = ${v}`,cx,292,13,"#5a3a14","#fff4c9")})}
+    else{const L=String(mx).length,nm=["birler","onlar","yüzler","binler","on binler"].slice(0,L).reverse(),cw=(W-120)/L,X0=100;uiPanel(x,14,118,W-28,190,"Basamak tablosu");
+      nm.forEach((t,i)=>label(x,t,X0+cw*(i+.5),146,s3Fit(x,t,cw-4,12),"#5a3a14"));
+      [[f.n1,"Sol kovan",176],[f.n2,"Sağ kovan",226]].forEach(([v,lb,y])=>{label(x,lb,58,y+16,13,"#4a3420");const d=String(v).padStart(L," ");for(let i=0;i<L;i++){const cx=X0+cw*(i+.5),diff=S.locked&&i===f.di;x.fillStyle=diff?"#fff1b0":"#fffaf0";x.strokeStyle=diff?"#e0a400":"#c9a26b";x.lineWidth=diff?2.5:1.5;x.beginPath();x.roundRect(cx-cw/2+3,y,cw-6,34,6);x.fill();x.stroke();label(x,d[i].trim(),cx,y+18,20,"#2b2a33")}})}
+    x.fillStyle=S.locked?"#e9f8ec":"#f1ecff";x.strokeStyle=S.locked?"#2fa05a":"#7c5cff";x.lineWidth=2.5;x.beginPath();const bx=Math.max(f.n1,f.n2)>=100?W-40:W/2,by=Math.max(f.n1,f.n2)>=100?286:236;x.roundRect(bx-24,by-24,48,48,10);x.fill();x.stroke();label(x,S.locked?f.a:"?",bx,by,28,S.locked?"#2f7a3a":"#7c5cff");
     m6Sign(x,W,S.locked?f.ansTxt:"Hangi işaret gelir?");
     m6Pill(x,"Sayıları karşılaştır: >, < ya da =",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
     s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,30,"#2b2a33"))}};
 const mkKiyF=(r,lv,lo,hi,near)=>{let n1=ri(r,lo,hi),n2;if(r()<.15)n2=n1;else if(near){const L=String(n1).length,p=ri(r,0,Math.min(1,L-2));n2=n1+pick(r,[-1,1])*10**p*ri(r,1,3);if(n2<lo||n2>hi||n2===n1)n2=n1+(n1>lo?-1:1)}else n2=ri(r,lo,hi);
-  const a=n1>n2?">":n1<n2?"<":"=",opts=[">","<","="],ai=opts.indexOf(a);
-  return{t:"Karşılaştırma",n1,n2,a,opts,ai,q:`Soldaki kovanda ${m8Num(n1)}, sağdakinde ${m8Num(n2)} arı var. Arasına hangi işaret gelir?`,hint:"Basamak sayısı çok olan büyüktür. Eşitse soldan başlayarak rakamları karşılaştır.",failMsg:"Ağzı açık taraf büyük sayıya bakar",ansTxt:`${m8Num(n1)} ${a} ${m8Num(n2)}`,lvl:lv}};
+  const a=n1>n2?">":n1<n2?"<":"=",opts=[">","<","="],ai=opts.indexOf(a);const L=String(Math.max(n1,n2)).length,d1=String(n1).padStart(L," "),d2=String(n2).padStart(L," ");let di=-1;for(let i=0;i<L;i++)if(d1[i]!==d2[i]){di=i;break}
+  return{t:"Karşılaştırma",n1,n2,di,a,opts,ai,q:`Soldaki kovanda ${m8Num(n1)}, sağdakinde ${m8Num(n2)} arı var. Arasına hangi işaret gelir?`,hint:"Basamak sayısı çok olan büyüktür. Eşitse soldan başlayarak rakamları karşılaştır.",failMsg:"Ağzı açık taraf büyük sayıya bakar",ansTxt:`${m8Num(n1)} ${a} ${m8Num(n2)}`,lvl:lv}};
 GFACT.nkiy1=[r=>mkKiyF(r,"E",1,10),r=>mkKiyF(r,"N",10,20),r=>mkKiyF(r,"F",20,99,1)];
 GFACT.nkiy2=[r=>mkKiyF(r,"E",20,99),r=>mkKiyF(r,"N",100,999),r=>mkKiyF(r,"F",100,999,1)];
 GFACT.nkiy3=[r=>mkKiyF(r,"E",100,999,1),r=>mkKiyF(r,"N",1000,9999),r=>mkKiyF(r,"F",1000,9999,1)];
@@ -18617,12 +18622,12 @@ const SPEC_NSRL={H:440,
   init(f,S,A){A.c.noTheme=true;f.grid2=1;f.noABC=1;s2Pick.init(f,S,A)},
   down(p,S,A){s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,show=S.locked?f.sorted:f.v,n=show.length,sp=(W-40)/n;uiPanel(x,14,118,W-28,170,S.locked?(f.up?"Küçükten büyüğe":"Büyükten küçüğe"):"Kovanlardaki arı sayıları");
-    show.forEach((v,i)=>{const cx=20+sp*(i+.5);put(x,"🐝",cx,232,VPPM("🐝",40),{ucar:1});m6Pill(x,m8Num(v),cx,256,15,"#5a3a14","#fff4c9")});
+    show.forEach((v,i)=>{const cx=20+sp*(i+.5);x.fillStyle="#f3dfb4";x.strokeStyle="#b8894e";x.lineWidth=2;x.beginPath();x.roundRect(cx-sp/2+5,178,sp-10,76,10);x.fill();x.stroke();label(x,"arı",cx,236,12,"#8a6a3a");const t=m8Num(v);label(x,t,cx,208,s3Fit(x,t,sp-18,22),"#5a3a14")});
     if(S.locked){x.strokeStyle="#2fa05a";x.lineWidth=2.5;x.beginPath();x.moveTo(36,282);x.lineTo(W-36,282);x.lineTo(W-46,276);x.moveTo(W-36,282);x.lineTo(W-46,288);x.stroke()}
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.up?"Kovanları azdan çoğa diz":"Kovanları çoktan aza diz",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-10,16),"#2b2a33")})}};
+    s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);let z=16;x.font=`700 ${z}px Baloo2, Nunito, sans-serif`;while(z>10&&x.measureText(t).width>b.w-8){z--;x.font=`700 ${z}px Baloo2, Nunito, sans-serif`}label(x,t,b.x+b.w/2,b.y+b.h/2+2,z,"#2b2a33")})}};
 const mkSrlF=(r,lv,lo,hi,same)=>{const N=hi>9999?3:4;let v;do{if(same){const L=String(hi).length,base=Math.floor(ri(r,lo,hi)/10**(L-1))*10**(L-1);v=[...Array(N)].map(()=>base+ri(r,0,10**(L-1)-1))}else v=[...Array(N)].map(()=>ri(r,lo,hi))}while(new Set(v).size<N);
   const up=r()<.5,sorted=[...v].sort((a,b)=>up?a-b:b-a),key=s=>s.map(m8Num).join(", ");const w1=[...sorted].reverse(),w2=[sorted[1],sorted[0],...sorted.slice(2)],w3=N===4?[sorted[0],sorted[2],sorted[1],sorted[3]]:[sorted[0],sorted[2],sorted[1]];
   const opts=m7Sp(r,[sorted,w1,w2,w3].map(key)),a=key(sorted),ai=opts.indexOf(a);
