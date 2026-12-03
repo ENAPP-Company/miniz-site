@@ -19809,12 +19809,28 @@ function sDirek(x,cx,gy,h){x.fillStyle=sGrad(x,cx-3,0,cx+3,0,[[0,"#9aa1a8"],[.5,
 // Tribün: basamaklı beton, renkli koltuk sıraları. Koltuk merkezlerini döndürür.
 function sTribun(x,X,Y,w,sira,kol,sec){const rh=Math.min(26,150/sira),cw=(w-20)/kol,P=[];x.fillStyle="#b9b6ac";x.beginPath();x.moveTo(X,Y+sira*rh+8);x.lineTo(X,Y);x.lineTo(X+w,Y);x.lineTo(X+w,Y+sira*rh+8);x.closePath();x.fill();
   for(let r=0;r<sira;r++){const y=Y+r*rh;x.fillStyle=r%2?"#cfccc3":"#c3c0b6";x.fillRect(X,y+rh*.55,w,rh*.45);for(let c=0;c<kol;c++){const cx=X+10+cw*(c+.5),col=sec&&sec(r,c)?"#f2c94c":(r%2?"#e04b4b":"#d23c3c");const sw=Math.min(cw*.7,26);x.fillStyle=col;x.beginPath();x.roundRect(cx-sw/2,y+rh*.04,sw,rh*.5,[5,5,1,1]);x.fill();x.fillStyle="rgba(255,255,255,.3)";x.fillRect(cx-sw/2+3,y+rh*.1,sw-6,2);x.fillStyle=col;x.beginPath();x.roundRect(cx-sw/2-2,y+rh*.5,sw+4,rh*.18,3);x.fill();x.fillStyle="rgba(0,0,0,.22)";x.fillRect(cx-sw/2-2,y+rh*.62,sw+4,rh*.06);P.push({r,c,x:cx,y:y+rh*.36})}}return{P,rh,cw}}
-// Otobüs: yandan görünüş, pencereler, tekerlekler
-function sOtobus(x,X,gy,w,col){const h=w*.42,Y=gy-h-6;x.fillStyle=col||"#2f8fd6";x.beginPath();x.roundRect(X,Y,w,h,[10,14,4,4]);x.fill();x.fillStyle="rgba(255,255,255,.85)";for(let i=0;i<4;i++){x.beginPath();x.roundRect(X+w*.08+i*w*.19,Y+h*.14,w*.15,h*.34,3);x.fill()}
-  x.fillStyle="#cfe8f7";x.beginPath();x.roundRect(X+w*.85,Y+h*.14,w*.12,h*.5,3);x.fill();x.fillStyle="#f2c94c";x.fillRect(X+w*.94,Y+h*.75,w*.05,h*.1);x.fillStyle="rgba(0,0,0,.15)";x.fillRect(X,Y+h*.62,w,h*.06);
-  [[.2],[.78]].forEach(([k])=>{const wx=X+w*k;x.fillStyle="#2b2a33";x.beginPath();x.arc(wx,gy-6,h*.17,0,Math.PI*2);x.fill();x.fillStyle="#9aa1a8";x.beginPath();x.arc(wx,gy-6,h*.07,0,Math.PI*2);x.fill()})}
-// Durak tabelası
-function sDurak(x,cx,gy,h){x.fillStyle="#6f767c";x.fillRect(cx-2,gy-h,4,h);x.fillStyle="#1f6fb2";x.beginPath();x.arc(cx,gy-h,13,0,Math.PI*2);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.stroke();label(x,"D",cx,gy-h+1,15,"#fff")}
+// Otobüs: modern şehir otobüsü, yandan. Önü sağda. hat: ön camın üstündeki ışıklı tabelada yazar.
+function sOtobus(x,X,gy,w,col,hat){const h=w*.4,Y=gy-h-w*.05,ac=col||"#1f7ac9";x.save();
+  x.fillStyle="rgba(0,0,0,.18)";x.beginPath();x.ellipse(X+w/2,gy+1,w*.5,4,0,0,Math.PI*2);x.fill();
+  x.fillStyle=sGrad(x,0,Y,0,Y+h,[[0,"#ffffff"],[.55,"#eef2f5"],[1,"#cfd6dc"]]);x.beginPath();x.moveTo(X+6,Y);x.lineTo(X+w-16,Y);x.quadraticCurveTo(X+w-2,Y,X+w,Y+h*.22);x.lineTo(X+w,Y+h-4);x.quadraticCurveTo(X+w,Y+h,X+w-4,Y+h);x.lineTo(X+4,Y+h);x.quadraticCurveTo(X,Y+h,X,Y+h-4);x.lineTo(X,Y+6);x.quadraticCurveTo(X,Y,X+6,Y);x.closePath();x.fill();x.strokeStyle="#9aa6b0";x.lineWidth=1;x.stroke();
+  x.fillStyle=ac;x.fillRect(X+1,Y+h*.7,w-2,h*.12);x.fillStyle=sGrad(x,0,Y+h*.82,0,Y+h,[[0,"#3b4652"],[1,"#262e36"]]);x.fillRect(X+1,Y+h*.84,w-2,h*.16-1);
+  const cam=sGrad(x,0,Y+h*.12,0,Y+h*.62,[[0,"#3d5a78"],[.5,"#5f86ad"],[1,"#2c4560"]]);x.fillStyle=cam;
+  const wy=Y+h*.14,wh=h*.42;x.beginPath();x.roundRect(X+6,wy,w*.2,wh,3);x.fill();x.beginPath();x.roundRect(X+w*.42,wy,w*.36,wh,3);x.fill();
+  x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=1.2;for(const k of [.21,.33]){const xx=X+w*k;}x.beginPath();x.moveTo(X+w*.6,wy);x.lineTo(X+w*.6,wy+wh);x.stroke();
+  const kapi=(kx)=>{x.fillStyle="#2c4560";x.beginPath();x.roundRect(X+kx,Y+h*.12,w*.14,h*.72,2);x.fill();x.strokeStyle="#cfd6dc";x.lineWidth=1.5;x.beginPath();x.moveTo(X+kx+w*.07,Y+h*.12);x.lineTo(X+kx+w*.07,Y+h*.84);x.stroke();x.fillStyle="rgba(255,255,255,.25)";x.fillRect(X+kx+3,Y+h*.16,3,h*.3)};kapi(w*.265);kapi(w*.8);
+  x.fillStyle=sGrad(x,X+w*.95,0,X+w,0,[[0,"#4f7396"],[1,"#2c4560"]]);x.beginPath();x.moveTo(X+w*.955,Y+h*.12);x.lineTo(X+w-2,Y+h*.24);x.lineTo(X+w-1,Y+h*.66);x.lineTo(X+w*.955,Y+h*.66);x.closePath();x.fill();
+  x.fillStyle="#1a1a1a";x.beginPath();x.roundRect(X+w*.66,Y+1,w*.3,Math.max(14,h*.16),2);x.fill();if(hat){x.font=`800 ${Math.max(12,h*.15)}px Baloo2, Nunito, sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillStyle="#ffb02e";x.fillText(hat,X+w*.81,Y+1+Math.max(14,h*.16)/2+1)}
+  x.fillStyle="#ffe9a8";x.beginPath();x.roundRect(X+w-5,Y+h*.74,4,h*.08,1);x.fill();x.fillStyle="#e04b4b";x.fillRect(X+1,Y+h*.74,3,h*.08);
+  [.17,.74].forEach(k=>{const wx=X+w*k,r=h*.17;x.fillStyle="#262e36";x.beginPath();x.arc(wx,gy-r*.95,r*1.2,Math.PI,0);x.fill();x.fillStyle="#1c1c1c";x.beginPath();x.arc(wx,gy-r,r,0,Math.PI*2);x.fill();x.fillStyle="#b8c0c7";x.beginPath();x.arc(wx,gy-r,r*.5,0,Math.PI*2);x.fill();x.fillStyle="#6f7880";x.beginPath();x.arc(wx,gy-r,r*.18,0,Math.PI*2);x.fill()});
+  x.restore()}
+// Durak: camlı bekleme kulübesi, bank, sefer tablosu ve otobüs işaretli tabela
+function sDurak2(x,X,gy,w,h){x.fillStyle="#5b646d";x.fillRect(X+3,gy-h,4,h);x.fillRect(X+w-7,gy-h,4,h);
+  x.fillStyle="rgba(190,225,245,.45)";x.fillRect(X+7,gy-h+10,w-14,h-26);x.strokeStyle="#5b646d";x.lineWidth=2;x.strokeRect(X+7,gy-h+10,w-14,h-26);x.beginPath();x.moveTo(X+w/2,gy-h+10);x.lineTo(X+w/2,gy-16);x.stroke();
+  x.fillStyle="rgba(255,255,255,.5)";x.beginPath();x.moveTo(X+12,gy-h+14);x.lineTo(X+20,gy-h+14);x.lineTo(X+12,gy-h+36);x.closePath();x.fill();
+  x.fillStyle="#2f3a44";x.beginPath();x.roundRect(X-6,gy-h-6,w+12,10,3);x.fill();x.fillStyle="#1f6fb2";x.fillRect(X-6,gy-h+2,w+12,3);
+  x.fillStyle="#fff";x.beginPath();x.roundRect(X+w*.58,gy-h+18,w*.3,h*.36,2);x.fill();x.strokeStyle="#9aa6b0";x.lineWidth=1;x.stroke();x.fillStyle="#9aa6b0";for(let i=0;i<4;i++)x.fillRect(X+w*.61,gy-h+24+i*6,w*.24,2);
+  x.fillStyle="#8b5e34";x.fillRect(X+10,gy-20,w*.42,5);x.fillStyle="#5b646d";x.fillRect(X+14,gy-15,3,15);x.fillRect(X+w*.42+4,gy-15,3,15)}
+function sOtobusIsaret(x,cx,gy,h){x.fillStyle="#5b646d";x.fillRect(cx-2,gy-h,4,h);x.fillStyle="#1f6fb2";x.beginPath();x.roundRect(cx-14,gy-h-26,28,28,5);x.fill();x.fillStyle="#fff";x.beginPath();x.roundRect(cx-9,gy-h-21,18,13,3);x.fill();x.fillStyle="#1f6fb2";x.fillRect(cx-7,gy-h-19,14,5);x.fillStyle="#fff";x.beginPath();x.arc(cx-5,gy-h-6,2,0,7);x.arc(cx+5,gy-h-6,2,0,7);x.fill()}
 // Kitaplık: ahşap raflar, rafların y'lerini döndürür
 function sKitaplik(x,X,Y,w,h,raf){x.fillStyle=sGrad(x,X,0,X+w,0,[[0,"#8b5e34"],[.5,"#a87442"],[1,"#7a5530"]]);x.fillRect(X,Y,w,h);x.fillStyle="#5d3d1f";x.fillRect(X+6,Y+6,w-12,h-12);const rh=(h-12)/raf,R=[];
   for(let i=0;i<raf;i++){const y=Y+6+rh*(i+1);x.fillStyle="#b07a48";x.fillRect(X+4,y-6,w-8,7);R.push(y-6)}return{R,rh}}
@@ -19825,6 +19841,8 @@ function sPist(x,X,Y,w,h,kulvar){x.fillStyle=sGrad(x,0,Y,0,Y+h,[[0,"#d6604a"],[1
 // Pazar tezgâhı: çizgili tente, tahta tezgâh
 function sTezgah(x,X,Y,w,h){x.fillStyle="#8b5e34";x.fillRect(X+6,Y,6,h);x.fillRect(X+w-12,Y,6,h);const n=8;for(let i=0;i<n;i++){x.fillStyle=i%2?"#fff":"#e04b4b";x.beginPath();x.moveTo(X+w*i/n,Y);x.lineTo(X+w*(i+1)/n,Y);x.lineTo(X+w*(i+1)/n,Y+18);x.arc(X+w*(i+.5)/n,Y+18,w/n/2,0,Math.PI);x.closePath();x.fill()}
   x.fillStyle=sGrad(x,0,Y+h-40,0,Y+h,[[0,"#c99a62"],[1,"#8b5e34"]]);x.fillRect(X,Y+h-40,w,40)}
+
+if(typeof VBOY!=="undefined"){VBOY["🏃"]=1.3}
 
 // ============ MAYIS · ŞEHİR VE 19 MAYIS · 1. grup (Bayrak Dizisi, Pazar Sepeti, Tribün Koltukları, Otobüs Saati, Kütüphane Rafları, Otobüs Yolculuğu, Spor Sahaları, Bayrak Koşusu) ============
 // Fikir kaynakları: think! Mathematics (ritmik sayma, parça-bütün problemleri, dizilerle çarpma, saat okuma, eşit paylaştırma ve kalan, geçen süre için zaman doğrusu, çevre-alan ilişkisi, kesirleri karşılaştırma) + MEB TYMM.
@@ -19901,16 +19919,16 @@ const ySaat=(x,cx,cy,R,h,m,yardim)=>{x.fillStyle="#2b2a33";x.beginPath();x.arc(c
   const ah=((h%12)+m/60)*Math.PI/6-Math.PI/2,am=m*Math.PI/30-Math.PI/2;x.lineCap="round";x.strokeStyle="#2b2a33";x.lineWidth=5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(ah)*R*.5,cy+Math.sin(ah)*R*.5);x.stroke();x.strokeStyle="#7c5cff";x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(am)*R*.8,cy+Math.sin(am)*R*.8);x.stroke();x.lineCap="butt";x.fillStyle="#e04b4b";x.beginPath();x.arc(cx,cy,4,0,Math.PI*2);x.fill()};
 const SPEC_Y1SAT={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;f.grid2=1;S.yar=0;s2Pick.init(f,S,A)},
-  down(p,S,A){if(!S.locked&&Math.hypot(p.x-(A.W/2+50),p.y-218)<80){S.yar=1;sfx.pop();return}s2Pick.down(p,S,A)},
+  down(p,S,A){if(!S.locked&&Math.hypot(p.x-(A.W-88),p.y-200)<70){S.yar=1;sfx.pop();return}s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,240,"Otobüs durağı");x.fillStyle="#8a8f95";x.fillRect(22,330,W-44,20);x.fillStyle="#c9ced3";x.fillRect(22,326,W-44,5);
-    sOtobus(x,30,330,120,"#2f8fd6");x.fillStyle="#1f3b5a";x.beginPath();x.roundRect(48,304,64,14,3);x.fill();label(x,f.hat,80,311,13,"#ffd84a");x.fillStyle="#6f767c";x.fillRect(W/2+48,268,4,62);m6Pill(x,"Durak",W/2+50,316,12,"#fff","#1f6fb2");
-    ySaat(x,W/2+50,218,50,f.h,f.m,S.yar||S.locked);
+    sDurak2(x,W/2-30,326,86,92);sOtobus(x,24,330,150,"#1f7ac9",f.hat);x.fillStyle="#5b646d";x.fillRect(W-90,248,5,80);
+    ySaat(x,W-88,200,42,f.h,f.m,S.yar||S.locked);
     m6Sign(x,W,S.locked?f.ansTxt:"Otobüs saat kaçta kalkıyor?");
     m6Pill(x,S.yar?"Uzun kolun gösterdiği dakikayı oku":"Saate dokun: dakikalar görünsün",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,300,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkY1Sat=(r,lv,mset)=>{const h=ri(r,1,11),m=pick(r,mset),t=(hh,mm)=>`${hh}.${String(mm).padStart(2,"0")}`,a=t(h,m);const al=[t(h,m/5),t(m/5||12,h*5%60),t(h===12?1:h+1,m),t(h,(m+5)%60)].filter((z,i,A)=>A.indexOf(z)===i&&z!==a);const o=m1Opts(r,a,al);
-  return{t:"Zaman ölçme",h,m,hat:pick(r,["Hat 12","Hat 5","Hat 19"]),a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:"Durak saatine bak. Otobüs saat kaçta kalkıyor?",hint:"Kısa kol saati gösterir. Uzun kol her sayıda 5 dakika: 1'de 5, 2'de 10, 3'te 15...",failMsg:"Uzun kol: her sayı 5 dakika",ansTxt:`Otobüs ${a} kalkıyor`,lvl:lv}};
+  return{t:"Zaman ölçme",h,m,hat:pick(r,["12","5","19","34"]),a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:"Durak saatine bak. Otobüs saat kaçta kalkıyor?",hint:"Kısa kol saati gösterir. Uzun kol her sayıda 5 dakika: 1'de 5, 2'de 10, 3'te 15...",failMsg:"Uzun kol: her sayı 5 dakika",ansTxt:`Otobüs ${a} kalkıyor`,lvl:lv}};
 GFACT.y1sat2=[r=>mkY1Sat(r,"E",[0,30,15,45]),r=>mkY1Sat(r,"N",[5,10,20,25,35,40]),r=>mkY1Sat(r,"F",[50,55,40,25])];
 
 // ---------------------------------------------------------------- Y5) KÜTÜPHANE RAFLARI (eşit paylaştırma, kalan)
@@ -19937,7 +19955,7 @@ const SPEC_Y1YOL={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;f.grid2=f.mode==="var"?1:0;S.ad=0;s2Pick.init(f,S,A)},
   down(p,S,A){const f=S.f;if(!S.locked&&p.y>230&&p.y<300){if(S.ad*5<f.D){S.ad++;sfx.pop()}else msg(S,"Varış saatine geldin");return}s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,X0=40,X1=W-40,ly=262,n=f.D/5,px=i=>X0+(X1-X0)*i/n,ad=S.locked?n:S.ad;uiPanel(x,14,118,W-28,240,"Otobüs yolculuğu");
-    x.fillStyle="#6f757b";x.fillRect(22,206,W-44,16);x.strokeStyle="#fff";x.lineWidth=2;x.setLineDash([10,8]);x.beginPath();x.moveTo(22,214);x.lineTo(W-22,214);x.stroke();x.setLineDash([]);x.fillStyle="#c9ced3";x.fillRect(22,202,W-44,4);sOtobus(x,30,208,92,"#e0a400");m6Pill(x,`Kalkış ${yZaman(f.T0)}`,170,170,14,"#4a3420","#fff4c9");m6Pill(x,f.mode==="var"?"Varış ?":`Varış ${yZaman(f.T0+f.D)}`,W-80,170,14,"#4a3420","#fff4c9");
+    x.fillStyle="#6f757b";x.fillRect(22,206,W-44,16);x.strokeStyle="#fff";x.lineWidth=2;x.setLineDash([10,8]);x.beginPath();x.moveTo(22,214);x.lineTo(W-22,214);x.stroke();x.setLineDash([]);x.fillStyle="#c9ced3";x.fillRect(22,202,W-44,4);sOtobus(x,26,208,118,"#e0a400","8");m6Pill(x,"Kalkış",X0+10,ly-34,13,"#4a3420","#fff4c9");m6Pill(x,f.mode==="var"&&!S.locked?"Varış ?":"Varış",X1-10,ly-34,13,"#4a3420","#fff4c9");
     x.strokeStyle="#5a3a14";x.lineWidth=3;x.beginPath();x.moveTo(X0,ly);x.lineTo(X1,ly);x.stroke();
     for(let i=0;i<=n;i++){const tm=f.T0+i*5,saat=tm%60===0;x.strokeStyle=saat?"#c0571a":"#5a3a14";x.lineWidth=saat?3:1.5;x.beginPath();x.moveTo(px(i),ly-(saat?12:7));x.lineTo(px(i),ly+(saat?12:7));x.stroke();if(i===0||i===n&&f.mode!=="var"||saat||S.locked&&i===n)label(x,yZaman(tm),px(i),ly+26,13,saat?"#c0571a":"#5a3a14")}
     for(let i=0;i<ad;i++){x.strokeStyle="#7c5cff";x.lineWidth=2;x.beginPath();x.moveTo(px(i),ly-4);x.quadraticCurveTo((px(i)+px(i+1))/2,ly-26,px(i+1),ly-4);x.stroke()}
@@ -19977,13 +19995,19 @@ GFACT.y1ala4=[r=>mkY1Ala(r,"E","cevre"),r=>mkY1Ala(r,"N","alan"),r=>mkY1Ala(r,"F
 const Y1AD=["Ali","Ece","Can","Zeynep","Mert","Elif"];
 const SPEC_Y1KES={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;f.noABC=1;S.bol=[];s2Pick.init(f,S,A)},
-  down(p,S,A){const f=S.f;if(!S.locked){for(let i=0;i<f.k.length;i++){const y=172+i*48;if(p.y>y-4&&p.y<y+40&&p.x>30){if(!S.bol.includes(i)){S.bol.push(i);sfx.pop()}return}}}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,X0=86,X1=W-36,n=f.k.length;uiPanel(x,14,118,W-28,240,"Bayrak koşusu");label(x,"Başlangıç",X0,152,12,"#4a3420");label(x,"Bitiş",X1,152,12,"#4a3420");
-    f.k.forEach((k,i)=>{const y=172+i*48;sPist(x,X0,y,X1-X0,36,1);label(x,f.ad[i],50,y+18,14,"#2b2a33");if(S.locked||S.bol.includes(i))for(let j=1;j<k[1];j++){const px=X0+(X1-X0)*j/k[1];x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=1.5;x.beginPath();x.moveTo(px,y+4);x.lineTo(px,y+32);x.stroke()}
-      const ex=X0+(X1-X0)*k[0]/k[1];x.fillStyle="rgba(255,255,255,.3)";x.fillRect(X0,y+12,ex-X0,12);x.fillStyle="#8a877d";x.fillRect(ex-1.5,y+2,3,32);sBayrakTR(x,ex+10,y+9,18,S.t*.1);m6Pill(x,`${k[0]}/${k[1]}`,ex,y+44,12,"#4b2bb8","#fff")});
-    x.strokeStyle="#fff";x.lineWidth=3;[X0,X1].forEach(px=>{x.beginPath();x.moveTo(px,166);x.lineTo(px,172+n*48-8);x.stroke()});
+  lane(f,i){const n=f.k.length,lh=Math.min(60,180/n);return{y:250-n*lh/2+i*lh,h:lh}},
+  down(p,S,A){const f=S.f;if(!S.locked){for(let i=0;i<f.k.length;i++){const L=this.lane(f,i);if(p.y>L.y&&p.y<L.y+L.h&&p.x>30){if(!S.bol.includes(i)){S.bol.push(i);sfx.pop()}return}}}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,X0=92,X1=W-40,n=f.k.length,L0=this.lane(f,0),Ln=this.lane(f,n-1),yb=Ln.y+Ln.h;uiPanel(x,14,118,W-28,240,"Stadyumda bayrak koşusu");
+    x.fillStyle="#6fbf5a";x.fillRect(22,140,W-44,L0.y-140);x.fillStyle="#6fbf5a";x.fillRect(22,yb,W-44,356-yb);x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=8;for(let i=0;i<6;i++){x.beginPath();x.moveTo(22+i*70,140);x.lineTo(22+i*70,L0.y);x.stroke()}
+    x.fillStyle=sGrad(x,0,L0.y,0,yb,[[0,"#d6604a"],[1,"#bd4b38"]]);x.fillRect(22,L0.y,W-44,yb-L0.y);
+    for(let i=0;i<=n;i++){const y=i<n?this.lane(f,i).y:yb;x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();x.moveTo(22,y);x.lineTo(W-22,y);x.stroke()}
+    x.fillStyle="#fff";x.fillRect(X0-2,L0.y,4,yb-L0.y);for(let r=0;r<Math.ceil((yb-L0.y)/6);r++)for(let c=0;c<2;c++){x.fillStyle=(r+c)%2?"#fff":"#222";x.fillRect(X1+c*6,L0.y+r*6,6,Math.min(6,yb-L0.y-r*6))}
+    label(x,"Başlangıç",X0,L0.y-12,13,"#fff");label(x,"Bitiş",X1-6,L0.y-12,13,"#fff");
+    f.k.forEach((k,i)=>{const L=this.lane(f,i),cy=L.y+L.h/2;x.fillStyle="#fff";x.beginPath();x.roundRect(28,cy-12,58,24,6);x.fill();label(x,f.ad[i],57,cy+1,13,"#2b2a33");
+      if(S.locked||S.bol.includes(i))for(let j=1;j<k[1];j++){const px=X0+(X1-X0)*j/k[1];x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.5;x.setLineDash([4,3]);x.beginPath();x.moveTo(px,L.y+3);x.lineTo(px,L.y+L.h-3);x.stroke();x.setLineDash([])}
+      const ex=X0+(X1-X0)*k[0]/k[1];x.fillStyle="rgba(255,255,255,.28)";x.fillRect(X0,cy-3,ex-X0,6);put(x,"🏃",ex-4,L.y+L.h-3,VPPM("🏃",L.h-8),{ucar:1,flip:1});m6Pill(x,`${k[0]}/${k[1]}`,Math.min(ex+26,X1-14),cy-L.h*.28,12,"#4b2bb8","#fff")});
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
-    m6Pill(x,"Pistlere dokun: eş parçalar görünsün",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    m6Pill(x,"Kulvara dokun: pist eş parçalara bölünsün",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,300,W,14);
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkY1Kes=(r,lv,mode)=>{let k,ad=m7Sp(r,Y1AD).slice(0,mode==="sira"?3:2);
