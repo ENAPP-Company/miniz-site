@@ -19840,7 +19840,7 @@ if(typeof VBOY!=="undefined"){VBOY["🏃"]=1.3}
 function sApartman(x,X,Y,w,h,kat,col){const kh=h/kat,K=[];x.fillStyle=col||"#e8d9c4";x.fillRect(X,Y,w,h);x.strokeStyle="#b49a7a";x.lineWidth=1.5;x.strokeRect(X,Y,w,h);
   x.fillStyle="#8a7a66";x.fillRect(X-6,Y-8,w+12,8);for(let i=0;i<kat;i++){const y=Y+h-(i+1)*kh;K.push(y+kh);x.strokeStyle="rgba(150,125,95,.5)";x.lineWidth=1;x.beginPath();x.moveTo(X,y);x.lineTo(X+w,y);x.stroke();
     [.12,.7].forEach(k=>{x.fillStyle=sGrad(x,0,y+kh*.2,0,y+kh*.75,[[0,"#cfe8f7"],[1,"#8fc0e0"]]);x.fillRect(X+w*k,y+kh*.2,w*.18,kh*.55);x.strokeStyle="#fff";x.lineWidth=1.5;x.strokeRect(X+w*k,y+kh*.2,w*.18,kh*.55)})}
-  x.fillStyle="#5b646d";x.fillRect(X+w*.38,Y,w*.24,h);return{K,kh,ax:X+w*.5,aw:w*.24}}
+  x.fillStyle="#d9c7ad";x.fillRect(X+w*.42,Y,w*.16,h);for(let i=0;i<kat;i++){const y=Y+h-(i+1)*kh;x.fillStyle="#9fc8e6";x.fillRect(X+w*.45,y+kh*.25,w*.1,kh*.5)}x.fillStyle="#8b5e34";x.beginPath();x.roundRect(X+w*.43,Y+h-kh*.9,w*.14,kh*.9,[4,4,0,0]);x.fill();return{K,kh,ax:X+w*.5,aw:w*.24}}
 function sAsansor(x,cx,yb,w,h,ust){if(ust!=null){x.strokeStyle="#2b2a33";x.lineWidth=1.5;x.beginPath();x.moveTo(cx,ust);x.lineTo(cx,yb-h);x.stroke()}x.fillStyle=sGrad(x,cx-w/2,0,cx+w/2,0,[[0,"#c9ced3"],[.5,"#eef1f4"],[1,"#aab2ba"]]);x.fillRect(cx-w/2,yb-h,w,h);x.strokeStyle="#7d858c";x.lineWidth=1.5;x.strokeRect(cx-w/2,yb-h,w,h);x.beginPath();x.moveTo(cx,yb-h+2);x.lineTo(cx,yb);x.stroke();x.fillStyle="rgba(255,255,255,.6)";x.fillRect(cx-w/2+2,yb-h+2,w*.18,h-4);}
 // Pasta (üstten): krema kenarlı yuvarlak pasta, n eş dilim, dolu dilimler renkli
 const Y_TAT={"Çilekli":["#f7b7c9","#e88aa6","#d6233c","🍓"],"Kakaolu":["#b07a52","#7a4a2b","#3d2414","🍫"],"Portakallı":["#ffd79a","#f5a742","#e0701c","🍊"]};
@@ -20095,11 +20095,12 @@ const SPEC_Y2APT={H:440,
   draw(x,S,A){const f=S.f,W=A.W,kat=S.locked?f.hedef:S.kat;uiPanel(x,14,118,W-28,240,"Yeni apartman");
     x.fillStyle="#9aa1a8";x.fillRect(22,338,W-44,16);const B=sApartman(x,60,146,150,192,10);
     B.K.forEach((y,i)=>{label(x,i===0?"Zemin":`${i}. kat`,36,y-B.kh/2,12,i===kat?"#c0571a":"#4a3420")});
-    sAsansor(x,B.ax,B.K[kat]-2,B.aw-6,B.kh-4,146);
+    const ex=226,ey=B.K[kat];x.fillStyle="#7d858c";x.fillRect(ex-2,140,4,B.K[0]-140);x.fillStyle="#9aa1a8";x.fillRect(ex-24,140,3,B.K[0]-140);x.fillRect(ex+21,140,3,B.K[0]-140);
+    x.fillStyle="rgba(200,232,250,.55)";x.strokeStyle="#5b646d";x.lineWidth=2.5;x.beginPath();x.roundRect(ex-20,ey-38,40,38,[8,8,3,3]);x.fill();x.stroke();x.fillStyle="#5b646d";x.fillRect(ex-22,ey-4,44,5);
     x.fillStyle="#2b2a33";x.beginPath();x.roundRect(W-118,146,92,24,6);x.fill();label(x,`Kat ${kat}`,W-72,158,15,"#ffb02e");
     [["▲",199,kat<9],["▼",261,kat>0]].forEach(([t,y,ok])=>{x.fillStyle=ok?"#eef1f4":"#cfd6dc";x.strokeStyle="#7d858c";x.lineWidth=2;x.beginPath();x.arc(W-62,y,22,0,Math.PI*2);x.fill();x.stroke();label(x,t,W-62,y+1,18,ok?"#1f6fb2":"#9aa6b0")});
     m6Pill(x,`Hareket: ${S.locked?f.fark:S.adim} kat`,W-70,296,13,"#4b2bb8","#f1ecff");
-    yOkti(x,S,A,W-50,352,38,S.adim?"Kat kat say!":"Oklara dokun!","right",-34);
+    yOkti(x,S,A,226,B.K[S.locked?f.hedef:S.kat]-4,30,null,"left",0);x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.roundRect(209,B.K[S.locked?f.hedef:S.kat]-36,6,30,3);x.fill();
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Okları kullanarak asansörü kat kat götür",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
