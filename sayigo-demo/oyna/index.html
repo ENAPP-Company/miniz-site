@@ -12328,7 +12328,7 @@ const st=document.createElement("style");st.textContent=`
 }
 @page{size:148mm 105mm;margin:0}`;document.head.appendChild(st);
 // ---------- düğmeler: ana sayfa + albüm ----------
-function homeBtn(){const pic=document.getElementById("pic");if(!pic)return;const mk=`${todayStr.slice(0,4)}-${String(typeof curMonth!=="undefined"?curMonth:+todayStr.slice(5,7)).padStart(2,"0")}`;const o=kartData(mk);let row=document.getElementById("kart-row");if(!row){row=document.createElement("div");row.className="kart-row";row.id="kart-row";pic.parentNode.appendChild(row)}
+function homeBtn(){const pic=document.getElementById("pic");if(!pic)return;const vm=typeof VM!=="undefined"?VM:+todayStr.slice(5,7);const vy=typeof yOf==="function"?yOf(vm):+todayStr.slice(0,4);const mk=`${vy}-${String(vm).padStart(2,"0")}`;const o=kartData(mk);let row=document.getElementById("kart-row");if(!row){row=document.createElement("div");row.className="kart-row";row.id="kart-row";pic.parentNode.appendChild(row)}
   row.innerHTML=`<span class="muted">${o.complete?"🎉 Resim tamamlandı! Kartpostalını yazdır, hikâyeni yaz.":`Her gün bir parça açılır · ${o.dim-o.done} parça kaldı`}</span><button id="btn-kart" class="${o.complete?"ready":"ghost"}">🖼️ Kartpostal${!o.complete&&canPreview()?" (önizleme)":""}</button>`;
   document.getElementById("btn-kart").onclick=()=>kartOpen(mk)}
 if(typeof renderHome==="function"){const _rh=renderHome;window.renderHome=function(){_rh.apply(this,arguments);try{homeBtn()}catch(e){console.warn("kart",e)}}}
