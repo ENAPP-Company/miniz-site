@@ -20769,8 +20769,11 @@ const SPEC_Y5EKM={H:440,
     // fayans duvar
     x.fillStyle="#fbf3e4";x.fillRect(22,146,W-44,ty-146);x.strokeStyle="rgba(180,150,110,.18)";x.lineWidth=1;for(let y=146;y<ty;y+=16){x.beginPath();x.moveTo(22,y);x.lineTo(W-22,y);x.stroke()}for(let xx=22;xx<W-22;xx+=16){x.beginPath();x.moveTo(xx,146);x.lineTo(xx,ty);x.stroke()}
     // taş fırın (sol): kubbe, taş dokusu, çini taban, ağız, ateş, baca
-    const ox=78,ob=ty-4;x.fillStyle="#7d858c";x.fillRect(ox+18,150,12,40);x.fillStyle="#5a5f74";x.fillRect(ox+15,148,18,5);
-    x.fillStyle=sGrad(x,0,ob-28,0,ob,[[0,"#2f8fd8"],[1,"#1f6db0"]]);x.fillRect(ox-50,ob-28,100,28);for(let i=0;i<6;i++){x.fillStyle="#fff";x.beginPath();x.arc(ox-42+i*17,ob-14,4,0,Math.PI*2);x.fill();x.fillStyle="#e8574a";x.beginPath();x.arc(ox-42+i*17,ob-14,1.6,0,Math.PI*2);x.fill()}
+    const ox=78,ob=ty-4;
+    // baca: kubbenin tepesinden tavana
+    x.fillStyle=sGrad(x,ox-8,0,ox+8,0,[[0,"#9aa3b5"],[1,"#6f788a"]]);x.fillRect(ox-8,146,16,ob-146-100);x.fillStyle="#5a5f74";x.fillRect(ox-11,ob-106,22,6);
+    // taş taban
+    x.fillStyle=sGrad(x,0,ob-28,0,ob,[[0,"#b9a07e"],[1,"#8f7a5c"]]);x.fillRect(ox-52,ob-28,104,28);x.strokeStyle="rgba(80,60,40,.35)";x.lineWidth=1;for(let r=0;r<2;r++){x.beginPath();x.moveTo(ox-52,ob-14*r);x.lineTo(ox+52,ob-14*r);x.stroke();for(let c=0;c<6;c++){const bx=ox-52+c*18+(r%2?9:0);x.beginPath();x.moveTo(bx,ob-14*(r+1));x.lineTo(bx,ob-14*r);x.stroke()}}
     x.fillStyle=sGrad(x,ox-50,0,ox+50,0,[[0,"#c9a27a"],[.5,"#e0c39a"],[1,"#b08a5a"]]);x.beginPath();x.moveTo(ox-50,ob-28);x.quadraticCurveTo(ox-52,ob-104,ox,ob-108);x.quadraticCurveTo(ox+52,ob-104,ox+50,ob-28);x.closePath();x.fill();
     x.strokeStyle="rgba(120,90,60,.35)";x.lineWidth=1;[[-30,-50,9],[-10,-80,8],[18,-62,9],[32,-40,7],[-34,-40,6],[6,-92,6],[-18,-62,7]].forEach(([dx,dy,r])=>{x.beginPath();x.ellipse(ox+dx,ob+dy,r,r*.7,0,0,Math.PI*2);x.stroke()});
     x.fillStyle="#2b1a12";x.beginPath();x.moveTo(ox-24,ob-28);x.quadraticCurveTo(ox,ob-70,ox+24,ob-28);x.closePath();x.fill();
@@ -20809,12 +20812,12 @@ const SPEC_Y5BAN={H:440,
     x.fillStyle="#5a5f74";x.fillRect(cx-bw*.42,by-30*bh,3*bh,30*bh);x.fillRect(cx+bw*.42-3*bh,by-30*bh,3*bh,30*bh);
     [26,19].forEach(o=>{x.fillStyle=sGrad(x,0,by-o*bh,0,by-o*bh+5*bh,[[0,"#d79358"],[1,"#a8683a"]]);x.beginPath();x.roundRect(cx-bw/2,by-o*bh,bw,5*bh,2*bh);x.fill()});
     // oturan çocuklar (bacaklar oturağın arkasında kalır)
-    x.save();x.beginPath();x.rect(cx-bw,by-200,bw*2,200-6*bh);x.clip();
-    kids.forEach((k,j)=>y4Kid(x,cx+(j?bw*.24:-bw*.24),by+22*bh,68*bh,{head:["boy","girl","child"][k%3],ust:[["#2f8fd8","#1f6db0"],["#f2709c","#c94c78"],["#ffd43b","#e0b020"]][k%3],alt:"#33406b",kisa:true,sort:true,kolL:t&&(k+((t/9)|0))%2?150:16,kolR:16}));
+    x.save();x.beginPath();x.rect(cx-bw,by-200,bw*2,200-8*bh);x.clip();
+    kids.forEach((k,j)=>y4Kid(x,cx+(j?bw*.24:-bw*.24),by+5*bh,68*bh,{head:["boy","girl","child"][k%3],ust:[["#2f8fd8","#1f6db0"],["#f2709c","#c94c78"],["#ffd43b","#e0b020"]][k%3],alt:"#33406b",kisa:true,sort:true,kolL:t&&(k+((t/9)|0))%2?150:16,kolR:16}));
     x.restore();
     // oturak + ayaklar
     x.fillStyle=sGrad(x,0,by-8*bh,0,by,[[0,"#e0a46a"],[1,"#a8683a"]]);x.beginPath();x.roundRect(cx-bw/2-2*bh,by-8*bh,bw+4*bh,7*bh,2*bh);x.fill();
-    kids.forEach((k,j)=>{const kx=cx+(j?bw*.24:-bw*.24);x.fillStyle="#33406b";x.beginPath();x.roundRect(kx-9*bh,by-11*bh,8*bh,6*bh,2*bh);x.roundRect(kx+1*bh,by-11*bh,8*bh,6*bh,2*bh);x.fill();x.fillStyle="#f3c9a5";x.fillRect(kx-8*bh,by-5*bh,5*bh,9*bh);x.fillRect(kx+3*bh,by-5*bh,5*bh,9*bh);x.fillStyle="#3a2a24";x.beginPath();x.ellipse(kx-5.5*bh,by+4.5*bh,4*bh,2*bh,0,0,7);x.ellipse(kx+5.5*bh,by+4.5*bh,4*bh,2*bh,0,0,7);x.fill()});
+    kids.forEach((k,j)=>{const kx=cx+(j?bw*.24:-bw*.24);x.fillStyle="#33406b";x.beginPath();x.roundRect(kx-8.5*bh,by-12*bh,8*bh,8*bh,3*bh);x.roundRect(kx+.5*bh,by-12*bh,8*bh,8*bh,3*bh);x.fill();x.fillStyle="#f3c9a5";x.fillRect(kx-7*bh,by-4*bh,5*bh,11*bh);x.fillRect(kx+2*bh,by-4*bh,5*bh,11*bh);x.fillStyle="#3a2a24";x.beginPath();x.ellipse(kx-4.5*bh,by+7.5*bh,4.2*bh,2.2*bh,0,0,7);x.ellipse(kx+4.5*bh,by+7.5*bh,4.2*bh,2.2*bh,0,0,7);x.fill()});
     x.fillStyle="#4a4f60";x.fillRect(cx-bw*.42,by-1*bh,4*bh,13*bh);x.fillRect(cx+bw*.42-4*bh,by-1*bh,4*bh,13*bh);
     x.fillStyle="rgba(0,0,0,.14)";x.beginPath();x.ellipse(cx,by+12*bh,bw*.55,3*bh,0,0,Math.PI*2);x.fill()},
   draw(x,S,A){const f=S.f,W=A.W,otur=S.locked?f.N-(f.N%2):S.otur,ayak=f.N-otur,nb=Math.ceil(f.N/2);uiPanel(x,14,118,W-28,240,"Mahalle parkı");
@@ -20827,7 +20830,7 @@ const SPEC_Y5BAN={H:440,
     // banklar: en çok 3'erli iki sıra
     const per=Math.min(3,nb),rows=Math.ceil(nb/per);
     for(let b=0;b<nb;b++){const r=Math.floor(b/per),inRow=r?nb-per:per,c=b%per,s=rows>1&&r===0?.78:1,bw=Math.min(90,(W-70)/per-14)*s,
-        cx=W/2+(c-(inRow-1)/2)*((W-70)/per)*(r===0&&rows>1?.86:1),by=rows>1?(r===0?218:268):258;
+        cx=W/2+(c-(inRow-1)/2)*((W-70)/per)*(r===0&&rows>1?.86:1),by=rows>1?(r===0?204:274):258;
       const kids=[0,1].map(k=>b*2+k).filter(id=>id<otur);this.bank(x,cx,by,bw,s,kids,S.locked?S.t:0)}
     // ayakta bekleyenler (yolda)
     for(let i=0;i<ayak;i++)y4Kid(x,52+i*34,352,62,{head:["boy","girl","child"][(otur+i)%3],ust:["#ff8c2a","#d96a10"],alt:"#33406b",kisa:true,sort:true,kolL:16,kolR:16});
