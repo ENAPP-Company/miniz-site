@@ -20923,13 +20923,13 @@ window.picGarden3=function(){
   const zemin=`${tepe(124,"#c3eca6","",6,21)}<path d="M0 134 Q150 126 300 134 V200 H0Z" fill="url(#n4gnd)"/>`;
   // gölet + köprü + ördekler
   const gol=`<path d="M176 150 Q230 138 288 148 Q306 158 282 166 Q230 174 186 166 Q160 158 176 150Z" fill="url(#n4gol)"/>
-   <path d="M196 158 Q228 134 262 158" fill="none" stroke="#a0683a" stroke-width="3.2"/><path d="M196 152 Q228 130 262 152" fill="none" stroke="#c98a52" stroke-width="1.2"/>
+   ${[[214,156,4.2],[240,162,3.6],[258,152,3.2]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.42}" fill="#5fb84c"/><path d="M${x} ${y} l${r} ${-r*.2}" stroke="#4fa1c9" stroke-width=".5"/>`).join("")}<circle cx="241.5" cy="160.6" r="1.1" fill="#ff8fab"/>
    ${B("hr_duck",276,160,13)}${B("hr_duck",190,162,10,true)}`;
   // ağaçlar + bayrak süsü (iki ağaç arası)
   const ag=`${yaprakAgac(24,150,62)}${yaprakAgac(132,142,50)}`;
   const fl=["#e30a17","#fff"];let bs=`<path d="M38 104 Q86 122 128 108" stroke="#7d8698" stroke-width=".6" fill="none"/>`;for(let i=0;i<8;i++){const t=(i+.5)/8,x=38+t*90,y=104+Math.sin(t*Math.PI)*15-t*2;bs+=`<path d="M${x-3.2} ${y} L${x+3.2} ${y} L${x} ${y+6}Z" fill="${fl[i%2]}" stroke="#e30a17" stroke-width=".3"/>${i%2?"":`<circle cx="${x-.4}" cy="${y+1.8}" r="1" fill="#fff"/><circle cx="${x-.1}" cy="${y+1.8}" r=".8" fill="#e30a17"/>`}`}
   // uçurtma: çocuğun elinden ipi uzanır
-  const ucurtma=`<path d="M78.6 168.6 Q112 136 168 76" stroke="#555" stroke-width=".45" fill="none"/><g transform="rotate(-10 176 64)">${B("hr_kite",176,78,26)}</g>`;
+  const ucurtma=`<g transform="rotate(-10 176 64)">${B("hr_kite",176,78,26)}</g><path d="M78.6 168.6 Q120 132 170.2 62.2" stroke="#555" stroke-width=".5" fill="none"/><circle cx="170.2" cy="62.2" r=".7" fill="#555"/>`;
   const k1=cocuk(70,190,30,{head:"boy",ust:["#ffd43b","#e0b020"],alt:"#2f5aa8",kisa:true,kolR:150,kolL:14});
   // sulama kovası ve sulayan çocuk
   const kova=(x,y)=>`<g transform="rotate(-25 ${x} ${y})"><path d="M${x} ${y} h8 l-1 7 h-6Z" fill="#4dabf7"/><path d="M${x+8} ${y+1} l6 -3" stroke="#4dabf7" stroke-width="1.4"/><path d="M${x+1} ${y} q3 -4 6 0" stroke="#1c7ed6" stroke-width=".7" fill="none"/></g>${[0,1,2,3].map(i=>`<path d="M${x+14+i*1.2} ${y-2+i*.4} l1 ${5+i}" stroke="#74c0fc" stroke-width=".5"/>`).join("")}`;
@@ -21032,7 +21032,7 @@ window.picLeague3=function(){
   const saha=`<rect x="0" y="125" width="300" height="75" fill="url(#t7gr)"/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*60-10} 125 L${i*60+20} 125 L${i*60+10} 200 L${i*60-30} 200Z" fill="#fff" opacity=".07"/>`).join("")}
    <path d="M0 133 H300" stroke="#fff" stroke-width="1.2"/><path d="M150 133 L150 200" stroke="#fff" stroke-width="1.2"/><ellipse cx="150" cy="166" rx="38" ry="11" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="150" cy="166" r="1.2" fill="#fff"/>
    <path d="M300 146 L258 146 L250 186 L300 186" fill="none" stroke="#fff" stroke-width="1.2"/>`;
-  const kale=`${B("hr_goal_net",276,164,46)}`;
+  const kale=`${B("hr_goal_net",276,164,46,true)}`;
   const kir={ust:["#e8574a","#b8392f"],alt:"#fff",sort:true,kisa:true,ayakkabi:"#2b2a33"},mav={ust:["#2f8fd8","#1f6db0"],alt:"#fff",sort:true,kisa:true,ayakkabi:"#2b2a33"};
   const kaleci=cocuk(276,166,24,{head:"child",ust:["#69db7c","#37b24d"],alt:"#2b2a33",sort:true,kolL:120,kolR:120,eldiven:"#ffd43b",ayakkabi:"#2b2a33"});
   const top_=`${SH(232,170,3.6)}${B("hr_soccer_ball",232,170.5,8)}`;
