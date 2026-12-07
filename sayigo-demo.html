@@ -20482,6 +20482,231 @@ const EVY3={y3oto:HCx("Yumurta Kolisi","10'a tamamlama","Yumurta kolisi, düğme
   y3sim:HCx("Para Paylaşımı","Bölme","Oyun parası",["156 lirayı 3 kişiye paylaştırın.","Önce yüzlükleri, sonra onlukları bölün.","Herkese kaç lira düştü?"],"Kalan para ne oldu?")};
 Object.keys(DEFY3).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFY3[b][0],ico:DEFY3[b][1],task:DEFY3[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGY3[b];if(typeof HOME!=="undefined")HOME[id]=EVY3[b];if(SETS[5]&&SETS[5][g]&&!SETS[5][g].includes(id))SETS[5][g].push(id)}});
 
+// ============ MAYIS · ŞEHİR · 4. grup (Kortej Sırası, Meydan Saati, Market Rafı, Metro Hattı, Gösteri Dizilişi, Limonata Standı, Fidanlık, Gösteri Programı) ============
+// SAHNE KURALI (GORSEL_KALIP G): Fluent nesneler, sade sahne, gerçek oran, büyük ana nesne, her oyunda Okti, doğru cevapta sahne canlanır.
+// Fikir kaynakları: think! Mathematics (sıra sayıları, saat, geometrik cisimler, yuvarlama, çarpmanın değişme özelliği, sıvı ölçme, denk kesirler, zaman dönüşümü) + MEB TYMM.
+const y4An=(S,d)=>{if(S.locked&&S.lt==null)S.lt=S.t;return S.locked?Math.min(1,(S.t-S.lt)/(d||40)):0};
+const y4Sira=n=>`${n}.`;
+// Gerçek çocuk figürü (kartpostallardaki Fluent başlı çocuk) — SVG'den bir kez görüntüye çevrilir, tuvale çizilir
+const Y4KC={};
+function y4Kid(x,cx,gy,h,o){o=o||{};const key=JSON.stringify(o);let im=Y4KC[key];
+  if(!im&&window.K2&&K2.ortak){const oo=Object.assign({},o);if(o.bayrakR)oo.elR=(px,py)=>`<path d="M${px} ${py+2} L${px+.6} ${py-10}" stroke="#a0683a" stroke-width=".7"/>${K2.ortak.bayrak2(px+.6,py-10,8)}`;if(o.bayrakL)oo.elL=(px,py)=>`<path d="M${px} ${py+2} L${px-.6} ${py-10}" stroke="#a0683a" stroke-width=".7"/>${K2.ortak.bayrak2(px-8.6,py-10,8)}`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -46 30 48" width="300" height="480">${K2.ortak.cocuk(0,0,35,oo)}</svg>`;im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);Y4KC[key]=im}
+  if(im&&im.complete&&im.naturalWidth){const s=h/36;x.drawImage(im,cx-15*s,gy-46*s,30*s,48*s)}}
+const Y4ESOF={ust:["#e30a17","#a8070f"],alt:"#1f2a5a",ayakkabi:"#fff"},Y4BEYAZ={ust:["#ffffff","#d0d4dc"],alt:"#e30a17",sort:true,kisa:true,ayakkabi:"#fff"};
+
+
+// ---------------------------------------------------------------- Y25) KORTEJ SIRASI (sıra sayıları) · 1. sınıf
+const SPEC_Y4KOR={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.say=0;s2Pick.init(f,S,A)},
+  pos(i,f,W){const cw=(W-70)/f.n;return W-44-cw*(i+.5)},
+  down(p,S,A){const f=S.f;if(!S.locked&&p.y>170&&p.y<320){if(S.say<f.n){S.say++;sfx.pop()}else msg(S,"Herkes numaralandı");return}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,yk=300,k=y4An(S,60),say=S.locked?f.n:S.say;uiPanel(x,14,118,W-28,240,"19 Mayıs korteji");yKaldirim(x,W,yk);
+    m6Pill(x,"Yürüyüş yönü  →",W-100,152,12,"#1f3b5a","#e3f3fc");
+    const kisi=["🧍","🧍‍♀️","🧍‍♂️"];
+    for(let i=0;i<f.n;i++){const cx=this.pos(i,f,W)+k*24;
+      if(i===f.k){x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.ellipse(cx,yk,16,4,0,0,Math.PI*2);x.fill();okti(x,cx,yk-24,50,S.locked?"wow":"happy",true)}
+      else y4Kid(x,cx,yk,84,Object.assign({head:["boy","girl","child"][i%3],kolR:i===0?150:(S.locked&&((S.t/8|0)+i)%2?150:40),kolL:14,bayrakR:true},Y4ESOF));
+      if(i<say)m6Pill(x,y4Sira(i+1),cx,yk-(i===f.k?64:104),12,i===f.k?"#4b2bb8":"#1f3b5a",i===f.k?"#f1ecff":"#fff")}
+    if(S.msg&&S.t-S.msg.t<150)m6Pill(x,S.msg.m,W/2,150,13,"#b8392f","#fff");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,say<f.n?"Korteje dokun: baştan sırayla numarala":"Okti kaçıncı sırada?",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkY4Kor=(r,lv,mode,nlo,nhi)=>{const n=ri(r,nlo,nhi),kk=ri(r,1,n-2);let ans,o,sign,q,anstxt;
+  if(mode==="bas"){ans=kk+1;sign="Okti baştan kaçıncı sırada?";q=`19 Mayıs korteji yürüyor. Okti baştan kaçıncı sırada?`;anstxt=`Okti baştan ${y4Sira(ans)} sırada`}
+  else if(mode==="son"){ans=n-kk;sign="Okti sondan kaçıncı sırada?";q=`Kortejde ${n} kişi var. Okti sondan kaçıncı sırada?`;anstxt=`Okti sondan ${y4Sira(ans)} sırada`}
+  else{ans=kk;sign="Okti'nin önünde kaç kişi var?";q=`Kortejde Okti baştan ${y4Sira(kk+1)} sırada. Okti'nin önünde kaç kişi var?`;anstxt=`Okti'nin önünde ${ans} kişi var`}
+  const sayi=mode==="onu";o=m1Opts(r,sayi?ans:y4Sira(ans),sayi?[ans+1,ans-1,n-ans]:[y4Sira(ans+1),y4Sira(Math.max(1,ans-1)),y4Sira(n-ans+1),y4Sira(ans+2)]);
+  return{t:"Sıra sayıları",n,k:kk,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"Yürüyüş yönüne bak: en öndeki 1. sıradadır. Tek tek say.",failMsg:"En öndeki kişiden başlayıp say",ansTxt:anstxt,oktiOk:"Kortej yürüyor!",lvl:lv}};
+GFACT.y4kor1=[r=>mkY4Kor(r,"E","bas",5,6),r=>mkY4Kor(r,"N","son",5,7),r=>mkY4Kor(r,"F","onu",6,7)];
+
+// ---------------------------------------------------------------- Y26) MEYDAN SAATİ (tam saatler) · 1. sınıf
+const SPEC_Y4SAA={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ek=0;s2Pick.init(f,S,A)},
+  down(p,S,A){const f=S.f;if(!S.locked&&Math.hypot(p.x-118,p.y-250)<70){if(S.ek<6){S.ek++;sfx.pop()}else msg(S,"Yeterince ilerlettin");return}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,ek=S.locked?f.d:S.ek,h=((f.h0+ek-1)%12)+1,cx=118,cy=250;uiPanel(x,14,118,W-28,240,"Meydandaki saat kulesi");
+    // kule gövdesi (taş) + saat
+    x.fillStyle=sGrad(x,cx-62,0,cx+62,0,[[0,"#d9c7a6"],[1,"#bba27a"]]);x.beginPath();x.roundRect(cx-64,cy-62,128,344-(cy-62),6);x.fill();x.fillStyle="#9c3b2c";x.beginPath();x.moveTo(cx-66,cy-62);x.lineTo(cx,cy-92);x.lineTo(cx+66,cy-62);x.closePath();x.fill();
+    x.fillStyle="#6b4a32";x.beginPath();x.roundRect(cx-14,cy+58,28,344-(cy+58),[12,12,0,0]);x.fill();
+    ySaat(x,cx,cy,50,h,0,false);
+    m6Pill(x,`Şimdi: saat ${h}`,W-110,176,14,"#1f3b5a","#fff");
+    if(ek)m6Pill(x,`+${ek} saat`,W-110,212,14,"#4b2bb8","#f1ecff");
+    yOkti(x,S,A,W-62,354,44,S.locked?null:"Saate dokun!","right",-30);
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Her dokunuşta akrep bir sonraki sayıya gider",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkY4Saa=(r,lv,dlo,dhi)=>{const h0=ri(r,1,9),d=ri(r,dlo,dhi),h=((h0+d-1)%12)+1;const s=v=>`Saat ${((v-1+120)%12)+1}`;const o=m1Opts(r,s(h),[s(h+1),s(h-1),s(h0),s(h0+d+2)]);
+  const q=d===1?`Gösteri saat ${h0}'${TRe(TRw(h0),"de")} başladı ve 1 saat sürdü. Gösteri bitince saat kaç oldu?`:`Okti saat ${h0}'${TRe(TRw(h0),"de")} parka gitti. ${d} saat sonra eve döndü. Eve döndüğünde saat kaçtı?`;
+  return{t:"Zaman ölçme",h0,d,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:d===1?"1 saat sonra saat kaç olur?":`${d} saat sonra saat kaç olur?`,q,hint:"Akrep her saatte bir sonraki sayıya gider. Yelkovan bir tur atar.",failMsg:"Saate dokun ve akrebi takip et",ansTxt:`Saat ${h0} + ${d} saat → saat ${h}`,oktiOk:"Tam vaktinde!",lvl:lv}};
+GFACT.y4saa1=[r=>mkY4Saa(r,"E",1,1),r=>mkY4Saa(r,"N",2,3),r=>mkY4Saa(r,"F",3,5)];
+
+// ---------------------------------------------------------------- Y27) MARKET RAFI (geometrik cisimler) · 2. sınıf
+const Y4CIS=[["Küp","🎲"],["Prizma","🧃"],["Silindir","🥫"],["Küre","⚽"]];
+const SPEC_Y4SAN={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.yer=f.esya.map(()=>-1);S.sec=-1;s2Pick.init(f,S,A)},
+  esyaPos(i,f,W){const n=f.esya.length,cw=(W-120)/n;return{x:30+cw*(i+.5),y:330}},
+  rafPos(k,W){const cw=(W-56)/4;return{x:28+cw*(k+.5),y:206}},
+  down(p,S,A){const f=S.f,W=A.W;if(!S.locked){
+      for(let k=0;k<4;k++){const R=this.rafPos(k,W);if(S.sec>=0&&Math.abs(p.x-R.x)<(W-56)/8&&p.y>150&&p.y<230){const e=f.esya[S.sec];if(e===k){S.yer[S.sec]=k;sfx.pop();S.sec=-1}else{msg(S,`Bu bir ${Y4CIS[e][0].toLocaleLowerCase("tr")} değil`);S.sec=-1}return}}
+      for(let i=0;i<f.esya.length;i++){if(S.yer[i]>=0)continue;const P=this.esyaPos(i,f,W);if(Math.abs(p.x-P.x)<24&&p.y>P.y-48&&p.y<P.y+6){S.sec=i;sfx.pop();return}}}
+    s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,yer=S.locked?f.esya.slice():S.yer;uiPanel(x,14,118,W-28,240,"Mahalle marketi");
+    // raf (ahşap, 4 bölme)
+    const ry=216;x.fillStyle="#f3e2c0";x.fillRect(26,150,W-52,ry-150);x.fillStyle=sGrad(x,0,ry,0,ry+10,[[0,"#c98a52"],[1,"#8a5a32"]]);x.fillRect(26,ry,W-52,10);x.fillStyle="#7a4a2a";x.fillRect(26,150,6,ry-150+10);x.fillRect(W-32,150,6,ry-150+10);
+    for(let k=0;k<4;k++){const R=this.rafPos(k,W);if(k)x.fillRect(28+(W-56)/4*k-2,150,4,ry-150);m6Pill(x,Y4CIS[k][0],R.x,162,12,"#1f3b5a","#fff");
+      const ic=f.esya.map((e,i)=>i).filter(i=>yer[i]===k);ic.forEach((i,j)=>{const e=f.esya[i];put(x,Y4CIS[e][1],R.x-((ic.length-1)*15)/2+j*15,ry-1+(S.locked?-Math.abs(Math.sin(S.t*.15+j))*4:0),VPPM(Y4CIS[e][1],22))})}
+    // yerdeki koli: yerleşmemiş ürünler
+    x.fillStyle="#d8c3a0";x.fillRect(22,334,W-96,10);m6Pill(x,"Yeni gelen ürünler",(W-80)/2,262,12,"#5a3a14","#fff4c9");
+    f.esya.forEach((e,i)=>{if(yer[i]>=0)return;const P=this.esyaPos(i,f,W);if(S.sec===i){x.fillStyle="rgba(124,92,255,.22)";x.beginPath();x.arc(P.x,P.y-16,22,0,Math.PI*2);x.fill()}put(x,Y4CIS[e][1],P.x,P.y,VPPM(Y4CIS[e][1],40))});
+    const kalan=yer.filter(v=>v<0).length;
+    yOkti(x,S,A,W-44,344,36,null,"right",-30);if(S.sec>=0&&!S.locked)m6Pill(x,"Şimdi rafa dokun",(W-80)/2,286,12,"#4b2bb8","#f1ecff");
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Ürüne dokun, sonra şekline uygun rafa dokun",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkY4San=(r,lv,mode,nlo,nhi)=>{let esya,ans,sign,q,o,anst;
+  do{const n=ri(r,nlo,nhi);esya=[];for(let i=0;i<n;i++)esya.push(ri(r,0,3))}while(new Set(esya).size<3);
+  const say=k=>esya.filter(e=>e===k).length;
+  if(mode==="kup"){ans=say(0);sign="Kaç tane küp var?";q=`Marketteki ürünleri şekillerine göre rafa diz. Kaç tane küp var?`;anst=`${ans} küp`;o=m1Opts(r,ans,[ans+1,say(1),say(2),ans+2])}
+  else if(mode==="iki"){ans=say(2)+say(3);sign="Silindir ve küre toplam kaç tane?";q=`Ürünleri rafa diz. Silindir ve küre toplam kaç tane?`;anst=`${say(2)} + ${say(3)} = ${ans}`;o=m1Opts(r,ans,[say(2),say(3),ans+1,esya.length-ans])}
+  else{ans=say(2)+say(3);sign="Köşesi olmayan kaç ürün var?";q=`Ürünleri rafa diz. Köşesi olmayan kaç ürün var?`;anst=`Silindir ${say(2)} + küre ${say(3)} = ${ans}`;o=m1Opts(r,ans,[say(0)+say(1),say(3),esya.length,ans+1])}
+  return{t:"Geometrik cisimler",esya,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"Küpün bütün yüzleri kare. Prizmanın yüzleri dikdörtgen. Silindir yuvarlanır ama dik de durur. Kürenin köşesi yoktur.",failMsg:"Ürünleri raflara yerleştirip say",ansTxt:anst,oktiOk:"Raflar düzenli!",lvl:lv}};
+GFACT.y4san2=[r=>mkY4San(r,"E","kup",5,6),r=>mkY4San(r,"N","iki",6,7),r=>mkY4San(r,"F","kose",7,8)];
+
+// ---------------------------------------------------------------- Y28) METRO HATTI (en yakın onluğa yuvarlama) · 2. sınıf
+const SPEC_Y4MET={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.git=null;S.gt=0;s2Pick.init(f,S,A)},
+  xs(v,f,W){return 40+(v-f.lo)/20*(W-80)},
+  down(p,S,A){const f=S.f,W=A.W;if(!S.locked&&p.y>196&&p.y<300){for(const st of [f.lo,f.lo+10,f.lo+20]){if(Math.abs(p.x-this.xs(st,f,W))<30){S.git=st;S.gt=S.t;sfx.pop();return}}}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,ly=262;uiPanel(x,14,118,W-28,240,"Metro hattı");
+    x.fillStyle="#5a6478";x.fillRect(30,ly,W-60,6);for(let v=f.lo;v<=f.lo+20;v++){const px=this.xs(v,f,W),on=v%10===0;x.fillStyle=on?"#1f3b5a":"#8d95ab";x.fillRect(px-1,ly-(on?10:5),2,on?16:10);if(on||v===f.N)label(x,String(v),px,ly+20,on?14:12,on?"#1f3b5a":"#4b2bb8")}
+    [f.lo,f.lo+10,f.lo+20].forEach(st=>{const px=this.xs(st,f,W);x.fillStyle="#1f6fb2";x.beginPath();x.roundRect(px-20,ly-80,40,24,6);x.fill();label(x,String(st),px,ly-68,14,"#fff");x.fillStyle="#7d858c";x.fillRect(px-1,ly-56,2,44)});
+    let tx=f.N;if(S.locked)tx=f.ans;else if(S.git!=null){const t=Math.min(1,(S.t-S.gt)/30);tx=f.N+(S.git-f.N)*t}
+    put(x,"🚃",this.xs(tx,f,W),ly-2,VPPM("🚃",44));
+    if(S.git!=null&&!S.locked)m6Pill(x,`${f.N} → ${S.git}: ${Math.abs(S.git-f.N)} adım`,W/2,150,13,"#4b2bb8","#f1ecff");
+    yOkti(x,S,A,W-46,354,30,S.locked?null:"Duraklara dokun: kaç adım?","right",-28);
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,`Metro ${f.N} sayısında: en yakın durak hangisi?`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkY4Met=(r,lv,lo,hi)=>{let N;do{N=ri(r,lo,hi)}while(N%10===0||N%10===5);const t0=Math.floor(N/10)*10,ans=N%10<5?t0:t0+10;const L=N%10<5?Math.max(0,t0-10):t0;
+  const o=m1Opts(r,ans,[ans===t0?t0+10:t0,ans+10,ans-10>0?ans-10:ans+20,N]);
+  return{t:"Yuvarlama",N,lo:L,ans,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`${N} en yakın hangi onluğa yuvarlanır?`,q:`Metro ${N} sayısının olduğu yerde. ${N} en yakın hangi onluğa yuvarlanır?`,hint:"İki durağa kaçar adım olduğunu say. Hangisi daha yakınsa ona yuvarla.",failMsg:"İki durağa olan adımları karşılaştır",ansTxt:`${N} → ${ans}`,oktiOk:"Durağa vardık!",lvl:lv}};
+GFACT.y4met2=[r=>mkY4Met(r,"E",11,49),r=>mkY4Met(r,"N",41,89),r=>mkY4Met(r,"F",21,98)];
+
+// ---------------------------------------------------------------- Y29) GÖSTERİ DİZİLİŞİ (çarpmanın değişme özelliği) · 3. sınıf
+const SPEC_Y4DIZ={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.don=0;S.dt=-99;s2Pick.init(f,S,A)},
+  down(p,S,A){if(!S.locked&&p.y>140&&p.y<330&&p.x<A.W-90){S.don=1-S.don;S.dt=S.t;sfx.pop();return}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,yk=330,rr=S.don?f.sc:f.sr,cc=S.don?f.sr:f.sc;uiPanel(x,14,118,W-28,240,"Okul bahçesinde 19 Mayıs gösterisi");y3Zemin(x,W,yk,"#bfe3a8","#9ccf84");
+    const X0=34,X1=W-96,yb=196,yf=322;
+    x.fillStyle=sGrad(x,0,150,0,yk,[[0,"#9fdc7e"],[1,"#6cbf5c"]]);x.beginPath();x.moveTo(X0+30,152);x.lineTo(X1-30,152);x.lineTo(X1+10,yk);x.lineTo(X0-10,yk);x.closePath();x.fill();
+    x.strokeStyle="rgba(255,255,255,.8)";x.lineWidth=1.5;x.beginPath();x.moveTo(X0+30,152);x.lineTo(X1-30,152);x.lineTo(X1+10,yk);x.lineTo(X0-10,yk);x.closePath();x.stroke();
+    const rowY=[],rowS=[];for(let i=0;i<rr;i++){const t=rr===1?1:i/(rr-1);rowY.push(yb+(yf-yb)*t);rowS.push(.62+.38*t)}
+    for(let i=0;i<rr;i++){const sc=rowS[i],w=(X1-X0)*(.78+.22*sc),xs=(X0+X1)/2-w/2,dx=w/cc,h=Math.min(64,dx*1.55)*sc/Math.max(.62,sc)*sc;
+      for(let j=0;j<cc;j++){const up=S.locked?((S.t/9|0)+j+i)%2:0;y4Kid(x,xs+dx*(j+.5),rowY[i],h,Object.assign({head:["boy","girl","child"][(i+j)%3],kolL:up?150:30,kolR:up?150:30,bayrakR:true},Y4BEYAZ))}}
+    for(let i=0;i<rr;i++)m6Pill(x,String(cc),X1+26,rowY[i]-14,11,"#2f7a3a","#e9f8ec");
+    m6Pill(x,`${rr} sıra × ${cc} öğrenci`,(34+W-96)/2,140,12,"#4b2bb8","#f1ecff");
+    yOkti(x,S,A,W-40,354,34,null,"right",-28);
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Gruba dokun: sıralar ve sütunlar yer değiştirsin",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkY4Diz=(r,lv,mode)=>{let rr,cc,ans,o,sign,q,anst;do{rr=ri(r,3,5);cc=ri(r,4,7)}while(rr===cc);const T=rr*cc;
+  if(mode==="top"){ans=T;sign="Gösteride kaç öğrenci var?";q=`Öğrenciler ${rr} sıra halinde dizildi. Her sırada ${cc} öğrenci var. Kaç öğrenci var?`;anst=`${rr} × ${cc} = ${T}`;o=m1Opts(r,ans,[rr+cc,T+cc,T-rr,T+rr])}
+  else if(mode==="don"){ans=`${cc} × ${rr}`;sign=`${rr} × ${cc} ile aynı sonucu veren hangisi?`;q=`Grup döndürülünce ${rr} sıra × ${cc} kişi nasıl görünür?`;anst=`${rr} × ${cc} = ${cc} × ${rr} = ${T}`;o=m1Opts(r,ans,[`${cc} + ${rr}`,`${cc} × ${rr+1}`,`${rr} + ${cc}`,`${T} × ${rr}`])}
+  else{ans=cc;sign=`${T} öğrenci ${rr} sırada. Her sırada kaç kişi?`;q=`${T} öğrenci ${rr} sıra halinde eşit dizildi. Her sırada kaç öğrenci var?`;anst=`${rr} × ${cc} = ${T}  →  ${T} ÷ ${rr} = ${cc}`;o=m1Opts(r,ans,[rr,cc+1,cc-1,T-rr])}
+  return{t:"Çarpma",sr:rr,sc:cc,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"Sıra sayısı × bir sıradaki kişi. Grubu döndürsen de toplam değişmez.",failMsg:"Sıraları ve sütunları say",ansTxt:anst,oktiOk:"Harika gösteri!",lvl:lv}};
+GFACT.y4diz3=[r=>mkY4Diz(r,"E","top"),r=>mkY4Diz(r,"N","don"),r=>mkY4Diz(r,"F","eks")];
+
+// ---------------------------------------------------------------- Y30) LİMONATA STANDI (litre, yarım litre) · 3. sınıf
+const SPEC_Y4LIM={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.lv=f.bas;S.pt=-99;s2Pick.init(f,S,A)},
+  down(p,S,A){const f=S.f,W=A.W;if(!S.locked){if(p.y>250&&p.y<340&&p.x>40&&p.x<110){if(f.satis){msg(S,"Şişeye dokun: satış yap");return}if(S.lv+1<=f.max){S.lv+=1;S.pt=S.t;sfx.pop()}else msg(S,"Kap dolu");return}
+      if(p.y>270&&p.y<340&&p.x>116&&p.x<170){if(f.satis){if(S.lv-.5>=0){S.lv-=.5;S.pt=S.t;sfx.pop()}else msg(S,"Kap boş")}else{if(S.lv+.5<=f.max){S.lv+=.5;S.pt=S.t;sfx.pop()}else msg(S,"Kap dolu")}return}
+      if(p.x>W/2-10&&p.x<W/2+120&&p.y>150&&p.y<340){S.lv=f.bas;sfx.pop();return}}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,yk=336,lv=S.locked?f.son:S.lv;uiPanel(x,14,118,W-28,240,"Parkta limonata standı");y3Zemin(x,W,yk,"#e6cfa8","#c9a26b");
+    // cam kap (ölçekli)
+    const KX=W/2+10,KW=92,KT=158,KB=yk-30,H=KB-KT;x.fillStyle="rgba(214,238,250,.55)";x.strokeStyle="#4d7fb0";x.lineWidth=2;x.beginPath();x.roundRect(KX,KT,KW,H,10);x.fill();x.stroke();
+    const lh=H*(lv/f.max);x.fillStyle=sGrad(x,0,KB-lh,0,KB,[[0,"#fff28a"],[1,"#f2c94c"]]);x.beginPath();x.roundRect(KX+3,KB-lh,KW-6,lh-2,6);x.fill();
+    for(let v=0;v<=f.max*2;v++){const yy=KB-H*(v/2/f.max);x.strokeStyle="#4d7fb0";x.lineWidth=v%2?1:2;x.beginPath();x.moveTo(KX+KW-(v%2?10:18),yy);x.lineTo(KX+KW,yy);x.stroke();if(v%2===0&&v)label(x,`${v/2} L`,KX+KW+22,yy,12,"#1f3b5a")}
+    x.fillStyle="#8a9299";x.fillRect(KX+KW/2-6,KB,12,30);x.fillStyle="#5a5f74";x.fillRect(KX+KW/2-12,KB+8,24,6);
+    if(S.locked)for(let i=0;i<4;i++){const by=KB-((S.t*1.4+i*20)%Math.max(10,lh));x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.arc(KX+20+i*16,by,2.4,0,7);x.fill()}
+    put(x,"🍋",KX+KW-8,KT+10,VPPM("🍋",20));
+    m6Pill(x,`${String(lv).replace(".",",")} L`,KX+KW/2,KT-14,14,"#5a3a14","#fff4c9");
+    // 1 L sürahi ve 1/2 L şişe
+    sSurahi(x,74,yk,56,true);label(x,"1 L",74,yk-66,13,"#1f3b5a");
+    sSurahi(x,142,yk,36,true);label(x,"½ L",142,yk-46,13,"#1f3b5a");
+    if(S.t-S.pt<14){x.strokeStyle="#f2c94c";x.lineWidth=4;x.beginPath();x.moveTo(f.satis?KX+KW/2:120,f.satis?KB+30:200);x.lineTo(f.satis?142:KX+10,f.satis?yk-36:KT+20);x.stroke()}
+    yOkti(x,S,A,W-40,yk,36,S.locked?null:f.ipucu,"right",-30);
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.satis?"Şişeye dokun: bir şişe sat":"Sürahiye dokun: kaba dök",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkY4Lim=(r,lv,mode)=>{let L,ans,o,sign,q,anst,bas=0,son,max=4,satis=false,ipucu;
+  if(mode==="yarim"){L=ri(r,1,3);ans=L*2;son=L;sign=`${L} litre için kaç tane yarım litre gerekir?`;q=`Kaba ${L} litre limonata dolduracağız. Yalnız yarım litrelik şişe var. Kaç şişe dökmeliyiz?`;anst=`${L} litre = ${ans} yarım litre`;ipucu="½ L şişeyle doldur";o=m1Opts(r,ans,[L,L+2,ans+1,ans-1])}
+  else if(mode==="karma"){L=ri(r,1,2);const y=ri(r,1,3);son=L+y/2;ans=String(son).replace(".",",");sign="Kapta kaç litre limonata oldu?";q=`Kaba ${L} tane 1 litrelik sürahi ve ${y} tane yarım litrelik şişe döktük. Kapta kaç litre limonata oldu?`;anst=`${L} + ${y} × ½ = ${ans} litre`;ipucu=`${L} sürahi, ${y} şişe dök`;o=m1Opts(r,ans,[String(L+y),String(son+.5).replace(".",","),String(Math.max(.5,son-.5)).replace(".",","),String(L)])}
+  else{bas=ri(r,3,4);const s=ri(r,2,5);son=bas-s/2;ans=String(son).replace(".",",");satis=true;sign="Kapta kaç litre limonata kaldı?";q=`Kapta ${bas} litre limonata vardı. ${s} yarım litrelik şişe satıldı. Kaç litre kaldı?`;anst=`${s} × ½ = ${String(s/2).replace(".",",")} litre  →  ${bas} − ${String(s/2).replace(".",",")} = ${ans} litre`;ipucu=`${s} şişe sat`;o=m1Opts(r,ans,[String(bas-s),String(son+.5).replace(".",","),String(son+1).replace(".",","),String(s/2).replace(".",",")])}
+  return{t:"Sıvı ölçme",bas,son,max,satis,ipucu,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"2 tane yarım litre, 1 litre eder.",failMsg:"Kaba dök ve ölçeğe bak",ansTxt:anst,oktiOk:"Limonata hazır!",lvl:lv}};
+GFACT.y4lim3=[r=>mkY4Lim(r,"E","yarim"),r=>mkY4Lim(r,"N","karma"),r=>mkY4Lim(r,"F","satis")];
+
+// ---------------------------------------------------------------- Y31) FİDANLIK (denk kesirler) · 4. sınıf
+const SPEC_Y4FID={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ki=0;s2Pick.init(f,S,A)},
+  down(p,S,A){const f=S.f;if(!S.locked&&p.y>150&&p.y<330&&p.x<A.W-80){S.ki=(S.ki+1)%f.katlar.length;sfx.pop();return}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,kat=S.locked?f.kilit:f.katlar[S.ki],n=Math.round(f.n0*kat),k=Math.round(f.k0*kat),X0=34,X1=W-96,top=160,bot=324,cw=(X1-X0)/n,g=y4An(S,50);uiPanel(x,14,118,W-28,240,"Belediye fidanlığı");
+    x.fillStyle="#8a6a3a";x.beginPath();x.roundRect(X0-6,top-6,X1-X0+12,bot-top+12,8);x.fill();
+    for(let i=0;i<n;i++){const px=X0+cw*i;x.fillStyle=i<k?"#7a5230":"#b08a5a";x.fillRect(px+1,top,cw-2,bot-top);
+      if(i<k){const m=Math.max(1,Math.min(4,Math.round(12/n))),sz=Math.min(26,cw*.8)*(1+g*.4);for(let j=0;j<m;j++)put(x,"🌱",px+cw/2,top+(bot-top)*(j+1)/(m+.6),VPPM("🌱",sz))}}
+    x.strokeStyle="#fff";x.lineWidth=1.5;for(let i=1;i<n;i++){const px=X0+cw*i;x.beginPath();x.moveTo(px,top);x.lineTo(px,bot);x.stroke()}
+    m6Pill(x,`${k}/${n} dikildi`,(X0+X1)/2,146,13,"#2f7a3a","#e9f8ec");
+    yOkti(x,S,A,W-46,354,30,null,"right",-28);
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,f.sade?"Bahçeye dokun: parçaları birleştir":"Bahçeye dokun: her parçayı ikiye, üçe böl",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const mkY4Fid=(r,lv,mode)=>{const ps=[[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5]];const [k,n]=pick(r,ps);let ans,o,sign,q,anst,kat;
+  if(mode==="sec"){kat=2;ans=`${k*2}/${n*2}`;sign=`${k}/${n} ile denk olan kesir hangisi?`;q=`Fidanlığın ${k}/${n}'${TRe(TRw(n),"i")} dikildi. Hangi kesir buna denktir?`;anst=`${k}/${n} = ${k*2}/${n*2}`;o=m1Opts(r,ans,[`${k}/${n*2}`,`${k*2}/${n}`,`${k+1}/${n+1}`,`${n*2}/${k*2}`])}
+  else if(mode==="eks"){kat=3;ans=k*3;sign=`${k}/${n} = ?/${n*3}`;q=`Fidanlığın ${k}/${n}'${TRe(TRw(n),"i")} dikildi. Her parça 3'e bölünürse kaçta kaçı dikilmiş olur? ${k}/${n} = ?/${n*3}`;anst=`${k}/${n} = ${k*3}/${n*3}`;o=m1Opts(r,ans,[k+3,k*2,n*3-k*3,k])}
+  else{kat=1;const m=pick(r,[2,3]);ans=`${k}/${n}`;sign=`${k*m}/${n*m} kesrinin en sade hali hangisi?`;q=`Fidanlığın ${k*m}/${n*m}'${TRe(TRw(n*m),"i")} dikildi. Bu kesrin en sade hali hangisi?`;anst=`${k*m}/${n*m} = ${k}/${n}`;o=m1Opts(r,ans,[`${k*m}/${n}`,`${k}/${n*m}`,`${k+1}/${n}`,`${n}/${k}`])}
+  const sade=mode==="sade",mm=sade?Number(sign.match(/^(\d+)\//)[1])/k:1;
+  return{t:"Denk kesirler",k0:sade?k*mm:k,n0:sade?n*mm:n,katlar:sade?[1,1/mm]:mode==="eks"?[1,3,2]:[1,2,3],kilit:sade?1/mm:mode==="eks"?3:2,sade,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"Parçaları böldükçe pay ve payda aynı sayıyla çarpılır. Dikili alan değişmez.",failMsg:"Bahçeyi bölüp dikili parçaları say",ansTxt:anst,oktiOk:"Fidanlar büyüyor!",lvl:lv}};
+GFACT.y4fid4=[r=>mkY4Fid(r,"E","sec"),r=>mkY4Fid(r,"N","eks"),r=>mkY4Fid(r,"F","sade")];
+
+// ---------------------------------------------------------------- Y32) GÖSTERİ PROGRAMI (saat, dakika dönüşümü) · 4. sınıf
+const SPEC_Y4PRG={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ek=[];s2Pick.init(f,S,A)},
+  down(p,S,A){const f=S.f;if(!S.locked){for(let i=0;i<f.liste.length;i++){const y=172+i*34;if(p.x>30&&p.x<A.W-110&&p.y>y-14&&p.y<y+16){if(!S.ek.includes(i)){S.ek.push(i);sfx.pop()}return}}}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,ek=S.locked?f.liste.map((_,i)=>i):S.ek;uiPanel(x,14,118,W-28,240,"19 Mayıs gösteri programı");
+    x.fillStyle="#fffdf5";x.strokeStyle="#d8c4a8";x.lineWidth=1.5;x.beginPath();x.roundRect(26,148,W-136,f.liste.length*34+22,10);x.fill();x.stroke();
+    f.liste.forEach(([ad,dk],i)=>{const y=172+i*34,on=ek.includes(i);x.fillStyle=on?"#e9f8ec":"#fff";x.beginPath();x.roundRect(34,y-13,W-152,28,7);x.fill();
+      x.font="700 14px Baloo2, Nunito, sans-serif";x.textAlign="left";x.textBaseline="middle";x.fillStyle="#2b2a33";x.fillText(ad,46,y+1);x.textAlign="right";x.fillStyle=on?"#2f7a3a":"#8a85a3";x.fillText(`${dk} dk`,W-128,y+1);x.textAlign="center"});
+    const top=ek.reduce((s,i)=>s+f.liste[i][1],0);
+    m6Pill(x,`Toplam: ${top} dakika`,(W-110)/2+12,f.liste.length*34+186,13,"#4b2bb8","#f1ecff");
+    x.fillStyle=sGrad(x,0,300,0,316,[[0,"#c98a52"],[1,"#8a5a32"]]);x.beginPath();x.roundRect(W-118,300,80,14,3);x.fill();x.fillStyle="#e30a17";x.fillRect(W-118,312,80,4);x.fillStyle="#7a4a2a";x.fillRect(W-112,316,6,28);x.fillRect(W-50,316,6,28);x.fillStyle="#c9b48a";x.fillRect(W-126,344,96,4);
+    const up=S.locked?(S.t/9|0)%2:0;y4Kid(x,W-78,302,66,Object.assign({head:"girl",kolL:up?160:120,kolR:up?120:160,bayrakR:true},Y4BEYAZ));
+    yOkti(x,S,A,W-36,354,30,null,"right",-30);
+    m6Sign(x,W,S.locked?f.ansTxt:f.sign);
+    m6Pill(x,"Her gösteriye dokun: süresi toplama eklensin",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const Y4GOS=["Halk oyunları","Şiir","Koro","Jimnastik","Bando","Tiyatro"];
+const y4Sd=m=>{const h=Math.floor(m/60),d=m%60;return h?(d?`${h} sa ${d} dk`:`${h} sa`):`${d} dk`};
+const mkY4Prg=(r,lv,mode)=>{let liste,T;do{const n=mode==="E"?3:4;const ad=shuffle(r,Y4GOS.slice()).slice(0,n);liste=ad.map(a=>[a,pick(r,[10,15,20,25,30,35])]);T=liste.reduce((s,z)=>s+z[1],0)}while(T<65||T>140||T%60===0);
+  let ans,o,sign,q,anst;
+  if(mode==="E"){ans=T;sign="Gösteriler toplam kaç dakika sürer?";q=`Gösteri programında ${liste.length} gösteri var. Hepsi toplam kaç dakika sürer?`;anst=`${liste.map(z=>z[1]).join(" + ")} = ${T} dakika`;o=m1Opts(r,ans,[T+10,T-5,T+5,T-10])}
+  else if(mode==="N"){ans=y4Sd(T);sign="Gösteriler kaç saat kaç dakika sürer?";q=`Gösterilerin toplam süresini saat ve dakika olarak bul.`;anst=`${T} dakika = ${ans.replace("sa","saat").replace("dk","dakika")}`;o=m1Opts(r,ans,[y4Sd(T+10),y4Sd(T-10),`${Math.floor(T/60)+1} sa ${T%60} dk`,`${Math.floor(T/60)} sa ${T%60+10} dk`])}
+  else{const bas=pick(r,[9*60,9*60+30,10*60,10*60+30]);ans=TRsT(bas+T,"").replace(/'.*$/,"");sign="Gösteri saat kaçta biter?";q=`Gösteri saat ${TRsT(bas,"de")} başlıyor. Program toplam ne kadar sürer? Gösteri saat kaçta biter?`;anst=`${T} dakika = ${y4Sd(T).replace("sa","saat").replace("dk","dakika")}  →  bitiş ${ans}`;o=m1Opts(r,ans,[TRsT(bas+T+10,"").replace(/'.*$/,""),TRsT(bas+T-10,"").replace(/'.*$/,""),TRsT(bas+60,"").replace(/'.*$/,""),TRsT(bas+T+60,"").replace(/'.*$/,"")])}
+  return{t:"Zaman ölçme",liste,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"1 saat = 60 dakika. Önce dakikaları topla, sonra 60'lık grupları saate çevir.",failMsg:"Süreleri topla, 60 dakikayı 1 saat yap",ansTxt:anst,oktiOk:"Gösteri başlıyor!",lvl:lv}};
+GFACT.y4prg4=[r=>mkY4Prg(r,"E","E"),r=>mkY4Prg(r,"N","N"),r=>mkY4Prg(r,"F","F")];
+
+// ---------------------------------------------------------------- KAYIT
+const DEFY4={y4kor:["Kortej Sırası","🚩","Sıra sayıları"],y4saa:["Meydan Saati","🕐","Tam saatler, 1 saat sonra"],y4san:["Market Rafı","🎲","Geometrik cisimler"],y4met:["Metro Hattı","🚃","En yakın onluğa yuvarla"],y4diz:["Gösteri Dizilişi","🧍","Çarpmanın değişme özelliği"],y4lim:["Limonata Standı","🍋","Litre ve yarım litre"],y4fid:["Fidanlık","🌱","Denk kesirler"],y4prg:["Gösteri Programı","🕐","Saat ve dakika"]};
+const ENGY4={};Object.entries({y4kor:SPEC_Y4KOR,y4saa:SPEC_Y4SAA,y4san:SPEC_Y4SAN,y4met:SPEC_Y4MET,y4diz:SPEC_Y4DIZ,y4lim:SPEC_Y4LIM,y4fid:SPEC_Y4FID,y4prg:SPEC_Y4PRG}).forEach(([k,v])=>ENGY4[k]=sbEngine(Object.assign({},v,{bg:Y1BG})));
+const EVY4={y4kor:HCx("Sıraya Gir","Sıra sayıları","Oyuncaklar",["Oyuncakları bir sıraya dizin.","Baştan 1., 2., 3. diye sayın.","Bir oyuncağın sondan kaçıncı olduğunu bulun."],"Baştan ve sondan sayınca neden farklı çıktı?"),
+  y4saa:HCx("Saat Avı","Tam saatler","Duvar saati",["Evdeki saate bakın.","Akrep hangi sayıda?","1 saat sonra akrep nerede olur, gösterin."],"Akrep mi daha hızlı, yelkovan mı?"),
+  y4san:HCx("Mutfak Şekilleri","Geometrik cisimler","Kutu, konserve, top",["Mutfakta küp, prizma, silindir ve küre bulun.","Hangileri yuvarlanıyor, deneyin.","Hangisinin köşesi yok?"],"Silindir neden hem yuvarlanır hem durur?"),
+  y4met:HCx("Merdiven Sayıları","Yuvarlama","Merdiven",["Basamaklara 40'tan 50'ye sayı verin.","47. basamakta durun.","40'a mı 50'ye mi daha yakınsınız?"],"45 hangi onluğa yuvarlanır?"),
+  y4diz:HCx("Kurabiye Dizisi","Çarpma","Kurabiye ya da düğme",["3 sıra, 4'er kurabiye dizin.","Tepsiyi çevirin: 4 sıra, 3'er.","İki durumda da sayın."],"Neden toplam değişmedi?"),
+  y4lim:HCx("Su Ölçme","Sıvı ölçme","1 L şişe, ½ L şişe, sürahi",["Yarım litrelik şişeyi doldurun.","İki şişeyi 1 litrelik kaba dökün.","Dolu mu, ölçün."],"2 litre için kaç yarım litre gerekir?"),
+  y4fid:HCx("Pizza Dilimleri","Denk kesirler","Kâğıt daire",["Kâğıdı 4 eş parçaya bölün, 2'sini boyayın.","Her parçayı ikiye bölün.","Kaçta kaçı boyalı oldu?"],"2/4 ile 4/8 neden aynı?"),
+  y4prg:HCx("Akşam Programı","Saat, dakika","Saat, kâğıt",["Akşam yaptıklarınızın sürelerini yazın.","Dakikaları toplayın.","Saat ve dakikaya çevirin."],"90 dakika kaç saat eder?")};
+Object.keys(DEFY4).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFY4[b][0],ico:DEFY4[b][1],task:DEFY4[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGY4[b];if(typeof HOME!=="undefined")HOME[id]=EVY4[b];if(SETS[5]&&SETS[5][g]&&!SETS[5][g].includes(id))SETS[5][g].push(id)}});
+
 // Kartpostal için yüksek çözünürlüklü Fluent 3D görseller (Microsoft, MIT) — gen_kart_varlik.py üretir
 (function(){const D={
 "hr_1st_place_medal":"data:image/webp;base64,UklGRsIXAABXRUJQVlA4WAoAAAAQAAAA/wAA/wAAQUxQSDYHAAABCg/Y9hlz5P9fPR30TOyxzbVt27Zt27Zte3ds24rtZIykk+5ab5Ln9bpXb7yqKiImQP7v/39Kelvf/Pm84qqaX1b/0tpKUyFS7lyZK7UlpliKnCu0BdbmG5MnkutysletXLpg1vivXr3zpOExbS91z0sefm/E5LmLl6/MzrG5eSL5xpgCawttkSuWElNqbZkrdxUilcZUWVvtXM0vncmd8spZmcREnbdM+33TlNv7tKHAIa/lhLXPQ59tTUmnqZrE5rfS28reyzSJTbd7ZPQsMFSWbt8mvDvDmsqXPSLSszWdG/ZsA97zhtBHaAiM1ZSuGdh6t2tSTyXhWkPr4mBr7d1My9quBHTcQIy5r5Xi8jWxHxPwhKG2cUDrPGCoDQ/xXbvV5JgRrdK7gRzznO+OMAQf0hpfaHorAn57lqIVMS23t6Z4uN9mUmQub7HAfJLO95m3lqTa1JY6V5P8qM/iIiSZp1soqYKmj3yWZWgODWqZhzXN3/ssgygzskX6NBD1rc+CYaLM4S3xlSH6HZ9JFVXZsX9sP031fX4bT5W57g9FLyXrZL/dT9aarD9ymSa7l9/2JMu8+gfSasnKFr9HV5DVvM3ve0aT/ZDv5DGyzCTv9wxpIisy0H89m8gyJ/ye0YbsUULg+3QVtv+tIwzde1PQv4ksc/tvBHPoGi8kvkjXxq6/dr0mO7w9DR3WkmXe/xW3lq73FJHX0RXZ5RevabI3dKEidgVZZnZAybZhum5WZO4XIcucpbwphuxVQTrkI7rKE08yZEf2U4R2rCfLPFlE1zuK1HPpIrwqgxZvBF7HKWK71KH1vpB7PFiFKfTIK1A17aoIjluE1I2K5P5rcfrGo0mOCqOUnaKovhukdYOFbO9ziJqPUITHz0XoWiG9cxE+LyjiB9ej83UUdbLLRmwmt1f0H9yAzLxkxeHRIVyWZCgejwuhsjRLcXlsIyaLshSfh29BZG66cLrPejwmJwmvO9Sg8V2c4nZgIRZvxih+Oy1A4j5PcZw4AobQ+Yrp6BdAWHOA4vuKJgTyBinOD6jnb1ya8N5nEXORx6MV93Fvs7bueIXg2Rv4mttPYdh/NlPND8UqFGPuDHGUt4dCcpuF7ISfS1BYxt7ewMuqPQTPgVMYaby/nULUO6+Wi0lDFKoZL4c5qDjDU8BuP4e85qeSBNuo6xtpW7mDwnfXWsqmJSqEt24gLHRPDEB9Z2nSZ1t4TlpniLcnYxP7bETT/1wsMFmTNIuTLSxDCjSThQLKvmsMm+IgOaHBMOpOBOS8ZsOqOx+Oy8Ka2chlYFwa0ezKpVCcHTYMyzlAHN2kWbbHwLDHZsO03R2E/rWa7ToHQeoqzfgqC0DUCM36SMvffZr5+9g7JMydHMJc52rNvuvMWmC0BtB5nF1uILSM9dmIgfRhyxunQRwvXJ1pYLRMpVbhUJ3K09MGyGdYGhhCIjSQoy81lF8xtHMEC7H8jDFgjmVnVwOncPM9HpaZYWE8IsN4eV0D+gYrGZsR2SKcXK8hvYERLxuTbOFjDw2q4+M1VF5nI1iPig1ycbiG9Qgu3sLlLSaiqnGpsTzsYoDdlYd7kBEepiMznYXERmRCCRzsr6Hdn4M7sbmTg++xsRxUYCMMdIxgYzrSt58BV+i7Ah1H37PoWPp+QMfRtxQdIc9bg85a8uLC6ETiqOuh4e1B3bb4bEvdXvgIdYfiY6k7Hp/jqDsVH0fdGficQd3p+JxO3Un4CHVH4WOp2x+f/anbGZ9dqBuIzyDqMvAR6qIa0GkMUCfF6JQo8qei4+h7Dx2h7y50LH0noSP0DUNnGH3BLdg0BOmTedg4YfAlbF7m4GxshIO+2PTjwCtFxgoH8g4y7wqLpyNzOg9Zzbi4TB5kGi6imLwOF+GiZxiVSC8uZAYq04XNS1ERPtK3YOLS+ZAPMLHC6B6Y7MmJtwgRK5zIOYicI6y2K8fDWV7kejyuF2YTatAQy43ciMYNwm5cGRblwo9cgIUohqMXI7EkmiPZL4KD7Kt4/hgHUUx3XoPC2s5cyYUoXChsB8ZhMM7jS3qsQWBtD8X5aQiI4v1t/qwwn7CMu+UJ3MnAdbzZgcL/UWHOxCoEb+ZMFITe63y9IRhIzAiufohRKMZP40niFY4p8zianyJIZizkZ2G6wtLN5cY6QTN5Ci+TReEZ9zUnrr1CNPp5PiRKgXplEw9WFK7713JQu78g23M2fWIVtsGnIrSJCyp4D6mgTA5RCGd8SJcTBfJRpTTZowTnpCdC9ISeTBKoh4yixoqC+6AFlIhTiAdOWEqFuIAC3Rwzi4KZxwQE+d0/C/kr5KzA3+WOAv/kSxf1pzCw16t1fqh9TQLqz2PsgS8Uty150caqP5vekKu/rW8b9turh3rqT2rU0PNemrm+NezMl86TKPVnN9DzgEse/nDi8uot4V8TV20nfPjwJQf0CKg/114wObOTZCUFPfV//7MOVlA4IGYQAADQWQCdASoAAQABPkkijUUioiEU6gzEKASEpuvmvuwqg63fsnaVgY7Z+Rv9a9/m1/3P75f0b9p/ld5gSRvXf2w/Vf278svhn/oPaD92HuCfpL/r/8N+PndQ8wn7F/8T+6e8V+JPun9AD+e/7f//9gl6AH7Rerj/xv3O+DL9vP3O+Bf9ov/j7AHoAcD1+NPhz/tPyS9hd6TXCT+LSLxhvsXErpetAD+H/2X0eM8L59/o/YG/j39l6qH7L+wj+wBhMrKLxPsbvmQ2MuOGFEZLzk8TZRVyVVA97fNjOiwLkauxH2t9g584lrwv2rtpfIXx3e0RB+nCiebfl699gpFahqgw9S0F9+7eDO1eq+2RizPNM1x3LxL55NoX73CfzRBIrPbWDXpdglQD2EYK6m/migXcXHhgo029U1b/4RyqQ2aKxN8XY5UW48EQDx0AaDxoT1Pd7nUuDPs+vwI/d8gAGmKgkx1b2LCInH1E9rsT/U98BRORfRN6QS51IcxTpTByeH+PzGz7qfuCGTR51ihdArkyRZCDTfjYNGThsQCjyFm38BbzINkiZ9GUy191I6Zcwd8DY+jkO7qNk+yiPDCZo0xflTNGXQtlF5r/2dD6eQTmZ06LIK4pOSYeoDHOq0WXf57Ip8pJymP7kC1cb/SDZPpv+M5UuNy8K36+bj8rcQQmY/AWpOxp7NNT0doqMg+OZvMrtod/GO2YQ9uvcR866grZD34VbbJMVVRzovNBRcSlHeC0WXLAa3Er3fHrbFybezF3U4XdgX0bhZ5nIjGA1JfCCDDCY66hmW+tdrGte8rB9lr3ZGTOPhFcsCt6/qR6VulJcpJTFN8jsmi51ZiSQP+nMECqZbfWo4bu/7S6iy8R4VV2oDLx40o8ZzPD/QMeuxm2sF5WAvclMEZJlvycaSTvZWg/by8FnaWncGxcgdUoXfP5iSDbqEnZ1L5kSlqEfjB2Mh2XzDgAAP7/Y5gAAAFZ1VTXTDHbGB+ETH6F7rnv7QunfiLh1jtIZ9XEPwSpxLaP/p2ujLQV+0TIT6pyxZH9s4OThx0jUpcUy7Q3LWtvc+9TFx4fuhmD55BwqAIONztu41iCbu/Qgnv9ccnldTPVU1EX3CcAYuw8ABdrepkAlCVgQz/qnhVpfNQDn+H/q7lkbnP1PTWn2i3YwafaAlgICFeYS994mFnihwQwYYch4dMxPvMyg/QxW1RB3KR6WmrwcqMjikHNHtz7psaAlCPo5vgM8DBKhR8bWERj7/BsJ2Lt9P/+7KyDrSd7nQBJ9g83AG6nF3jVnH98Hz1rL5Cb1yZSAzt7Cj13gr2/5bchdwRN1pd2hTRnqHDuuy27reU30t2vJNbJX0A+S1AcKy5CDmTxSUHIw/wy4CYXxH8qQMAK4tXDUZnuxJ5GO0JQJKvKd+UgFg/v4ZRJGIpzAoTNePTehWZgrolH68P4ngkyV7twi1MJg6Uua73cZUGe+dEcuupqXpazB7hZA6cGjZnizzwppCcvpTTeS7/KQVXj/xd9rYR1TS18fG2eah6HbQ/Pw+ABdv9pnVRXnJKvi/Zj9Vh8fPNOwZz7MxkBqoUDge4o7IcgdblAEJKN6lYEC0rx3tFVFCVFWN5ebsoWyKau/A2FaLgKbHQNLoFncHDza368AC6b24skhlSRYuNWob3saxHmlbJiFrUofC7tfjZz2wBG/djNVEfMAysl97JkEBvc87pLHJpJP0sayEXtj2HeG3f/ZTEHQrVjwD1/oW6HaCfI270kYVNC1dja+Tsfb8Zbi+s2MYgP9/i9X932m+1e7H+WDoJuUW0zLKNvievYiaz+XRbmcBS0CsGerKJJAirSGhNO+eVPurOtan1TWuEGVtVhi9zcj4UTRk1qP7N1fOuZRmF93ez4JK75IsEx0Lr2qc2bMDg1mtkZX/YfJK482cuAMj4ClIYy3JR6Hs/MMfj4EWT5RclENl7q+Dq2J4zNwGpvrn9LGftb9GcBwLpJEt8hI5VfB5On4ofMN7RSQssjg47IpYBWRmCMdecyLZ3ydIjyIK9HU6vq2+0OX5qpZ+h7f9mWUhqrd7gUqIhI3bx4o5oEpNWKeAhonX+BwWIDBpMLDmLyf9MxYTRNGgSWSJ/2tjl9xK3l8VXjgQEJQ8cS12UllHuUo8SYm8gfzJ7yh5z26IBw8YVWDqtjSHQ51fn+agQL4ktQHIrJQ/4w2OlrAbL3XhxqsBBrSMPblDjX/tYI4dUYtpsADgwOWTzm6fFfVQu9N8B4SqOq8UI1/4ZB7lUjzHlid2h6P9ShVC9duZV4VLb2wVkOWOcitM46qLeLFczOkbTyoMu2GjiLnKaNVsGiXkaOtZpeDy9d+cYIFG+Nsy4V0zjKZWkil1ROugyKtnQ0RFIfOT5VXkppvL/pr8o7mO5JyjCT7MMfl2dQJ1+vmTsA24XKGHQnnK5Goaqh53lC1F7LBFv2e5oLST/J0l2O1PfDahHgfvV5OBaztbn1ZCbxsq74iFtJrOUeW7uAv9s+PdO1KF4uF9BiR1TGvehkqjOM+b0PceJ3DJxcBOGxe3LTgo6dy9YZ+cOI629vPbr8PEWx3ILjiR7B/3FVzmVU7yvTb6RKlOkwoo6EJ9i9zD7AaEha9Wz+TQjmqj6bCbOKdeTXG/6yiB7vR+8Tv80Jv6L9mQVzmDTA3NR1a3GMq9mA7kyLSyClgU8iKrhMTmAMmdsqkSFQspwd6ceeVir6PC5JM9pDSU4dyUTOgHp4mEBE/yIlEMcUcnuNJ90k06Qntimnfl//IvGSUAABo+vwYSxI2W6eibV8A6btiDj3P8vmNmcSxDM1MKyMSo+e4a/SHIQdWAEPUGdQDww9iWjwM8OHhMTiqGylFN73KlO4nDxG0T7HXUCqAGT/XH7F/djqy+RYhmE9VXdqztd48by7PH2tha4FG3E33/lGu/OAu2GYp7zwLq5k5aRbo3/l83StnCWBiBF1FE2U2q+44v5/6YgueTtQimcFTPZ5jdEV824BqFLaAOTTsQ4PeFwvGjLEjJbMH/DoFuEB+ekF1C8XOLsObLk6VmLxk5oxyJ3aorj5i9E0JMlzPKhR45Px22sXMutSth5+JbSoqlD2NGaSsc4RiaJxOwWeIOpw9Shg2apsQFPuj6ogIbWhDkLZrtx9fBJ6rkOfiU9bCfghB9f0PgWMKb8miclykiSkPOWdq55+cKSsqiJ+BN/EQX8XdHkQhiSz4T0wMfo/8SNMNHDDlHMEtyahCNlj0EMGe7h31G7+PBiAfxxk3nffJYBCCFBgfRCUQ0PdfuDcfToVs/Q4PP3Emd+F9t9u6iX75gBROr8Zs3uCqOs6tgyZ4Y1vgAvaiBKeGW5OMBnmdgweNAa4uRKFrI7jndhdXWDbTlpLGPCygPeakQjKADGGHxMqh3udKe4smPxMPdDrTAZbgyjCg/DTIoQZ30iXyHckMg3axXZyzW57B9uOtAEAAogVKHNDP2bn+DWxiNRigJ8jH7Uf6io2JBnXZkrohQ9b9S2zo5LAiB4o3EtVnxWVy+PVqvlegqwNAMfVuDYBUU0gRyU+aMhGTdTRDQ6MmjGRJ3vvNmZijVaYD+2EhRffptN7vRvz0HnztJ6FJ7n8Eh/Ks7o7QexESHf6DUprAYrtR98vEcQKuBRmoAl2J+vBuO5Ge5NZL8lWgbj5fIGZADOyk9qudz8Em7ShkEhgk/9S94JJiwawiPeOpWxIqLiwY0qNr+P1OgOyJFvoU3Bzowfd+r4N5Br8kQj+Y4rI8LqjWaXTxuEJoAP64VEyj5rRMtsyhE5j7hxmt5kKnWaj39HxAWPCi2OQDWPJyImsBciVhHUyFTe037hyn7aiHirkMbWoUEW+6llc4vkR6Ami62fu4WO2sp/AjWmGDMsPjMIQM6NjFG1aQ7PzUAS64JCZiDe1aQxaRFuPI3p4Z3FGSjN8gSschPaqDqcR5dCSJ2mhN4YfQXCZHzZ+0n711CLDZxpNx0ZfP2+MmIUgVpO8TAYAjSRewfM3/NsvT1+geWq5WTt5BW6b8ksgg9FKEDv67qCrDmDsiKDqG2TSQ3CUw5XOifNeJ945jWKxpILIEkCF8FsjHlOJYTeMLwECpbJhgQRET3s3rM9qWk79lgUPpFasbw3mfAkncHQYlDlfN7LKPQWTBj9SZVu+fX+oYS+Hgk+7E2OFEZPpd0hgA+2tg6shCb3qXd1ARYfinxD0uM/adD9+WMq7Z3ynXYQFMzeONjXOHBxEC7AHYruTrYIoOAGNPT2zYhUCJFPike06hJURcy9sDV9Bn85Gq2O30jGnQOq6P6ssR9RDvqZ9BgVCZW8E9Qqyl6vegJgB7alPhwmd1MCMJZ5W31CWiO9XSKEH18qVzgqvY3Gia3rv7ZlCH3PcnFh29jQbalvPes3NTlnrJbzO4ZcEA0jZnCjAkQKcOInofqHe2kOULp/Ywc9uSBQfHw63axOt7VLO26cO7HwA5TLR2x/e29TVHO6Ig78h598UHW7c51RI7RIhAoXBeiIZ6MAaRkPdb2zhW4uNrdz6UWI/CG0w7zlt7tY4TzuduCc98JPZo70nLATcVqooFPcpIvDhMHyN2+PGCTDDkFybZeBbYou8KjMZzGfmOShA4E02yS8cvTM3Pa4gNbn6ZblsdVzi39p8un1U68sBjXpfUbc35oHN/Pdnj7GE4XYWlaxJPV08Ms6Hp1i8LAdOLf7ggQ0IHZCqyfeSGFff+e+ypGZMoxvwqUjCCJvZK+5Iylvq41dDbTwXnTYIw/Nffpmz4AEMxLnBa4Qtk0EmX0Wd7rGqBkTwYPvEMXQ5kOj975FZgiIBUsIM9na/+naGrWOPSZj+Un3EQxuhZbi7jj32w56Mhf+MLvzqERd6uKB5eSbdoA3JAPnpyFdzUZ8LuGIOQlAdmdYusbKnfSKhnyadtDxWJXyw86RWTRNzMukoj3PDpoWxfTXFRDgKdDilMlHO60LsiGlusV/QVA4QXDs2ZUVbLkzOYZ6+jwR1/m3Umn1+bekGqHDYazRH89OywyD8rb4gwbjcZK14/neDb9ciJ9HMN4OYEOc2n0tdy6AHmLW/X/x/vu/gL6t4mJ5z50lm2CsxFpQ5ss//DDnD8puGlyiAAClhQD2tIHEjWrfRBUypQBvl+LoyZAnv1TcgNIaejA9BOKNZ4ztL3tDhvLJHIUQo/Tq6sYog3+2nVHA+SZCQstcJnkeAWgGVn6Kz1VeIrrV1FcbFW/QctnDsbaF9o4ZFZJYjy58wY4ZQIOMG09DXd3dvbnaK8nbMtEfEVahxH2pKTsdkYyUeS5HZ+6tmVBjiB+wDT7EsKh57iYXWa+FFLK2Vo+szYNeDBHgvIyo3T5oQ7fLFjHYt2OzHLaGHS/8EL9dSBdwjkvMxEIupIB3rFpyRz9XtAUtkBOdvGHLEDdlEs76yDyRYencGYkXygfzaZ8jwOZDlBWxNBJDHTQdxlictldzKnghSks3Isp8t0rYsQMiRcNJURwsLzqIqdfkB18L7X7gSVAHIZnJEN8qEMma5OmX+9c/qlF1cYdgBS5JMrO9yay0h8ntbGlui+MEDjQsfl6Gufl3ohmof//RpTANVgyCrSAAAAAAAAAAAAAAA",
