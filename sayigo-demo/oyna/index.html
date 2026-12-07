@@ -12271,7 +12271,7 @@ if(typeof THEMES!=="undefined"){if(THEMES[11])THEMES[11].pic=picSpace2;if(THEMES
 const F="Fredoka, Nunito, 'Segoe UI', Arial, sans-serif";
 const T=(x,y,t,s,c="#2b2a33",a="middle",w=800)=>`<text x="${x}" y="${y}" font-family="${F}" font-weight="${w}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
 function frontSVG(o){const pic=o.pic.replace(/<svg[^>]*>/,"").replace("</svg>","").replace(/id="(k[a-z0-9_]*)"/g,'id="$1f"').replace(/url\(#(k[a-z0-9_]*)\)/g,"url(#$1f)");
-  const title=o.name?`${o.name}'${o.suffix} ${o.month} resmi`:`${o.month} resmi`;const sx=56+[...title].length*19.5+26;
+  const title=o.name?`${o.name}'${o.suffix} ${o.month} resmi`:`${o.month} resmi`;const sx=56+[...title].length*21.5+30;
   const st=o.complete?"★ Ayı tamamladım":`${o.grade}. sınıf · ${o.done} / ${o.dim} gün`;
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1050" width="1480" height="1050"><defs><clipPath id="kfclip"><rect x="40" y="36" width="1400" height="933.33" rx="26"/></clipPath></defs>
   <rect width="1480" height="1050" fill="#fffdf8"/>
