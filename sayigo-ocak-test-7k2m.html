@@ -21724,7 +21724,7 @@ const SPEC_Y8ORU={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ac=[];s2Pick.init(f,S,A)},
   sx(i,W){return 52+i*(W-104)/4},
   down(p,S,A){const W=A.W;if(!S.locked&&p.y>140&&p.y<300){for(let i=0;i<4;i++)if(p.x>=this.sx(i,W)&&p.x<this.sx(i+1,W)){if(!S.ac.includes(i)){S.ac.push(i);sfx.pop()}return}}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked?[0,1,2,3]:S.ac;uiPanel(x,14,118,W-28,240,"Sahil bisiklet yolu");
+  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked?[0,1,2,3]:S.ac;uiPanel(x,14,118,W-28,240,"Bisiklet yolu");
     x.fillStyle=sGrad(x,0,240,0,358,[[0,"#b5e39a"],[1,"#8fd67a"]]);x.fillRect(22,240,W-44,118);
     x.fillStyle="#c9705a";x.fillRect(22,298,W-44,36);x.fillStyle="#fff";x.fillRect(22,298,W-44,2);x.fillRect(22,332,W-44,2);for(let i=0;i<9;i++)x.fillRect(30+i*40,315,20,2);
     for(let i=0;i<4;i++){const on=ac.includes(i),x1=this.sx(i,W)+8,x2=this.sx(i+1,W)-8,mx=(x1+x2)/2,bil=S.locked||(f.gi!==i&&f.gi!==i+1);
@@ -21792,7 +21792,7 @@ GFACT.y9bar1=[r=>mkY9Bar(r,"E","E"),r=>mkY9Bar(r,"N","N"),r=>mkY9Bar(r,"F","F")]
 const SPEC_Y9VAG={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.sir=0;S.pp=0;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){S.sir=1-S.sir;sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,gy=322,vw=(W-60)/4,hd=S.locked||S.sir?1:0;S.pp+=(hd-S.pp)*.18;uiPanel(x,14,118,W-28,240,"Tramvay durağı");
+  draw(x,S,A){const f=S.f,W=A.W,gy=322,vw=(W-60)/4,hd=S.locked||S.sir?1:0;S.pp+=(hd-S.pp)*.18;uiPanel(x,14,118,W-28,240,"Tramvay hattı");
     x.fillStyle="#cfc7b8";x.fillRect(22,gy-6,W-44,358-gy+6);x.fillStyle="#8a7f6a";for(let i=0;i<14;i++)x.fillRect(28+i*((W-56)/13)-3,gy,6,10);x.fillStyle="#5a5f74";x.fillRect(22,gy-2,W-44,3);x.fillRect(22,gy+7,W-44,3);
     const sirali=f.no.slice().sort((u,v)=>u-v),dx=S.locked?(S.t*1.2)%8:0,vh=vw+6;
     x.strokeStyle="#5a5f74";x.lineWidth=2;x.beginPath();x.moveTo(22,gy+4-vh*.9);x.lineTo(W-22,gy+4-vh*.9);x.stroke();
@@ -21934,7 +21934,7 @@ GFACT.y9sim4=[r=>mkY9Sim(r,"E","E"),r=>mkY9Sim(r,"N","N"),r=>mkY9Sim(r,"F","F")]
 const SPEC_Y9PEN={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ac=0;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){S.ac=1-S.ac;sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked||S.ac,cw=Math.min(46,(W-112)/f.cl),rh=42,bw=f.cl*cw+16,X0=W/2-20-bw/2,gy=334,top=gy-34-f.st*rh,gs=f.cl/f.payda;uiPanel(x,14,118,W-28,240,"Akşam vakti apartman");
+  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked||S.ac,cw=Math.min(46,(W-112)/f.cl),rh=42,bw=f.cl*cw+16,X0=W/2-20-bw/2,gy=334,top=gy-34-f.st*rh,gs=f.cl/f.payda;uiPanel(x,14,118,W-28,240,"Apartman pencereleri");
     x.fillStyle="#d8dce4";x.fillRect(22,gy,W-44,24);x.fillStyle="#9aa3b5";x.fillRect(22,gy,W-44,2);
     // gövde: ışık-gölge, saçak, giriş katı
     x.fillStyle=sGrad(x,X0,0,X0+bw,0,[[0,"#f0b08a"],[.75,"#dc8f66"],[1,"#c27650"]]);x.fillRect(X0,top,bw,gy-top);
@@ -21970,7 +21970,7 @@ Object.keys(DEFY9).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])
 
 // ============ MAYIS · ŞEHİR · 10. grup (Günün Zamanı, Seksek, Dört Mevsim, Trafik Levhaları, Elma Kasası, Kantin Tablosu, Otoyol Tabelası, Taksi Durağı) ============
 // SAHNE KURALI (GORSEL_KALIP G): Fluent nesneler (hr_*), gerçek çocuk figürleri (y4Kid), gerçek oran, her oyunda Okti, doğru cevapta sahne canlanır.
-// YAYIN ÖNCESİ 8 MADDE: 1) her nesne bir yüzeyde durur 2) insan boyu ölçüdür, eşyalar ona göre; çakışırsa oran kazanır, büyük nesne gerekiyorsa sahne insansız yakın çekim olur 3) hareket edenler okların yönüne bakar 4) aynı tür nesneler aynı kurala uyar 5) soruyla ilgisiz parça yok 6) başlangıç, dokunulmuş, doğru cevap hâli tam boy görülür 7) nesneler Fluent 3D (hr_*); kütüphanede yoksa önce indir, elle düz çizim yalnız zemin, duvar, raf, tabela gibi yüzeylerde 8) sorunun ana nesnesi sahnenin en büyük nesnesidir. Etiketler cevabı doğrudan söylemez.
+// YAYIN ÖNCESİ 8 MADDE: 1) her nesne bir yüzeyde durur 2) insan boyu ölçüdür, eşyalar ona göre; çakışırsa oran kazanır, büyük nesne gerekiyorsa sahne insansız yakın çekim olur 3) hareket edenler okların yönüne bakar 4) aynı tür nesneler aynı kurala uyar 5) soruyla ilgisiz parça yok 6) başlangıç, dokunulmuş, doğru cevap hâli tam boy görülür 7) nesneler Fluent 3D (hr_*); kütüphanede yoksa önce indir, elle düz çizim yalnız zemin, duvar, raf, tabela gibi yüzeylerde 8) sorunun ana nesnesi sahnenin en büyük nesnesidir. Etiketler cevabı doğrudan söylemez. 9) panel başlığı yalnız sahnede gerçekten görünen yeri ya da nesneyi söyler.
 // ALAN ADI TUZAĞI: üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, wrong kullanma (lo tanımlıysa motor wrongs() ile sonsuz döngüye girer).
 // Fikir kaynakları: think! Mathematics (gün içi zaman, ileri sayarak toplama, mevsimler, kenar-köşe, çarpma-bölme ilişkisi, tablo okuma, yuvarlama, kalanlı bölmeyi yorumlama) + MEB TYMM.
 
@@ -21979,7 +21979,7 @@ const Y10Z=["Sabah","Öğle","Akşam","Gece"],Y10ZD=["Sabahtan","Öğleden","Ak�
 const SPEC_Y10GUN={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.z=f.z0;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){S.z=(S.z+1)%4;sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,z=S.locked?f.zc:S.z,gk=[["#bfe6ff","#fff1c9"],["#7cc6ff","#dff3ff"],["#ff9d6b","#ffd9a0"],["#16224f","#3b4a8a"]][z];uiPanel(x,14,118,W-28,240,"Bizim sokakta bir gün");
+  draw(x,S,A){const f=S.f,W=A.W,z=S.locked?f.zc:S.z,gk=[["#bfe6ff","#fff1c9"],["#7cc6ff","#dff3ff"],["#ff9d6b","#ffd9a0"],["#16224f","#3b4a8a"]][z];uiPanel(x,14,118,W-28,240,"Bahçeli evde bir gün");
     x.fillStyle=sGrad(x,0,140,0,306,[[0,gk[0]],[1,gk[1]]]);x.fillRect(22,140,W-44,166);
     if(z===3){x.fillStyle="#fff";for(let i=0;i<14;i++){const sx=36+((i*67)%(W-72)),sy=150+((i*41)%110);x.beginPath();x.arc(sx,sy,1.6+(i%3)*.5,0,7);x.fill()}y5Img(x,"hr_crescent_moon",W/2+60,216,54)}
     else{x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=2;x.setLineDash([5,6]);x.beginPath();x.moveTo(52,296);x.quadraticCurveTo(W/2,60,W-52,296);x.stroke();x.setLineDash([]);
@@ -22021,7 +22021,7 @@ const Y10M=[["İlkbahar","İlkbahardan","hr_cherry_blossom",["Mart","Nisan","May
 const SPEC_Y10MEV={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ac=[];s2Pick.init(f,S,A)},
   down(p,S,A){const W=A.W,cwd=(W-56)/4;if(!S.locked&&p.y>146&&p.y<320){const i=Math.floor((p.x-28)/cwd);if(i>=0&&i<4){const k=S.ac.indexOf(i);if(k<0)S.ac.push(i);else S.ac.splice(k,1);sfx.pop()}return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,cwd=(W-56)/4,ac=S.locked?[0,1,2,3]:S.ac;uiPanel(x,14,118,W-28,240,"Parkta dört mevsim");
+  draw(x,S,A){const f=S.f,W=A.W,cwd=(W-56)/4,ac=S.locked?[0,1,2,3]:S.ac;uiPanel(x,14,118,W-28,240,"Dört mevsim");
     for(let i=0;i<4;i++){const m=Y10M[i],X=28+i*cwd,cx=X+cwd/2,on=ac.includes(i);x.fillStyle=m[4];x.beginPath();x.roundRect(X+3,148,cwd-6,170,10);x.fill();x.strokeStyle=on?m[5]:"rgba(0,0,0,.12)";x.lineWidth=on?2.5:1.5;x.stroke();
       y5Img(x,m[2],cx,214+(S.locked?Math.sin(S.t*.1+i)*2:0),58);label(x,m[0],cx,232,14,m[5]);
       if(on)m[3].forEach((ay,k)=>label(x,ay,cx,256+k*19,12,"#2b2a33"));else label(x,"3 ay",cx,274,12,"rgba(0,0,0,.35)");
@@ -22063,7 +22063,7 @@ GFACT.y10lev2=[r=>mkY10Lev(r,"E","E"),r=>mkY10Lev(r,"N","N"),r=>mkY10Lev(r,"F","
 const SPEC_Y10ELM={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.grp=0;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){S.grp=(S.grp+1)%3;sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,grp=S.locked?f.gs:S.grp,cs=Math.min(38,(W-150)/f.sut),ty=320,kw=f.sut*cs,kh=f.sat*cs,X0=W/2-26-kw/2,Y0=ty-10-kh;uiPanel(x,14,118,W-28,240,"Pazar tezgâhı");
+  draw(x,S,A){const f=S.f,W=A.W,grp=S.locked?f.gs:S.grp,cs=Math.min(38,(W-150)/f.sut),ty=320,kw=f.sut*cs,kh=f.sat*cs,X0=W/2-26-kw/2,Y0=ty-10-kh;uiPanel(x,14,118,W-28,240,"Elma kasası");
     y5Tezgah(x,24,W-48,ty,358,"#d9b07a","#a87a48");
     x.fillStyle=sGrad(x,0,Y0-10,0,ty,[[0,"#c98a52"],[1,"#a56a36"]]);x.beginPath();x.roundRect(X0-10,Y0-10,kw+20,kh+20,6);x.fill();x.fillStyle="#f3e2c8";x.fillRect(X0-3,Y0-3,kw+6,kh+6);
     for(let rw=0;rw<f.sat;rw++)for(let c=0;c<f.sut;c++)y5Img(x,"hr_red_apple",X0+c*cs+cs/2,Y0+rw*cs+cs-1+(S.locked?Math.sin(S.t*.12+rw+c)*1.2:0),cs-3);
@@ -22085,7 +22085,7 @@ const Y10K=[["Tost","hr_sandwich"],["Ayran","hr_cup_with_straw"],["Elma","hr_red
 const SPEC_Y10KAN={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.sat=-1;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>186&&p.y<306){S.sat=Math.max(0,Math.min(3,Math.floor((p.y-188)/29)));sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,sat=S.locked?f.hs:S.sat,bx=30,bw=W-60,k1=bx+bw*.58,k2=bx+bw*.84;uiPanel(x,14,118,W-28,240,"Okul kantini");
+  draw(x,S,A){const f=S.f,W=A.W,sat=S.locked?f.hs:S.sat,bx=30,bw=W-60,k1=bx+bw*.58,k2=bx+bw*.84;uiPanel(x,14,118,W-28,240,"Kantin satış tablosu");
     x.fillStyle="#eef3f8";x.fillRect(22,140,W-44,190);x.fillStyle="#d9c7a6";x.fillRect(22,330,W-44,28);x.fillStyle="#b9a27c";x.fillRect(22,328,W-44,3);
     x.fillStyle="#fff";x.strokeStyle="#2f6b4a";x.lineWidth=3;x.beginPath();x.roundRect(bx,146,bw,160,10);x.fill();x.stroke();x.fillStyle="#2f6b4a";x.beginPath();x.roundRect(bx,146,bw,40,[10,10,0,0]);x.fill();
     label(x,"Ürün",bx+bw*.2,167,13,"#fff");label(x,"Pazartesi",k1,167,13,"#fff");label(x,"Salı",k2,167,13,"#fff");
