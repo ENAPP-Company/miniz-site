@@ -21100,20 +21100,30 @@ GFACT.y6kal2=[r=>mkY6Kal(r,"E","E"),r=>mkY6Kal(r,"N","N"),r=>mkY6Kal(r,"F","F")]
 const SPEC_Y6KIT={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ac=0;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<330){S.ac=1;sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked||S.ac,ty=300,gy=344,X=[84,W/2-6,W-118];uiPanel(x,14,118,W-28,240,"Kitap fuarı standı");
-    x.fillStyle="#2f8fd8";x.beginPath();x.roundRect(30,140,W-60,22,6);x.fill();label(x,"KİTAP FUARI",W/2,151,12,"#fff");
-    y5Tezgah(x,26,W-52,ty,gy,"#d9b07a","#a87a48");
-    // koliler (100'lük): piramit yığın
-    {let k=0;for(let r=0;k<f.y;r++){const nr=Math.min(3-r,f.y-k);for(let c=0;c<nr;c++,k++)y5Img(x,"hr_package",X[0]-(nr-1)*17+c*34,ty-2-r*30,36)}}
-    // 10'luk paketler: kurdeleyle bağlı kitap desteleri
-    for(let i=0;i<f.o;i++){const c=i%3,r=Math.floor(i/3),px=X[1]-26+c*26,py=ty-2-r*20;x.fillStyle=["#e8574a","#2f8fd8","#3dbb8a"][i%3];x.beginPath();x.roundRect(px-11,py-18,22,18,2);x.fill();x.fillStyle="#fff";for(let j=1;j<5;j++)x.fillRect(px-10,py-18+j*3.6,20,.8);x.fillStyle="#f6c445";x.fillRect(px-1.5,py-18,3,18)}
-    // tek kitaplar: rafa dizili
-    for(let i=0;i<f.b;i++){const c=i%5,r=Math.floor(i/5);x.fillStyle=["#9775fa","#ff8c2a","#e8574a","#2f8fd8","#3dbb8a"][i%5];x.beginPath();x.roundRect(X[2]-34+c*14,ty-2-r*24-20,11,20,2);x.fill();x.fillStyle="rgba(255,255,255,.5)";x.fillRect(X[2]-32+c*14,ty-2-r*24-16,7,2)}
-    [["Koli: 100",f.y],["Paket: 10",f.o],["Tek: 1",f.b]].forEach(([t,v],i)=>{m6Pill(x,t,X[i],176,11,"#5a3a14","#fff4c9");if(ac)m6Pill(x,`${v} × ${[100,10,1][i]} = ${v*[100,10,1][i]}`,X[i],ty+26,11,"#4b2bb8","#f1ecff")});
-    y4Kid(x,W-48,ty+34,92,{head:"girl",ust:["#7a5cd6","#5a3fb0"],alt:"#33406b",kolL:20,kolR:20,etek:true,ayakkabi:"#3a2a24"});
-    yOkti(x,S,A,38,ty-2,24,null,"left",0);
+  koli(x,cx,by,w){const h=w*.78;x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.ellipse(cx,by,w*.55,3,0,0,7);x.fill();x.fillStyle=sGrad(x,cx-w/2,0,cx+w/2,0,[[0,"#d9a86a"],[1,"#b88148"]]);x.fillRect(cx-w/2,by-h,w,h);x.fillStyle="#e8c08a";x.beginPath();x.moveTo(cx-w/2,by-h);x.lineTo(cx-w/2+5,by-h-6);x.lineTo(cx+w/2+5,by-h-6);x.lineTo(cx+w/2,by-h);x.closePath();x.fill();x.fillStyle="#c9a06a";x.fillRect(cx-3,by-h,6,h);
+    x.fillStyle="#fff";x.beginPath();x.roundRect(cx-w*.34,by-h*.62,w*.68,h*.36,3);x.fill();label(x,"100",cx,by-h*.44,Math.max(14,w*.26),"#b8392f")},
+  deste(x,cx,by,w,c){const hb=4.2;for(let j=0;j<4;j++){x.fillStyle=c[j%c.length];x.beginPath();x.roundRect(cx-w/2+(j%2),by-(j+1)*hb,w,hb-.6,1.5);x.fill();x.fillStyle="#fffdf5";x.fillRect(cx+w/2-4+(j%2),by-(j+1)*hb+1,3,hb-2.6)}
+    x.fillStyle="#f6c445";x.fillRect(cx-2,by-4*hb-1,4,4*hb+1);x.fillStyle="#fff";x.beginPath();x.roundRect(cx-9,by-4*hb-13,18,12,6);x.fill();x.strokeStyle="#f6c445";x.lineWidth=1;x.stroke();label(x,"10",cx,by-4*hb-7,14,"#2f7a3a")},
+  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked||S.ac,ty=304,gy=346;uiPanel(x,14,118,W-28,240,"Kitap fuarı");
+    // arka duvar: kitap rafı + afiş
+    x.fillStyle="#fdf0dc";x.fillRect(22,140,W-44,ty-140);
+    for(let r=0;r<1;r++){const ry=180+r*30;x.fillStyle="#8a5a32";x.fillRect(30,ry,W-60,4);for(let i=0;i<Math.floor((W-64)/9);i++){const hh=16+((i*7+r*3)%3)*3;x.fillStyle=["#e8574a","#2f8fd8","#3dbb8a","#f6c445","#9775fa","#ff8c2a"][(i+r*2)%6];x.fillRect(32+i*9,ry-hh,7.5,hh)}}
+    x.fillStyle="#2f8fd8";x.beginPath();x.roundRect(W/2-70,140,140,22,6);x.fill();label(x,"📚 KİTAP FUARI".replace("📚 ",""),W/2,151,12,"#fff");
+    // masa + üç bölüm
+    const Z=[[30,(W-60)*.36,"#fde2c4","Koliler"],[30+(W-60)*.37,(W-60)*.33,"#e3f3e5","Desteler"],[30+(W-60)*.71,(W-60)*.29,"#e7eefc","Tek kitap"]];
+    y5Tezgah(x,24,W-48,ty,gy,"#d9b07a","#a87a48");
+    Z.forEach(([zx,zw,zc,zt])=>{x.fillStyle=zc;x.beginPath();x.roundRect(zx,ty-100,zw,100,6);x.fill()});
+    // koliler
+    {const zx=Z[0][0],zw=Z[0][1],per=Math.min(3,f.y),bw=Math.min(30,(zw-8)/per-4);let k=0;for(let r=0;k<f.y;r++){const nr=Math.min(per-r>0?per-r:1,f.y-k);for(let c=0;c<nr;c++,k++)this.koli(x,zx+zw/2-(nr-1)*(bw+4)/2+c*(bw+4),ty-2-r*(bw*.78+6),bw)}}
+    // desteler
+    {const zx=Z[1][0],zw=Z[1][1],per=3,dw=Math.min(24,(zw-12)/per-6);for(let i=0;i<f.o;i++){const c=i%per,r=Math.floor(i/per);this.deste(x,zx+zw/2-(per-1)*(dw+8)/2+c*(dw+8),ty-2-r*31,dw,[["#e8574a","#c94c3a"],["#2f8fd8","#1f6db0"],["#3dbb8a","#23866a"]][i%3])}}
+    // tek kitaplar
+    {const zx=Z[2][0],zw=Z[2][1],per=5,bw=Math.min(9,(zw-10)/per-2);for(let i=0;i<f.b;i++){const c=i%per,r=Math.floor(i/per),bx=zx+zw/2-(per-1)*(bw+3)/2+c*(bw+3)-bw/2,by=ty-2-r*26;x.fillStyle=["#9775fa","#ff8c2a","#e8574a","#2f8fd8","#3dbb8a"][i%5];x.beginPath();x.roundRect(bx,by-22,bw,22,2);x.fill();x.fillStyle="rgba(255,255,255,.55)";x.fillRect(bx+1.5,by-18,bw-3,2)}}
+    // bölüm etiketleri + sonuçlar
+    [[Z[0],f.y,100],[Z[1],f.o,10],[Z[2],f.b,1]].forEach(([[zx,zw,,zt],v,c])=>{label(x,zt,zx+zw/2,ty+12,11,"#fff");if(ac)m6Pill(x,`${v} × ${c} = ${v*c}`,zx+zw/2,ty+32,11,"#4b2bb8","#f1ecff")});
+    yOkti(x,S,A,W-30,gy+10,22,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
-    m6Pill(x,"Standa dokun: kaç kitap olduğunu gör",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    m6Pill(x,"Masaya dokun: her bölümde kaç kitap var?",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkY6Kit=(r,lv,mode)=>{let y,o_,b,ans,o,sign,q,anst;do{y=ri(r,1,6);o_=ri(r,0,9);b=ri(r,0,9)}while(o_===b||(mode!=="F"&&(o_===0||b===0)));const N=y*100+o_*10+b;
   if(mode==="E"){ans=N;sign="Standda kaç kitap var?";q=`Standda ${y} koli, ${o_} paket ve ${b} tek kitap var. Kolide 100, pakette 10 kitap var. Kaç kitap var?`;anst=`${y*100} + ${o_*10} + ${b} = ${N}`;o=m1Opts(r,ans,[y*100+b*10+o_,Number(`${b}${o_}${y}`),y+o_+b,N+10])}
@@ -21152,14 +21162,25 @@ GFACT.y6rom3=[r=>mkY6Rom(r,"E","E"),r=>mkY6Rom(r,"N","N"),r=>mkY6Rom(r,"F","F")]
 // ---------------------------------------------------------------- Y46) PAZAR TAHMİNİ (yüzlüğe yuvarlayarak tahmin) · 3. sınıf
 const SPEC_Y6TAH={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.yuv=[];s2Pick.init(f,S,A)},
-  pos(i,f,W){const n=f.fi.length,cw=(W-60)/n;return 30+cw*(i+.5)},
+  pos(i,f,W){const n=f.fi.length,cw=(W-70)/n;let k=i;if(n===2)k=i===0?0:2;const m=n===2?3:n;return 35+(W-70)/m*(k+.5)},
   down(p,S,A){const f=S.f,W=A.W;if(!S.locked&&p.y>150&&p.y<300){for(let i=0;i<f.fi.length;i++)if(Math.abs(p.x-this.pos(i,f,W))<40){if(!S.yuv.includes(i)){S.yuv.push(i);sfx.pop()}return}}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,yuv=S.locked?f.fi.map((_,i)=>i):S.yuv,ty=300,gy=344;uiPanel(x,14,118,W-28,240,"Mahalle pazarı");
+  draw(x,S,A){const f=S.f,W=A.W,yuv=S.locked?f.fi.map((_,i)=>i):S.yuv,ty=306,gy=346;uiPanel(x,14,118,W-28,240,"Mahalle pazarı");
+    // tente + direkler
+    const tn=10,tw=(W-40)/tn;for(let i=0;i<tn;i++){x.fillStyle=i%2?"#fff":"#e8574a";x.beginPath();x.moveTo(20+i*tw,140);x.lineTo(20+(i+1)*tw,140);x.lineTo(20+(i+1)*tw,160);x.quadraticCurveTo(20+(i+.5)*tw,170,20+i*tw,160);x.closePath();x.fill()}
+    x.fillStyle="#7a4a2a";x.fillRect(26,158,5,ty-158);x.fillRect(W-31,158,5,ty-158);x.fillStyle="#fdf3e2";x.fillRect(31,162,W-62,ty-162);
+    // satıcı tezgâhın arkasında
+    y4Kid(x,W/2,ty+30,96,{head:"boy",ust:["#3dbb8a","#23866a"],alt:"#33406b",kolL:20,kolR:20,sapka:"#ffffff",ayakkabi:"#3a2a24"});
     y5Tezgah(x,24,W-48,ty,gy,"#d9b07a","#a87a48");
-    f.fi.forEach((v,i)=>{const cx=this.pos(i,f,W);y5Img(x,f.ur[i][1],cx,ty+2,76);y6Kart(x,cx-38,156,76,48,"#fff4c9","#e0b04a");label(x,f.ur[i][0],cx,168,11,"#5a3a14");label(x,`${v} TL`,cx,188,14,"#b8392f");
-      if(yuv.includes(i))m6Pill(x,`≈ ${Math.round(v/100)*100}`,cx,214,13,"#2f7a3a","#e9f8ec")});
-    const t=yuv.reduce((s,i)=>s+Math.round(f.fi[i]/100)*100,0);if(yuv.length===f.fi.length&&f.fi.length>1)m6Pill(x,`Tahmini toplam: ${t} TL`,W/2,ty+24,13,"#4b2bb8","#f1ecff");
-    yOkti(x,S,A,W-40,gy+8,26,null,"right",0);
+    f.fi.forEach((v,i)=>{const cx=this.pos(i,f,W),n=f.fi.length;
+      // kasa
+      const kw=Math.min(84,(W-70)/n-16);x.fillStyle=sGrad(x,0,ty-26,0,ty,[[0,"#c98a52"],[1,"#8a5a32"]]);x.fillRect(cx-kw/2,ty-24,kw,24);x.fillStyle="#e0b07a";x.fillRect(cx-kw/2,ty-24,kw,4);x.fillRect(cx-kw/2,ty-12,kw,3);
+      y5Img(x,f.ur[i][1],cx,ty-20,72);
+      // asılı fiyat etiketi
+      x.strokeStyle="#7a4a2a";x.lineWidth=1;x.beginPath();x.moveTo(cx,162);x.lineTo(cx,172);x.stroke();
+      y6Kart(x,cx-36,172,72,40,"#fff4c9","#e0b04a");label(x,f.ur[i][0],cx,183,11,"#5a3a14");label(x,`${v} TL`,cx,200,14,"#b8392f");
+      if(yuv.includes(i))m6Pill(x,`≈ ${Math.round(v/100)*100} TL`,cx,ty+20,12,"#2f7a3a","#e9f8ec")});
+    const t=yuv.reduce((s,i)=>s+Math.round(f.fi[i]/100)*100,0);if(yuv.length===f.fi.length&&f.fi.length>1)m6Pill(x,`Tahmini toplam: ${t} TL`,W/2,ty+40,13,"#4b2bb8","#f1ecff");
+    yOkti(x,S,A,W-36,gy+10,24,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Etiketlere dokun: en yakın yüzlüğe yuvarla",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
