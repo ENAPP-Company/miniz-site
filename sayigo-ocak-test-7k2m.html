@@ -21768,7 +21768,7 @@ Object.keys(DEFY8).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])
 const SPEC_Y9BAR={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.say=0;s2Pick.init(f,S,A)},
   down(p,S,A){const f=S.f;if(!S.locked&&p.y>140&&p.y<350){if(S.say<f.n-f.k0){S.say++;sfx.pop()}else msg(S,"Demlik boşaldı");return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,ty=306,gy=348,dol=S.locked?f.n:f.k0+S.say,kal=f.n-dol,bx=i=>172+i*((W-216)/5);uiPanel(x,14,118,W-28,240,"Çay bahçesi");
+  draw(x,S,A){const f=S.f,W=A.W,ty=306,gy=348,dol=S.locked?f.n:f.k0+S.say,kal=f.n-dol,bx=i=>166+i*((W-250)/5);uiPanel(x,14,118,W-28,240,"Çay bahçesi");
     x.fillStyle=sGrad(x,0,246,0,358,[[0,"#b5e39a"],[1,"#8fd67a"]]);x.fillRect(22,246,W-44,112);
     x.fillStyle="#7fbf6a";for(let i=0;i<9;i++){x.beginPath();x.arc(40+i*((W-80)/8),250,26,Math.PI,0);x.fill()}
     y5Tezgah(x,24,W-48,ty,gy,"#d9b07a","#a87a48");
@@ -21778,7 +21778,7 @@ const SPEC_Y9BAR={H:440,
     if(kal<=0)m6Pill(x,"Demlik boş",92,ty+24,11,"#5a5f74","#fff0f6");
     for(let i=0;i<dol;i++)y5Img(x,"hr_hot_beverage",bx(i),ty+5,S.locked?44+Math.sin(S.t*.15+i)*2:44);
     if(dol)m6Pill(x,`${dol} fincan`,(bx(0)+bx(dol-1))/2,ty-46,12,"#8a5a12","#fff6d6");
-    yOkti(x,S,A,W-44,358,38,null,"right",0);
+    yOkti(x,S,A,W-56,358,66,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Demliğe dokun: bir fincan doldur",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
