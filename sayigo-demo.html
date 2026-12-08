@@ -20783,7 +20783,7 @@ const SPEC_Y5EKM={H:440,
     const RX=W/2+30,RW=W-30-RX;[170,212].forEach((ry,ri)=>{x.fillStyle="#7a4a2a";x.fillRect(RX,ry,RW,6);x.fillStyle="rgba(0,0,0,.12)";x.fillRect(RX,ry+6,RW,3);
       const it=ri?["hr_bread","hr_croissant","hr_bread"]:["hr_baguette_bread","hr_croissant","hr_baguette_bread"];it.forEach((k,j)=>y5Img(x,k,RX+RW*(j+.5)/3,ry+2,30))});
     // fırıncı (tezgâhın arkasında)
-    y4Kid(x,W/2+56,ty+34,100,{head:"boy",ust:["#ffffff","#d0d4dc"],alt:"#5b4a3a",kolL:30,kolR:30,sapka:"#ffffff",ayakkabi:"#3a2a24"});
+    y4Kid(x,W/2+56,ty+34,100,{head:"boy",ust:["#ffffff","#d0d4dc"],alt:"#5b4a3a",kolL:30,kolR:30,asci:true,ayakkabi:"#3a2a24"});
     y5Tezgah(x,22,W-44,ty,gy,"#d9b07a","#a87a48");
     // tepsi + bazlamalar
     const n=f.n,TX0=40,TX1=W/2+10,cw=(TX1-TX0)/n,R=Math.min(30,cw*.46);x.fillStyle="#8a5a32";x.beginPath();x.ellipse((TX0+TX1)/2,ty-2,(TX1-TX0)/2+10,9,0,0,Math.PI*2);x.fill();x.fillStyle="#b07a48";x.beginPath();x.ellipse((TX0+TX1)/2,ty-4,(TX1-TX0)/2+6,7,0,0,Math.PI*2);x.fill();
@@ -21480,7 +21480,7 @@ const SPEC_Y7PID={H:440,
     const ox=W/2;x.fillStyle=sGrad(x,ox-80,0,ox+80,0,[[0,"#c9a27a"],[.5,"#e0c39a"],[1,"#b08a5a"]]);x.beginPath();x.moveTo(ox-80,236);x.quadraticCurveTo(ox,120,ox+80,236);x.closePath();x.fill();
     x.fillStyle="#2b1a12";x.beginPath();x.moveTo(ox-34,236);x.quadraticCurveTo(ox,186,ox+34,236);x.closePath();x.fill();const gl=x.createRadialGradient(ox,228,2,ox,228,30);gl.addColorStop(0,"rgba(255,190,80,.95)");gl.addColorStop(1,"rgba(255,90,20,0)");x.fillStyle=gl;x.fillRect(ox-34,196,68,40);
     x.fillStyle="#8f7a5c";x.fillRect(ox-90,236,180,10);
-    y4Kid(x,W-50,ty+16,100,{head:"boy",ust:["#ffffff","#d0d4dc"],alt:"#5b4a3a",kolL:20,kolR:20,sapka:"#ffffff",ayakkabi:"#3a2a24"});
+    y4Kid(x,W-50,ty+16,100,{head:"boy",ust:["#ffffff","#d0d4dc"],alt:"#5b4a3a",kolL:20,kolR:20,asci:true,ayakkabi:"#3a2a24"});
     y5Tezgah(x,24,W-48,ty,gy,"#d9b07a","#a87a48");
     const pw=Math.min(112,(W-150)/np-12),ph=36;
     for(let k=0;k<np;k++){const cx=64+((W-160)/np)*(k+.5),cy=ty-12-ph/2;
@@ -21780,7 +21780,7 @@ const cocuk=(cx,bot,h,o={})=>{const u=h/35,yon=o.yon||1,[ac,dk]=o.ust||["#2f8fd8
   const canta=o.canta?`<rect x="-7.6" y="-19" width="15.2" height="11" rx="3" fill="${o.canta}"/>`:"";
   const askı=o.canta?`<path d="M-3.6 -19.6 L-4.4 -9.4 M3.6 -19.6 L4.4 -9.4" stroke="${o.canta}" stroke-width="1.5" stroke-linecap="round"/>`:"";
   const bere=o.bere?`<path d="M-5.9 -27.4 Q-6.2 -34.2 0 -34.4 Q6.2 -34.2 5.9 -27.4Z" fill="${o.bere}"/><rect x="-6.4" y="-28.8" width="12.8" height="2.6" rx="1.3" fill="#fff" opacity=".9"/><circle cx="0" cy="-34.8" r="1.8" fill="#fff"/>`:"";
-  const sapka=o.sapka?`<path d="M-6.6 -28.4 Q-6.4 -34.4 0 -34.6 Q6.4 -34.4 6.6 -28.4Z" fill="${o.sapka}"/><path d="M-6.6 -28.6 Q2 -29.6 11 -27.6 Q4 -26.6 -6.6 -27.4Z" fill="${o.sapka}" opacity=".85"/>`:"";
+  const sapka=o.asci?`<path d="M-7.4 -28.2 Q-6.6 -32.2 -1.2 -37.4 Q0 -38.4 1.2 -37.4 Q6.6 -32.2 7.4 -28.2Z" fill="#fff" stroke="#b9c0cc" stroke-width=".5"/><path d="M-7.6 -29.8 L7.6 -29.8 L7.4 -27.6 L-7.4 -27.6Z" fill="#eef1f6" stroke="#b9c0cc" stroke-width=".5"/><path d="M0 -37 L0 -30.2" stroke="#d4d9e2" stroke-width=".5"/>`:o.sapka?`<path d="M-6.6 -28.4 Q-6.4 -34.4 0 -34.6 Q6.4 -34.4 6.6 -28.4Z" fill="${o.sapka}"/><path d="M-6.6 -28.6 Q2 -29.6 11 -27.6 Q4 -26.6 -6.6 -27.4Z" fill="${o.sapka}" opacity=".85"/>`:"";
   const atki=o.atki?`<rect x="-5.2" y="-20.2" width="10.4" height="2.8" rx="1.4" fill="${o.atki}"/><rect x="2" y="-19" width="2.4" height="5" rx="1" fill="${o.atki}"/>`:"";
   return`<g transform="translate(${cx},${bot}) scale(${u*yon},${u})">
   <ellipse cx="0" cy="0" rx="8.5" ry="1.7" fill="#3c4a6e" opacity=".22"/>${canta}${bacak}
