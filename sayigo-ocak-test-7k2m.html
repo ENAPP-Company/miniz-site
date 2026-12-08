@@ -17005,7 +17005,7 @@ const SPEC_MESIT={H:430,
     sbSign(x,W/2,40,S.locked?f.ansTxt:"İki çayırda eşit sayıda kuzu var",14);
     x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-120,70,240,24,10);x.fill();label(x,"Ağacın arkasında kaç kuzu var?",W/2,82,13,"#4a3420");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,112,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkEsitF=(r,max,lv)=>{let a,b,c,q;do{a=ri(r,2,Math.min(9,max-2));b=ri(r,2,Math.min(9,max-a));c=ri(r,1,Math.min(8,a+b-1));q=a+b-c}while(q<1||q>9||c===b);
   const o=m1Opts(r,q,[a+b,a+b+c,q+1,q-1,c]);return{t:"Eşitlik",l1:a,l2:b,c,qv:q,ai:o.ai,opts:o.opts,a:o.opts[o.ai],
     q:`İki çayırda eşit sayıda kuzu var. Birinci çayırda ${a} + ${b} kuzu, ikincide ? + ${c} kuzu. Ağacın arkasında kaç kuzu var?`,hint:`Önce birinci çayırı say: ${a} + ${b}. İkincide ${c} kuzu görünüyor; kaç tane daha olmalı?`,failMsg:"İki çayır eşit olmalı. Birinciyi say",ansTxt:`${a} + ${b} = ${q} + ${c}`,lvl:lv}};
@@ -17026,7 +17026,7 @@ const SPEC_MBILM={H:440,
     L.forEach((l,j)=>label(x,l,W/2,by+18+j*20,14,"#2b2a33"));
     sbSign(x,W/2,40,S.locked?f.ansTxt:"Bilmece kuzu hangi sayı?",15);
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,84,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkBilmF=(r,kind,lv)=>{let v,clue,alt;
   if(kind==="bir"){v=ri(r,3,9);clue=`Ben ${v-1} sayısından 1 fazlayım. Hangi sayıyım?`;alt=[v-2,v+1,v-1]}
   else if(kind==="iki"){v=ri(r,8,18);const a=v-ri(r,2,3),b=v+ri(r,1,2);clue=`Ben ${a} sayısından ${v-a} fazlayım, ${b} sayısından ${b-v} eksiğim. Hangi sayıyım?`;alt=[v+1,v-1,a+b-v,b]}
@@ -17046,7 +17046,7 @@ const SPEC_MRAKAM={H:430,
     x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W/2-150,80,300,24,10);x.fill();label(x,"Her kartı bir kez kullan",W/2,92,13,"#4a3420");
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,120,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkRakamF=(r,kind,lv)=>{let ds;do{ds=[ri(r,0,9),ri(r,1,9),ri(r,1,9)];if(kind!=="sifir")ds[0]=ri(r,1,9);if(lv==="F")ds.push(ri(r,0,9))}while(new Set(ds).size<ds.length||(kind==="sifir"&&ds[0]!==0));
   const pairs=[];ds.forEach((a,i)=>ds.forEach((b,j)=>{if(i!==j&&a!==0)pairs.push(a*10+b)}));const big=Math.max(...pairs),small=Math.min(...pairs);
   let ans,sign,q;if(kind==="sifir")kind="kucuk";if(kind==="buyuk"){ans=big;sign="En büyük iki basamaklı sayı?";q="Kartlarla yazılabilecek en büyük iki basamaklı sayı kümesin numarası. Kaç?"}else{ans=small;sign="En küçük iki basamaklı sayı?";q="Kartlarla yazılabilecek en küçük iki basamaklı sayı kümesin numarası. Kaç?"}
@@ -17068,7 +17068,7 @@ const SPEC_MSAAT={H:440,
     x.fillStyle=S.locked?"#dcfce7":"#fff";x.beginPath();x.roundRect(W*.56,gy-128,150,26,9);x.fill();x.strokeStyle="#3dbb8a";x.lineWidth=1.5;x.stroke();label(x,S.locked?`Bitti: ${m4T(f.e)}`:"Bitti: ?",W*.56+75,gy-115,13,"#1e7a45");
     sbSign(x,W/2,40,S.locked?f.ansTxt:"Sağım kaçta bitti?",15);
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,84,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkSaatF=(r,lv)=>{let s,d;if(lv==="E"){s=ri(r,6,8)*60;d=pick(r,[15,30,45])}else if(lv==="N"){s=ri(r,6,8)*60+pick(r,[10,15,20]);d=pick(r,[25,30,35])}else{s=ri(r,6,8)*60+pick(r,[35,40,45,50]);d=pick(r,[25,30,35,40])}const e=s+d;
   const o=m1Opts(r,m4T(e),[m4T(e+60),m4T(e-10),m4T(e+10),m4T(Math.floor(s/60)*60+(s%60+d)%60)]);
   return{t:"Zaman ölçme",s,d,e,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`İneklerin sağımı saat ${TRsT(s,"de")} başladı, ${d} dakika sürdü. Sağım kaçta bitti?`,hint:e%60<s%60?"Dakikaları topla. 60 dakikayı geçince saat 1 artar.":"Başlangıç saatinin dakikasına süreyi ekle.",failMsg:"Yelkovan 60 dakikada bir tur atar; saati geçtin mi?",ansTxt:`${m4T(s)} + ${d} dk = ${m4T(e)}`,lvl:lv}};
@@ -17086,7 +17086,7 @@ const SPEC_MPAZAR={H:440,
     x.fillStyle="rgba(255,255,255,.9)";x.beginPath();if(!(S.locked&&f.ways)){x.roundRect(W/2-110,80,220,26,10);x.fill();label(x,`Cebinde ${f.T} TL var`,W/2,93,14,"#2f5a1e")}
     sbSign(x,W/2,40,S.locked?f.ansTxt:f.sign,14);
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,132,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{if(typeof o==="number"){label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,26,"#2b2a33");return}const [a,c]=o;const cy=b.y+b.h/2;label(x,`${a}`,b.x+b.w*.2,cy-10,18,"#2b2a33");M1E(x,f.p1.e,b.x+b.w*.2,cy+22,24,{bottom:true});label(x,"+",b.x+b.w/2,cy,16,"#6b4520");label(x,`${c}`,b.x+b.w*.8,cy-10,18,"#2b2a33");M1E(x,f.p2.e,b.x+b.w*.8,cy+22,24,{bottom:true})})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{if(typeof o==="number"){label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,26,"#2b2a33");return}const [a,c]=o;const cy=b.y+b.h/2;label(x,`${a}`,b.x+b.w*.2,cy-10,18,"#2b2a33");M1E(x,f.p1.e,b.x+b.w*.2,cy+22,24,{bottom:true});label(x,"+",b.x+b.w/2,cy,16,"#6b4520");label(x,`${c}`,b.x+b.w*.8,cy-10,18,"#2b2a33");M1E(x,f.p2.e,b.x+b.w*.8,cy+22,24,{bottom:true})})}};
 const mkPazarF=(r,kind,lv)=>{for(;;){const pr=shuffle(r,PZR).slice(0,2);const v1=ri(r,2,lv==="E"?5:9),v2=ri(r,v1+1,lv==="E"?7:12);const T=ri(r,lv==="E"?12:20,lv==="E"?24:48);
     const sols=[];for(let a=1;a*v1<T;a++){const rem=T-a*v1;if(rem>0&&rem%v2===0)sols.push([a,rem/v2])}
     if(kind==="bir"&&sols.length!==1)continue;if(kind==="kac"&&(sols.length<2||sols.length>4))continue;
@@ -17105,6 +17105,9 @@ const EVM4={mesit:HCx("İki Tabak","Eşitliğin iki yanı","Düğme ya da fasuly
   msaat:HCx("Mutfak Saati","Süre ve bitiş zamanı","Duvar saati",["Bir iş seçin (ör. kek pişirme).","Başlangıç saatini ve kaç dakika süreceğini söyleyin.","Çocuğunuz bitiş saatini tahmin etsin, sonra saatten kontrol edin."],"Saatin değiştiğini nasıl anladın?"),
   mpazar:HCx("Ev Pazarı","Para, tam harcama","Bozuk para ya da oyun parası, iki ürün",["İki ürüne fiyat koyun (ör. 3 TL ve 5 TL).","'Tam 19 TL harca' deyin.","Kaç farklı yol bulduğunuzu birlikte yazın."],"Bir yolu bulunca diğerlerini nasıl aradın?")};
 Object.keys(DEFM4).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])continue;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")continue;G[id]={id,name:DEFM4[b][0],ico:DEFM4[b][1],task:DEFM4[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGM4[b];if(typeof HOME!=="undefined")HOME[id]=EVM4[b];if(SETS[3]&&SETS[3][g]&&!SETS[3][g].includes(id))SETS[3][g].push(id)}});
+
+// Okti: seçenek kartlarının hemen üstünde, çimde durur (Okti'si olmayan eski sahneler için ortak)
+function nOkti(x,S,A){const f=S.f;if(!f||!f.opts)return;let top=1e9;for(let i=0;i<f.opts.length;i++)top=Math.min(top,s2Pick.card(f,A,i).y);if(top>1e8)return;yOkti(x,S,A,A.W-36,top-5,40,null,"right",0)}
 
 // ============ MART · HER GÜNE 1 OYUN · 5. grup (Havuç Tarlası, Ördek Çiftleri, Yumurta Kolileri, Kesir Bahçesi, Ağaç Sıraları) ============
 // Fikir kaynakları: think! Mathematics (çokluk karşılaştırma, Tek-Çift Kapısı, Ortak Gruplar, çokluğun kesri, Örüntü Tahmini) + MEB TYMM. GÖRSEL KALIP v3.
@@ -18238,7 +18241,7 @@ const SPEC_NBAG={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Kaç papatya var?");
     m6Pill(x,"Bahçede lale ve papatya var",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,200,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkBagF=(r,lv,lo,hi,step)=>{const T=step?Math.round(ri(r,lo,hi)/step)*step:ri(r,lo,hi),ps=lv==="F"&&step?5:step;const p=ps?ri(r,1,T/ps-1)*ps:ri(r,1,T-1),pq=T-p;
   const o=m1Opts(r,pq,[pq+1,pq-1,p,pq+(step?10:2),T]);
   return{t:"Parça ve bütün",T,p,pq,st:`${T} − ${p} = ${pq}`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Bahçede ${T} çiçek var. ${p} tanesi lale, gerisi papatya. Kaç papatya var?`,hint:T<=20?"Laleleri say, sonra toplama kadar ileri say.":"Bütünden laleyi çıkar.",failMsg:"Bütün = lale + papatya",ansTxt:`${p} + ${pq} = ${T}: ${pq} papatya`,lvl:lv}};
@@ -18259,7 +18262,7 @@ const SPEC_NPET={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Petek gözleri sıra sıra dizili",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkPetF=(r,lv,clo,chi,rlo,rhi,mode)=>{const c=ri(r,clo,chi),rw=ri(r,rlo,rhi),T=c*rw;let a,o,sign,q,st,ans,sub;
   if(mode==="top"){a=T;o=m1Opts(r,a,[c+rw,a+c,a-c,a+1]);sign="Petekte kaç göz var?";q=`Petekte ${rw} sıra var. Her sırada ${c} göz var. Petekte kaç göz var?`;st=[...Array(rw)].map(()=>c).join(" + ")+` = ${T}`;ans=`${rw} × ${c} = ${T} göz`;sub=`${rw} sıra, her sırada ${c} göz`}
   else if(mode==="bol"){a=c;o=m1Opts(r,a,[rw,a+1,a-1,T-rw]);sign="Her sırada kaç göz var?";q=`Petekte ${T} göz var. Gözler ${rw} sıraya eşit dizilmiş. Her sırada kaç göz var?`;st=`${T} ÷ ${rw} = ${c}`;ans=`Her sırada ${c} göz`;sub=`${T} göz, ${rw} eşit sıra`}
@@ -18281,7 +18284,7 @@ const SPEC_NIKIZ={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,220,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkIkizF=(r,lv,mode,lo,hi)=>{const k=pick(r,[0,1,2]),e=N1CIC[k][0],nm=N1CIC[k][1];let l,rr,a,o,sign,q,st,ans,sub,hideR=0;const n=ri(r,lo,hi);
   if(mode==="ikiz"){l=n;rr=n;a=2*n;o=m1Opts(r,a,[a+1,a-1,n,a+2]);sign="İki saksıda kaç çiçek var?";q=`İki saksıda da ${n} ${nm} var. Toplam kaç ${nm} var?`;st=`${n} + ${n} = ${a}`;ans=`${n}'${TRe(TRw(n),"in")} iki katı ${a}`;sub="İki saksıda eşit sayıda çiçek var"}
   else if(mode==="yakin"){l=n;rr=n+1;a=2*n+1;o=m1Opts(r,a,[2*n,a+1,a+2,n+1]);sign="İki saksıda kaç çiçek var?";q=`Bir saksıda ${n}, öbüründe ${n+1} ${nm} var. Toplam kaç ${nm} var?`;st=`${n} + ${n} = ${2*n}  →  ${2*n} + 1 = ${a}`;ans=`${n} + ${n+1} = ${a} ${nm}`;sub="Önce ikiz toplamı düşün, sonra 1 ekle"}
@@ -18303,7 +18306,7 @@ const SPEC_NSIRA={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Bitkiler yan yana dizildi",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,180,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{{const e=N1SAK[Number(o)][0];put(x,e,b.x+b.w/2,b.y+b.h-8,Math.min(VPPM(e,b.h*.72),b.w*.7/VW(e,1)))}})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{{const e=N1SAK[Number(o)][0];put(x,e,b.x+b.w/2,b.y+b.h-8,Math.min(VPPM(e,b.h*.72),b.w*.7/VW(e,1)))}})}};
 const mkSiraF=(r,lv,n,mode)=>{const row=m7Sp(r,[...Array(8)].map((_,i)=>i)).slice(0,n),fromR=mode==="sag"?1:0;let ix=ri(r,1,n-1),pos;if(mode==="iki"){}
   pos=fromR?n-ix:ix+1;const k=row[ix];const near=[row[ix-1],row[ix+1],row[n-1-ix]].filter(z=>z!==undefined&&z!==k);const opts=m7Sp(r,[k,...[...new Set(near)].slice(0,3)].map(String)),ai=opts.indexOf(String(k));
   return{t:"Sıra sayıları",row,ix,fromR,a:String(k),opts,ai,sign:`${fromR?"Sağdan":"Soldan"} ${N1SIRA[pos-1]} bitki hangisi?`,q:`Bahçede bitkiler yan yana dizildi. ${fromR?"Sağdan":"Soldan"} ${N1SIRA[pos-1]} bitki hangisi?`,hint:`${fromR?"Sağdan":"Soldan"} başla, birer birer say: birinci, ikinci, üçüncü…`,failMsg:`Saymaya ${fromR?"sağdan":"soldan"} başla`,ansTxt:`${fromR?"Sağdan":"Soldan"} ${N1SIRA[pos-1]}: ${N1SAK[k][1]}`,lvl:lv}};
@@ -18322,7 +18325,7 @@ const SPEC_NCEV={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkCevF=(r,lv,mode,wlo,whi,hlo,hhi)=>{let w=ri(r,wlo,whi),h=ri(r,hlo,hhi);if(w===h)w++;const P=2*(w+h);let a,o,sign,q,st,ans,sub,grid=0,hideW=0;
   if(mode==="kare"){grid=1;a=P;o=m1Opts(r,a,[w*h,w+h,a+2,a-2]);sign="Çitin uzunluğu kaç birim?";q=`Bahçenin çevresine çit çekilecek. Her kare kenarı 1 birim. Çit kaç birim olur?`;st=`${w} + ${h} + ${w} + ${h} = ${P}`;ans=`Çevre ${P} birim`;sub="Kenar boyunca birimleri say"}
   else if(mode==="m"){a=P;o=m1Opts(r,a,[w*h,w+h,a+w,a-h]);sign="Kaç metre çit gerekir?";q=`Dikdörtgen bahçenin kenarları ${w} m ve ${h} m. Çevresine kaç metre çit gerekir?`;st=`${w} + ${h} + ${w} + ${h} = ${P}`;ans=`${P} metre çit`;sub="Çevre = dört kenarın toplamı"}
@@ -18345,7 +18348,7 @@ const SPEC_NSUL={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"1 litre = 1 000 mililitre",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-12,20),"#2b2a33")})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-12,20),"#2b2a33")})}};
 const m10Ml=ml=>{const l=Math.floor(ml/1000),r=ml%1000;return l?(r?`${l} L ${r} mL`:`${l} L`):`${r} mL`};
 const mkSulF=(r,lv,mode)=>{let a,o,sign,q,st,ans,kap=[],c=0,k=0;
   if(mode==="bardak"){c=pick(r,[100,200,250,500]);k=1000/c;a=String(k);o=m1Opts(r,a,[String(k+1),String(k*2),String(Math.max(1,k-1)),String(c/100)]);sign="1 litre kaç bardağı doldurur?";q=`1 litrelik sulama kabıyla ${c} mL'lik bardaklar doldurulacak. Kaç bardak dolar?`;st=`${k} × ${c} = 1 000 mL`;ans=`${k} bardak dolar`}
@@ -18365,7 +18368,7 @@ const SPEC_NRIT={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,`Arı her ${f.k}. çiçeğe konuyor`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkRitF=(r,lv,klo,khi,Nlo,Nhi,mode)=>{const k=ri(r,klo,khi);let N=ri(r,Nlo,Nhi);const cnt=Math.floor(N/k),last=cnt*k;let a,o,sign,q,st,ans,sub;
   if(mode==="kac"){a=cnt;o=m1Opts(r,a,[a+1,a-1,N-k,k]);sign="Arı kaç çiçeğe kondu?";q=`Sırada ${N} çiçek var. Arı her ${k}. çiçeğe konuyor. Arı kaç çiçeğe konar?`;st=[...Array(cnt)].map((_,i)=>(i+1)*k).join(", ");ans=`${cnt} çiçeğe konar`;sub=`${N} çiçek, ${TRs(k,"er")} say`}
   else if(mode==="son"){a=last;o=m1Opts(r,a,[N,last-k,last+k>N?N-1:last+k,a+1]);sign="Arının konduğu son çiçek kaçıncı?";q=`Sırada ${N} çiçek var. Arı her ${k}. çiçeğe konuyor. Konduğu son çiçek kaçıncı çiçek?`;st=`${TRs(k,"er")} say: … ${last-k}, ${last}`;ans=`${last}. çiçek`;sub=`${N} çiçek, ${TRs(k,"er")} say`}
@@ -18404,7 +18407,7 @@ const SPEC_NBOY={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,124,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const N2BOYC=[["🌻","ayçiçeği","Ayçiçeği"],["🌷","lale","Lale"],["🌼","papatya","Papatya"]];
 const mkBoyF=(r,lv,mode,lo,hi,cm)=>{const ks=m7Sp(r,[0,1]);let h1,h2;do{h1=ri(r,lo,hi);h2=ri(r,lo,hi)}while(Math.abs(h1-h2)<(mode==="hangi"?2:1));const [i1,i2]=ks,big=h1>h2?i1:i2,sm=h1>h2?i2:i1,d=Math.abs(h1-h2),u=cm?"cm":"küp";let a,o,sign,q,ans,sub;
   if(mode==="hangi"){a=N2BOYC[big][2];o={opts:[N2BOYC[i1][2],N2BOYC[i2][2]]};o.ai=o.opts.indexOf(a);sign="Hangisi daha uzun?";q=`İki çiçeğin boyunu karşılaştır. Hangisi daha uzun?`;ans=`${N2BOYC[big][2]} daha uzun`;sub="Çiçekler aynı yerden başlıyor"}
@@ -18425,7 +18428,7 @@ const SPEC_NGRF={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Bahçedeki çiçekler sayıldı",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkGrfF=(r,lv,k,lo,hi,mode)=>{let c;do{c=[ri(r,lo,hi)*k,ri(r,lo,hi)*k,ri(r,lo,hi)*k]}while(new Set(c).size<3);const ix=ri(r,0,2),jx=(ix+1+ri(r,0,1))%3;let a,o,sign,q,ans;
   if(mode==="kac"){a=c[ix];o=m1Opts(r,a,[c[ix]/k,a+k,a-k>0?a-k:a+2*k,c[jx]]);sign=`Kaç ${N2BOYC[ix][1]} var?`;q=`Grafiğe bak. Bahçede kaç ${N2BOYC[ix][1]} var?`;ans=k>1?`${c[ix]/k} resim × ${k} = ${a} ${N2BOYC[ix][1]}`:`${a} ${N2BOYC[ix][1]}`}
   else if(mode==="cok"){const m=c.indexOf(Math.max(...c));a=N2BOYC[m][2];o={opts:N2BOYC.map(z=>z[2]),ai:m};sign="Hangi çiçek en çok?";q="Grafiğe bak. Bahçede en çok hangi çiçek var?";ans=`En çok ${N2BOYC[m][1]}: ${c[m]}`}
@@ -18445,7 +18448,7 @@ const SPEC_NAIL={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Hangisi bu ailede değil?");
     m6Pill(x,"Üç sayıyla dört işlem yazılır",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkAilF=(r,lv,lo,hi)=>{let a1,b1;do{a1=ri(r,lo,hi);b1=ri(r,lo,hi)}while(a1===b1);const c=a1+b1;const good=[`${a1} + ${b1} = ${c}`,`${b1} + ${a1} = ${c}`,`${c} − ${a1} = ${b1}`,`${c} − ${b1} = ${a1}`];
   const bad=pick(r,[`${Math.max(a1,b1)} − ${Math.min(a1,b1)} = ${c}`,`${a1} + ${c} = ${b1}`,`${c} + ${b1} = ${a1}`,`${b1} − ${c} = ${a1}`]);
   const opts=m7Sp(r,[...m7Sp(r,good).slice(0,3),bad]),ai=opts.indexOf(bad);
@@ -18463,7 +18466,7 @@ const SPEC_NORT={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Kavanoz numaraları bir kurala göre",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkOrtF=(r,lv,ds,lo,hi,mode)=>{const d=pick(r,ds),n=5;let s=ri(r,lo,hi);if(Math.abs(d)>=10)s=Math.round(s/5)*5;if(d<0)s=Math.max(s,-d*(n-1)+ri(r,0,9));const v=[...Array(n)].map((_,i)=>s+i*d);let gap,a,o,sign,q,ans;
   if(mode==="kural"){gap=-1;a=d>0?`${d} artıyor`:`${-d} azalıyor`;const ad=Math.abs(d);o=m1Opts(r,a,[d>0?`${ad} azalıyor`:`${ad} artıyor`,`${ad+1} ${d>0?"artıyor":"azalıyor"}`,`${ad*2} ${d>0?"artıyor":"azalıyor"}`,`${Math.max(1,ad-1)} ${d>0?"artıyor":"azalıyor"}`].filter(z=>z!==a));sign="Kural ne?";q=`Kavanoz numaraları ${v.join(", ")} diye gidiyor. Kural ne?`;ans=`Her kavanozda ${Math.abs(d)} ${d>0?"artıyor":"azalıyor"}`}
   else{gap=mode==="son"?n-1:ri(r,1,n-2);a=v[gap];o=m1Opts(r,a,[a+d,a-d,a+1,a+10]);sign=mode==="son"?"Sıradaki numara kaç?":"Eksik numara kaç?";const shown=v.map((z,i)=>i===gap?"?":z);q=`Kavanoz numaraları bir kurala göre: ${shown.join(", ")}. ? yerine hangi sayı gelir?`;ans=`Kural: ${d>0?"+":"−"}${Math.abs(d)}  →  ${a}`}
@@ -18483,7 +18486,7 @@ const SPEC_NFKES={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const m6Frac=(x,cx,cy,p,q)=>{x.fillStyle="#fff";x.beginPath();x.roundRect(cx-24,cy-30,48,60,10);x.fill();m8Frac(x,cx,cy,p,q,18,"#4b2bb8")};
 const mkFkesF=(r,lv,ds,glo,ghi,mmax)=>{const d=pick(r,ds),g=ri(r,glo,ghi),N=d*g,m=mmax?ri(r,2,d-1):1,a=m*g;const o=m1Opts(r,a,[g,N-a,a+1,N/m===Math.floor(N/m)&&N/m!==a?N/m:a+g]);
   return{t:"Kesirler",N,d,m,g,sub:`${N} fidenin ${m}/${d} kadarına lale dikilecek`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Kaç fideye lale dikilir?",q:`${N} fidenin ${m}/${d} kadarına lale dikilecek. Kaç fideye lale dikilir?`,
@@ -18502,7 +18505,7 @@ const SPEC_NTOH={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const t=m8Num(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-12,22),"#2b2a33")})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{const t=m8Num(o);label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-12,22),"#2b2a33")})}};
 const mkTohF=(r,lv,ks,plo,phi,mode)=>{const k=pick(r,ks),p=ri(r,plo,phi),T=k*p;let a,o,sign,q,st,sub;
   if(mode==="carp"){a=T;o=m1Opts(r,a,[T*10,T/10>=1&&T%10===0?T/10:T+k,p+k,T+p]);sign="Toplam kaç tohum var?";q=`Her pakette ${m8Num(k)} tohum var. ${p} pakette kaç tohum vardır?`;st=`${p} × ${m8Num(k)} = ${m8Num(T)}: ${p} sayısının sağına ${String(k).length-1} sıfır`;sub=`Her pakette ${m8Num(k)} tohum`}
   else{a=p;o=m1Opts(r,a,[T,p*10,Math.max(1,Math.floor(p/10)),p+1]);sign="Kaç paket gerekir?";q=`${m8Num(T)} tohum ${m8Num(k)}'${TRe(TRw(k),"li")} paketlere konacak. Kaç paket gerekir?`;st=`${m8Num(T)} ÷ ${m8Num(k)} = ${p}: sağdan ${String(k).length-1} sıfır silinir`;sub=`${m8Num(T)} tohum, her pakete ${m8Num(k)}`}
@@ -18521,7 +18524,7 @@ const SPEC_NKDG={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Arı hangi kesirde?");
     m6Pill(x,`Yol ${f.d} eşit parçaya bölündü`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m8OptFrac)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m8OptFrac)}};
 const mkKdgF=(r,lv,ds,unit)=>{const d=pick(r,ds),m=unit?1:ri(r,1,d-1),a=`${m}/${d}`;const alts=[`${m}/${d+1}`,`${d-m}/${d}`,`${m+1}/${d}`,`${d}/${m}`,`${m}/${d-1}`].filter(z=>z!==a&&!/\/1$|\/0$|^0\//.test(z)&&new Set([z]).size);const opts=m7Sp(r,[a,...[...new Set(alts)].slice(0,3)]),ai=opts.indexOf(a);
   return{t:"Kesirler",d,m,a,opts,ai,q:`0 ile 1 arasındaki yol ${d} eşit parçaya bölündü. Arı 0'dan başlayıp ${m} parça ilerledi. Arı hangi kesirde?`,hint:"Payda: yol kaç eşit parçaya bölündü? Pay: arı 0'dan kaç parça ilerledi?",failMsg:"0'dan başlayarak parçaları say",ansTxt:`Arı ${m}/${d} noktasında`,lvl:lv}};
 GFACT.nkdg3=[r=>mkKdgF(r,"E",[2,4],1),r=>mkKdgF(r,"N",[3,5,6],1),r=>mkKdgF(r,"F",[4,5],0)];
@@ -18536,7 +18539,7 @@ const SPEC_NBAL={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Önce ilk adımı bul, sonra ikinciyi",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,340,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkBalF=(r,lv,kind,big)=>{let story,a,st,sign,ans,alts;
   if(kind==="carpcik"){const kv=ri(r,big?6:3,big?9:6),k=ri(r,big?6:4,big?12:8),T=kv*k,s=ri(r,Math.floor(T/4),Math.floor(T*3/4));a=T-s;story=`Arıcının ${kv} kovanı var. Her kovandan ${k} kavanoz bal çıktı. ${s} kavanoz satıldı. Kaç kavanoz bal kaldı?`;st=`${kv} × ${k} = ${T}  →  ${T} − ${s} = ${a}`;sign="Kaç kavanoz kaldı?";ans=`${a} kavanoz kaldı`;alts=[T,T+s,a+k,a-k]}
   else if(kind==="topbol"){const raf=ri(r,big?4:2,big?8:5),per=ri(r,big?6:3,big?12:8),T=raf*per,x1=ri(r,Math.floor(T/3),Math.floor(T*2/3)),x2=T-x1;a=per;story=`Sabah ${x1}, akşam ${x2} kavanoz bal dolduruldu. Kavanozlar ${raf} rafa eşit dizildi. Bir rafta kaç kavanoz var?`;st=`${x1} + ${x2} = ${T}  →  ${T} ÷ ${raf} = ${per}`;sign="Bir rafta kaç kavanoz var?";ans=`Bir rafta ${per} kavanoz`;alts=[T,per+1,per-1,raf]}
@@ -18585,7 +18588,7 @@ const SPEC_NYOL={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.sub,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkYolF=(r,lv,op,blo,bhi,frame)=>{let a1,b1,s,e,m,j1,j2,lo,hi,expr,st,sub,sign;
   if(op==="+"){do{a1=ri(r,blo,bhi);b1=ri(r,2,9)}while(a1%10+b1<=10||a1%10===0);const ten=Math.ceil(a1/10)*10;s=a1;m=ten;e=a1+b1;j1=`+${ten-a1}`;j2=`+${e-ten}`;expr=`${a1} + ${b1} = ?`;st=`${a1} + ${ten-a1} = ${ten}  →  ${ten} + ${e-ten} = ${e}`;sub="Önce 10'a tamamla, sonra kalanı ekle";sign=`${a1} + ${b1} kaç eder?`}
   else{do{a1=ri(r,blo,bhi);b1=ri(r,2,9)}while(a1%10>=b1||a1%10===0);const ten=Math.floor(a1/10)*10;s=a1;m=ten;e=a1-b1;j1=`−${a1-ten}`;j2=`−${ten-e}`;expr=`${a1} − ${b1} = ?`;st=`${a1} − ${a1-ten} = ${ten}  →  ${ten} − ${ten-e} = ${e}`;sub="Önce 10'a kadar geri say, sonra kalanı çıkar";sign=`${a1} − ${b1} kaç eder?`}
@@ -18613,7 +18616,7 @@ const SPEC_NKIY={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Hangi işaret gelir?");
     m6Pill(x,"Sayıları karşılaştır: >, < ya da =",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,30,"#2b2a33"))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,30,"#2b2a33"))}};
 const mkKiyF=(r,lv,lo,hi,near)=>{let n1=ri(r,lo,hi),n2;if(r()<.15)n2=n1;else if(near){const L=String(n1).length,p=ri(r,0,Math.min(1,L-2));n2=n1+pick(r,[-1,1])*10**p*ri(r,1,3);if(n2<lo||n2>hi||n2===n1)n2=n1+(n1>lo?-1:1)}else n2=ri(r,lo,hi);
   const a=n1>n2?">":n1<n2?"<":"=",opts=[">","<","="],ai=opts.indexOf(a);const L=String(Math.max(n1,n2)).length,d1=String(n1).padStart(L," "),d2=String(n2).padStart(L," ");let di=-1;for(let i=0;i<L;i++)if(d1[i]!==d2[i]){di=i;break}
   return{t:"Karşılaştırma",n1,n2,di,a,opts,ai,q:`Soldaki kovanda ${m8Num(n1)}, sağdakinde ${m8Num(n2)} arı var. Arasına hangi işaret gelir?`,hint:"Basamak sayısı çok olan büyüktür. Eşitse soldan başlayarak rakamları karşılaştır.",failMsg:"Ağzı açık taraf büyük sayıya bakar",ansTxt:`${m8Num(n1)} ${a} ${m8Num(n2)}`,lvl:lv}};
@@ -18631,7 +18634,7 @@ const SPEC_NSRL={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.up?"Kovanları azdan çoğa diz":"Kovanları çoktan aza diz",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);let z=16;x.font=`700 ${z}px Baloo2, Nunito, sans-serif`;while(z>10&&x.measureText(t).width>b.w-8){z--;x.font=`700 ${z}px Baloo2, Nunito, sans-serif`}label(x,t,b.x+b.w/2,b.y+b.h/2+2,z,"#2b2a33")})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);let z=16;x.font=`700 ${z}px Baloo2, Nunito, sans-serif`;while(z>10&&x.measureText(t).width>b.w-8){z--;x.font=`700 ${z}px Baloo2, Nunito, sans-serif`}label(x,t,b.x+b.w/2,b.y+b.h/2+2,z,"#2b2a33")})}};
 const mkSrlF=(r,lv,lo,hi,same)=>{const N=hi>9999?3:4;let v;do{if(same){const L=String(hi).length,base=Math.floor(ri(r,lo,hi)/10**(L-1))*10**(L-1);v=[...Array(N)].map(()=>base+ri(r,0,10**(L-1)-1))}else v=[...Array(N)].map(()=>ri(r,lo,hi))}while(new Set(v).size<N);
   const up=r()<.5,sorted=[...v].sort((a,b)=>up?a-b:b-a),key=s=>s.map(m8Num).join(", ");const w1=[...sorted].reverse(),w2=[sorted[1],sorted[0],...sorted.slice(2)],w3=N===4?[sorted[0],sorted[2],sorted[1],sorted[3]]:[sorted[0],sorted[2],sorted[1]];
   const opts=m7Sp(r,[sorted,w1,w2,w3].map(key)),a=key(sorted),ai=opts.indexOf(a);
@@ -18652,7 +18655,7 @@ const SPEC_NPAY={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Her arıya kaç petek düşer?");
     m6Pill(x,"Petekler arılara eşit paylaşılacak",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkPayF=(r,lv,ds,glo,ghi)=>{const d=pick(r,ds),g=ri(r,glo,ghi),N=d*g;const o=m1Opts(r,g,[g+1,g-1>0?g-1:g+2,d,N-d]);
   return{t:"Bölme",N,d,g,st:`${N} ÷ ${d} = ${g}`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`${N} petek ${d} arıya eşit paylaştırılacak. Her arıya kaç petek düşer?`,hint:"Arılara birer birer dağıt, bitene kadar devam et.",failMsg:"Herkese eşit sayıda vermelisin",ansTxt:`Her arıya ${g} petek`,lvl:lv}};
 GFACT.npay2=[r=>mkPayF(r,"E",[2],2,5),r=>mkPayF(r,"N",[2,3],3,5),r=>mkPayF(r,"F",[3,4,5],2,4)];
@@ -18673,7 +18676,7 @@ const SPEC_NDRT={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.k<2?"Turuncu işaret dik açıyı gösterir":"Kenarlara ve köşelere bak",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkDrtF=(r,lv,ks,mode)=>{const k=pick(r,ks);let lab=null,why,a,o,sign,q;
   if(k===0){const s=ri(r,3,9);lab=[`${s} m`,`${s} m`,`${s} m`,`${s} m`];why="4 kenarı eşit, 4 köşesi dik açı"}
   else if(k===1){const w=ri(r,5,9),h=ri(r,2,4);lab=[`${w} m`,`${h} m`,`${w} m`,`${h} m`];why="Karşılıklı kenarlar eşit, 4 köşesi dik açı"}
@@ -18694,7 +18697,7 @@ const SPEC_NBIL={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,`Her pasta ${f.d} eş dilim`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkBilF=(r,lv,ds,mode)=>{const d=pick(r,ds),w=ri(r,1,2),rm=ri(r,1,d-1),p=w*d+rm,tam=`${w} tam ${rm}/${d}`,bil=`${p}/${d}`;let a,alts,sign,q;
   if(mode==="tam"){a=tam;alts=[`${w+1} tam ${rm}/${d}`,`${rm} tam ${w}/${d}`,`${w} tam ${d-rm}/${d}`,`${p} tam ${rm}/${d}`];sign="Renkli dilimler kaç tam kaç parça?";q=`Renkli dilimler ${bil}. Bunu tam sayılı kesir olarak nasıl yazarız?`}
   else{a=bil;alts=[`${p+1}/${d}`,`${w+rm}/${d}`,`${p}/${d+1}`,`${rm}/${d}`];sign="Renkli dilimler kaç parça?";q=`Renkli dilimler ${tam}. Bunu bileşik kesir olarak nasıl yazarız?`}
@@ -18711,7 +18714,7 @@ const SPEC_NCOZ={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Her rakamı basamak değeriyle yaz",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,270,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);x.font="700 15px Baloo2, Nunito, sans-serif";if(x.measureText(t).width<=b.w-12){label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-10,18),"#2b2a33");return}const P=t.split(" + "),k=Math.ceil(P.length/2),l1=P.slice(0,k).join(" + ")+" +",l2=P.slice(k).join(" + "),sz=Math.min(15,s3Fit(x,l1,b.w-10,15),s3Fit(x,l2,b.w-10,15));label(x,l1,b.x+b.w/2,b.y+b.h/2-8,sz,"#2b2a33");label(x,l2,b.x+b.w/2,b.y+b.h/2+10,sz,"#2b2a33")})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o);x.font="700 15px Baloo2, Nunito, sans-serif";if(x.measureText(t).width<=b.w-12){label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-10,18),"#2b2a33");return}const P=t.split(" + "),k=Math.ceil(P.length/2),l1=P.slice(0,k).join(" + ")+" +",l2=P.slice(k).join(" + "),sz=Math.min(15,s3Fit(x,l1,b.w-10,15),s3Fit(x,l2,b.w-10,15));label(x,l1,b.x+b.w/2,b.y+b.h/2-8,sz,"#2b2a33");label(x,l2,b.x+b.w/2,b.y+b.h/2+10,sz,"#2b2a33")})}};
 const n3Coz=d=>d.map((z,i)=>z*10**(d.length-1-i)).filter(z=>z).map(m8Num).join(" + ");
 const mkCozF=(r,lv,nd,zero,rev)=>{let d;do{d=[ri(r,1,9),...[...Array(nd-1)].map(()=>ri(r,zero?0:1,9))]}while(zero&&!d.slice(1).includes(0));const n=Number(d.join("")),coz=n3Coz(d);let a,alts;
   if(rev){a=m8Num(n);alts=[Number(d.filter(z=>z).join("")),n+10**(nd-2),Number([...d].reverse().join(""))||n+1,n*10].filter(z=>z!==n).map(m8Num)}
@@ -18731,7 +18734,7 @@ const SPEC_NROM={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"I = 1, V = 5, X = 10",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,String(o),b.w-10,24),"#2b2a33"))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,String(o),b.w-10,24),"#2b2a33"))}};
 const n3Parca=n=>{const s=n3Rom(n),v={I:1,V:5,X:10},out=[];for(let i=0;i<s.length;i++){const a=v[s[i]],b=v[s[i+1]]||0;if(a<b){out.push(`${s[i]}${s[i+1]} = ${b-a}`);i++}else out.push(`${s[i]} = ${a}`)}return out.join(", ")};
 const mkRomF=(r,lv,lo,hi,ters)=>{const n=ri(r,lo,hi),R=n3Rom(n);let a,alts;
   if(ters){a=R;alts=[n3Rom(n+1),n3Rom(Math.max(1,n-1)),R.split("").reverse().join(""),n>=10?R.replace("X","V"):R+"I"]}else{a=String(n);const rv=R.split("").reverse().join("");alts=[String(n+1),String(Math.max(1,n-1)),String(rv.split("").reduce((s,c)=>s+{I:1,V:5,X:10}[c],0)),String(n+2)]}
@@ -18766,7 +18769,7 @@ const SPEC_NSAY={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Bahçede kaç kelebek var?");
     m6Pill(x,f.grp>1?`Kelebekleri ${TRs(f.grp,"er")} say`:"Kelebekleri tek tek say",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkSayF=(r,lv,lo,hi,grp)=>{const n=ri(r,lo,hi),cols=n>12?6:5,rows=Math.ceil(n/cols)+(n>12?0:1),cells=[];for(let rw=0;rw<Math.min(4,rows);rw++)for(let c=0;c<cols;c++)cells.push([c,rw]);const pos=(grp>1?cells.slice(0,n):m7Sp(r,cells).slice(0,n)).sort((p,q)=>p[1]-q[1]||p[0]-q[0]);
   const o=m1Opts(r,n,[n+1,n-1,n+2,n-2>0?n-2:n+3]);const st=grp>1?[...Array(Math.floor(n/grp))].map((_,i)=>(i+1)*grp).join(", ")+(n%grp?` ve ${n%grp} tane daha`:""):"";
   return{t:"Sayma",n,cols,pos,grp,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:"Bahçede kaç kelebek var?",hint:grp>1?`Kelebekleri ${TRs(grp,"er")} grupla, sonra grupları say.`:"Her kelebeğe bir kez dokunarak say.",failMsg:"Hiçbirini iki kez sayma",ansTxt:grp>1?`${st}: ${n} kelebek`:`${n} kelebek`,lvl:lv}};
@@ -18785,7 +18788,7 @@ const SPEC_NTEK={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Bu sayı tek mi, çift mi?");
     m6Pill(x,f.n<=20?`Bahçede ${f.n} lale var`:"Birler basamağına bak",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,24,"#2b2a33"))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,24,"#2b2a33"))}};
 const mkTekF=(r,lv,lo,hi)=>{const n=ri(r,lo,hi),a=n%2?"Tek":"Çift";
   return{t:"Tek ve çift",n,a,opts:["Tek","Çift"],ai:n%2?0:1,q:`${m8Num(n)} sayısı tek mi, çift mi?`,hint:n<=20?"Laleleri ikişer eşle. Eşi olmayan kalırsa tektir.":"Birler basamağı 0, 2, 4, 6 ya da 8 ise sayı çifttir.",failMsg:"İkişer eşle, eşsiz kalan var mı?",ansTxt:n<=20?(n%2?`${n} lale: ${(n-1)/2} çift ve 1 eşsiz, tek`:`${n} lale: ${n/2} çift, eşsiz yok`):`${m8Num(n)} ${a.toLocaleLowerCase("tr")} sayıdır`,lvl:lv}};
 GFACT.ntek1=[r=>mkTekF(r,"E",2,10),r=>mkTekF(r,"N",7,16),r=>mkTekF(r,"F",11,20)];
@@ -18802,7 +18805,7 @@ const SPEC_NHIK={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Hikâyeyi oku, sonra işlemi seç",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,240,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkHikF=(r,lv,lo,hi,ops)=>{const op=pick(r,ops);let n1=ri(r,lo,hi),n2=ri(r,1,Math.max(1,Math.min(9,op==="−"?n1-1:hi))),a;if(op==="−"&&n2>=n1)n2=n1-1;a=op==="+"?n1+n2:n1-n2;
   const story=op==="+"?`Çiçeklerde ${n1} kelebek vardı. ${n2} kelebek daha geldi. Şimdi kaç kelebek var?`:`Çiçeklerde ${n1} kelebek vardı. ${n2} tanesi uçup gitti. Kaç kelebek kaldı?`;const o=m1Opts(r,a,[op==="+"?n1-n2:n1+n2,a+1,a-1,n2]);
   return{t:"Problem",n1,n2,op,story,st:`${n1} ${op} ${n2} = ${a}`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:story,sign:op==="+"?"Şimdi kaç kelebek var?":"Kaç kelebek kaldı?",hint:op==="+"?"Gelenler eklenir: toplama yap.":"Gidenler çıkarılır: çıkarma yap.",failMsg:op==="+"?"Gelen kelebekleri ekle":"Giden kelebekleri çıkar",ansTxt:`${a} kelebek`,lvl:lv}};
@@ -18821,7 +18824,7 @@ const SPEC_NYAR={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Kesik çizgi, eksik parçayı gösterir",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,260,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>n4Sekil(x,f.k,b.x+b.w/2,b.y+b.h/2,Math.min(b.w,b.h)*.36,String(o)))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>n4Sekil(x,f.k,b.x+b.w/2,b.y+b.h/2,Math.min(b.w,b.h)*.36,String(o)))}};
 const mkYarF=(r,lv,ask,pool)=>{const k=ri(r,0,3),nm=["pasta","portakal dilimi","kurabiye","gölet taşı"][k];const opts=m7Sp(r,pool),ai=opts.indexOf(ask);const AD={b:"bütün",y:"yarım",c:"çeyrek"};
   return{t:"Bütün ve yarım",k,a:ask,opts,ai,tx:ask==="b"?"Hangisi bütün? Hiç parçası eksik değil.":ask==="y"?"Hangisi yarım? Bütün iki eş parçaya bölündü, biri kaldı.":"Hangisi çeyrek? Bütün dört eş parçaya bölündü, biri kaldı.",sign:`Hangisi ${AD[ask]}?`,q:`Hangisi ${AD[ask]}?`,hint:"Bütün hiç eksiksizdir. Yarım, iki eş parçadan biridir. Çeyrek, dört eş parçadan biridir.",failMsg:"Eksik parçalara bak",ansTxt:`Bu ${AD[ask]}`,lvl:lv}};
 GFACT.nyar1=[r=>mkYarF(r,"E","b",["b","y"]),r=>mkYarF(r,"N","y",["b","y"]),r=>mkYarF(r,"F",pick(r,["y","c"]),["b","y","c"])];
@@ -18845,7 +18848,7 @@ const SPEC_NKAT={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,`Lale sayısı papatya sayısının ${f.k} katı`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkKatF=(r,lv,klo,khi,plo,phi,mode)=>{const k=ri(r,klo,khi),p=ri(r,plo,phi),L=k*p;let a,o,sign,q,st,ans;
   if(mode==="cok"){a=L;o=m1Opts(r,a,[p+k,L+p,L-p,k]);sign="Kaç lale var?";q=`Bahçede ${p} papatya var. Lale sayısı papatya sayısının ${k} katı. Kaç lale var?`;st=`${p} × ${k} = ${L}`;ans=`${L} lale`}
   else if(mode==="az"){a=p;o=m1Opts(r,a,[L-k,k,p+1,L]);sign="Kaç papatya var?";q=`Bahçede ${L} lale var. Lale sayısı papatya sayısının ${k} katı. Kaç papatya var?`;st=`${L} ÷ ${k} = ${p}`;ans=`${p} papatya`}
@@ -18866,7 +18869,7 @@ const SPEC_NSUT={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,`Her çizgi ${f.step} arı`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkAsutF=(r,lv,step,lo,hi,mode)=>{let v;do{v=N4GUN.map(()=>ri(r,lo,hi)*step)}while(new Set(v).size<4);const top=Math.ceil(Math.max(...v)/step)*step+step,i=ri(r,0,4);let j;do{j=ri(r,0,4)}while(j===i||v[j]===v[i]);let a,o,sign,q,hl,ans;const GN=["pazartesi","salı","çarşamba","perşembe","cuma"];
   if(mode==="oku"){a=v[i];o=m1Opts(r,a,[a+step,a-step>0?a-step:a+2*step,v[j],a/step]);sign=`${m10Cap(GN[i])} kaç arı geldi?`;q=`Grafiğe bak. ${m10Cap(GN[i])} günü kovana kaç arı geldi?`;hl=[i];ans=`${m10Cap(GN[i])}: ${a} arı`}
   else if(mode==="cok"){const m=v.indexOf(Math.max(...v));a=m10Cap(GN[m]);o={opts:m7Sp(r,[a,...GN.filter((_,k)=>k!==m).slice(0,3).map(m10Cap)])};o.ai=o.opts.indexOf(a);sign="En çok arı hangi gün geldi?";q="Grafiğe bak. Kovana en çok arı hangi gün geldi?";hl=[m];ans=`${a}: ${v[m]} arı`}
@@ -18887,7 +18890,7 @@ const SPEC_NYOLU={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Arı laleden ayçiçeğine uçacak",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,200,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkYoluF=(r,lv,lo,hi,u,mode)=>{let y1,y2,t1,t2;do{y1=[ri(r,lo,hi),ri(r,lo,hi)];y2=[ri(r,lo,hi),ri(r,lo,hi)];t1=y1[0]+y1[1];t2=y2[0]+y2[1]}while(t1===t2);const best=t1<t2?0:1,d=Math.abs(t1-t2);let a,o,sign,q,ans;
   const st=`1. yol: ${m8Num(y1[0])} + ${m8Num(y1[1])} = ${m8Num(t1)}  ve  2. yol: ${m8Num(y2[0])} + ${m8Num(y2[1])} = ${m8Num(t2)}`;
   if(mode==="hangi"){a=best?"2. yol":"1. yol";o={opts:["1. yol","2. yol"],ai:best};sign="Hangi yol daha kısa?";q="Arı laleden ayçiçeğine gidecek. Hangi yol daha kısa?";ans=`${a} daha kısa`}
@@ -18908,7 +18911,7 @@ const SPEC_NSN={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"1 dakika = 60 saniye",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,300,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkSnF=(r,lv,mode,mlo,mhi)=>{const m=ri(r,mlo,mhi),sx=pick(r,[5,10,15,20,25,30,40,45,50]),tot=m*60+sx;let a,o,sign,q,st;
   if(mode==="ileri"){a=n4MS(tot);o=m1Opts(r,a,[n4MS(tot+60),n4MS(tot-60>0?tot-60:tot+120),`${m} dakika ${sx+10} saniye`,`${Math.floor(tot/100)} dakika ${tot%100} saniye`].filter(z=>z!==a));sign=`${tot} saniye kaç dakika?`;q=`Arı ${tot} saniye uçtu. Bu kaç dakika kaç saniyedir?`;st=`${m} × 60 = ${m*60}  →  ${tot} − ${m*60} = ${sx}`}
   else{a=tot;o=m1Opts(r,a,[m*100+sx,tot+60,tot-10,m+sx]);sign=`${n4MS(tot)} kaç saniye?`;q=`Arı ${n4MS(tot)} uçtu. Bu kaç saniyedir?`;st=`${m} × 60 = ${m*60}  →  ${m*60} + ${sx} = ${tot}`}
@@ -18941,7 +18944,7 @@ const SPEC_N5SAK={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:`Hangi saksıda ${f.n} çiçek var?`);
     m6Pill(x,"Saksılardaki çiçekleri say",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,230,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const n=Number(o),per=n>5?Math.ceil(n/2):n,rows=Math.ceil(n/per),cs=Math.min(22,(b.w-12)/per,(b.h-8)/rows);for(let k=0;k<n;k++){const rw=Math.floor(k/per),c=k%per,inR=Math.min(per,n-rw*per);put(x,f.e,b.x+b.w/2+(c-(inR-1)/2)*cs,b.y+b.h-4-(rows-1-rw)*cs,VPPM(f.e,cs*.92))}})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{const n=Number(o),per=n>5?Math.ceil(n/2):n,rows=Math.ceil(n/per),cs=Math.min(22,(b.w-12)/per,(b.h-8)/rows);for(let k=0;k<n;k++){const rw=Math.floor(k/per),c=k%per,inR=Math.min(per,n-rw*per);put(x,f.e,b.x+b.w/2+(c-(inR-1)/2)*cs,b.y+b.h-4-(rows-1-rw)*cs,VPPM(f.e,cs*.92))}})}};
 const mkN5Sak=(r,lv,lo,hi)=>{const n=ri(r,lo,hi),e=pick(r,["🌷","🌼","🌻"]);const alts=[...new Set([n+1,n-1,n+2,n-2].filter(z=>z>0&&z<=12))].slice(0,3);const opts=m7Sp(r,[n,...alts].map(String)),ai=opts.indexOf(String(n));
   return{t:"Sayı ve çokluk",n,e,a:String(n),opts,ai,q:`Bahçıvan ${n} yazdı. Hangi saksıda ${n} çiçek var?`,hint:"Her saksıdaki çiçekleri tek tek say.",failMsg:"Çiçekleri yeniden say",ansTxt:`Bu saksıda ${n} çiçek var`,lvl:lv}};
 GFACT.n5sak1=[r=>mkN5Sak(r,"E",2,5),r=>mkN5Sak(r,"N",5,8),r=>mkN5Sak(r,"F",7,10)];
@@ -18957,7 +18960,7 @@ const SPEC_N5ESL={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Saksıda 10 yer var",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,300,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,String(o),b.w-10,22),"#2b2a33"))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,String(o),b.w-10,22),"#2b2a33"))}};
 const mkN5Esl=(r,lv,mode)=>{const k=ri(r,1,9);let a,opts,sign,q;
   if(mode==="eksik"){a=String(10-k);const al=[...new Set([10-k+1,10-k-1,k,10-k+2].filter(z=>z>=0&&z<=10&&z!==10-k))].slice(0,3);opts=m7Sp(r,[a,...al.map(String)]);sign="Kaç papatya eklenmeli?";q=`Saksıda ${k} lale var. Saksı 10 olsun diye kaç papatya eklenmeli?`}
   else{a=`${k} ve ${10-k}`;const wr=[];while(wr.length<3){const p=ri(r,1,9),q2=ri(r,1,9);const t=`${p} ve ${q2}`;if(p+q2!==10&&!wr.includes(t))wr.push(t)}opts=m7Sp(r,[a,...wr]);sign="Hangi ikili 10 eder?";q="Hangi iki sayının toplamı 10 eder?"}
@@ -18976,7 +18979,7 @@ const SPEC_N5DOG={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Arı hangi sayının üstünde?");
     m6Pill(x,`Yol 0'dan ${f.hi}'${TRe(TRw(f.hi),"e")} kadar`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN5Dog=(r,lv,hi,mul)=>{let n;do{n=ri(r,1,hi-1)}while(n%(hi/2)===0||(mul&&n%mul));const st=hi/10;const o=m1Opts(r,n,[n+st,n-st>0?n-st:n+2*st,hi-n,n+(st>1?st/2*2+st:2)].filter(z=>z>0&&z<hi&&z!==n));
   return{t:"Sayı doğrusu",n,hi,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`0'dan ${hi}'${TRe(TRw(hi),"e")} kadar giden yolda arı hangi sayının üstünde?`,hint:hi===20?"Ortadaki çizgi 10. Çizgileri birer birer say.":`Ortadaki çizgi ${hi/2}. Her çizgi ${st} artıyor.`,failMsg:"En yakın büyük çizgiden say",ansTxt:`Arı ${n} sayısının üstünde`,lvl:lv}};
 GFACT.n5dog1=[r=>mkN5Dog(r,"E",10),r=>mkN5Dog(r,"N",20,2),r=>mkN5Dog(r,"F",20)];
@@ -18991,7 +18994,7 @@ const SPEC_N5CIS={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Küre top gibi, küp zar gibi, silindir kova gibi",W/2,88,12,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,230,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>M1E(x,String(o),b.x+b.w/2,b.y+b.h/2+2,Math.min(b.w,b.h)*.62))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>M1E(x,String(o),b.x+b.w/2,b.y+b.h/2+2,Math.min(b.w,b.h)*.62))}};
 const mkN5Cis=(r,lv,ks)=>{const k=pick(r,ks),e=pick(r,N5CIS[k]),others=Object.keys(N5CIS).filter(z=>z!==k).flatMap(z=>N5CIS[z]);const opts=m7Sp(r,[e,...m7Sp(r,others).slice(0,lv==="E"?1:3)]),ai=opts.indexOf(e);
   const why={küre:"her yeri yuvarlak, köşesi yok, yuvarlanır",küp:"6 kare yüzü var, hepsi eş",silindir:"iki yüzü daire, yan yüzü kıvrık"}[k];
   return{t:"Geometrik cisimler",k,e,a:e,opts,ai,tx:`Sepette ${k} şeklinde bir nesne var. Hangisi?`,sign:`Hangisi ${k}?`,q:`Piknik sepetindeki nesnelerden hangisi ${k} şeklindedir?`,hint:`${k[0].toLocaleUpperCase("tr")+k.slice(1)}: ${why}.`,failMsg:"Yüzlerine ve köşelerine bak",ansTxt:`${m10Cap(k)}: ${why}`,lvl:lv}};
@@ -19007,7 +19010,7 @@ const SPEC_N5YC={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.d===2?"Yarım: 2 eş parçadan biri":"Çeyrek: 4 eş parçadan biri",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN5Yc=(r,lv,ds,glo,ghi)=>{const d=pick(r,ds),g=ri(r,glo,ghi),N=d*g,nm=d===2?"yarısı":"çeyreği";const o=m1Opts(r,g,[N,g+1,g-1>0?g-1:g+2,d===2?N/4===Math.floor(N/4)?N/4:g+2:N/2]);
   return{t:"Yarım ve çeyrek",N,d,g,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`${N} çileğin ${nm} kaç?`,q:`Sepette ${N} çilek var. Çileklerin ${nm} kaç çilektir?`,hint:`Çilekleri ${d} eş gruba ayır. Bir grubu say.`,failMsg:`${d} eş gruba ayır`,ansTxt:`${N} çileğin ${nm} ${g} çilek`,lvl:lv}};
 GFACT.n5yc2=[r=>mkN5Yc(r,"E",[2],2,5),r=>mkN5Yc(r,"N",[4],2,3),r=>mkN5Yc(r,"F",[2,4],3,5)];
@@ -19021,7 +19024,7 @@ const SPEC_N5BIR={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"1 metre = 100 santimetre",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,String(o),b.w-10,20),"#2b2a33"))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,String(o),b.w-10,20),"#2b2a33"))}};
 const mkN5Bir=(r,lv,mode)=>{const it=pick(r,N5BIR);let a,opts,sign,q;const nm=it[0].toLocaleLowerCase("tr");
   if(mode==="birim"){a=it[3]==="m"?"metre":"santimetre";opts=["metre","santimetre"];sign=`${it[0]} hangi birimle ölçülür?`;q=`${it[0]} uzunluğunu ölçmek için hangi birim daha uygun?`}
   else{a=`${it[2]} ${it[3]}`;const o2=it[3]==="m"?"cm":"m";opts=m7Sp(r,[a,`${it[2]} ${o2}`,`${it[2]*10} ${it[3]}`,`${Math.max(1,Math.round(it[2]/10))||1} ${o2}`].filter((z,i,A)=>A.indexOf(z)===i)).slice(0,4);if(!opts.includes(a))opts[0]=a;sign=`${it[0]} yaklaşık ne kadar?`;q=`${it[0]} uzunluğu yaklaşık ne kadardır?`}
@@ -19039,7 +19042,7 @@ const SPEC_N5EKT={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Her sırada kaç arı var?");
     m6Pill(x,"Arılar eşit sıralar hâlinde uçuyor",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN5Ekt=(r,lv,rlo,rhi,clo,chi)=>{const rw=ri(r,rlo,rhi),c=ri(r,clo,chi),T=rw*c;const o=m1Opts(r,c,[c+1,c-1,T-rw,rw]);
   return{t:"Çarpma ve bölme",rw,c,T,st:`${rw} × ${c} = ${T}`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`${T} arı ${rw} eşit sıra hâlinde uçuyor. Her sırada kaç arı var? ${rw} × ? = ${T}`,hint:`${TRs(rw,"er")} ritmik say: ${T} sayısına kaç adımda varırsın?`,failMsg:"Çarpım tablosunu düşün",ansTxt:`${T} ÷ ${rw} = ${c} arı`,lvl:lv}};
 GFACT.n5ekt3=[r=>mkN5Ekt(r,"E",2,5,3,6),r=>mkN5Ekt(r,"N",3,6,4,8),r=>mkN5Ekt(r,"F",4,6,6,9)];
@@ -19055,7 +19058,7 @@ const SPEC_N5DES={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Her desende lale sayısı aynı kuralla artıyor",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN5Des=(r,lv,dlo,dhi,klo,khi)=>{const d=ri(r,dlo,dhi),b=ri(r,1,4),k=ri(r,klo,khi),a=b+d*(k-1);const o=m1Opts(r,a,[a+d,a-d,b*k,b+d*k]);
   return{t:"Örüntüler",b,d,k,st:`${b} → ${b+d} → ${b+2*d}: her desende +${d}  →  ${k}. desen ${a}`,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`${k}. desende kaç lale olur?`,q:`Lale desenleri ${b}, ${b+d}, ${b+2*d} diye artıyor. ${k}. desende kaç lale olur?`,hint:`Her desende ${d} lale ekleniyor. ${k}. desene kadar ekleyerek git.`,failMsg:"Artış miktarını bul",ansTxt:`${k}. desende ${a} lale`,lvl:lv}};
 GFACT.n5des4=[r=>mkN5Des(r,"E",2,3,4,5),r=>mkN5Des(r,"N",2,4,5,7),r=>mkN5Des(r,"F",3,5,8,10)];
@@ -19071,7 +19074,7 @@ const SPEC_N5KON={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Bölünen = bölen × bölüm + kalan",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,330,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN5Kon=(r,lv,dlo,dhi,qlo,qhi,mode)=>{const d=ri(r,dlo,dhi),q2=ri(r,qlo,qhi),rm=ri(r,1,d-1),N=d*q2+rm;let a,o,sign,q;
   if(mode==="bolunen"){a=N;o=m1Opts(r,a,[d*q2,N+d,d+q2+rm,N-1]);sign="Bölünen kaç?";q=`Bir bölmede bölen ${d}, bölüm ${q2}, kalan ${rm}. Bölünen kaçtır?`}
   else{a=rm;o=m1Opts(r,a,[rm+1,rm-1>=0?rm-1:rm+2,d,d+rm]);sign="Kalan kaç?";q=`${N} tohum ${d} saksıya eşit dağıtıldı. Her saksıya ${q2} tohum düştü. Kaç tohum arttı?`}
@@ -19122,7 +19125,7 @@ const SPEC_N6PAR={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.mode==="say"?(f.gizli?"Paralara dokun, aklından ekle":"Paralara dokun, kasa toplasın"):"Çiçeklere dokun, kasaya ekle",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const N6CIC=[["🌷","Lale"],["🌼","Papatya"],["🌻","Ayçiçeği"],["🌸","Kiraz çiçeği"]];
 const mkN6Par=(r,lv,mode,lo,hi,kup,B)=>{
   if(mode==="say"){const T=ri(r,lo,hi),L=n6Parcala(r,T,kup);const o=m1Opts(r,T,[T+1,T-1,T+5,T-5,L.length]);
@@ -19147,7 +19150,7 @@ const SPEC_N6ORD={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Sıradaki çiçek hangisi?");
     m6Pill(x,"Tekrar eden parçayı bul",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>M1E(x,String(o),b.x+b.w/2,b.y+b.h/2+2,Math.min(b.w,b.h)*.6))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>M1E(x,String(o),b.x+b.w/2,b.y+b.h/2+2,Math.min(b.w,b.h)*.6))}};
 const mkN6Ord=(r,lv,ks,len)=>{const k=pick(r,ks),P=N6KAL[k],cic=m7Sp(r,["🌷","🌼","🌻","🌸"]),seq=[];for(let i=0;i<len;i++)seq.push(cic[P[i%P.length]]);const a=cic[P[len%P.length]];const used=[...new Set(P)].map(i=>cic[i]);const opts=m7Sp(r,[...new Set([a,...used,cic[3]])].slice(0,Math.max(3,used.length+1)));
   return{t:"Örüntüler",k,seq,a,opts,ai:opts.indexOf(a),q:"Çiçekler bir kurala göre dizilmiş. Sıradaki çiçek hangisi?",hint:"Baştan başlayıp tekrar eden parçayı bul: sonra hangi çiçek gelir?",failMsg:"Tekrar eden parçaya bak",ansTxt:`Tekrar eden parça: ${P.length} çiçek`,lvl:lv}};
 GFACT.n6ord1=[r=>mkN6Ord(r,"E",["AB"],ri(r,5,7)),r=>mkN6Ord(r,"N",["AAB","ABB"],ri(r,6,8)),r=>mkN6Ord(r,"F",["ABC","AABB"],ri(r,6,8))];
@@ -19170,7 +19173,7 @@ const SPEC_N6FAZ={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.mode==="bire"?"Her arıyı bir kelebekle eşle":f.mode==="kat"?"Her kutu eşit sayıda çiçek":"Şeritler çiçek sayısını gösteriyor",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN6Faz=(r,lv,mode,lo,hi)=>{let f;
   if(mode==="bire"){const A1=ri(r,Math.max(4,lo),hi),B1=ri(r,2,A1-1),ans=A1-B1;const o=m1Opts(r,ans,[A1,B1,ans+1,ans-1]);f={pt:"Bahçedeki arılar ve kelebekler",A1,B1,ans,o,sign:"Kaç arı fazla?",q:`Bahçede ${A1} arı ve ${B1} kelebek var. Arılar kelebeklerden kaç fazla?`,hint:"Her arının altına bir kelebek eşle. Eşi olmayan arıları say.",ansTxt:`${A1} − ${B1} = ${ans}, ${ans} arı fazla`}}
   else if(mode==="bar"){const B1=ri(r,lo,hi-15),A1=ri(r,B1+6,hi),ans=A1-B1;const o=m1Opts(r,ans,[A1+B1,ans+10,ans>10?ans-10:ans+1,ans+1]);f={pt:"Şerit model",n1:"Lale",n2:"Papatya",mx:A1,A1,B1,ans,o,sign:"Lale papatyadan kaç fazla?",q:`Bahçede ${A1} lale ve ${B1} papatya var. Laleler papatyalardan kaç fazla?`,hint:"Uzun şeritten kısa şeridi çıkar.",ansTxt:`${A1} − ${B1} = ${ans}`}}
@@ -19194,7 +19197,7 @@ const SPEC_N6SIR={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.yon==="sol"?"Soldan saymaya başla":"Sağdan saymaya başla",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>label(x,`${o}.`,b.x+b.w/2,b.y+b.h/2+2,22,"#2b2a33"))}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>label(x,`${o}.`,b.x+b.w/2,b.y+b.h/2+2,22,"#2b2a33"))}};
 const mkN6Sir=(r,lv,nlo,nhi,yon)=>{const n=ri(r,nlo,nhi);let k;do{k=ri(r,2,n-1)}while(k===n+1-k);const seq=[];for(let i=0;i<n;i++)seq.push(pick(r,["🌷","🌼","🌻","🌸"]));const o=m1Opts(r,k,[n+1-k,k+1,k-1]);const yt=yon==="sol"?"soldan":"sağdan";
   return{t:"Sıra sayıları",n,k,seq,yon,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`Arı ${yt} kaçıncı çiçekte?`,q:`Arı, ${yt} sayınca kaçıncı çiçeğin üstünde?`,hint:`${m10Cap(yt)} başla, her çiçekte bir sayı söyle.`,failMsg:`${m10Cap(yt)} say`,ansTxt:`Arı ${yt} ${k}. çiçekte`,lvl:lv}};
 GFACT.n6sir1=[r=>mkN6Sir(r,"E",5,6,"sol"),r=>mkN6Sir(r,"N",6,8,"sol"),r=>mkN6Sir(r,"F",6,8,"sag")];
@@ -19213,7 +19216,7 @@ const SPEC_N6SAA={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Arı saat kaçta uyandı?");
     m6Pill(x,"Kısa kol saati, uzun kol dakikayı gösterir",W/2,88,12,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,(x,o,b)=>{const sz=Math.min(...S.f.opts.map(v=>s3Fit(x,String(v),b.w-34,20)));label(x,String(o),b.x+b.w/2+6,b.y+b.h/2+2,sz,"#2b2a33")})}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,(x,o,b)=>{const sz=Math.min(...S.f.opts.map(v=>s3Fit(x,String(v),b.w-34,20)));label(x,String(o),b.x+b.w/2+6,b.y+b.h/2+2,sz,"#2b2a33")})}};
 const n6SaatYaz=(h,m)=>m?`Saat ${h} buçuk`:`Saat ${h}`;
 const mkN6Saa=(r,lv,yarim)=>{const m=yarim?30:0;const h=yarim?ri(r,1,11):ri(r,1,12);const a=n6SaatYaz(h,m);const nx=h%12+1,pv=(h+10)%12+1;
   const al=yarim?[n6SaatYaz(nx,30),n6SaatYaz(h,0),n6SaatYaz(6,0)]:[n6SaatYaz(nx,0),n6SaatYaz(12,0)===a?n6SaatYaz(pv,0):n6SaatYaz(12,0),n6SaatYaz(h,30)];
@@ -19234,7 +19237,7 @@ const SPEC_N6GRP={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,`Her vazoda ${f.n} lale var`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN6Grp=(r,lv,glo,ghi,nlo,nhi,mode)=>{const g=ri(r,glo,ghi),n=ri(r,nlo,nhi),T=g*n,st=`${Array(g).fill(n).join(" + ")} = ${T}  →  ${g} × ${n} = ${T}`;let o,sign,q;
   if(mode==="cumle"){o=m1Opts(r,`${g} × ${n}`,[`${g} + ${n}`,`${g} × ${n+1}`,`${g-1} × ${n}`]);sign="Hangi çarpma bu vazoları anlatır?";q=`${g} vazonun her birinde ${n} lale var. Hangi çarpma işlemi bunu anlatır?`}
   else{o=m1Opts(r,T,[g+n,T+n,T-n,g*(n+1)]);sign="Toplam kaç lale var?";q=`${g} vazonun her birinde ${n} lale var. Toplam kaç lale var?`}
@@ -19254,7 +19257,7 @@ const SPEC_N6KEN={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.mode==="köşe"?"Köşe: iki kenarın birleştiği yer":"Kenar: iki köşe arasındaki düz çizgi",W/2,88,12,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN6Ken=(r,lv,ads,mode)=>{const nm=pick(r,ads),sk=N6SEK.find(z=>z[0]===nm),ad=sk[0],s=sk[1];const o=m1Opts(r,s,[s+1,s-1,s+2]);
   return{t:"Geometrik şekiller",ad,s,rot:ad==="kare"||ad==="dikdörtgen"?0:ri(r,0,3)*.2,mode,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`Bu bahçenin kaç ${mode==="köşe"?"köşesi":"kenarı"} var?`,q:`${m10Cap(ad)} şeklindeki çiçek bahçesinin kaç ${mode==="köşe"?"köşesi":"kenarı"} var?`,hint:mode==="köşe"?"Bir köşeden başla, parmağını köşeden köşeye götürerek say.":"Bir kenardan başla, çevresinde dolaşarak say.",failMsg:"Başladığın yeri işaretle",ansTxt:`${m10Cap(ad)}: ${s} ${mode}`,lvl:lv}};
 GFACT.n6ken2=[r=>mkN6Ken(r,"E",["üçgen","kare"],"kenar"),r=>mkN6Ken(r,"N",["dikdörtgen","beşgen"],"köşe"),r=>mkN6Ken(r,"F",["beşgen","altıgen"],pick(r,["kenar","köşe"]))];
@@ -19272,7 +19275,7 @@ const SPEC_N6ALN={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:"Bahçenin alanı kaç birim kare?");
     m6Pill(x,"Bir küçük kare = 1 birim kare",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN6Aln=(r,lv,mode,clo,chi,rlo,rhi)=>{const c=ri(r,clo,chi),rw=ri(r,rlo,rhi);let ca=0,rb=0,ans=c*rw,st=`${rw} × ${c} = ${ans}`;
   if(mode==="L"){ca=ri(r,2,c-2);rb=ri(r,1,rw-2);ans=c*rw-ca*rb;st=`${rw} × ${c} = ${c*rw}  →  ${c*rw} − ${ca*rb} = ${ans}`}
   const o=m1Opts(r,ans,[2*(c+rw),c+rw,ans+c,ans-rw,c*rw]);
@@ -19292,7 +19295,7 @@ const SPEC_N6YUV={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,`En yakın ${f.bir} hangisi?`,W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN6Yuv=(r,lv,st,lo,hi)=>{let N;do{N=ri(r,lo,hi)}while(N%st===0||N%st===st/2);const L=Math.floor(N/st)*st,ans=N%st>st/2?L+st:L,oth=ans===L?L+st:L,bir=st===10?"onluk":st===100?"yüzlük":"binlik";const s2=st===10?100:st===100?10:100,w2=Math.round(N/s2)*s2;
   const o=m1Opts(r,m8Num(ans),[m8Num(oth),w2!==ans?m8Num(w2):m8Num(ans+2*st),m8Num(L+st/2)]);
   return{t:"Yuvarlama",N,lo:L,st,ans,bir,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`${m8Num(N)} arı: en yakın ${bir}?`,q:`Kovanda ${m8Num(N)} arı var. Bu sayıyı en yakın ${{onluk:"onluğa",yüzlük:"yüzlüğe",binlik:"binliğe"}[bir]} yuvarla.`,hint:`Arı ortadaki çizginin hangi yanında? Hangi uca daha yakın?`,failMsg:"Ortadaki çizgiye göre karar ver",ansTxt:`${m8Num(N)} → ${m8Num(ans)}`,lvl:lv}};
@@ -19310,7 +19313,7 @@ const SPEC_N6UZN={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"1 km = 1 000 m",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,320,W,14);
-    s2Pick.cards(x,S,A,m1Opt)}};
+    nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
 const mkN6Uzn=(r,lv,mode)=>{const k=ri(r,1,9),m=ri(r,1,19)*50%1000||250;let a,al,yol,sign,q,st;
   if(mode==="km"){a=`${m8Num(k*1000)} m`;al=[`${k*100} m`,`${k*10} m`,`${m8Num(k*10000)} m`];yol=`${k} km`;sign=`${k} km kaç metre?`;q=`Arı ${k} km uçtu. Bu kaç metredir?`;st=`${k} × 1 000 = ${m8Num(k*1000)}`}
   else if(mode==="kmm"){const T=k*1000+m;a=`${m8Num(T)} m`;al=[`${m8Num(k*100+m)} m`,`${m8Num(k*10000+m)} m`,`${m8Num(k*1000+m*10)} m`].filter(z=>z!==a);yol=`${k} km ${m} m`;sign=`${k} km ${m} m kaç metre?`;q=`Arı ${k} km ${m} m uçtu. Bu kaç metredir?`;st=`${m8Num(k*1000)} + ${m} = ${m8Num(T)}`}
