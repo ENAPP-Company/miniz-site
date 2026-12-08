@@ -20031,9 +20031,10 @@ const SPEC_Y1ALA={H:440,
   geo(f,A){const W=A.W,u=Math.min(22,(W/2-46)/Math.max(f.A[0],f.B[0]),96/Math.max(f.A[1],f.B[1]));return{u,ax:W/4+4-f.A[0]*u/2,bx:W*3/4-4-f.B[0]*u/2,y:170}},
   down(p,S,A){const f=S.f;if(!S.locked&&f.mode!=="max"){const{u,ax,bx,y}=this.geo(f,A);[[ax,f.A,0],[bx,f.B,1]].forEach(([X,s,i])=>{if(p.x>X&&p.x<X+s[0]*u&&p.y>y&&p.y<y+s[1]*u&&!S.iz.includes(i)){S.iz.push(i);sfx.pop()}});if(p.y<330&&p.y>160)return}s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W;uiPanel(x,14,118,W-28,240,"Spor sahaları");
+    x.fillStyle=sGrad(x,0,286,0,358,[[0,"#b5e39a"],[1,"#8fd67a"]]);x.fillRect(22,286,W-44,72);
     if(f.mode==="max"){m6Wrap(x,`Çevresi ${f.P} birim olan dört saha planı var. Alanı en büyük olan hangisi?`,W/2,180,W-70,15,"#2b2a33",22);const sz=f.opts.map(o=>o.split(" × ").map(Number));const u=Math.min(9,(W-80)/sz.reduce((s,z)=>s+z[0],0)*0.9);let X=40;sz.forEach((z,i)=>{ySaha(x,X,250,z[0],z[1],u,"#5fae4f",false);label(x,"ABCD"[i],X+z[0]*u/2,240,13,"#4a3420");X+=z[0]*u+14})}
     else{const{u,ax,bx,y}=this.geo(f,A);[[ax,f.A,0,"Basketbol","#d98b4a"],[bx,f.B,1,"Voleybol","#4f8fd6"]].forEach(([X,s,i,ad,col])=>{const ac=S.locked||S.iz.includes(i);ySaha(x,X,y,s[0],s[1],u,col,ac);label(x,ad,X+s[0]*u/2,y-12,14,"#4a3420");label(x,`${s[0]}`,X+s[0]*u/2,y+s[1]*u+14,14,"#4a3420");label(x,`${s[1]}`,X-10,y+s[1]*u/2,14,"#4a3420");if(S.locked)m6Pill(x,f.mode==="cevre"?`Çevre ${2*(s[0]+s[1])}`:`Alan ${s[0]*s[1]}`,X+s[0]*u/2,y+s[1]*u+38,13,"#2f7a3a","#e9f8ec")})}
-    yOkti(x,S,A,W/2-80,322,36,f.mode==="max"?"Alanları karşılaştır!":f.mode==="cevre"?"Kenarları topla!":"Kareleri say!","left",-34);
+    yOkti(x,S,A,48,f.mode==="max"?356:324,40,f.mode==="max"?"Alanları karşılaştır!":f.mode==="cevre"?"Kenarları topla!":"Kareleri say!","left",-30);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,f.mode==="max"?"Her planın alanını hesapla: uzun × kısa":"Kenarlar birim. Sahaya dokun: kareler görünsün",W/2,88,12,"#4a3420","rgba(255,255,255,.92)");
     if(S.msg&&S.t-S.msg.t<150)tip(x,S.msg.m,W/2,300,W,14);
@@ -20256,8 +20257,8 @@ const SPEC_Y2TAK={H:440,
   draw(x,S,A){const f=S.f,W=A.W,cw=(W-48)/7;uiPanel(x,14,118,W-28,240,"Mayıs 2027");
     N8GUN.forEach((g,i)=>label(x,g,24+cw*(i+.5),144,12,i>4?"#c0571a":"#4a3420"));
     for(let d=1;d<=31;d++){const h=this.hucre(A,d),ara=d>f.bug&&d<=19,bay=d===19,bug=d===f.bug,hfs=S.hf.includes(h.rw);x.fillStyle=bay?"#e30a17":bug?"#ffe08a":ara&&(S.locked||hfs)?"#d7f0d7":"rgba(255,255,255,.88)";x.strokeStyle=bay?"#a5050f":bug?"#e0a400":"#d6cbe8";x.lineWidth=bay||bug?2:1;x.beginPath();x.roundRect(h.x+2,h.y+1,h.w-4,h.h-2,5);x.fill();x.stroke();label(x,String(d),h.x+h.w/2,h.y+h.h/2+1,13,bay?"#fff":"#2b2a33")}
-    m6Pill(x,`Bugün: ${f.bug} Mayıs`,W-150,337,12,"#7a5a00","#ffe08a");m6Pill(x,"19 Mayıs",W-56,337,12,"#fff","#e30a17");
-    yOkti(x,S,A,40,352,38,S.hf.length?"7 gün = 1 hafta":"Haftalara dokun!","left",-28);
+    m6Pill(x,`Bugün: ${f.bug} Mayıs`,W-178,337,12,"#7a5a00","#ffe08a");m6Pill(x,"19 Mayıs",W-56,337,12,"#fff","#e30a17");
+    yOkti(x,S,A,40,354,38,null,"left",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Haftalara dokun: aradaki günler işaretlensin",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,(x,o,b)=>{const t=String(o),P=t.split(" hafta");if(P.length>1&&P[1]){label(x,P[0]+" hafta",b.x+b.w/2,b.y+b.h/2-7,15,"#2b2a33");label(x,P[1].trim(),b.x+b.w/2,b.y+b.h/2+12,15,"#2b2a33")}else label(x,t,b.x+b.w/2,b.y+b.h/2+2,s3Fit(x,t,b.w-10,18),"#2b2a33")})}};
@@ -20391,13 +20392,15 @@ GFACT.y3kol2=[r=>mkY3Kol(r,"E","yok"),r=>mkY3Kol(r,"N","elde"),r=>mkY3Kol(r,"F",
 // ---------------------------------------------------------------- Y21) ARAÇ TEKERLEKLERİ (4'ler ve 2'ler çarpımı, iki adımlı)
 const SPEC_Y3TEK={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.say=[];s2Pick.init(f,S,A)},
-  arac(f,W){const L=[];for(let i=0;i<f.c;i++)L.push(4);for(let i=0;i<f.bs;i++)L.push(2);const n=L.length,per=Math.min(6,n),cw=(W-60)/per;return L.map((t,i)=>({t,x:30+cw*((i%per)+.5),y:i<per?236:304}))},
-  down(p,S,A){const f=S.f;if(!S.locked){const P=this.arac(f,A.W);for(let i=0;i<P.length;i++)if(!S.say.includes(i)&&Math.abs(p.x-P[i].x)<26&&p.y>P[i].y-40&&p.y<P[i].y+6){S.say.push(i);sfx.pop();return}}s2Pick.down(p,S,A)},
+  arac(f,W){const L=[];for(let i=0;i<f.c;i++)L.push(4);for(let i=0;i<f.bs;i++)L.push(2);const n=L.length,per=Math.min(6,n),cw=(W-104)/per;return L.map((t,i)=>({t,cw,x:30+cw*((i%per)+.5),y:i<per?(n>per?252:292):338}))},
+  down(p,S,A){const f=S.f;if(!S.locked){const P=this.arac(f,A.W);for(let i=0;i<P.length;i++)if(!S.say.includes(i)&&Math.abs(p.x-P[i].x)<P[i].cw/2&&p.y>P[i].y-60&&p.y<P[i].y+8){S.say.push(i);sfx.pop();return}}s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,P=this.arac(f,W),tum=S.locked?P.map((_,i)=>i):S.say;uiPanel(x,14,118,W-28,240,"Okul otoparkı");
-    [236,304].forEach(y=>{if(P.some(q=>q.y===y)){x.fillStyle="#7d838a";x.fillRect(22,y,W-44,10);x.fillStyle="#fff";for(let i=0;i<7;i++)x.fillRect(30+i*52,y+4,26,2)}});
-    P.forEach((q,i)=>{put(x,q.t===4?"🚗":"🚲",q.x,q.y+2,VPPM(q.t===4?"🚗":"🚲",q.t===4?34:30));if(tum.includes(i))m6Pill(x,String(q.t),q.x,q.y-44,12,"#2f7a3a","#e9f8ec")});
-    const top=tum.reduce((s,i)=>s+P[i].t,0);m6Pill(x,`Sayılan tekerlek: ${top}`,W/2-20,160,13,"#4b2bb8","#f1ecff");
-    yOkti(x,S,A,W-40,190,38,null,"right",0);
+    x.fillStyle="#7d838a";x.fillRect(22,186,W-44,172);x.fillStyle="#d8dce4";x.fillRect(22,178,W-44,10);x.fillStyle="#9aa3b5";x.fillRect(22,186,W-44,2);
+    P.forEach((q,i)=>{const on=tum.includes(i),h=Math.min(q.cw-4,58);x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();x.moveTo(q.x-q.cw/2,q.y-h-6);x.lineTo(q.x-q.cw/2,q.y+6);x.moveTo(q.x+q.cw/2,q.y-h-6);x.lineTo(q.x+q.cw/2,q.y+6);x.stroke();
+      if(on){x.fillStyle="rgba(87,201,122,.35)";x.fillRect(q.x-q.cw/2+2,q.y-h-6,q.cw-4,h+12)}
+      y5Img(x,q.t===4?"hr_automobile":"hr_bicycle",q.x,q.y+(S.locked?Math.sin(S.t*.12+i)*1:0),q.t===4?h:h*.82,true);if(on)m6Pill(x,String(q.t),q.x,q.y-h-2,12,"#2f7a3a","#e9f8ec")});
+    const top=tum.reduce((s,i)=>s+P[i].t,0);m6Pill(x,`Sayılan tekerlek: ${top}`,W/2-20,158,13,"#4b2bb8","#f1ecff");
+    yOkti(x,S,A,W-44,356,44,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Araçlara dokun: tekerlekleri say",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
