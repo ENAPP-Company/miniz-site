@@ -21529,6 +21529,7 @@ Object.keys(DEFY7).forEach(b=>{for(let g=1;g<=4;g++){const id=b+g;if(!GFACT[id])
 
 // ============ MAYIS · ŞEHİR · 8. grup (Apartman Boyları, Dondurma Sırası, Park Merdiveni, Okul Dolapları, Skor Tabelası, Tuhafiye, Kargo Şubesi, Bisiklet Yolu) ============
 // SAHNE KURALI (GORSEL_KALIP G): Fluent nesneler (hr_*), gerçek çocuk figürleri (y4Kid), gerçek oran, her oyunda Okti, doğru cevapta sahne canlanır.
+// YAYIN ÖNCESİ 6 MADDE: 1) her nesne bir yüzeyde durur 2) insan boyu ölçüdür, eşyalar ona göre 3) hareket edenler okların yönüne bakar 4) aynı tür nesneler aynı kurala uyar 5) soruyla ilgisiz parça yok 6) başlangıç, dokunulmuş, doğru cevap hâli tam boy görülür.
 // Fikir kaynakları: think! Mathematics (uzunluk karşılaştırma, bire bir eşleme, ritmik sayma, 10 fazlası-eksiği, basamak değeri, m-cm, kg-g, sayı örüntüsü) + MEB TYMM.
 
 // ---------------------------------------------------------------- Y57) APARTMAN BOYLARI (uzun, kısa) · 1. sınıf
@@ -21585,18 +21586,19 @@ GFACT.y8esl1=[r=>mkY8Esl(r,"E","E"),r=>mkY8Esl(r,"N","N"),r=>mkY8Esl(r,"F","F")]
 const SPEC_Y8MER={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.say=0;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){if(S.say<6){S.say++;sfx.pop()}else msg(S,"En üst basamaktasın");return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,gy=350,say=S.locked?6:S.say,sw=(W-124)/6,sh=22,X0=54;uiPanel(x,14,118,W-28,240,"Parkın merdivenleri");
-    x.fillStyle="#cdbf9f";x.fillRect(22,gy,X0-22,8);
+  draw(x,S,A){const f=S.f,W=A.W,gy=340,say=S.locked?6:S.say,sw=(W-124)/6,sh=21,X0=54,tx=X0+6*sw,tY=gy-6*sh;uiPanel(x,14,118,W-28,240,"Parkın merdivenleri");
+    x.fillStyle="#cdbf9f";x.fillRect(22,gy,X0-22,18);x.fillStyle="#b3a482";x.fillRect(22,gy,X0-22,2);
+    // tepe: çimenli düzlük
+    x.fillStyle=sGrad(x,0,tY,0,358,[[0,"#8fd67a"],[.25,"#79c265"],[1,"#a9987a"]]);x.fillRect(tx,tY,W-22-tx,358-tY);x.fillStyle="#6fb85a";x.fillRect(tx,tY,W-22-tx,3);
     // korkuluk
-    x.strokeStyle="#5a5f74";x.lineWidth=3;x.beginPath();x.moveTo(X0+sw/2,gy-sh-34);x.lineTo(X0+5.5*sw,gy-6*sh-34);x.stroke();x.lineWidth=2;for(let i=1;i<=6;i+=1){const px=X0+(i-.5)*sw;x.beginPath();x.moveTo(px,gy-i*sh);x.lineTo(px,gy-i*sh-34);x.stroke()}
+    x.strokeStyle="#5a5f74";x.lineWidth=3;x.beginPath();x.moveTo(X0+sw/2,gy-sh-32);x.lineTo(X0+5.5*sw,gy-6*sh-32);x.stroke();x.lineWidth=2;for(let i=1;i<=6;i++){const px=X0+(i-.5)*sw;x.beginPath();x.moveTo(px,gy-i*sh);x.lineTo(px,gy-i*sh-32);x.stroke()}
     for(let i=1;i<=6;i++){const X=X0+(i-1)*sw,Y=gy-i*sh,on=i<=say,hed=i===f.h;
-      x.fillStyle=sGrad(x,0,Y,0,358,[[0,on?"#f4e6c6":"#e4ded1"],[1,"#c5bca8"]]);x.fillRect(X,Y,sw+1,358-Y);x.fillStyle="#fff";x.fillRect(X,Y,sw,3);x.fillStyle="rgba(0,0,0,.14)";x.fillRect(X,Y+3,1.5,358-Y-3);
-      if(on)label(x,String(f.bas+i*f.k),X+sw/2,Y+15,15,"#2b2a33");else if(hed)label(x,"?",X+sw/2,Y+15,16,"#d96a10");
-      if(i>1)label(x,`${i}.`,X+sw/2,352,9,"#7a705c")}
-    x.fillStyle="#d9d2c0";x.fillRect(X0+6*sw,gy-6*sh,W-22-X0-6*sw,358-gy+6*sh);x.fillStyle="#fff";x.fillRect(X0+6*sw,gy-6*sh,W-22-X0-6*sw,3);
-    y4Kid(x,say?X0+(say-.5)*sw:36,gy-say*sh,58,{head:"boy",ust:["#e8574a","#b8392f"],alt:"#33406b",canta:"#2f8fd8",kolL:20,kolR:S.locked?150:20,ayakkabi:"#3a2a24"});
+      x.fillStyle=sGrad(x,0,Y,0,358,[[0,on?"#f4e6c6":"#e4ded1"],[1,"#c5bca8"]]);x.fillRect(X,Y,sw+1,358-Y);x.fillStyle="#fff";x.fillRect(X,Y,sw,3);x.fillStyle="rgba(0,0,0,.16)";x.fillRect(X,Y+3,1.5,358-Y-3);
+      if(on)label(x,String(f.bas+i*f.k),X+sw/2,Y+14,15,"#2b2a33");else if(hed)label(x,"?",X+sw/2,Y+14,16,"#d96a10");
+      label(x,`${i}.`,X+sw/2,351,9,"#7a705c")}
+    y4Kid(x,say?X0+(say-.5)*sw:36,gy-say*sh,54,{head:"boy",ust:["#e8574a","#b8392f"],alt:"#33406b",canta:"#2f8fd8",kolL:20,kolR:S.locked?150:20,ayakkabi:"#3a2a24"});
     m6Pill(x,`${TRs(f.k,"er")} say`,80,158,13,"#4b2bb8","#f1ecff");if(f.bas)m6Pill(x,`Başlangıç: ${f.bas}`,88,184,12,"#1f3b5a","#e3f3fc");
-    yOkti(x,S,A,W-45,gy-6*sh,38,null,"right",0);
+    yOkti(x,S,A,W-45,tY,38,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Merdivene dokun: bir basamak çık",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
@@ -21612,16 +21614,16 @@ const SPEC_Y8DOL={H:440,
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){S.ac=1-S.ac;sfx.pop();return}s2Pick.down(p,S,A)},
   draw(x,S,A){const f=S.f,W=A.W,ac=S.locked||S.ac,cw=(W-52)/10,rh=46,y0=148,col=(f.n-1)%10;uiPanel(x,14,118,W-28,240,"Okul dolapları");
     x.fillStyle="#efe3cc";x.fillRect(22,y0+3*rh,W-44,358-y0-3*rh);x.fillStyle="#b9a27c";x.fillRect(22,y0+3*rh,W-44,4);
-    for(let rw=0;rw<3;rw++)for(let c=0;c<10;c++){const v=f.dec[rw]+c+1,X=26+c*cw,Y=y0+rw*rh,hed=v===f.n,kol=c===col,gos=f.dec[rw]===f.d0||(ac&&kol),cev=ac&&v===f.cv;
-      x.fillStyle=hed?"#ffd43b":cev?(S.locked&&(S.t/10|0)%2?"#8ee0a4":"#57c97a"):kol&&ac?"#9cc7f2":"#6fa3d8";x.beginPath();x.roundRect(X+1.5,Y+1.5,cw-3,rh-3,4);x.fill();
+    for(let rw=0;rw<3;rw++)for(let c=0;c<10;c++){const v=f.dec[rw]+c+1,X=26+c*cw,Y=y0+rw*rh,hed=v===f.n,kol=c===col,cev=v===f.cv,giz=cev&&!S.locked;
+      x.fillStyle=hed?"#ffd43b":cev?(S.locked?((S.t/10|0)%2?"#8ee0a4":"#57c97a"):"#ff9f43"):kol&&ac?"#9cc7f2":"#6fa3d8";x.beginPath();x.roundRect(X+1.5,Y+1.5,cw-3,rh-3,4);x.fill();
       x.strokeStyle="rgba(0,0,0,.18)";x.lineWidth=1;for(let z=0;z<2;z++){x.beginPath();x.moveTo(X+7,Y+6+z*4);x.lineTo(X+cw-7,Y+6+z*4);x.stroke()}
       x.fillStyle="#3a4a66";x.fillRect(X+cw-8,Y+14,3,8);
-      if(gos)label(x,String(v),X+cw/2,Y+31,12,hed||cev?"#2b2a33":"#fff")}
-    if(ac){const r0=f.dec.indexOf(f.d0),r1=f.dec.indexOf(Math.floor((f.cv-1)/10)*10);for(let k=Math.min(r0,r1);k<Math.max(r0,r1);k++)m6Pill(x,r1>r0?"+10":"−10",26+col*cw+cw/2+(col>7?-cw*.8:cw*.8),y0+(k+1)*rh,10,"#4b2bb8","#f1ecff")}
-    y4Kid(x,54,356,60,{head:"girl",ust:["#e8574a","#b8392f"],alt:"#33406b",etek:true,canta:"#7c5cff",kolL:20,kolR:S.locked?150:20,ayakkabi:"#3a2a24"});
+      label(x,giz?"?":String(v),X+cw/2,Y+31,giz?15:11,hed||cev?"#2b2a33":"#fff")}
+    if(ac){const r0=f.dec.indexOf(f.d0),r1=f.dec.indexOf(Math.floor((f.cv-1)/10)*10);for(let k=Math.min(r0,r1);k<Math.max(r0,r1);k++)m6Pill(x,r1>r0?"+10":"−10",26+col*cw+cw/2+(col>7?-cw*.8:cw*.8),y0+(k+1)*rh+7,10,"#4b2bb8","#f1ecff")}
+    y4Kid(x,56,356,70,{head:"girl",ust:["#e8574a","#b8392f"],alt:"#33406b",etek:true,canta:"#7c5cff",kolL:20,kolR:S.locked?150:20,ayakkabi:"#3a2a24"});
     yOkti(x,S,A,W-44,358,38,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
-    m6Pill(x,"Dolaplara dokun: sarı dolabın sütunu açılsın",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    m6Pill(x,"Dolaplara dokun: sarı dolabın sütununa bak",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkY8Dol=(r,lv,mode)=>{let n,cv,dec,sign,alts,anst;
   if(mode==="E"){n=ri(r,11,79);cv=n+10;sign=`${n} sayısının 10 fazlası kaç?`;alts=[n+1,n-10,n+20,n+11];anst=`${n} + 10 = ${cv}`}
@@ -21688,19 +21690,20 @@ GFACT.y8kur3=[r=>mkY8Kur(r,"E","E"),r=>mkY8Kur(r,"N","N"),r=>mkY8Kur(r,"F","F")]
 const SPEC_Y8KAR={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ac=0;s2Pick.init(f,S,A)},
   down(p,S,A){const f=S.f;if(!S.locked&&p.y>140&&p.y<350){if(S.ac<f.kg){S.ac++;sfx.pop()}else msg(S,"Bütün kilogramlar çevrildi");return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,ty=296,gy=346,ac=S.locked?f.kg:S.ac,cx=W/2+36,tot=f.kg*1000+f.g,bit=ac>=f.kg;uiPanel(x,14,118,W-28,240,"Kargo şubesi");
+  draw(x,S,A){const f=S.f,W=A.W,ty=296,gy=346,ac=S.locked?f.kg:S.ac,cx=W/2+30,tot=f.kg*1000+f.g,bit=ac>=f.kg;uiPanel(x,14,118,W-28,240,"Kargo şubesi");
     x.fillStyle="#e6eef5";x.fillRect(22,140,W-44,ty-140);
     x.fillStyle="#ff8c2a";x.beginPath();x.roundRect(30,146,78,18,4);x.fill();label(x,"KARGO",69,156,11,"#fff");
-    [212,254].forEach((sy,k)=>{x.fillStyle="#9aa3b5";x.fillRect(30,sy,112,4);for(let i=0;i<3;i++)y5Img(x,"hr_package",48+i*38,sy+1,26+((i+k)%2)*5)});
-    y4Kid(x,W-50,ty+16,96,{head:"boy",ust:["#ff8c2a","#d96a10"],alt:"#33406b",kolL:20,kolR:S.locked?150:20,ayakkabi:"#3a2a24"});
+    // raf ünitesi: dikmeler + tablalar, koliler tablaya oturur
+    x.fillStyle="#7a8298";x.fillRect(30,172,5,ty-172);x.fillRect(137,172,5,ty-172);
+    [204,244].forEach((sy,k)=>{for(let i=0;i<3;i++)y5Img(x,"hr_package",54+i*32,sy+3,24+((i+k)%2)*4);x.fillStyle="#9aa3b5";x.fillRect(30,sy,112,6);x.fillStyle="#7a8298";x.fillRect(30,sy+6,112,2)});
+    y4Kid(x,W-52,ty+26,112,{head:"boy",ust:["#ff8c2a","#d96a10"],alt:"#33406b",kolL:20,kolR:S.locked?150:20,ayakkabi:"#3a2a24"});
     y5Tezgah(x,24,W-48,ty,gy,"#8fb3d9","#5f86b3");
     x.fillStyle="#5a5f74";x.beginPath();x.roundRect(cx-50,ty-26,100,26,5);x.fill();x.fillStyle="#10231a";x.beginPath();x.roundRect(cx-44,ty-21,88,17,3);x.fill();
     x.font="800 12px Baloo2, Nunito, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#7dff9a";x.fillText(f.gz?(bit?`${f.kg} kg ${f.g} g`:`${tot} g`):(bit?`${tot} g`:f.g?`${f.kg} kg ${f.g} g`:`${f.kg} kg`),cx,ty-12);
     x.fillStyle="#c9ced8";x.beginPath();x.roundRect(cx-46,ty-32,92,6,3);x.fill();
-    y5Img(x,"hr_package",cx,ty-30,44+f.kg*5);
-    for(let i=0;i<ac;i++){const wx=40+i*29;x.fillStyle="#3a3f52";x.beginPath();x.moveTo(wx-13,ty);x.lineTo(wx-10,ty-24);x.lineTo(wx+10,ty-24);x.lineTo(wx+13,ty);x.closePath();x.fill();x.fillRect(wx-4,ty-29,8,6);x.fillStyle="#6b7390";x.fillRect(wx-7,ty-14,14,3)}
-    if(ac)m6Pill(x,`${ac} × 1000 g`,40+(ac-1)*14.5+8,ty-42,10,"#1f3b5a","#e3f3fc");
-    if(ac)m6Pill(x,`${ac} kg = ${ac*1000} g`,W/2+46,158,12,"#1f3b5a","#e3f3fc");if(bit&&f.g)m6Pill(x,`${f.kg*1000} + ${f.g} = ${tot} g`,W/2+46,182,12,"#2f7a3a","#e9f8ec");
+    y5Img(x,"hr_package",cx,ty-28,34+f.kg*4);
+    for(let i=0;i<ac;i++){const wx=44+i*27;x.fillStyle="#3a3f52";x.beginPath();x.moveTo(wx-12,ty);x.lineTo(wx-9,ty-22);x.lineTo(wx+9,ty-22);x.lineTo(wx+12,ty);x.closePath();x.fill();x.fillRect(wx-4,ty-27,8,6);x.fillStyle="#6b7390";x.fillRect(wx-6,ty-13,12,3)}
+    if(ac)m6Pill(x,`${ac} kg = ${ac*1000} g`,W/2+26,158,12,"#1f3b5a","#e3f3fc");if(bit&&f.g)m6Pill(x,`${f.kg*1000} + ${f.g} = ${tot} g`,W/2+26,182,11,"#2f7a3a","#e9f8ec");
     yOkti(x,S,A,W-44,358,38,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Tartıya dokun: bir kilogramı grama çevir",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
@@ -21725,7 +21728,7 @@ const SPEC_Y8ORU={H:440,
       if(on){x.fillStyle="#7c5cff";x.beginPath();x.moveTo(x2+2,216);x.lineTo(x2-8,212);x.lineTo(x2-3,206);x.closePath();x.fill();m6Pill(x,bil?`${f.fk>0?"+":"−"}${Math.abs(f.fk)}`:"?",mx,186,11,"#4b2bb8","#f1ecff")}}
     for(let i=0;i<5;i++){const cx=this.sx(i,W),giz=i===f.gi&&!S.locked,tx=giz?"?":`${f.dz[i]} m`;x.fillStyle="#5a5f74";x.fillRect(cx-2,248,4,54);
       x.fillStyle=i===f.gi?"#ff8c2a":"#2f73b8";x.beginPath();x.roundRect(cx-28,220,56,30,6);x.fill();x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();x.roundRect(cx-25,223,50,24,4);x.stroke();label(x,tx,cx,236,tx.length>5?10:12,"#fff")}
-    y5Img(x,"hr_person_biking_l",S.locked?50+(S.t*1.6)%(W-110):62,335,58);
+    y5Img(x,"hr_person_biking_l",S.locked?50+(S.t*1.6)%(W-110):62,337,58,true);
     ["hr_tulip","hr_blossom","hr_tulip"].forEach((k,i)=>y5Img(x,k,40+i*22,357,16));
     yOkti(x,S,A,W-44,358,38,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
