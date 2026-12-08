@@ -21388,7 +21388,6 @@ const SPEC_Y7KRO={H:440,
     // bitiş çizgisi (damalı)
     for(let r=0;r<4;r++)for(let c=0;c<2;c++){x.fillStyle=(r+c)%2?"#fff":"#2b2a33";x.fillRect(W-110+c*7,300+r*12,7,12)}
     // kronometre (büyük, kordonlu)
-    x.strokeStyle="#2f8fd8";x.lineWidth=3;x.beginPath();x.moveTo(cx,cy-R-14);x.quadraticCurveTo(cx-30,cy-R-36,cx-50,cy-R-14);x.stroke();
     x.fillStyle="#5a5f74";x.fillRect(cx-9,cy-R-18,18,12);x.fillRect(cx+R*.55,cy-R*.95,12,10);
     x.fillStyle=sGrad(x,cx-R,0,cx+R,0,[[0,"#ffb347"],[1,"#f08a2c"]]);x.beginPath();x.arc(cx,cy,R+7,0,Math.PI*2);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fill();
     for(let i=0;i<60;i++){const a=i/60*Math.PI*2-Math.PI/2,big=i%5===0;x.strokeStyle=big?"#2b2a33":"#b8bec9";x.lineWidth=big?2:1;x.beginPath();x.moveTo(cx+Math.cos(a)*(R-(big?9:5)),cy+Math.sin(a)*(R-(big?9:5)));x.lineTo(cx+Math.cos(a)*(R-1),cy+Math.sin(a)*(R-1));x.stroke();if(big&&i%15===0)label(x,String(i),cx+Math.cos(a)*(R-20),cy+Math.sin(a)*(R-20),12,"#2b2a33")}
