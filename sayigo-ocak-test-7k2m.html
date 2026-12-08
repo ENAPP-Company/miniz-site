@@ -22556,17 +22556,28 @@ GFACT.y12bin4=[r=>mkY12Bin(r,"E","E"),r=>mkY12Bin(r,"N","N"),r=>mkY12Bin(r,"F","
 const SPEC_Y12ILT={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.ac=0;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){S.ac=1-S.ac;sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked||S.ac,cx=W/2-18,cy=316,R=122,g=f.aci*Math.PI/180,pt=(d,rr)=>[cx+Math.cos(d*Math.PI/180)*rr,cy-Math.sin(d*Math.PI/180)*rr];uiPanel(x,14,118,W-28,240,"Masadaki iletki");
-    x.fillStyle="#c9a06c";x.fillRect(22,140,W-44,218);x.fillStyle="#fffdf6";x.beginPath();x.roundRect(34,150,W-68,196,6);x.fill();
-    x.fillStyle="rgba(47,143,216,.16)";x.strokeStyle="#2f73b8";x.lineWidth=2.5;x.beginPath();x.moveTo(cx-R,cy);x.arc(cx,cy,R,Math.PI,0);x.closePath();x.fill();x.stroke();
-    for(let d=0;d<=180;d+=5){const uz=d%30===0?14:d%10===0?9:5,p1=pt(d,R),p2=pt(d,R-uz);x.strokeStyle="#1f4f86";x.lineWidth=d%10?1:1.6;x.beginPath();x.moveTo(...p1);x.lineTo(...p2);x.stroke();
-      if(d%30===0||(ac&&d%10===0)){const p3=pt(d,R-25);x.font=(d%30===0?"800 11px":"700 8.5px")+" Nunito, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle=d%30===0?"#1f3b5a":"#4a6a98";x.fillText(String(d),p3[0],p3[1])}}
-    if(ac){x.strokeStyle="rgba(124,92,255,.85)";x.lineWidth=5;x.beginPath();x.arc(cx,cy,44,-g,0);x.stroke()}
-    x.strokeStyle="#d63a2f";x.lineWidth=4;x.lineCap="round";const e1=pt(0,R+16),e2=pt(f.aci,R+16);x.beginPath();x.moveTo(...e1);x.lineTo(cx,cy);x.lineTo(...e2);x.stroke();x.lineCap="butt";x.fillStyle="#2b2a33";x.beginPath();x.arc(cx,cy,5,0,7);x.fill();
-    if(S.locked)m6Pill(x,`${f.aci}°`,cx+62*Math.cos(g/2),cy-62*Math.sin(g/2),13,"#4b2bb8","#f1ecff");
-    yOkti(x,S,A,W-42,358,38,null,"right",0);
+  draw(x,S,A){const f=S.f,W=A.W,ac=S.locked||S.ac,cx=W/2-22,cy=312,R=116,g=f.aci*Math.PI/180,pt=(d,rr)=>[cx+Math.cos(d*Math.PI/180)*rr,cy-Math.sin(d*Math.PI/180)*rr];uiPanel(x,14,118,W-28,240,"Masadaki iletki");
+    // masa ve kâğıt
+    x.fillStyle=sGrad(x,0,140,0,358,[[0,"#d2a873"],[1,"#b98a55"]]);x.fillRect(22,140,W-44,218);x.strokeStyle="rgba(110,70,30,.16)";x.lineWidth=1;for(let yy=170;yy<358;yy+=30){x.beginPath();x.moveTo(22,yy);x.lineTo(W-22,yy);x.stroke()}
+    x.fillStyle="rgba(0,0,0,.16)";x.beginPath();x.roundRect(37,155,W-116,188,4);x.fill();x.fillStyle="#fffef8";x.beginPath();x.roundRect(34,151,W-116,188,4);x.fill();
+    // kâğıda çizili açı (kollar kâğıdın içinde)
+    const kol=R+12,e1=pt(0,kol),e2=pt(f.aci,kol);x.strokeStyle="#c0392b";x.lineWidth=3;x.lineCap="round";x.beginPath();x.moveTo(...e1);x.lineTo(cx,cy);x.lineTo(...e2);x.stroke();x.lineCap="butt";
+    // iletki: saydam plastik gövde, iç boşluk, iki kalınlıkta çentik
+    x.save();x.beginPath();x.moveTo(cx-R,cy);x.arc(cx,cy,R,Math.PI,0);x.lineTo(cx+R,cy+10);x.lineTo(cx-R,cy+10);x.closePath();x.moveTo(cx+R*.42,cy-6);x.arc(cx,cy-6,R*.42,0,Math.PI,true);x.closePath();
+    x.fillStyle="rgba(120,190,240,.30)";x.fill("evenodd");x.restore();
+    x.strokeStyle="#2f73b8";x.lineWidth=2;x.beginPath();x.moveTo(cx-R,cy+10);x.lineTo(cx-R,cy);x.arc(cx,cy,R,Math.PI,0);x.lineTo(cx+R,cy+10);x.closePath();x.stroke();x.lineWidth=1.5;x.beginPath();x.arc(cx,cy-6,R*.42,Math.PI,0);x.closePath();x.stroke();
+    x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=3;x.beginPath();x.arc(cx,cy,R-4,Math.PI*1.08,Math.PI*1.35);x.stroke();
+    for(let d=0;d<=180;d++){if(d%5&&R<140&&d%1)continue;const uz=d%10===0?13:d%5===0?9:5,p1=pt(d,R-1),p2=pt(d,R-1-uz);x.strokeStyle="#1f4f86";x.lineWidth=d%10===0?1.5:d%5===0?1:.5;x.beginPath();x.moveTo(...p1);x.lineTo(...p2);x.stroke();
+      if(d%10===0){const yak=ac&&Math.abs(d-f.aci)<=10&&d!==f.aci||ac&&d===f.aci&&S.locked,p3=pt(d,R-24);x.font=(d%30===0?"800 11px":"700 8.5px")+" Nunito, sans-serif";x.textAlign="center";x.textBaseline="middle";if(ac&&Math.abs(d-f.aci)<=10&&(S.locked||d!==f.aci)){x.fillStyle="#ffe27a";x.beginPath();x.arc(p3[0],p3[1],9,0,7);x.fill()}x.fillStyle="#1f3b5a";x.fillText(String(d),p3[0],p3[1])}}
+    x.strokeStyle="#1f4f86";x.lineWidth=1;x.beginPath();x.moveTo(cx-R+4,cy);x.lineTo(cx+R-4,cy);x.moveTo(cx,cy);x.lineTo(cx,cy-12);x.stroke();
+    if(ac){x.strokeStyle="rgba(124,92,255,.9)";x.lineWidth=4;x.beginPath();x.arc(cx,cy,R*.42+8,-g,0);x.stroke();const u1=pt(f.aci,R*.42+8),u2=pt(f.aci,R-16);x.setLineDash([4,3]);x.lineWidth=2;x.beginPath();x.moveTo(...u1);x.lineTo(...u2);x.stroke();x.setLineDash([])}
+    x.fillStyle="#2b2a33";x.beginPath();x.arc(cx,cy,4,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,1.5,0,7);x.fill();
+    if(S.locked)m6Pill(x,`${f.aci}°`,cx+(R*.42+30)*Math.cos(g/2),cy-(R*.42+30)*Math.sin(g/2)-4,13,"#4b2bb8","#f1ecff");
+    // masadaki kalem (kâğıdın sağında)
+    x.save();x.translate(W-50,236);x.rotate(-Math.PI/4+.12);y5Img(x,"hr_pencil",0,46,92);x.restore();
+    yOkti(x,S,A,W-48,358,44,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
-    m6Pill(x,"İletkiye dokun: onar onar derece yazılsın",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    m6Pill(x,"İletkiye dokun: açının yayını izle",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkY12Ilt=(r,lv,mode)=>{const aci=mode==="E"?pick(r,[30,60,90,120,150]):mode==="N"?pick(r,[20,40,50,70,80,100,110,130,140,160]):pick(r,[25,35,45,55,65,75,105,115,125,135,145]),o=m1Opts(r,aci,[180-aci===aci?aci+20:180-aci,aci+10,aci-10,aci+20,aci+5].filter(z=>z!==aci&&z>0&&z<180));
   return{t:"Açı ölçme",aci,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:"Kırmızı açı kaç derece?",q:"İletkinin merkezi açının köşesinde. Kırmızı açı kaç derecedir?",hint:"Sıfırdan başla. Kırmızı kolun iletkide gösterdiği sayıyı oku.",failMsg:"Sıfırdan başlayıp say",ansTxt:`${aci}°: ${aci<90?"dar açı":aci===90?"dik açı":"geniş açı"}`,oktiOk:"Tam ölçtün!",lvl:lv}};
