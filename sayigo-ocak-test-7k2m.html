@@ -18341,26 +18341,22 @@ GFACT.ncev4=[r=>mkCevF(r,"E","m",8,15,4,9),r=>mkCevF(r,"N","m",14,25,6,12),r=>mk
 // ---------------------------------------------------------------- N6) SÜT SÜRAHİSİ (litre ve mililitre) · 4. sınıf
 const SPEC_NSUL={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.say=f.k0;s2Pick.init(f,S,A)},
-  down(p,S,A){const f=S.f;if(!S.locked&&p.y>140&&p.y<350){if(S.say<1000/f.g){S.say++;sfx.pop()}else msg(S,"Sürahi boşaldı");return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,ty=312,mxb=1000/f.g,say=S.locked?(f.tur===0?mxb:f.k0):S.say,kal=1000-say*f.g,jx=86,jw=92,jt=166,jb=ty-4,hh=jb-jt-10,ly=v=>jb-4-hh*v/1000;uiPanel(x,14,118,W-28,240,"Tezgâhtaki süt sürahisi");
+  down(p,S,A){const f=S.f;if(!S.locked&&p.y>140&&p.y<350){if(S.say<1000/f.g){S.say++;sfx.pop()}else msg(S,"Kova boşaldı");return}s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,ty=306,mxb=1000/f.g,say=S.locked?(f.tur===0?mxb:f.k0):S.say,bs=Math.min(54,(W-196)/mxb),bx=i=>150+bs*(i+.5);uiPanel(x,14,118,W-28,240,"Süt kovası ve bardaklar");
     x.fillStyle="#e3eef6";x.fillRect(22,140,W-44,ty-140);y5Tezgah(x,24,W-48,ty,358,"#d9b07a","#a87a48");
-    x.strokeStyle="#9ab4cc";x.lineWidth=7;x.beginPath();x.arc(jx+jw/2+4,(jt+jb)/2,26,-Math.PI*.42,Math.PI*.42);x.stroke();
-    x.fillStyle="rgba(255,255,255,.75)";x.beginPath();x.roundRect(jx-jw/2,jt,jw,jb-jt,[6,6,12,12]);x.fill();
-    x.save();x.beginPath();x.roundRect(jx-jw/2+3,jt,jw-6,jb-jt-3,[4,4,10,10]);x.clip();x.fillStyle="#fdfdf6";x.fillRect(jx-jw/2,ly(kal),jw,jb-ly(kal));x.fillStyle="#dfe3ea";x.fillRect(jx-jw/2,ly(kal),jw,3);x.restore();
-    x.strokeStyle="#6f9cc4";x.lineWidth=2.5;x.beginPath();x.roundRect(jx-jw/2,jt,jw,jb-jt,[6,6,12,12]);x.stroke();
-    for(let v=250;v<=1000;v+=250){x.strokeStyle="#3a4a66";x.lineWidth=1.6;x.beginPath();x.moveTo(jx-jw/2+4,ly(v));x.lineTo(jx-jw/2+22,ly(v));x.stroke();x.font="700 10px Nunito, sans-serif";x.textAlign="left";x.textBaseline="middle";x.fillStyle="#2b2a33";x.fillText(v===1000?"1 L":v+" mL",jx-jw/2+26,ly(v));x.textAlign="center"}
-    const bs=Math.min(50,(W-200)/Math.min(mxb,5)),bx=i=>166+bs*((i%5)+.5);for(let i=0;i<say;i++)y5Img(x,"hr_glass",bx(i),ty+3,bs+6);
-    m6Pill(x,`Bir bardak ${f.g} mL`,W/2+48,160,13,"#1f3b5a","#e3f3fc");if(say)m6Pill(x,`${say} bardak`,W/2+48,186,12,"#8a5a12","#fff6d6");
+    y5Img(x,"hr_bucket",86,ty+6,112);m6Pill(x,say>=mxb?"Boş":"1 L",86,ty-44,15,"#fff","#1f6db0");
+    for(let i=0;i<say;i++){y5Img(x,"hr_glass",bx(i),ty+4+(S.locked?Math.sin(S.t*.12+i)*1:0),bs+8)}
+    m6Pill(x,"1 litre = 1000 mililitre",W/2,158,13,"#4b2bb8","#f1ecff");m6Pill(x,`Her bardak ${f.g} mL`,W/2+50,186,12,"#8a5a12","#fff6d6");if(say)m6Pill(x,`${say} bardak doldu`,W/2+50,212,12,"#2f7a3a","#e9f8ec");
     yOkti(x,S,A,W-42,358,40,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
-    m6Pill(x,"Sürahiye dokun: bir bardak süt doldur",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
+    m6Pill(x,"Kovaya dokun: bir bardak süt doldur",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkSulF=(r,lv,tur)=>{const g=tur===0?pick(r,[200,250,500]):pick(r,[200,250]),k0=tur===0?0:ri(r,2,1000/g-1);let ans,sign,q,anst,alt;
-  if(tur===0){ans=1000/g;sign="1 litre süt kaç bardak doldurur?";q=`Sürahide 1 litre süt var. Bir bardak ${g} mililitre alıyor. Sürahi kaç bardak doldurur?`;anst=`1 L = 1000 mL → 1000 ÷ ${g} = ${ans}`;alt=[ans+1,ans-1,ans*2,10,ans+2]}
-  else if(tur===1){ans=k0*g;sign=`${k0} bardak süt kaç mililitre eder?`;q=`Sürahiden ${k0} bardak süt dolduruldu. Bir bardak ${g} mililitre. Bardaklarda toplam kaç mililitre süt var?`;anst=`${k0} × ${g} = ${ans} mL`;alt=[ans+g,ans-g,1000-ans===ans?ans+100:1000-ans,k0*100,ans+50]}
-  else{ans=1000-k0*g;sign=`${k0} bardak doldu. Sürahide kaç mL kaldı?`;q=`1 litrelik sürahiden ${k0} bardak süt dolduruldu. Bir bardak ${g} mililitre. Sürahide kaç mililitre süt kaldı?`;anst=`1000 − ${k0*g} = ${ans} mL`;alt=[k0*g===ans?ans+100:k0*g,ans+g,ans-g,ans+100,ans+50]}
+  if(tur===0){ans=1000/g;sign="1 litre süt kaç bardak doldurur?";q=`Kovada 1 litre süt var. Bir bardak ${g} mililitre alıyor. Kova kaç bardak doldurur?`;anst=`1 L = 1000 mL → 1000 ÷ ${g} = ${ans}`;alt=[ans+1,ans-1,ans*2,10,ans+2]}
+  else if(tur===1){ans=k0*g;sign=`${k0} bardak süt kaç mililitre eder?`;q=`Kovadan ${k0} bardak süt dolduruldu. Bir bardak ${g} mililitre. Bardaklarda toplam kaç mililitre süt var?`;anst=`${k0} × ${g} = ${ans} mL`;alt=[ans+g,ans-g,1000-ans===ans?ans+100:1000-ans,k0*100,ans+50]}
+  else{ans=1000-k0*g;sign=`${k0} bardak doldu. Kovada kaç mL kaldı?`;q=`1 litrelik kovadan ${k0} bardak süt dolduruldu. Bir bardak ${g} mililitre. Kovada kaç mililitre süt kaldı?`;anst=`1000 − ${k0*g} = ${ans} mL`;alt=[k0*g===ans?ans+100:k0*g,ans+g,ans-g,ans+100,ans+50]}
   const o=m1Opts(r,ans,alt.filter(v=>v!==ans&&v>0));
-  return{t:"Litre ve mililitre",g,k0,tur,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"1 litre 1000 mililitredir. Sürahinin üstündeki çizgileri oku.",failMsg:"Sürahinin çizgilerini oku",ansTxt:anst,oktiOk:"Sütler hazır!",lvl:lv}};
+  return{t:"Litre ve mililitre",g,k0,tur,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"1 litre 1000 mililitredir. Bardakları tek tek topla.",failMsg:"Bardaklardaki mililitreleri topla",ansTxt:anst,oktiOk:"Sütler hazır!",lvl:lv}};
 GFACT.nsul4=[r=>mkSulF(r,"E",0),r=>mkSulF(r,"N",1),r=>mkSulF(r,"F",2)];
 
 // ---------------------------------------------------------------- N7) ARI RİTMİ (ritmik sayma, katlar) · 3. ve 4. sınıf
@@ -18386,7 +18382,7 @@ GFACT.nrit3=[r=>mkRitF(r,"E",3,5,"kac"),r=>mkRitF(r,"N",4,6,"son"),r=>mkRitF(r,"
 GFACT.nrit4=[r=>mkRitF(r,"E",6,7,"kac"),r=>mkRitF(r,"N",7,9,"son"),r=>mkRitF(r,"F",8,9,"kat")];
 
 // ---------------------------------------------------------------- KAYIT
-const DEFN1={nbag:["Çiçek Kasası","🌷","Parça ve bütün"],npet:["Bal Rafları","🍯","Raf raf say, çarp"],nikiz:["İkiz Saksılar","🌼","İki katı ve yarısı"],nsira:["Bahçe Sırası","🌻","Arasında, sağında, solunda"],ncev:["Bahçe Çiti","🌱","Bahçenin çevresi"],nsul:["Süt Sürahisi","🥛","Litre ve mililitre"],nrit:["Arı Ritmi","🐝","Ritmik sayma ve katlar"]};
+const DEFN1={nbag:["Çiçek Kasası","🌷","Parça ve bütün"],npet:["Bal Rafları","🍯","Raf raf say, çarp"],nikiz:["İkiz Saksılar","🌼","İki katı ve yarısı"],nsira:["Bahçe Sırası","🌻","Arasında, sağında, solunda"],ncev:["Bahçe Çiti","🌱","Bahçenin çevresi"],nsul:["Süt Kovası","🥛","Litre ve mililitre"],nrit:["Arı Ritmi","🐝","Ritmik sayma ve katlar"]};
 const ENGN1={};Object.entries({nbag:SPEC_NBAG,npet:SPEC_NPET,nikiz:SPEC_NIKIZ,nsira:SPEC_NSIRA,ncev:SPEC_NCEV,nsul:SPEC_NSUL,nrit:SPEC_NRIT}).forEach(([k,v])=>ENGN1[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
 const EVN1={nbag:HCx("Çiçek Buketi","Parça ve bütün","Kalemler ya da çiçekler",["10 kalemi ikiye ayırın, bir kısmını elinizde saklayın.","Görünenleri saysın, saklananı bulsun.","Hangi iki sayı 10 ediyor, listeleyin."],"Saklanan sayıyı nasıl buldun?"),
   npet:HCx("Yumurta Kolisi Dizisi","Dizi modeli","Yumurta kolisi ya da kareli kâğıt",["Koliyi sıra ve sütunlara göre sayın.","'3 sıra, her sırada 4' cümlesini kurun.","Toplamı tekrarlı toplamayla ve çarpmayla bulun."],"Sıraları mı saydın, sütunları mı?"),
