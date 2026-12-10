@@ -26914,6 +26914,286 @@ Object.keys(K3A_DEF).forEach(b=>{const id=b+"3";if(!GFACT[id])return;GFACT[id]=G
 }catch(e){console.error("EKIM HATA ekim3a",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#fbf1e2";x.fillRect(0,0,W,H)};
+// EKİM yeni oyunlar · ekim4a · 4. sınıf · Sonbahar Ormanı (iş listesi 1–11)
+// Kitap: MEB 4. sınıf 1. ünite sonu: toplama s. 37–41, çıkarma s. 42–46, zihinden çıkarma s. 47–48; 2. ünite zihinden toplama s. 57–58.
+// Kurallar: GORSEL_KURALLAR.md sabit 10 madde. Nesneler Fluent 3D (hr_*); elle yalnız zemin, tahta, tabela, masa ve rakam tuşları.
+// Soru sayfanın üstünde yazar; tuvalde tekrar edilmez. Tuvalde yalnız "neye dokunulur" hapı ve panel başlığı var.
+// ALAN ADI TUZAĞI: üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, alt, wrong, S, mode kendi verin için kullanılmaz.
+
+// ---------------------------------------------------------------- ORTAK KİT (yalnız bu dosya)
+const k4aUyar=(S,m)=>{if(!window._otoDry)S.uy={t:S.t,m}};
+const k4aUst=(x,W,S,yon)=>{const uy=!S.locked&&S.uy&&S.t-S.uy.t<150;m6Pill(x,S.locked?S.f.oktiOk:uy?S.uy.m:yon,W/2,26,13,uy?"#8a3b12":"#4a3420",uy?"#fff0e0":"rgba(255,255,255,.94)")};
+const k4aPanel=(x,W,ad,h)=>uiPanel(x,14,60,W-28,h||298,ad);
+const k4aKes=(x,W,fn,yb)=>{x.save();x.beginPath();x.roundRect(22,78,W-44,(yb||358)-78,10);x.clip();fn();x.restore()};
+const k4aSure=S=>{if(!S.locked)return 0;if(S.lt==null)S.lt=S.t;return S.t-S.lt};
+const k4aSifir=S=>{S.sel=null;S.msg=null;S.uy=null;S.lt=null;S.bad=null;S.cz=0};
+const k4aSicra=(S,dt,k)=>S.locked?Math.abs(Math.sin(dt*.16+(k||0)))*8:0;
+const k4aBs=(n,c)=>Math.floor(n/10**c)%10;
+const k4aUz=n=>String(n).length;
+const k4aSec=(r,ans,pri,yedek)=>{const o=[m8Num(ans)];for(const v of shuffle(r,pri).concat(yedek||[]))if(o.length<4&&v!=null&&v>0&&v<=9999&&!o.includes(m8Num(v)))o.push(m8Num(v));const sh=shuffle(r,o);return{opts:sh,ai:sh.indexOf(m8Num(ans))}};
+// sütun c (sağdan, birler 0) için elde dizisi: el[c] = c sütununa gelen elde
+const k4aElde=(ns,L)=>{const el=[0];for(let c=0;c<L;c++){const s=ns.reduce((u,n)=>u+k4aBs(n,c),0)+el[c];el[c+1]=Math.floor(s/10)}return el};
+// çıkarmada bozma dizisi: bz[c] = 1 ise c sütunu soldan 1 almıştır
+const k4aBozma=(n1,n2,L)=>{const bz=[];let br=0;for(let c=0;c<L;c++){const v=k4aBs(n1,c)-br-k4aBs(n2,c);bz[c]=v<0?1:0;br=bz[c]}return bz};
+const k4aOrman=(x,W,y0,yb)=>{yb=yb||358;x.fillStyle=sGrad(x,0,78,0,y0,[[0,"#ffe6bd"],[1,"#fff7ea"]]);x.fillRect(22,78,W-44,y0-78);
+  [[.1,40,"#f3b562"],[.34,52,"#e9924f"],[.6,44,"#f0c56e"],[.84,50,"#e07b45"]].forEach(z=>{x.fillStyle=z[2];x.beginPath();x.ellipse(22+(W-44)*z[0],y0+8,z[1]*1.5,z[1],0,0,Math.PI*2);x.fill()});
+  x.fillStyle=sGrad(x,0,y0,0,yb,[[0,"#d3df92"],[1,"#a9c56c"]]);x.fillRect(22,y0,W-44,yb-y0);x.fillStyle="rgba(255,255,255,.3)";x.fillRect(22,y0,W-44,2);
+  for(let i=0;i<9;i++){const gx=34+((i*97)%(W-70)),gy=y0+12+((i*53)%Math.max(8,yb-18-y0));x.fillStyle=["rgba(214,120,40,.4)","rgba(190,150,40,.4)","rgba(160,90,40,.34)"][i%3];x.beginPath();x.ellipse(gx,gy,6,2.6,(i%4)*.5,0,Math.PI*2);x.fill()}};
+const k4aTahta=(x,X,Y,w,h,gy)=>{x.fillStyle="rgba(0,0,0,.14)";[X+30,X+w-30].forEach(bx=>{x.beginPath();x.ellipse(bx,gy,13,3.5,0,0,Math.PI*2);x.fill()});x.fillStyle="#8f6a3e";[X+26,X+w-34].forEach(bx=>x.fillRect(bx,Y+h-4,8,gy-Y-h+4));x.fillStyle="rgba(60,30,5,.2)";x.beginPath();x.roundRect(X+3,Y+5,w,h,12);x.fill();x.fillStyle="#b98a58";x.beginPath();x.roundRect(X,Y,w,h,12);x.fill();x.fillStyle="#fffaf0";x.beginPath();x.roundRect(X+7,Y+7,w-14,h-14,7);x.fill()};
+// küçük tahta tabela: direği çimene gömülü; yazının orta y'sini döndürür
+const k4aTabela=(x,cx,gy,w,h,st,renk)=>{const Y=gy-st-h;x.fillStyle="rgba(0,0,0,.14)";x.beginPath();x.ellipse(cx,gy,12,3.5,0,0,Math.PI*2);x.fill();x.fillStyle="#8f6a3e";x.fillRect(cx-4,Y+h-3,8,st+3);x.fillStyle=renk||"#b98a58";x.beginPath();x.roundRect(cx-w/2,Y,w,h,8);x.fill();x.fillStyle="#fffaf0";x.beginPath();x.roundRect(cx-w/2+4,Y+4,w-8,h-8,5);x.fill();return Y+h/2};
+// kütük üstünde duran baykuş (öğretmen): kütük çimende
+const k4aBaykus=(x,S,dt,cx,gy)=>{n1Img(x,"hr_wood",cx,gy,52);y5Img(x,"hr_owl",cx,gy-41-k4aSicra(S,dt),54)};
+// alt alta işlem: sütun merkezi (sağdan c)
+const k4aSx=(xr,cw,c)=>xr-(c+.5)*cw;
+// yatay çizgi
+const k4aCizgi=(x,x1,x2,y)=>{x.strokeStyle="#3a2a10";x.lineWidth=3;x.lineCap="round";x.beginPath();x.moveTo(x1,y);x.lineTo(x2,y);x.stroke();x.lineCap="butt"};
+// sayı satırı: rakamlar sütunlara oturur
+const k4aSatir=(x,n,xr,cw,y,sz,col,atla)=>{const L=k4aUz(n);for(let c=0;c<L;c++){if(atla&&atla(c))continue;label(x,String(k4aBs(n,c)),k4aSx(xr,cw,c),y,sz,col)}};
+// seçme kartları (alt sırada)
+const k4aKutu=(f,A,i)=>{const n=f.opts.length,w=n>3?84:104,g=6,x0=(A.W-n*w-(n-1)*g)/2;return{x:x0+i*(w+g),y:A.H-68,w,h:60}};
+const k4aPk={init(f,S,A){k4aSifir(S);A.btn("Tamam",()=>{if(S.locked)return;if(S.sel==null){k4aUyar(S,"Önce bir karta dokun");return}if(S.sel===f.ai)A.done();else{A.fail();S.bad=S.sel;S.badT=S.t;k4aUyar(S,f.failMsg);S.sel=null}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return true;for(let i=0;i<f.opts.length;i++)if(kHit(p,k4aKutu(f,A,i))){S.sel=S.sel===i?null:i;sfx.pop();return true}return false},
+  ciz(x,S,A){const f=S.f;f.opts.forEach((o,i)=>{const b=k4aKutu(f,A,i),sel=S.sel===i,ok=S.locked&&i===f.ai,bad=S.bad===i&&S.t-S.badT<40,bb={...b,x:b.x+(bad?Math.sin((S.t-S.badT)*.9)*6:0)};
+    kCard(x,bb,"",{bg:ok?"#dcfce7":sel?"#fff4c9":"#fff",line:ok?"#3dbb8a":sel?"#f2a20c":"#c9b89a",lw:sel||ok?3.5:2.5});label(x,String(o),bb.x+bb.w/2,bb.y+bb.h/2+1,21,ok?"#166534":"#2b2a33")})}};
+// rakam tuşları: tuvalin altında tek sıra
+const K4A_TUS={y:388,h:42,w:33,g:2.6};
+const k4aTusX=i=>(380-(10*K4A_TUS.w+9*K4A_TUS.g))/2+i*(K4A_TUS.w+K4A_TUS.g);
+const k4aTusVur=p=>{const T=K4A_TUS;if(p.y<T.y-3||p.y>T.y+T.h+3)return -1;for(let k=0;k<10;k++){const X=k4aTusX(k);if(p.x>=X-1.3&&p.x<=X+T.w+1.3)return k}return -1};
+const k4aTusCiz=(x,S)=>{const T=K4A_TUS;for(let k=0;k<10;k++){const X=k4aTusX(k),bas=S.tv===k&&S.t-S.tt<8?2:0;x.fillStyle="rgba(60,30,10,.25)";x.beginPath();x.roundRect(X+1,T.y+4,T.w,T.h,8);x.fill();x.fillStyle=S.locked?"#efe4cf":"#fffaf0";x.beginPath();x.roundRect(X,T.y+bas,T.w,T.h-bas,8);x.fill();x.strokeStyle="#b98a58";x.lineWidth=2.2;x.stroke();label(x,String(k),X+T.w/2,T.y+T.h/2+1+bas/2,21,S.locked?"#a79f8e":"#4a3420")}};
+
+// ---------------------------------------------------------------- 1) ALT ALTA DİZ (toplanacak sayıları basamaklarına göre alt alta yazma) · s. 37–38
+const K4A_DZ={xr:340,cw:66,ry:[158,206,254]},K4A_BAS=["Birler","Onlar","Yüzler","Binler"],K4A_BRENK=["#fde6cc","#e6f4d7","#dcecfb","#f3e1f7"];
+const k4aDzOf=(S,k)=>S.dr&&S.dr.k===k?S.dr.cur:S.gof[k];
+const SPEC_K4A_DIZ={H:440,
+  init(f,S,A){A.c.noTheme=true;k4aSifir(S);S.of=f.ilk.slice();S.gof=f.ilk.slice();S.dr=null;
+    A.btn("Baştan",()=>{if(S.locked)return;S.of=f.ilk.slice();sfx.pop()});
+    A.btn("Tamam",()=>{if(S.locked)return;if(S.of.every(v=>v===0))A.done();else{A.fail();k4aUyar(S,f.failMsg)}},"")},
+  down(p,S,A){const f=S.f,D=K4A_DZ;if(S.locked)return;for(let k=0;k<f.hr.length;k++){const y=D.ry[k+1];if(Math.abs(p.y-y)<26&&p.x>40&&p.x<350){S.dr={k,px:p.x,o0:S.of[k],cur:S.of[k],max:4-k4aUz(f.hr[k])};return}}},
+  move(p,S){const d=S.dr;if(!d)return;d.cur=Math.max(0,Math.min(d.max,d.o0-(p.x-d.px)/K4A_DZ.cw))},
+  up(p,S){const d=S.dr;if(!d)return;S.dr=null;if(Math.abs(p.x-d.px)<6)S.of[d.k]=d.o0>0?d.o0-1:d.max;else S.of[d.k]=Math.round(d.cur);sfx.pop()},
+  draw(x,S,A){const f=S.f,W=A.W,D=K4A_DZ,dt=k4aSure(S);if(S.locked)S.of=f.hr.map(()=>0);
+    f.hr.forEach((n,k)=>{if(!(S.dr&&S.dr.k===k))S.gof[k]+=(S.of[k]-S.gof[k])*.3});
+    k4aPanel(x,W,"Ormandaki basamak tahtası",354);
+    const sy=D.ry[f.hr.length]+30,bh=sy+28-88,gy=88+bh+34;
+    k4aKes(x,W,()=>{k4aOrman(x,W,gy-16,414);k4aTahta(x,26,88,328,bh,gy);
+      for(let c=0;c<4;c++){const cx=k4aSx(D.xr,D.cw,c);x.fillStyle=K4A_BRENK[c];x.globalAlpha=.55;x.fillRect(cx-D.cw/2+2,100,D.cw-4,sy-96);x.globalAlpha=1;x.fillStyle=K4A_BRENK[c];x.beginPath();x.roundRect(cx-30,100,60,26,7);x.fill();label(x,K4A_BAS[c],cx,114,15,"#4a3420")}
+      k4aSatir(x,f.n0,D.xr,D.cw,D.ry[0],32,"#2b2a33");
+      f.hr.forEach((n,k)=>{const y=D.ry[k+1],of=k4aDzOf(S,k),L=k4aUz(n),tut=S.dr&&S.dr.k===k,zp=S.locked?Math.abs(Math.sin(dt*.16+k))*4:0;
+        for(let c=0;c<L;c++){const cx=k4aSx(D.xr,D.cw,c+of);x.fillStyle="rgba(60,30,10,.22)";x.beginPath();x.roundRect(cx-25,y-18+4-zp,52,38,8);x.fill();x.fillStyle=S.locked?"#dcfce7":tut?"#ffe9a8":"#f6d7a6";x.beginPath();x.roundRect(cx-27,y-20-zp,54,38,8);x.fill();x.strokeStyle=S.locked?"#1f9e63":"#a8761c";x.lineWidth=2.2;x.stroke();label(x,String(k4aBs(n,c)),cx,y-1-zp,28,"#2b2a33")}});
+      label(x,"+",54,D.ry[f.hr.length],30,"#3a2a10");k4aCizgi(x,44,D.xr-4,sy);
+      n1Golge(x,70,404,72);y5Img(x,"hr_owl",70,404-k4aSicra(S,dt),72)},414);
+    yOkti(x,S,A,W-66,408,76,null,"left",0);
+    k4aUst(x,W,S,"Alttaki sayıyı sağa, sola sürükle")}};
+const k4aDizF=(r,lv,tur)=>{const n0=ri(r,1000,9999);let hr;if(tur===0)hr=[ri(r,100,999)];else if(tur===1)hr=[ri(r,10,99)];else hr=shuffle(r,[ri(r,100,999),ri(r,10,99)]);
+  const ilk=hr.map(n=>ri(r,1,4-k4aUz(n))),ad=[n0].concat(hr).map(m8Num),son=ad.slice(1).join(" ve "),tek=hr.length===1;
+  return{t:"Toplama işlemi",n0,hr,ilk,a:"Basamaklar alt alta",q:tek?`${ad[0]} ile ${ad[1]} sayılarını toplamak için ${ad[1]} sayısını sürükle. Basamaklar alt alta gelsin.`:`${ad[0]}, ${ad[1]} ve ${ad[2]} sayılarını toplamak için alttaki iki sayıyı sürükle. Basamaklar alt alta gelsin.`,hint:"Sayılar alt alta yazılırken birler basamağı birler basamağının altına gelir. Sağdan hizala.",failMsg:"Birler basamağı Birler sütununa gelsin",ansTxt:tek?`${ad[1]} sayısının birler basamağı Birler sütununda`:"Alttaki sayıların birler basamakları Birler sütununda",oktiOk:"Basamaklar alt alta!",lvl:lv}};
+GFACT.k4adiz4=[r=>k4aDizF(r,"E",0),r=>k4aDizF(r,"N",1),r=>k4aDizF(r,"F",2)];
+
+// ---------------------------------------------------------------- 2, 3, 5, 6, 7) TAHTADA ALT ALTA İŞLEM (rakam tuşlarıyla basamak basamak)
+// tür: top = eldesiz toplama, elde = eldeli toplama, eks = toplamada eksik rakam, cik = bozmadan çıkarma, boz = bozarak çıkarma
+const K4A_OP={xr:256,cw:44,ry:[150,196,252],cz:222};
+const k4aKutuYer=(key)=>{const P=key.split(":").map(Number),O=K4A_OP;return{x:k4aSx(O.xr,O.cw,P[1])-19,y:O.ry[P[0]]-20,w:38,h:40}};
+const k4aDegis=(f,S,c)=>k4aBs(f.ns[0],c)-(c>0&&S.bz[c-1]?1:0)+(S.bz[c]?10:0);
+const k4aOpSpec=tur=>({H:440,
+  init(f,S,A){A.c.noTheme=true;k4aSifir(S);S.cv={};S.sec=f.kutu[0];S.el=[];S.bz=[];S.tv=-1;S.tt=-99;
+    A.btn("Sil",()=>{if(S.locked)return;if(S.sec!=null&&S.cv[S.sec]!=null){delete S.cv[S.sec];sfx.pop()}else k4aUyar(S,"Silmek için dolu kutuya dokun")});
+    if(tur==="boz")A.btn("Baştan",()=>{if(S.locked)return;S.cv={};S.bz=[];S.sec=f.kutu[0];sfx.pop()});
+    A.btn("Tamam",()=>{if(S.locked)return;if(f.kutu.some(k=>S.cv[k]==null)){k4aUyar(S,f.kutu.every(k=>S.cv[k]==null)?"Önce kutuya bir rakam yaz":"Boş kutu kaldı");return}
+      const rk=f.kutu.every(k=>S.cv[k]===f.dg[k]),ek=tur!=="elde"||f.el.every((v,c)=>c<1||c>=f.L||!!S.el[c]===!!v);
+      if(rk&&ek)A.done();else{A.fail();k4aUyar(S,!rk?f.failMsg:"Eldeyi doğru sütunun üstüne yaz")}},"")},
+  down(p,S,A){const f=S.f,O=K4A_OP;if(S.locked)return;
+    const tk=k4aTusVur(p);if(tk>=0){S.tv=tk;S.tt=S.t;if(S.sec==null){k4aUyar(S,"Önce bir kutuya dokun");return}S.cv[S.sec]=tk;sfx.pop();const i=f.kutu.indexOf(S.sec);for(let j=1;j<=f.kutu.length;j++){const k=f.kutu[(i+j)%f.kutu.length];if(S.cv[k]==null){S.sec=k;break}}return}
+    for(const k of f.kutu)if(kHit(p,k4aKutuYer(k))){S.sec=k;sfx.pop();return}
+    if(tur==="elde"&&p.y>96&&p.y<128){for(let c=1;c<f.L;c++)if(Math.abs(p.x-k4aSx(O.xr,O.cw,c))<17){S.el[c]=!S.el[c];sfx.pop();return}}
+    if(tur==="boz"&&p.y>96&&p.y<O.ry[0]+22){const L0=k4aUz(f.ns[0]);for(let c=0;c<L0;c++)if(Math.abs(p.x-k4aSx(O.xr,O.cw,c))<20){
+      if(c===L0-1){k4aUyar(S,"En soldaki basamağın solunda basamak yok");return}
+      if(!S.bz[c]){if(k4aDegis(f,S,c+1)<1){k4aUyar(S,"Soldaki basamakta alınacak 1 yok");return}S.bz[c]=1}
+      else{if(k4aDegis(f,S,c)-10<0){k4aUyar(S,"Önce sağdaki basamağı geri al");return}S.bz[c]=0}
+      sfx.pop();return}}},
+  draw(x,S,A){const f=S.f,W=A.W,O=K4A_OP,dt=k4aSure(S);if(S.locked&&!S.cz){S.cz=1;f.kutu.forEach(k=>S.cv[k]=f.dg[k]);if(tur==="elde")S.el=f.el.slice();if(tur==="boz")S.bz=f.bz.slice()}
+    k4aPanel(x,W,"Ormandaki tahta",314);
+    k4aKes(x,W,()=>{k4aOrman(x,W,300,374);k4aTahta(x,30,90,244,196,320);k4aBaykus(x,S,dt,322,336);
+      const sec=k=>!S.locked&&S.sec===k;
+      // elde kutuları
+      if(tur==="elde")for(let c=1;c<f.L;c++){const cx=k4aSx(O.xr,O.cw,c),on=!!S.el[c];x.fillStyle=on?"#fff3c4":"rgba(255,255,255,.6)";x.strokeStyle=on?"#e2503a":"#c9b89a";x.lineWidth=1.8;x.setLineDash(on?[]:[4,3]);x.beginPath();x.roundRect(cx-12,100,24,24,6);x.fill();x.stroke();x.setLineDash([]);if(on)label(x,"1",cx,113-(S.locked?Math.abs(Math.sin(dt*.16+c))*3:0),17,"#e2503a")}
+      // satırlar
+      for(let rw=0;rw<3;rw++){const n=rw<2?f.ns[rw]:f.sn,y=O.ry[rw],L=k4aUz(n);
+        for(let c=0;c<L;c++){const key=rw+":"+c,cx=k4aSx(O.xr,O.cw,c);
+          if(f.kutu.includes(key)){const b=k4aKutuYer(key),v=S.cv[key],zp=S.locked?Math.abs(Math.sin(dt*.16+c*.7))*4:0;x.fillStyle=S.locked?"#dcfce7":sec(key)?"#fff4c9":"#fff";x.strokeStyle=S.locked?"#1f9e63":sec(key)?"#f2a20c":"#a8761c";x.lineWidth=sec(key)?3:2;x.setLineDash(v==null&&!sec(key)?[5,4]:[]);x.beginPath();x.roundRect(b.x,b.y-zp,b.w,b.h,7);x.fill();x.stroke();x.setLineDash([]);if(v!=null)label(x,String(v),cx,y+1-zp,28,S.locked?"#166534":"#2b2a33");continue}
+          if(tur==="boz"&&rw===0){const yn=k4aDegis(f,S,c),d=k4aBs(n,c);if(yn!==d){label(x,String(d),cx,y+1,30,"#a79f8e");x.strokeStyle="#e2503a";x.lineWidth=2.5;x.beginPath();x.moveTo(cx-10,y+12);x.lineTo(cx+10,y-12);x.stroke();label(x,String(yn),cx,112,18,"#e2503a");continue}}
+          label(x,String(k4aBs(n,c)),cx,y+1,30,"#2b2a33")}}
+      label(x,f.op,62,O.ry[1],32,"#3a2a10");k4aCizgi(x,48,O.xr+4,O.cz)},374);
+    yOkti(x,S,A,152,370,60,null,"right",0);
+    k4aUst(x,W,S,tur==="elde"?"Kutuya dokun, rakama bas. Elde üst kutuya":tur==="boz"?"Çıkmayan rakama dokun: soldan 1 alınır":"Kutuya dokun, sonra rakama bas");
+    k4aTusCiz(x,S)}});
+const SPEC_K4A_TOP=k4aOpSpec("top"),SPEC_K4A_ELDE=k4aOpSpec("elde"),SPEC_K4A_EKS=k4aOpSpec("eks"),SPEC_K4A_CIK=k4aOpSpec("cik"),SPEC_K4A_BOZ=k4aOpSpec("boz");
+// sonuç satırının kutuları (sağdan sola)
+const k4aSonKutu=sn=>{const ks=[],dg={};for(let c=0;c<k4aUz(sn);c++){ks.push("2:"+c);dg["2:"+c]=k4aBs(sn,c)}return{kutu:ks,dg}};
+
+// 2) ELDESİZ TOPLAMA · s. 38–39
+const k4aTopF=(r,lv,tur)=>{const L1=tur?4:3,L2=tur===2?4:3;let n1,n2,el;
+  do{n1=ri(r,10**(L1-1),10**L1-1);n2=ri(r,10**(L2-1),10**L2-1);el=k4aElde([n1,n2],4)}while(el.some(v=>v)||n1+n2>9999);
+  const sn=n1+n2,K=k4aSonKutu(sn);
+  return{t:"Toplama işlemi",ns:[n1,n2],sn,op:"+",L:k4aUz(sn),...K,a:m8Num(sn),q:`${m8Num(n1)} ile ${m8Num(n2)} sayılarını topla. Sonucu birler basamağından başlayarak yaz.`,hint:"Birler basamağından başla. Her sütundaki iki rakamı topla, altına yaz.",failMsg:"Her sütundaki iki rakamı yeniden topla",ansTxt:`${m8Num(n1)} + ${m8Num(n2)} = ${m8Num(sn)}`,oktiOk:`Toplam ${m8Num(sn)}!`,lvl:lv}};
+GFACT.k4atop4=[r=>k4aTopF(r,"E",0),r=>k4aTopF(r,"N",1),r=>k4aTopF(r,"F",2)];
+
+// 3) ELDELİ TOPLAMA · s. 38–39 (Örnek 1: elde alınıp soldaki basamağa eklenir)
+const k4aEldeF=(r,lv,tur)=>{const L1=tur?4:3,L2=tur===2?4:3,ist=tur+1;let n1,n2,el;
+  do{n1=ri(r,10**(L1-1),10**L1-1);n2=ri(r,10**(L2-1),10**L2-1);el=k4aElde([n1,n2],4)}while(el.reduce((u,v)=>u+v,0)!==ist||el[4]||(tur===0&&el[3])||n1+n2>9999);
+  const sn=n1+n2,K=k4aSonKutu(sn),L=k4aUz(sn);
+  return{t:"Toplama işlemi",ns:[n1,n2],sn,op:"+",L,el:el.slice(0,L),...K,a:m8Num(sn),q:`${m8Num(n1)} ile ${m8Num(n2)} sayılarını topla. Elde olursa 1'i soldaki sütunun üstüne yaz.`,hint:"Bir sütunun toplamı 10 ya da daha büyükse birler basamağını altına yaz, 1 elde soldaki sütuna geçer.",failMsg:"Eldeyi soldaki sütunun toplamına ekle",ansTxt:`${m8Num(n1)} + ${m8Num(n2)} = ${m8Num(sn)}`,oktiOk:`Toplam ${m8Num(sn)}!`,lvl:lv}};
+GFACT.k4aelde4=[r=>k4aEldeF(r,"E",0),r=>k4aEldeF(r,"N",1),r=>k4aEldeF(r,"F",2)];
+
+// 5) TOPLAMADA EKSİK RAKAM (toplama işleminde verilmeyen rakamları bulma) · s. 40 Örnek 5, s. 41 Etkinlik 3
+const k4aEksF=(r,lv,tur)=>{const L1=tur?4:3,L2=tur===2?4:3,adet=tur+1;let n1,n2,sn,gz;
+  do{n1=ri(r,10**(L1-1),10**L1-1);n2=ri(r,10**(L2-1),10**L2-1);sn=n1+n2;const el=k4aElde([n1,n2],4);if(sn>9999||el.reduce((u,v)=>u+v,0)<(tur?1:0))continue;
+    const sut=shuffle(r,Array.from({length:L2},(_,i)=>i)).slice(0,adet);gz=sut.map((c,i)=>{const sat=tur===2&&i===0?[2]:tur===0?[1]:[0,1];return pick(r,sat)+":"+c});break}while(true);
+  const dg={};gz.forEach(k=>{const P=k.split(":").map(Number);dg[k]=k4aBs(P[0]===2?sn:[n1,n2][P[0]],P[1])});const kutu=gz.slice().sort((u,v)=>+u.split(":")[1]-+v.split(":")[1]);
+  return{t:"Toplama işlemi",ns:[n1,n2],sn,op:"+",L:k4aUz(sn),kutu,dg,a:kutu.map(k=>dg[k]).join(", "),q:adet>1?"Tahtadaki toplama işleminde boş kutulara gelecek rakamları bul.":"Tahtadaki toplama işleminde boş kutuya gelecek rakamı bul.",hint:"Birler basamağından başla. Sütundaki rakamların toplamına bak, eldeyi unutma.",failMsg:"Sütunu birler basamağından başlayarak topla",ansTxt:`${m8Num(n1)} + ${m8Num(n2)} = ${m8Num(sn)}`,oktiOk:"Eksik rakamlar tamam!",lvl:lv}};
+GFACT.k4aeks4=[r=>k4aEksF(r,"E",0),r=>k4aEksF(r,"N",1),r=>k4aEksF(r,"F",2)];
+
+// 6) BOZMADAN ÇIKAR · s. 43–45
+const k4aCikF=(r,lv,tur)=>{const L1=tur?4:3,L2=tur===2?4:3;let n1,n2;
+  do{n1=ri(r,10**(L1-1),10**L1-1);n2=ri(r,10**(L2-1),10**L2-1)}while(n2>=n1||k4aBozma(n1,n2,4).some(v=>v)||k4aUz(n1-n2)!==L1);
+  const sn=n1-n2,K=k4aSonKutu(sn);
+  return{t:"Çıkarma işlemi",ns:[n1,n2],sn,op:"−",L:L1,...K,a:m8Num(sn),q:`${m8Num(n1)} sayısından ${m8Num(n2)} sayısını çıkar. Farkı birler basamağından başlayarak yaz.`,hint:"Birler basamağından başla. Her sütunda üstteki rakamdan alttakini çıkar.",failMsg:"Her sütunda üstteki rakamdan alttakini çıkar",ansTxt:`${m8Num(n1)} − ${m8Num(n2)} = ${m8Num(sn)}`,oktiOk:`Fark ${m8Num(sn)}!`,lvl:lv}};
+GFACT.k4acik4=[r=>k4aCikF(r,"E",0),r=>k4aCikF(r,"N",1),r=>k4aCikF(r,"F",2)];
+
+// 7) BOZARAK ÇIKAR (onluk ve yüzlük bozma) · s. 43 Örnek 1, s. 44 Örnek 5
+const k4aBozF=(r,lv,tur)=>{const L1=tur?4:3,L2=tur===2?4:3;let n1,n2,bz;
+  const uy=b=>tur===0?b[0]&&!b[1]&&!b[2]:tur===1?b[0]&&b[1]&&!b[2]:b[2]&&b[0]+b[1]+b[2]>=2;
+  do{n1=ri(r,10**(L1-1),10**L1-1);n2=ri(r,10**(L2-1),10**L2-1);bz=k4aBozma(n1,n2,4)}while(n2>=n1||!uy(bz)||bz.some((v,c)=>v&&k4aBs(n1,c+1)<1)||k4aUz(n1-n2)!==L1);
+  const sn=n1-n2,K=k4aSonKutu(sn);
+  return{t:"Çıkarma işlemi",ns:[n1,n2],sn,op:"−",L:L1,bz:bz.slice(0,L1),...K,a:m8Num(sn),q:`${m8Num(n1)} sayısından ${m8Num(n2)} sayısını çıkar. Farkı tahtaya yaz.`,hint:"Üstteki rakamdan alttaki çıkmıyorsa solundaki basamaktan 1 alınır: bu basamağa 10 eklenir.",failMsg:"Çıkmayan basamakta soldan 1 aldın mı?",ansTxt:`${m8Num(n1)} − ${m8Num(n2)} = ${m8Num(sn)}`,oktiOk:`Fark ${m8Num(sn)}!`,lvl:lv}};
+GFACT.k4aboz4=[r=>k4aBozF(r,"E",0),r=>k4aBozF(r,"N",1),r=>k4aBozF(r,"F",2)];
+
+// ---------------------------------------------------------------- 4) ÜÇ SAYIYI TOPLA (üç toplananlı toplama, günlük kazançlar) · s. 40 Örnek 4
+const K4A_UC={xr:230,cw:32,ry:[124,162,200],cz:222,sy:250},K4A_GUN=[["pazartesi","Pzt"],["salı","Salı"],["çarşamba","Çar"],["perşembe","Per"],["cuma","Cuma"]];
+const SPEC_K4A_UC={H:440,
+  init(f,S,A){A.c.noTheme=true;S.sut=-1;k4aPk.init(f,S,A)},
+  down(p,S,A){if(k4aPk.down(p,S,A))return;const U=K4A_UC;if(p.y>104&&p.y<264&&p.x<262){for(let c=0;c<4;c++)if(Math.abs(p.x-k4aSx(U.xr,U.cw,c))<U.cw/2){S.sut=S.sut===c?-1:c;sfx.pop();return}}},
+  draw(x,S,A){const f=S.f,W=A.W,U=K4A_UC,dt=k4aSure(S);k4aPanel(x,W,"Orman pazarındaki satış tahtası");
+    k4aKes(x,W,()=>{k4aOrman(x,W,300);k4aTahta(x,28,88,240,192,320);
+      if(S.sut>=0&&!S.locked){const cx=k4aSx(U.xr,U.cw,S.sut);x.fillStyle="rgba(255,201,40,.3)";x.beginPath();x.roundRect(cx-16,104,32,164,8);x.fill()}
+      f.ns.forEach((n,i)=>{const y=U.ry[i];label(x,f.gn[i][1],56,y+1,15,"#8a5a2a");k4aSatir(x,n,U.xr,U.cw,y,26,"#2b2a33");label(x,"TL",246,y+2,15,"#6b4423")});
+      label(x,"+",92,U.ry[2],26,"#3a2a10");k4aCizgi(x,84,U.xr+4,U.cz);
+      if(S.locked)k4aSatir(x,f.sn,U.xr,U.cw,U.sy-Math.abs(Math.sin(dt*.16))*3,26,"#166534");else label(x,"?",k4aSx(U.xr,U.cw,0),U.sy,26,"#c2410c");label(x,"TL",246,U.sy+2,15,"#6b4423");
+      n1Golge(x,318,330,62);y5Img(x,"hr_beaver",318,330-k4aSicra(S,dt),62);
+      [292,310,328].forEach((cx,i)=>y5Img(x,"hr_chestnut",cx,330-(i===1?6:0),24));n1Img(x,"hr_basket",310,354,50)});
+    yOkti(x,S,A,150,354,54,null,"right",0);
+    k4aUst(x,W,S,"Sütuna dokun: işaretle. Sonra karta");
+    k4aPk.ciz(x,S,A)}};
+const k4aUcF=(r,lv,tur)=>{let ns,sn,el;
+  do{ns=tur===0?[0,1,2].map(()=>ri(r,100,399)):tur===1?shuffle(r,[ri(r,1000,2999),ri(r,100,999),ri(r,100,999)]):[0,1,2].map(()=>ri(r,1000,3299));sn=ns[0]+ns[1]+ns[2];el=k4aElde(ns,4)}
+  while(sn>(tur===0?999:9999)||el.reduce((u,v)=>u+(v?1:0),0)<(tur===2?2:1));
+  const ec=[0,1,2,3].reduce((u,c)=>u+(ns.reduce((s,n)=>s+k4aBs(n,c),0)%10)*10**c,0),gs=shuffle(r,[0,1,2,3,4]).slice(0,3).sort((u,v)=>u-v),gn=gs.map(i=>K4A_GUN[i]),o=k4aSec(r,sn,[ec!==sn?ec:null,sn+100,sn-100,sn+10,sn-10,ns[0]+ns[1]],[sn+1000,sn-1000]);
+  return{t:"Toplama işlemi",ns,sn,gn,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Kunduz pazarda ${gn[0][0]} ${m8Num(ns[0])} TL, ${gn[1][0]} ${m8Num(ns[1])} TL, ${gn[2][0]} ${m8Num(ns[2])} TL kazandı. Üç günde kaç TL kazandı?`,hint:"Üç sayıyı alt alta topla. Birler basamağından başla, eldeyi soldaki sütuna ekle.",failMsg:"Her sütundaki üç rakamı topla, eldeyi unutma",ansTxt:`${ns.map(m8Num).join(" + ")} = ${m8Num(sn)} TL`,oktiOk:`${m8Num(sn)} TL kazandı!`,lvl:lv}};
+GFACT.k4auc4=[r=>k4aUcF(r,"E",0),r=>k4aUcF(r,"N",1),r=>k4aUcF(r,"F",2)];
+
+// ---------------------------------------------------------------- 8) EKSİK SAYI (çıkarma işleminde eksik eksilen ya da çıkan) · s. 43 Örnek 2–3, s. 46 Etkinlik 1
+const K4A_ES={xr:206,cw:34,ry:[130,178,236],cz:204},K4A_TER=["Eksilen","Çıkan","Fark"];
+const SPEC_K4A_ESAY={H:440,
+  init(f,S,A){A.c.noTheme=true;S.ad=[0,0,0];k4aPk.init(f,S,A)},
+  down(p,S,A){if(k4aPk.down(p,S,A))return;const E=K4A_ES;if(p.x>40&&p.x<290)for(let i=0;i<3;i++)if(Math.abs(p.y-E.ry[i])<20){S.ad[i]=1-S.ad[i];sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,E=K4A_ES,dt=k4aSure(S),vs=[f.n1,f.n2,f.sn];k4aPanel(x,W,"Ormandaki tahta");
+    k4aKes(x,W,()=>{k4aOrman(x,W,300);k4aTahta(x,28,88,262,196,320);
+      vs.forEach((v,i)=>{const y=E.ry[i];
+        if(i===f.gz){const w=4*E.cw+6,X=E.xr-w+3,zp=S.locked?Math.abs(Math.sin(dt*.16))*4:0;x.fillStyle=S.locked?"#dcfce7":"#fff4c9";x.strokeStyle=S.locked?"#1f9e63":"#f2a20c";x.lineWidth=2.5;x.setLineDash(S.locked?[]:[6,4]);x.beginPath();x.roundRect(X,y-20-zp,w,40,8);x.fill();x.stroke();x.setLineDash([]);if(S.locked)k4aSatir(x,v,E.xr,E.cw,y+1-zp,28,"#166534");else label(x,"?",X+w/2,y+1,28,"#c2410c")}
+        else k4aSatir(x,v,E.xr,E.cw,y+1,28,"#2b2a33");
+        if(S.ad[i]||S.locked){x.font="700 15px Baloo2, Nunito, sans-serif";const tw=x.measureText(K4A_TER[i]).width+14;x.fillStyle="#e3f3fc";x.beginPath();x.roundRect(246-tw/2,y-12,tw,24,8);x.fill();label(x,K4A_TER[i],246,y+1,15,"#1f3b5a")}});
+      label(x,"−",52,E.ry[1],30,"#3a2a10");k4aCizgi(x,44,E.xr+4,E.cz)});
+    yOkti(x,S,A,W-56,352,60,null,"left",0);
+    k4aUst(x,W,S,"Satıra dokun: adını gör. Sonra karta");
+    k4aPk.ciz(x,S,A)}};
+const k4aEsayF=(r,lv,tur)=>{let n1,n2,bz;const L=tur?4:3;
+  do{n1=ri(r,tur?1300:300,10**L-1);n2=ri(r,100,n1-100);bz=k4aBozma(n1,n2,4)}while(tur===0?bz.some(v=>v):!bz.some(v=>v));
+  const sn=n1-n2,gz=tur===2?0:1,ans=gz?n2:n1,pri=gz?[n1+sn<=9999?n1+sn:null,sn,n2+100,n2-100,n2+10,n2-10]:[n2>sn?n2-sn:sn-n2,n1+100,n1-100,n1+10,n1-10,n1-1000];
+  const o=k4aSec(r,ans,pri,[ans+200,ans+1000]),ifd=gz?`${m8Num(n1)} − ? = ${m8Num(sn)}`:`? − ${m8Num(n2)} = ${m8Num(sn)}`;
+  return{t:"Çıkarma işlemi",n1,n2,sn,gz,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`${ifd} işleminde soru işaretinin yerine hangi sayı gelmeli?`,hint:gz?"Eksilenden farkı çıkarırsan çıkanı bulursun.":"Çıkan ile farkı toplarsan eksileni bulursun.",failMsg:gz?"Eksilenden farkı çıkar":"Çıkan ile farkı topla",ansTxt:gz?`${m8Num(n1)} − ${m8Num(sn)} = ${m8Num(n2)}`:`${m8Num(n2)} + ${m8Num(sn)} = ${m8Num(n1)}`,oktiOk:`Eksik sayı ${m8Num(ans)}!`,lvl:lv}};
+GFACT.k4aesay4=[r=>k4aEsayF(r,"E",0),r=>k4aEsayF(r,"N",1),r=>k4aEsayF(r,"F",2)];
+
+// ---------------------------------------------------------------- 9) YÜZ ÇIKAR (100'ün katlarını zihinden çıkarma) · s. 47 (1923 − 200), s. 48 Etkinlik 1
+const K4A_YZ={xr:280,cw:56,ry:[158,202,252],cz:226};
+const SPEC_K4A_YUZ={H:440,
+  init(f,S,A){A.c.noTheme=true;S.sut=-1;k4aPk.init(f,S,A)},
+  down(p,S,A){if(k4aPk.down(p,S,A))return;const Y=K4A_YZ;if(p.y>98&&p.y<272)for(let c=0;c<4;c++)if(Math.abs(p.x-k4aSx(Y.xr,Y.cw,c))<Y.cw/2){S.sut=S.sut===c?-1:c;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,Y=K4A_YZ,dt=k4aSure(S),sut=S.locked?2:S.sut;k4aPanel(x,W,"Ormandaki basamak tahtası");
+    k4aKes(x,W,()=>{k4aOrman(x,W,300);k4aTahta(x,26,88,268,196,320);k4aBaykus(x,S,dt,326,336);
+      for(let c=0;c<4;c++){const cx=k4aSx(Y.xr,Y.cw,c),on=sut===c;x.fillStyle=on?"rgba(255,201,40,.35)":K4A_BRENK[c];x.globalAlpha=on?1:.5;x.fillRect(cx-Y.cw/2+2,98,Y.cw-4,176);x.globalAlpha=1;x.fillStyle=K4A_BRENK[c];x.beginPath();x.roundRect(cx-26,100,52,24,7);x.fill();label(x,K4A_BAS[c],cx,113,14,"#4a3420")}
+      k4aSatir(x,f.n1,Y.xr,Y.cw,Y.ry[0],30,"#2b2a33");k4aSatir(x,f.n2,Y.xr,Y.cw,Y.ry[1],30,"#2b2a33");label(x,"−",48,Y.ry[1],30,"#3a2a10");k4aCizgi(x,40,Y.xr-2,Y.cz);
+      if(S.locked)k4aSatir(x,f.sn,Y.xr,Y.cw,Y.ry[2]-Math.abs(Math.sin(dt*.16))*3,30,"#166534");else label(x,"?",k4aSx(Y.xr,Y.cw,0),Y.ry[2],28,"#c2410c")});
+    yOkti(x,S,A,160,354,52,null,"right",0);
+    k4aUst(x,W,S,"Sütuna dokun: işaretle. Sonra karta");
+    k4aPk.ciz(x,S,A)}};
+const k4aYuzF=(r,lv,tur)=>{let n1,k;
+  do{n1=tur===2?ri(r,1100,9999):ri(r,200,999);k=tur===0?ri(r,1,2):ri(r,2,tur===1?5:8)}while(k4aBs(n1,2)<k+(tur===0?1:0)||(tur===1&&n1-k*100<10));
+  const n2=k*100,sn=n1-n2,o=k4aSec(r,sn,[n1-k*10,n1-k,n1+n2,sn+100,sn-100,tur===2&&n1>k*1000?n1-k*1000:null],[sn+200]);
+  return{t:"Zihinden çıkarma",n1,n2,sn,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`${m8Num(n1)} − ${m8Num(n2)} işlemini zihinden yap. Sonuç kaçtır?`,hint:"100'ün katını çıkarırken yalnız yüzler basamağı azalır. Onlar ve birler basamağı değişmez.",failMsg:"Yalnız yüzler basamağı azalır",ansTxt:`Yüzler basamağı ${k4aBs(n1,2)} − ${k} = ${k4aBs(n1,2)-k} → ${m8Num(sn)}`,oktiOk:`Sonuç ${m8Num(sn)}!`,lvl:lv}};
+GFACT.k4ayuz4=[r=>k4aYuzF(r,"E",0),r=>k4aYuzF(r,"N",1),r=>k4aYuzF(r,"F",2)];
+
+// ---------------------------------------------------------------- 10) ON ÇIKAR (10'un katlarını zihinden çıkarma: onar onar geri) · s. 47 (247 − 30), s. 48 Etkinlik 1
+const K4A_KT={x0:266,ara:92,gy:286};
+const k4aKtX=(i,cam)=>K4A_KT.x0-K4A_KT.ara*i+cam;
+const SPEC_K4A_ON={H:384,
+  init(f,S,A){A.c.noTheme=true;k4aSifir(S);S.sy=0;S.ry=0;S.cam=0;S.zt=-99;
+    A.btn("Geri al",()=>{if(S.locked)return;if(S.sy>0){S.sy--;S.zt=S.t;sfx.pop()}});
+    A.btn("Tamam",()=>{if(S.locked)return;if(!S.sy){k4aUyar(S,"Önce tavşana dokun: zıplasın");return}if(S.sy===f.k)A.done();else{A.fail();k4aUyar(S,S.sy<f.k?"Daha zıplaması gerek":"Fazla zıpladı: Geri al")}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;if(p.y>90&&p.y<350){if(S.sy>=f.mx){k4aUyar(S,"Patika burada bitiyor");return}S.sy++;S.zt=S.t;sfx.pop()}},
+  draw(x,S,A){const f=S.f,W=A.W,K=K4A_KT,dt=k4aSure(S);if(S.locked)S.sy=f.k;S.ry+=(S.sy-S.ry)*.16;if(Math.abs(S.sy-S.ry)<.01)S.ry=S.sy;const camT=Math.max(0,K.ara*S.sy-140);S.cam+=(camT-S.cam)*.12;
+    k4aPanel(x,W,"Orman patikasındaki kütükler",314);
+    k4aKes(x,W,()=>{k4aOrman(x,W,190,374);x.fillStyle="#d9b98a";x.fillRect(22,244,W-44,52);x.fillStyle="rgba(140,95,45,.25)";x.fillRect(22,294,W-44,3);
+      for(let i=0;i<=f.mx;i++){const sx=k4aKtX(i,S.cam);if(sx<-40||sx>W+40)continue;n1Img(x,"hr_wood",sx,K.gy,60);
+        const gor=i===0||i===S.sy,ty=k4aTabela(x,sx,336,70,30,8,i===S.sy&&S.locked?"#3dbb8a":null);label(x,gor?m8Num(f.n1-10*i):"?",sx,ty+1,gor?18:17,gor?"#2b2a33":"#a79f8e")}
+      const fr=S.ry-Math.floor(S.ry),rx=k4aKtX(S.ry,S.cam),zp=(S.ry!==S.sy?Math.sin(fr*Math.PI)*34:0)+k4aSicra(S,dt);
+      n1Golge(x,rx,K.gy-47,46);y5Img(x,"hr_rabbit",rx,K.gy-37-zp,72)},374);
+    yOkti(x,S,A,W-44,371,44,null,"left",0);
+    k4aUst(x,W,S,"Tavşana dokun: 10 geri zıplar")}};
+const k4aOnF=(r,lv,tur)=>{let n1,k;
+  do{n1=ri(r,tur===2?201:120,999);k=tur===0?ri(r,2,4):tur===1?ri(r,4,7):ri(r,5,9)}while(tur<2?k4aBs(n1,1)<k:k4aBs(n1,1)>=k);
+  const sn=n1-10*k,mx=Math.min(12,k+3);
+  return{t:"Zihinden çıkarma",n1,k,mx,sn,a:m8Num(sn),q:`Tavşan her zıplayışta 10 geri gidiyor. ${m8Num(n1)} − ${k*10} işleminin sonucuna varması için tavşanı zıplat.`,hint:`${k*10} içinde ${k} tane 10 var. Onlar basamağı ${k} azalır, birler basamağı değişmez.`,failMsg:`${k*10} içinde kaç tane 10 var?`,ansTxt:`${k} kez 10 geri: ${m8Num(n1)} − ${k*10} = ${m8Num(sn)}`,oktiOk:`Sonuç ${m8Num(sn)}!`,lvl:lv}};
+GFACT.k4aon4=[r=>k4aOnF(r,"E",0),r=>k4aOnF(r,"N",1),r=>k4aOnF(r,"F",2)];
+
+// ---------------------------------------------------------------- 11) YÜZ EKLE (100'ün katlarını zihinden toplama; yüzler 9'u geçerse binler değişir) · s. 57 Örnek 3, s. 58 Etkinlik 1
+const k4aYeYer=(f,i)=>{const n=f.is.length,sut=n>4?3:2,sx=n>4?[82,190,298]:[118,262];return{cx:sx[i%sut],gy:i<sut?220:316}};
+const SPEC_K4A_YE={H:384,
+  init(f,S,A){A.c.noTheme=true;k4aSifir(S);S.sc=f.is.map(()=>0);
+    A.btn("Tamam",()=>{if(S.locked)return;if(!S.sc.some(v=>v)){k4aUyar(S,"Önce bir tabelaya dokun");return}const ok=f.is.every((z,i)=>!!S.sc[i]===z.ok);if(ok)A.done();else{A.fail();k4aUyar(S,f.is.some((z,i)=>S.sc[i]&&!z.ok)?"Seçtiğin bir tabela uymuyor":"Seçmediğin bir tabela daha var")}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.is.length;i++){const Y=k4aYeYer(f,i);if(Math.abs(p.x-Y.cx)<52&&p.y>Y.gy-78&&p.y<Y.gy-6){S.sc[i]=1-S.sc[i];sfx.pop();return}}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4aSure(S);k4aPanel(x,W,"Orman açıklığındaki tabelalar");
+    k4aKes(x,W,()=>{k4aOrman(x,W,140);
+      f.is.forEach((z,i)=>{const Y=k4aYeYer(f,i),on=S.locked?z.ok:!!S.sc[i],zp=S.locked&&z.ok?Math.abs(Math.sin(dt*.16+i))*4:0;
+        if(on){x.fillStyle=S.locked?"#3dbb8a":"#ffc928";x.beginPath();x.roundRect(Y.cx-55,Y.gy-72-zp,110,62,12);x.fill()}
+        const ty=k4aTabela(x,Y.cx,Y.gy-zp,102,54,14);const ys=`${m8Num(z.s)} + ${z.k}`;label(x,ys,Y.cx,S.locked?ty-10:ty+1,s3Fit(x,ys,90,18),"#2b2a33");if(S.locked)label(x,`= ${m8Num(z.s+z.k)}`,Y.cx,ty+12,16,z.ok?"#166534":"#8a7a66")})});
+    yOkti(x,S,A,W-48,352,48,null,"left",0);
+    k4aUst(x,W,S,"Tabelaya dokun: seç ya da bırak")}};
+const k4aYeF=(r,lv,tur)=>{const n=tur===0?4:6;let is;
+  do{is=Array.from({length:n},()=>{const s=tur===2?ri(r,1000,8999):ri(r,100,999),k=100*(tur===0?ri(r,1,3):ri(r,1,9)),ok=tur===2?k4aBs(s,2)+k/100>=10:s+k>=1000;return{s,k,ok}})}
+  while(is.filter(z=>z.ok).length<(tur?2:1)||is.filter(z=>!z.ok).length<2||new Set(is.map(z=>z.s)).size<n);
+  return{t:"Zihinden toplama",is,a:is.filter(z=>z.ok).map(z=>`${m8Num(z.s)} + ${z.k}`).join(", "),q:tur===2?"Zihinden topla. Toplamda binler basamağı değişen işlemlerin tabelalarına dokun.":"Zihinden topla. Toplamı dört basamaklı olan işlemlerin tabelalarına dokun.",hint:"100'ün katını eklerken yüzler basamağı artar. Yüzler basamağı 9'u geçerse binler basamağı da değişir.",failMsg:"Yüzler basamağındaki rakama eklenen yüzlükleri say",ansTxt:"Yüzler basamağı 9'u geçenlerde binler basamağı değişir",oktiOk:"Hepsini buldun!",lvl:lv}};
+GFACT.k4aye4=[r=>k4aYeF(r,"E",0),r=>k4aYeF(r,"N",1),r=>k4aYeF(r,"F",2)];
+
+// ---------------------------------------------------------------- KAYIT
+const K4A_DEF={k4adiz:["Alt Alta Diz","🧱","Toplama işlemi"],k4atop:["Eldesiz Toplama","➕","Toplama işlemi"],k4aelde:["Eldeli Toplama","🎒","Toplama işlemi"],k4auc:["Üç Sayıyı Topla","🧺","Toplama işlemi"],k4aeks:["Eksik Rakam","🔍","Toplama işlemi"],
+  k4acik:["Bozmadan Çıkar","➖","Çıkarma işlemi"],k4aboz:["Bozarak Çıkar","🔨","Çıkarma işlemi"],k4aesay:["Eksik Sayı","❓","Çıkarma işlemi"],k4ayuz:["Yüz Çıkar","💯","Zihinden çıkarma"],k4aon:["On Çıkar","🔟","Zihinden çıkarma"],k4aye:["Yüz Ekle","📈","Zihinden toplama"]};
+const K4A_ENG={};Object.entries({k4adiz:SPEC_K4A_DIZ,k4atop:SPEC_K4A_TOP,k4aelde:SPEC_K4A_ELDE,k4auc:SPEC_K4A_UC,k4aeks:SPEC_K4A_EKS,k4acik:SPEC_K4A_CIK,k4aboz:SPEC_K4A_BOZ,k4aesay:SPEC_K4A_ESAY,k4ayuz:SPEC_K4A_YUZ,k4aon:SPEC_K4A_ON,k4aye:SPEC_K4A_YE}).forEach(([k,v])=>K4A_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
+const K4A_EV={k4adiz:HCx("Basamak Sütunları","Toplama işlemi","Kareli kâğıt, kalem",["Kâğıda dört sütun çizin: binler, yüzler, onlar, birler.","Bir dört basamaklı, bir üç basamaklı sayı söyleyin.","Çocuk iki sayıyı birler basamağından hizalayarak alt alta yazsın."],"Üç basamaklı sayının ilk rakamı hangi sütuna geldi?"),
+  k4atop:HCx("Market Fişi","Toplama işlemi","Kâğıt, kalem",["İki ürünün fiyatını alt alta yazın: 2 340 ve 1 425.","Çocuk birler basamağından başlayarak toplasın.","Sonucu yüksek sesle okusun."],"Hangi basamaktan başladın, neden?"),
+  k4aelde:HCx("Elde Var Bir","Toplama işlemi","Kâğıt, renkli kalem",["Toplamı 10'u geçen sütunu olan bir işlem yazın: 3 765 + 2 816.","Çocuk eldeyi renkli kalemle soldaki sütunun üstüne yazsın.","Eldeyi o sütunun toplamına eklemeyi birlikte kontrol edin."],"Elde neden soldaki sütuna geçer?"),
+  k4auc:HCx("Üç Günlük Harcama","Toplama işlemi","Üç alışveriş fişi",["Üç günün harcamasını alt alta yazın.","Çocuk üç sayıyı birler basamağından başlayarak toplasın.","Sonucu fişlerle birlikte kontrol edin."],"Üç rakamın toplamı 20'yi geçerse elde kaç olur?"),
+  k4aeks:HCx("Kayıp Rakam","Toplama işlemi","Kâğıt, yapışkan not",["Bir toplama işlemi yazın.","İki rakamın üstünü yapışkan notla kapatın.","Çocuk kapalı rakamları sütun sütun bulsun."],"Sonuçtaki rakam eksikse nasıl buldun?"),
+  k4acik:HCx("Kalan Sayfa","Çıkarma işlemi","Kalın bir kitap",["Kitabın sayfa sayısını yazın: 385.","Okunan sayfa sayısını altına yazın: 132.","Çocuk kalan sayfayı birler basamağından başlayarak bulsun."],"Hangi sütunda en küçük fark çıktı?"),
+  k4aboz:HCx("Onluk Bozma","Çıkarma işlemi","Kâğıt, kalem",["Bir çıkarma işlemi yazın: 2 822 − 1 590.","Çocuk çıkmayan basamakta soldan 1 alsın, üstüne küçük yazsın.","Sonucu toplama ile kontrol edin."],"Soldan 1 aldığında o basamak ne kadar arttı?"),
+  k4aesay:HCx("Saklı Sayı","Çıkarma işlemi","Kâğıt, kalem",["Bir çıkarma işlemi yazın, çıkanı kapatın.","Çocuk eksilen ile farktan çıkanı bulsun.","Sonra eksileni kapatın ve aynısını yapın."],"Eksileni bulmak için hangi işlemi yaptın?"),
+  k4ayuz:HCx("Yüzlerle Geri","Zihinden çıkarma","Kâğıt, kalem",["Dört basamaklı bir sayı söyleyin: 1 923.","Çocuk zihinden 200 çıkarsın.","Hangi basamağın değiştiğini birlikte bulun."],"Onlar ve birler basamağı neden değişmedi?"),
+  k4aon:HCx("Onar Geri Say","Zihinden çıkarma","Merdiven ya da kaldırım taşları",["Bir sayı seçin: 476.","Her adımda 10 geri sayarak yürüyün.","4 adım sonra hangi sayıya vardığınızı söyleyin."],"476'dan 40 çıkarınca hangi basamak değişti?"),
+  k4aye:HCx("Yüzlerle İleri","Zihinden toplama","Kâğıt, kalem",["Bir sayı yazın: 3 768.","Çocuk zihinden 300 eklesin.","Binler basamağının değişip değişmediğini konuşun."],"Yüzler basamağı 9'u geçince ne oldu?")};
+Object.keys(K4A_DEF).forEach(b=>{const id=b+"4";if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:K4A_DEF[b][0],ico:K4A_DEF[b][1],task:K4A_DEF[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=K4A_ENG[b];if(typeof HOME!=="undefined")HOME[id]=K4A_EV[b];if(SETS[10]&&SETS[10][4]&&!SETS[10][4].includes(id))SETS[10][4].push(id)});
+
+}catch(e){console.error("EKIM HATA ekim4a",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#fbf1e2";x.fillRect(0,0,W,H)};
 // EKİM yeni oyunlar · ekim1b · 1. sınıf, iş listesi 12–21 · Sonbahar Ormanı
 // Kitap: MEB 1. sınıf 1. kitap, 2. tema: ritmik sayma s. 107–121, örüntüler s. 122–129, tahmin s. 130–135.
 // Üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, alt, wrong, S, mode yalnız motorun kendi anlamıyla kullanılır.
@@ -27796,6 +28076,352 @@ Object.keys(K3B_DEF).forEach(b=>{const id=b+"3";if(!GFACT[id])return;GFACT[id]=G
 }catch(e){console.error("EKIM HATA ekim3b",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#fbf1e2";x.fillRect(0,0,W,H)};
+// EKİM yeni oyunlar · ekim4b · 4. sınıf · Sonbahar Ormanı (iş listesi 12–21)
+// Kitap: MEB 4. sınıf, 1. ünite sonu ve 2. ünite: zihinden toplama s. 57, toplama problemleri s. 59–64, çıkarmada tahmin s. 65–67, çıkarma problemleri s. 68–70, toplama s. 38–40.
+// Kurallar: GORSEL_KURALLAR.md sabit 10 madde. Nesneler Fluent 3D (hr_*); elle yalnız zemin, tahta, tabela, masa, raf, sayaç ve şerit modeli.
+// Soru sayfanın üstünde yazar; tuvalde tekrar edilmez. Tuvalde yalnız "neye dokunulur" hapı ve panel başlığı var.
+// ALAN ADI TUZAĞI: üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, alt, wrong, S, mode kendi verin için kullanılmaz.
+// Sayı yazımı kitaptaki gibi: dört basamaklı sayı boşluksuz (3957), beş basamaklı boşluklu (11 022).
+
+// ---------------------------------------------------------------- ORTAK KİT (yalnız bu dosya)
+const k4bUyar=(S,m)=>{if(!window._otoDry)S.uy={t:S.t,m}};
+const k4bUst=(x,W,S,yon)=>{const uy=!S.locked&&S.uy&&S.t-S.uy.t<150;m6Pill(x,S.locked?S.f.oktiOk:uy?S.uy.m:yon,W/2,26,13,uy?"#8a3b12":"#4a3420",uy?"#fff0e0":"rgba(255,255,255,.94)")};
+const k4bPanel=(x,W,ad,h)=>uiPanel(x,14,60,W-28,h||298,ad);
+const k4bKes=(x,W,fn,yb)=>{x.save();x.beginPath();x.roundRect(22,78,W-44,(yb||358)-78,10);x.clip();fn();x.restore()};
+const k4bSure=S=>{if(!S.locked)return 0;if(S.lt==null)S.lt=S.t;return S.t-S.lt};
+const k4bSifir=S=>{S.sel=null;S.msg=null;S.uy=null;S.lt=null;S.bad=null;S.cz=0};
+const k4bSicra=(S,dt,k)=>S.locked?Math.abs(Math.sin(dt*.16+(k||0)))*8:0;
+const k4bN=n=>n>=10000?m8Num(n):String(n);
+const k4bBs=(n,c)=>Math.floor(n/10**c)%10;
+const k4bUz=n=>String(n).length;
+const k4bBuyuk=s=>s.charAt(0).toLocaleUpperCase("tr")+s.slice(1);
+const k4bOkti=(x,S,A,cx,gy,w)=>yOkti(x,S,A,cx,gy,w,null,"left",0);
+const k4bOrman=(x,W,y0,yb)=>{yb=yb||358;x.fillStyle=sGrad(x,0,78,0,y0,[[0,"#ffe6bd"],[1,"#fff7ea"]]);x.fillRect(22,78,W-44,y0-78);
+  [[.1,40,"#f3b562"],[.34,52,"#e9924f"],[.6,44,"#f0c56e"],[.84,50,"#e07b45"]].forEach(z=>{x.fillStyle=z[2];x.beginPath();x.ellipse(22+(W-44)*z[0],y0+8,z[1]*1.5,z[1],0,0,Math.PI*2);x.fill()});
+  x.fillStyle=sGrad(x,0,y0,0,yb,[[0,"#d3df92"],[1,"#a9c56c"]]);x.fillRect(22,y0,W-44,yb-y0);x.fillStyle="rgba(255,255,255,.3)";x.fillRect(22,y0,W-44,2);
+  for(let i=0;i<9;i++){const gx=34+((i*97)%(W-70)),gy=y0+12+((i*53)%Math.max(8,yb-18-y0));x.fillStyle=["rgba(214,120,40,.4)","rgba(190,150,40,.4)","rgba(160,90,40,.34)"][i%3];x.beginPath();x.ellipse(gx,gy,6,2.6,(i%4)*.5,0,Math.PI*2);x.fill()}};
+const k4bPatika=(x,W,gy)=>{x.fillStyle="#d9b98a";x.fillRect(22,gy-26,W-44,38);x.fillStyle="rgba(140,95,45,.25)";x.fillRect(22,gy+10,W-44,3)};
+const k4bTahta=(x,X,Y,w,h,gy)=>{x.fillStyle="rgba(0,0,0,.14)";[X+30,X+w-30].forEach(bx=>{x.beginPath();x.ellipse(bx,gy,13,3.5,0,0,Math.PI*2);x.fill()});x.fillStyle="#8f6a3e";[X+26,X+w-34].forEach(bx=>x.fillRect(bx,Y+h-4,8,gy-Y-h+4));x.fillStyle="rgba(60,30,5,.2)";x.beginPath();x.roundRect(X+3,Y+5,w,h,12);x.fill();x.fillStyle="#b98a58";x.beginPath();x.roundRect(X,Y,w,h,12);x.fill();x.fillStyle="#fffaf0";x.beginPath();x.roundRect(X+7,Y+7,w-14,h-14,7);x.fill()};
+// ağaç kovuğundaki kiler: zemini y1'den aşağı
+const k4bKovuk=(x,W,y1)=>{x.fillStyle="#7a4f2a";x.fillRect(22,78,W-44,280);x.strokeStyle="rgba(60,30,10,.35)";x.lineWidth=2;for(let i=0;i<9;i++){const bx=24+i*((W-48)/8);x.beginPath();x.moveTo(bx,78);x.quadraticCurveTo(bx+5,218,bx,358);x.stroke()}
+  x.fillStyle=sGrad(x,0,84,0,y1,[[0,"#f6e2bb"],[1,"#e8c992"]]);x.beginPath();x.roundRect(30,84,W-60,300,[58,58,0,0]);x.fill();
+  x.save();x.beginPath();x.roundRect(30,84,W-60,300,[58,58,0,0]);x.clip();x.strokeStyle="rgba(150,100,50,.13)";x.lineWidth=2;for(let i=0;i<7;i++){const bx=52+i*46;x.beginPath();x.moveTo(bx,84);x.quadraticCurveTo(bx-6,(84+y1)/2,bx,y1);x.stroke()}
+  x.fillStyle=sGrad(x,0,y1,0,358,[[0,"#bf9160"],[1,"#a67848"]]);x.fillRect(30,y1,W-60,358-y1);x.fillStyle="rgba(90,55,20,.28)";x.fillRect(30,y1,W-60,3);x.restore()};
+// yandan görünen ahşap masa (piknik masası, pazar tezgâhı): üst yüzeyi y, ayakları gy'de çimende
+const k4bMasa=(x,X,w,y,gy,on)=>{x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.ellipse(X+w/2,gy,w*.5,6,0,0,Math.PI*2);x.fill();x.fillStyle="#8f6a3e";[X+14,X+w-26].forEach(bx=>x.fillRect(bx,y,12,gy-y));
+  x.fillStyle="#c99a62";x.beginPath();x.roundRect(X-4,y-6,w+8,12,4);x.fill();x.fillStyle="#a97a45";x.fillRect(X-4,y+4,w+8,5);
+  if(on){x.fillStyle="#b98a58";x.fillRect(X,y+9,w,on);x.strokeStyle="rgba(90,55,20,.25)";x.lineWidth=1.5;for(let i=1;i<6;i++){x.beginPath();x.moveTo(X+i*w/6,y+9);x.lineTo(X+i*w/6,y+9+on);x.stroke()}}};
+// içindekiler görünen sepet: ürün sepetin ağzından taşar
+const K4B_SY={hr_chestnut:22,hr_red_apple:26,hr_pear:28,hr_tangerine:25,hr_carrot:30,hr_potato:26,hr_mushroom:26,hr_cookie:26,hr_ear_of_corn:30};
+const k4bSepet=(x,k,cx,gy,bz,zp)=>{zp=zp||0;const rim=gy-bz*.6,s=Math.max(22,Math.round((K4B_SY[k]||24)*bz/72));[[-.2,3],[.2,3],[0,-4],[-.08,1],[.1,0]].forEach(o=>y5Img(x,k,cx+o[0]*bz,rim+o[1]-zp+s*.55,s));y5Img(x,"hr_basket",cx,gy-zp,bz)};
+// sepetin önündeki etiket: üst yazı küçük, sayı büyük
+const k4bEtiket=(x,cx,cy,ust,sayi,renk)=>{x.font="700 17px Baloo2, Nunito, sans-serif";let w=Math.max(54,x.measureText(sayi).width+16);if(ust){x.font="700 13px Baloo2, Nunito, sans-serif";w=Math.max(w,x.measureText(ust).width+14)}h=ust?40:26;x.fillStyle="rgba(60,30,10,.2)";x.beginPath();x.roundRect(cx-w/2+1,cy-h/2+3,w,h,7);x.fill();x.fillStyle=renk||"#fff";x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,7);x.fill();x.strokeStyle="#a8761c";x.lineWidth=1.6;x.stroke();
+  if(ust){label(x,ust,cx,cy-9,13,"#8a5a2a");label(x,sayi,cx,cy+9,17,"#2b2a33")}else label(x,sayi,cx,cy+1,17,"#2b2a33")};
+// çimene ya da zemine gömülü küçük tabela: iki satır (üst yazı, sayı)
+const k4bLevha=(x,cx,gy,ust,sayi,renk)=>{const h=ust?42:30,Y=gy-10-h;x.fillStyle="rgba(0,0,0,.14)";x.beginPath();x.ellipse(cx,gy,11,3.2,0,0,Math.PI*2);x.fill();x.fillStyle="#8f6a3e";x.fillRect(cx-3.5,Y+h-3,7,13);k4bEtiket(x,cx,Y+h/2,ust,sayi,renk)};
+// seçme kartları
+const k4bKutu=(f,A,i)=>{const n=f.opts.length;if(f.duz==="sat")return{x:20,y:A.H-(n-i)*46-2,w:A.W-40,h:40};const w=n>3?84:104,g=6,x0=(A.W-n*w-(n-1)*g)/2;return{x:x0+i*(w+g),y:A.H-68,w,h:60}};
+const k4bPk={init(f,S,A){k4bSifir(S);A.btn("Tamam",()=>{if(S.locked)return;if(S.sel==null){k4bUyar(S,"Önce bir karta dokun");return}if(S.sel===f.ai)A.done();else{A.fail();S.bad=S.sel;S.badT=S.t;k4bUyar(S,f.failMsg);S.sel=null}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return true;for(let i=0;i<f.opts.length;i++)if(kHit(p,k4bKutu(f,A,i))){S.sel=S.sel===i?null:i;sfx.pop();return true}return false},
+  ciz(x,S,A){const f=S.f;f.opts.forEach((o,i)=>{const b=k4bKutu(f,A,i),sel=S.sel===i,ok=S.locked&&i===f.ai,bad=S.bad===i&&S.t-S.badT<40,bb={...b,x:b.x+(bad?Math.sin((S.t-S.badT)*.9)*6:0)};
+    kCard(x,bb,"",{bg:ok?"#dcfce7":sel?"#fff4c9":"#fff",line:ok?"#3dbb8a":sel?"#f2a20c":"#c9b89a",lw:sel||ok?3.5:2.5});const ys=String(o);label(x,ys,bb.x+bb.w/2,bb.y+bb.h/2+1,f.duz==="sat"?s3Fit(x,ys,bb.w-20,17):21,ok?"#166534":"#2b2a33")})}};
+// rakam tuşları: tuvalin altında tek sıra
+const K4B_TUS={y:388,h:42,w:33,g:2.6};
+const k4bTusX=i=>(380-(10*K4B_TUS.w+9*K4B_TUS.g))/2+i*(K4B_TUS.w+K4B_TUS.g);
+const k4bTusVur=p=>{const T=K4B_TUS;if(p.y<T.y-3||p.y>T.y+T.h+3)return -1;for(let k=0;k<10;k++){const X=k4bTusX(k);if(p.x>=X-1.3&&p.x<=X+T.w+1.3)return k}return -1};
+const k4bTusCiz=(x,S)=>{const T=K4B_TUS;for(let k=0;k<10;k++){const X=k4bTusX(k),bas=S.tv===k&&S.t-S.tt<8?2:0;x.fillStyle="rgba(60,30,10,.25)";x.beginPath();x.roundRect(X+1,T.y+4,T.w,T.h,8);x.fill();x.fillStyle=S.locked?"#efe4cf":"#fffaf0";x.beginPath();x.roundRect(X,T.y+bas,T.w,T.h-bas,8);x.fill();x.strokeStyle="#b98a58";x.lineWidth=2.2;x.stroke();label(x,String(k),X+T.w/2,T.y+T.h/2+1+bas/2,21,S.locked?"#a79f8e":"#4a3420")}};
+// cevap kutuları (rakam tuşlarıyla yazılır). kutular: [{x,y,w,h,birim}]
+const k4bYazInit=(f,S,A,n,kontrol)=>{k4bSifir(S);S.yz=Array(n).fill("");S.ak=0;S.tv=-1;S.tt=-99;
+  A.btn("Sil",()=>{if(S.locked)return;if(S.yz[S.ak]){S.yz[S.ak]=S.yz[S.ak].slice(0,-1);sfx.pop()}else k4bUyar(S,"Bu kutu zaten boş")});
+  A.btn("Tamam",()=>{if(S.locked)return;if(S.yz.every(v=>!v)){k4bUyar(S,"Önce rakamlara basarak cevabı yaz");return}if(S.yz.some(v=>!v)){k4bUyar(S,"Boş kutu kaldı");return}const m=kontrol();if(!m)A.done();else{A.fail();k4bUyar(S,m)}},"")};
+const k4bYazDown=(p,S,kutular)=>{if(S.locked)return true;const tk=k4bTusVur(p);if(tk>=0){S.tv=tk;S.tt=S.t;if(S.yz[S.ak].length>=5){k4bUyar(S,"Sayı çok uzun oldu: Sil ile düzelt");return true}if(S.yz[S.ak]===""&&tk===0){k4bUyar(S,"Sayı 0 ile başlamaz");return true}S.yz[S.ak]+=tk;sfx.pop();return true}
+  for(let i=0;i<kutular.length;i++)if(kHit(p,kutular[i])){S.ak=i;sfx.pop();return true}return false};
+const k4bYazCiz=(x,S,kutular,dt)=>{kutular.forEach((b,i)=>{const ak=!S.locked&&S.ak===i&&kutular.length>1,v=S.yz[i],zp=S.locked?Math.abs(Math.sin(dt*.16+i))*4:0;
+  x.fillStyle="rgba(60,30,10,.18)";x.beginPath();x.roundRect(b.x+2,b.y+4-zp,b.w,b.h,9);x.fill();x.fillStyle=S.locked?"#dcfce7":ak||(!S.locked&&kutular.length===1)?"#fffdf2":"#fff";x.beginPath();x.roundRect(b.x,b.y-zp,b.w,b.h,9);x.fill();x.strokeStyle=S.locked?"#1f9e63":ak?"#f2a20c":"#a8761c";x.lineWidth=ak?3.2:2.2;x.setLineDash(v||S.locked?[]:[6,4]);x.stroke();x.setLineDash([]);
+  label(x,v?k4bN(+v):"?",b.x+b.w/2,b.y+b.h/2+1-zp,v?24:22,v?(S.locked?"#166534":"#2b2a33"):"#8a5a2a");
+  if(b.birim)label(x,b.birim,b.x+b.w+8+x.measureText(b.birim).width/2,b.y+b.h/2+1,17,"#4a3420")})};
+// seçenek kümesi (sayılar)
+const k4bSec=(r,ans,aday,n)=>{const o=[ans];for(const v of shuffle(r,aday))if(o.length<(n||4)&&v>0&&v<=99999&&!o.includes(v))o.push(v);let k=1;while(o.length<(n||4)){const v=ans+10*k*(k%2?1:-1);if(v>0&&!o.includes(v))o.push(v);k++}const sh=shuffle(r,o);return{opts:sh.map(k4bN),ai:sh.indexOf(ans)}};
+// hikâye kahramanları: [görsel, ad, -den hâli, -in hâli]
+const K4B_HAY={kirpi:["hr_hedgehog","Kirpi","kirpiden","Kirpinin"],sincap:["hr_chipmunk","Sincap","sincaptan","Sincabın"],tavsan:["hr_rabbit","Tavşan","tavşandan","Tavşanın"],kunduz:["hr_beaver","Kunduz","kunduzdan","Kunduzun"]};
+// ürünler: [görsel, ad]
+const K4B_UR={elma:["hr_red_apple","elma"],armut:["hr_pear","armut"],mandalina:["hr_tangerine","mandalina"],havuc:["hr_carrot","havuç"],patates:["hr_potato","patates"],misir:["hr_ear_of_corn","mısır"],kestane:["hr_chestnut","kestane"],mantar:["hr_mushroom","mantar"],kurabiye:["hr_cookie","kurabiye"]};
+
+// ---------------------------------------------------------------- 12) ON EKLE (10'un katlarını zihinden toplama; onlar 9'u geçerse yüzler değişir) · s. 57 Hatırlayalım
+// Not: iş listesindeki "Parçala Topla" kitapta yok. s. 57'de zihinden toplama yalnız 10, 100 ve katlarıyla anlatılıyor; 100'ün katlarını a ajanı yazdı, burada 10'un katları.
+const k4bOnYer=(f,i)=>{const L=f.L,w=L>3?50:54,g=L>3?8:10,x0=165-(L*w+(L-1)*g)/2;return{x:x0+i*(w+g),y:168,w,h:70}};
+const K4B_BAS=["birler","onlar","yüzler","binler"];
+const SPEC_K4B_ON={H:384,
+  init(f,S,A){A.c.noTheme=true;k4bSifir(S);S.d=f.sd.slice();
+    A.btn("Baştan",()=>{if(S.locked)return;S.d=f.sd.slice();sfx.pop()});
+    A.btn("Tamam",()=>{if(S.locked)return;if(S.d.every((v,i)=>v===f.sd[i])){k4bUyar(S,"Önce bir tekerleği çevir");return}if(S.d.every((v,i)=>v===f.td[i])){A.done();return}A.fail();
+      const L=f.L,c=k=>L-1-k;let m=f.failMsg;
+      if(S.d[c(0)]!==f.td[c(0)])m="Birler basamağı değişmez: onluk ekliyoruz";
+      else if(S.d[c(1)]!==f.td[c(1)])m=`Onlar basamağına ${f.k/10} onluk ekle`;
+      else if(L>2&&S.d[c(2)]!==f.td[c(2)])m=f.td[c(2)]!==f.sd[c(2)]?"Onlar 9'u geçti: yüzler basamağı 1 artar":"Yüzler basamağı değişmez";
+      else if(L>3&&S.d[c(3)]!==f.td[c(3)])m=f.td[c(3)]!==f.sd[c(3)]?"Yüzler 9'u geçti: binler basamağı 1 artar":"Binler basamağı değişmez";
+      k4bUyar(S,m)},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.L;i++){const b=k4bOnYer(f,i);if(p.x>b.x-4&&p.x<b.x+b.w+4){if(p.y>b.y-46&&p.y<b.y+b.h/2){S.d[i]=(S.d[i]+1)%10;sfx.pop();return}if(p.y>=b.y+b.h/2&&p.y<b.y+b.h+46){S.d[i]=(S.d[i]+9)%10;sfx.pop();return}}}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S);if(S.locked)S.d=f.td.slice();k4bPanel(x,W,"Ormandaki sayaç");
+    k4bKes(x,W,()=>{k4bOrman(x,W,150);k4bTahta(x,36,104,258,212,340);
+      for(let i=0;i<f.L;i++){const b=k4bOnYer(f,i),zp=S.locked?Math.abs(Math.sin(dt*.16+i*.8))*5:0,dg=S.d[i]!==f.sd[i];
+        if(!S.locked){[[b.y-22,-1],[b.y+b.h+22,1]].forEach(u=>{const cx=b.x+b.w/2,cy=u[0];x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.arc(cx+1,cy+2,15,0,Math.PI*2);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,15,0,Math.PI*2);x.fill();x.strokeStyle=u[1]<0?"#15803d":"#c2410c";x.lineWidth=2.5;x.stroke();x.fillStyle=u[1]<0?"#15803d":"#c2410c";x.beginPath();x.moveTo(cx-7,cy-u[1]*4);x.lineTo(cx+7,cy-u[1]*4);x.lineTo(cx,cy+u[1]*6);x.closePath();x.fill()})}
+        x.fillStyle="rgba(40,25,10,.3)";x.beginPath();x.roundRect(b.x+2,b.y+4-zp,b.w,b.h,10);x.fill();
+        x.fillStyle=sGrad(x,0,b.y-zp,0,b.y+b.h-zp,[[0,"#d9d3c7"],[.25,S.locked?"#dcfce7":dg?"#fff4c9":"#ffffff"],[.75,S.locked?"#dcfce7":dg?"#fff4c9":"#ffffff"],[1,"#d9d3c7"]]);x.beginPath();x.roundRect(b.x,b.y-zp,b.w,b.h,10);x.fill();x.strokeStyle=S.locked?"#1f9e63":dg?"#f2a20c":"#6b4423";x.lineWidth=dg||S.locked?3:2.4;x.stroke();
+        label(x,String(S.d[i]),b.x+b.w/2,b.y+b.h/2+1-zp,36,S.locked?"#166534":"#2b2a33");label(x,K4B_BAS[f.L-1-i],b.x+b.w/2,b.y+b.h+52,13,"#6b4423")}});
+    k4bOkti(x,S,A,330,352,80);
+    k4bUst(x,W,S,"Okun üstüne dokun: rakam artar ya da azalır")}};
+const k4bOnF=(r,lv,tur)=>{let s,k;
+  do{if(tur===0){s=ri(r,101,989);k=10*ri(r,1,4)}else if(tur===1){s=ri(r,101,889);k=10*ri(r,2,9)}else{s=ri(r,1001,9889);k=10*ri(r,3,9)}}
+  while(s%10===0&&tur<2||(tur===0?k4bBs(s,1)+k/10>9:k4bBs(s,1)+k/10<10)||s+k>=10**k4bUz(s)||(tur===2&&ri(r,0,1)&&k4bBs(s,2)!==9));
+  const hd=s+k,L=k4bUz(s),dz=n=>String(n).split("").map(Number);
+  return{t:"Zihinden toplama",s,k,hd,L,sd:dz(s),td:dz(hd),a:k4bN(hd),q:`Sayaçtaki sayıya zihinden ${k} ekle. Toplamı sayaçta göster.`,hint:"10'un katını eklerken birler basamağı değişmez. Onlar basamağı artar; 9'u geçerse yüzler basamağı da 1 artar.",failMsg:"Hangi basamağın değiştiğine bak",ansTxt:`${k4bN(s)} + ${k} = ${k4bN(hd)}`,oktiOk:`${k4bN(s)} + ${k} = ${k4bN(hd)}`,lvl:lv}};
+GFACT.k4bonek4=[r=>k4bOnF(r,"E",0),r=>k4bOnF(r,"N",1),r=>k4bOnF(r,"F",2)];
+
+// ---------------------------------------------------------------- 13) YÜZER SAY (100'ün katı olmayan sayıdan başlayarak yüzer ritmik sayma) · s. 57 Düşünelim ("373'ten başlayıp yüzerli artan sayılar")
+const k4bYzX=(f,i)=>{const n=f.seq.length,st=n>5?56:66;return 190-(n-1)*st/2+i*st};
+const K4B_YZG=330;
+const SPEC_K4B_YZ={H:440,
+  init(f,S,A){A.c.noTheme=true;k4bSifir(S);S.dol={};S.sk=f.bos[0];
+    A.btn("Tamam",()=>{if(S.locked)return;if(!f.bos.some(i=>S.dol[i]!=null)){k4bUyar(S,"Önce boş kütüğe bir sayı koy");return}if(f.bos.some(i=>S.dol[i]==null)){k4bUyar(S,"Boş kütük kaldı");return}
+      if(f.bos.every(i=>S.dol[i]===f.seq[i]))A.done();else{A.fail();const yi=f.bos.find(i=>S.dol[i]!==f.seq[i]);S.bad=yi;S.badT=S.t;k4bUyar(S,f.seq[yi]>=1000&&f.seq[yi-1]<1000||Math.floor(f.seq[yi]/1000)!==Math.floor(f.seq[yi-1]/1000)?"Yüzler 9'u geçince binler basamağı 1 artar":"Her kütükte yüzler basamağı 1 artar")}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;
+    for(let i=0;i<f.opts.length;i++)if(kHit(p,k4bKutu(f,A,i))){let h=S.sk;if(h==null)h=f.bos.find(j=>S.dol[j]==null);if(h==null){k4bUyar(S,"Değiştirmek için önce kütüğe dokun");return}S.dol[h]=+f.opts[i];const sr=f.bos.find(j=>S.dol[j]==null);S.sk=sr==null?null:sr;sfx.pop();return}
+    if(p.y>K4B_YZG-70&&p.y<K4B_YZG+8)for(const i of f.bos)if(Math.abs(p.x-k4bYzX(f,i))<27){if(S.dol[i]!=null)S.dol[i]=null;S.sk=i;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),n=f.seq.length;if(S.locked)f.bos.forEach(i=>S.dol[i]=f.seq[i]);k4bPanel(x,W,"Patikadaki kütükler");
+    k4bKes(x,W,()=>{k4bOrman(x,W,150);k4bPatika(x,W,K4B_YZG);
+      // tavşanın bulunduğu kütük: doğru cevapta kütükten kütüğe atlar
+      const ad=S.locked?Math.min(n-1,dt/26):0,ki=Math.floor(ad),fr=ad-ki;
+      for(let i=0;i<n;i++){const cx=k4bYzX(f,i),bos=f.bos.includes(i),v=bos?S.dol[i]:f.seq[i],sec=!S.locked&&bos&&S.sk===i,bad=S.bad===i&&S.t-S.badT<40;
+        if(sec){x.fillStyle="rgba(255,200,40,.9)";x.beginPath();x.ellipse(cx,K4B_YZG-2,30,8,0,0,Math.PI*2);x.fill()}
+        n1Img(x,"hr_wood",cx,K4B_YZG,66);
+        const tx=cx+(bad?Math.sin((S.t-S.badT)*.9)*5:0),ty=K4B_YZG-24;x.font="700 16px Baloo2, Nunito, sans-serif";const yz=v==null?"?":k4bN(v),w=Math.max(44,x.measureText(yz).width+12);
+        x.fillStyle=S.locked&&bos?"#dcfce7":bos?(v==null?"#fff7e0":"#fff4c9"):"#fff";x.beginPath();x.roundRect(tx-w/2,ty-12,w,24,7);x.fill();x.strokeStyle=S.locked&&bos?"#1f9e63":bos?"#f2a20c":"#8a7a66";x.lineWidth=bos?2.2:1.6;x.setLineDash(bos&&v==null?[4,3]:[]);x.stroke();x.setLineDash([]);
+        label(x,yz,tx,ty+1,v==null?18:16,v==null?"#8a5a2a":"#2b2a33")}
+      const xa=k4bYzX(f,ki),xb=k4bYzX(f,Math.min(n-1,ki+1)),hx=xa+(xb-xa)*fr,hy=K4B_YZG-50-(S.locked&&ki<n-1?Math.sin(fr*Math.PI)*30:0);
+      n1Img(x,"hr_rabbit",hx-2,hy,58,true)});
+    k4bOkti(x,S,A,318,228,74);
+    k4bUst(x,W,S,f.bos.length>1?"Boş kütüğe, sonra sayı kartına dokun":"Sayı kartına dokun: boş kütüğe gelir");
+    k4bPk.ciz(x,{...S,sel:null,locked:false},A)}};
+const k4bYzF=(r,lv,tur)=>{let s,n,bos;
+  if(tur===0){n=5;do s=ri(r,101,499);while(s%100===0||s%10===0&&ri(r,0,1));bos=[ri(r,2,4)]}
+  else{n=6;do s=tur===1?ri(r,501,899):ri(r,1101,8899);while(s%100===0||s%10===0&&tur===1||Math.floor((s+500)/1000)===Math.floor(s/1000)||Math.floor((s+100)/1000)!==Math.floor(s/1000));
+    const kr=[2,3,4,5].find(i=>Math.floor((s+100*i)/1000)!==Math.floor(s/1000));bos=[kr,pick(r,[1,2,3,4,5].filter(i=>i!==kr))].sort((u,v)=>u-v)}
+  const seq=Array.from({length:n},(_,i)=>s+100*i),cv=bos.map(i=>seq[i]);let ad=[];
+  cv.forEach(v=>{ad.push(v+10,v-90,v+1000,v-1000,v-10)});
+  const o=cv.slice();for(const v of shuffle(r,ad))if(o.length<4&&v>100&&!o.includes(v)&&!seq.includes(v))o.push(v);const sh=shuffle(r,o);
+  return{t:"Zihinden toplama",seq,bos,opts:sh.map(k4bN),a:cv.map(k4bN).join(", "),q:bos.length>1?"Tavşan yüzer yüzer sayarak atlıyor. Boş kütüklere hangi sayılar gelir?":"Tavşan yüzer yüzer sayarak atlıyor. Boş kütüğe hangi sayı gelir?",hint:"Yüzer sayarken her adımda 100 eklenir: yüzler basamağı 1 artar, onlar ve birler basamağı değişmez.",failMsg:"Her kütükte yüzler basamağı 1 artar",ansTxt:seq.map(k4bN).join(" → "),oktiOk:"Yüzer yüzer atladı!",lvl:lv}};
+GFACT.k4byuzer4=[r=>k4bYzF(r,"E",0),r=>k4bYzF(r,"N",1),r=>k4bYzF(r,"F",2)];
+
+// ---------------------------------------------------------------- 14) TOPLAMA PROBLEMİ (tek adımlı toplama problemi) · s. 59–61 Örnek 4
+const K4B_TPH=[["kirpi","elma"],["kirpi","mantar"],["sincap","kestane"],["tavsan","havuc"]];
+const K4B_AYLAR=[["Eylül","eylülde"],["Ekim","ekimde"]];
+const K4B_TPK=[{x:104,y:306,w:112,h:44}];
+const SPEC_K4B_TP={H:440,
+  init(f,S,A){A.c.noTheme=true;k4bYazInit(f,S,A,1,()=>+S.yz[0]===f.cev?null:+S.yz[0]===Math.abs(f.n1-f.n2)?"İki ayı birlikte soruyor: toplama yap":f.failMsg)},
+  down(p,S,A){k4bYazDown(p,S,K4B_TPK)},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),H=K4B_HAY[f.hk],U=K4B_UR[f.uk];if(S.locked)S.yz=[String(f.cev)];k4bPanel(x,W,`${H[3]} ${U[1]} sepetleri`);
+    k4bKes(x,W,()=>{k4bOrman(x,W,140);
+      n1Img(x,H[0],58,240-k4bSicra(S,dt),f.hk==="tavsan"?66:60,true);
+      [[140,f.n1,0],[236,f.n2,1]].forEach(o=>{k4bSepet(x,U[0],o[0],236,88,k4bSicra(S,dt,o[2]+1));k4bLevha(x,o[0],296,K4B_AYLAR[o[2]][0],k4bN(o[1]))});
+      k4bYazCiz(x,S,[{...K4B_TPK[0],birim:U[1]}],dt)});
+    k4bOkti(x,S,A,326,242,82);
+    k4bUst(x,W,S,"Rakamlara bas: cevabı kutuya yaz");
+    k4bTusCiz(x,S)}};
+const k4bTpF=(r,lv,tur)=>{const c=pick(r,K4B_TPH),H=K4B_HAY[c[0]],U=K4B_UR[c[1]];let n1,n2;
+  do{if(tur===0){n1=ri(r,120,499);n2=ri(r,110,450)}else if(tur===1){n1=ri(r,1100,4999);n2=ri(r,120,899)}else{n1=ri(r,1200,5999);n2=ri(r,1100,3999)}}while(n1+n2>9999||(tur===0&&n1+n2>999)||n1%10===0||n2%10===0);
+  const cev=n1+n2,ad=U[1];
+  return{t:"Toplama problemleri",hk:c[0],uk:c[1],n1,n2,cev,a:k4bN(cev),q:`${H[1]} eylülde ve ekimde ${ad} topladı. İki ayda kaç ${ad} topladı?`,hint:"İki ayda toplanan miktarı bulmak için iki ayın sayılarını toplarız. Basamakları alt alta getirip birlerden başla.",failMsg:"Eylül ve ekim sayılarını yeniden topla",ansTxt:`${k4bN(n1)} + ${k4bN(n2)} = ${k4bN(cev)} ${ad}`,oktiOk:`Toplam ${k4bN(cev)} ${ad}!`,lvl:lv}};
+GFACT.k4btp4=[r=>k4bTpF(r,"E",0),r=>k4bTpF(r,"N",1),r=>k4bTpF(r,"F",2)];
+
+// ---------------------------------------------------------------- 15) İKİ ADIMLI PROBLEM (önce bilinmeyen parçayı, sonra bütünü bulma) · s. 61 Örnek 5, s. 64 Etkinlik 3
+const K4B_IKK=[{x:40,y:310,w:100,h:40},{x:180,y:310,w:100,h:40}];
+const SPEC_K4B_IKI={H:440,
+  init(f,S,A){A.c.noTheme=true;k4bYazInit(f,S,A,2,()=>{const v=S.yz.map(Number);if(v[0]!==f.ara)return `Önce ${f.ayAd[f.sep.length-1].toLocaleLowerCase("tr")} ayının sepetini bul`;if(v[1]!==f.son)return "Şimdi bütün sepetleri topla";return null})},
+  down(p,S,A){k4bYazDown(p,S,K4B_IKK)},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),H=K4B_HAY[f.hk],U=K4B_UR[f.uk],n=f.sep.length;if(S.locked)S.yz=[String(f.ara),String(f.son)];k4bPanel(x,W,`${H[3]} ${U[1]} sepetleri`);
+    k4bKes(x,W,()=>{k4bOrman(x,W,130);
+      n1Img(x,H[0],50,212-k4bSicra(S,dt),f.hk==="tavsan"?60:54,true);
+      const xs=n===3?[124,208,292]:[150,250];
+      f.sep.forEach((v,i)=>{const zp=k4bSicra(S,dt,i+1),bil=v!=null||S.locked;k4bSepet(x,U[0],xs[i],210,76,zp);k4bLevha(x,xs[i],266,f.ayAd[i],bil?k4bN(v!=null?v:f.ara):"?",bil?null:"#fff7e0")});
+      label(x,f.ayAd[n-1],K4B_IKK[0].x+K4B_IKK[0].w/2,296,14,"#4a3420");label(x,f.topAd,K4B_IKK[1].x+K4B_IKK[1].w/2,296,14,"#4a3420");
+      label(x,"→",(K4B_IKK[0].x+K4B_IKK[0].w+K4B_IKK[1].x)/2,327,26,"#4a3420");
+      k4bYazCiz(x,S,K4B_IKK,dt)});
+    k4bOkti(x,S,A,330,354,68);
+    k4bUst(x,W,S,"Kutuya dokun, rakamlara bas");
+    k4bTusCiz(x,S)}};
+const k4bIkiF=(r,lv,tur)=>{const c=pick(r,K4B_TPH),H=K4B_HAY[c[0]],U=K4B_UR[c[1]],ad=U[1],tip=tur===0?"fazla":tur===1?pick(r,["fazla","toplam"]):"toplam";let v1,v2,ek,ara,son,sep,ayAd,q,topAd,at;
+  if(tip==="fazla"){do{v1=tur===0?10*ri(r,11,40):ri(r,120,480);ek=tur===0?10*ri(r,2,9):ri(r,40,190)}while(v1%10===0&&tur);ara=v1+ek;son=v1+ara;sep=[v1,null];ayAd=["Eylül","Ekim"];topAd="İki ay";
+    q=`${H[1]} ekimde eylülden ${k4bN(ek)} ${ad} fazla topladı. İki ayda kaç ${ad} topladı?`;at=`Ekim: ${k4bN(v1)} + ${k4bN(ek)} = ${k4bN(ara)} → ${k4bN(v1)} + ${k4bN(ara)} = ${k4bN(son)}`}
+  else{do{v1=tur===1?10*ri(r,11,45):ri(r,140,980);v2=tur===1?10*ri(r,11,45):ri(r,120,980)}while(tur===2&&(v1%10===0||v2%10===0));ek=0;ara=v1+v2;son=2*ara;sep=[v1,v2,null];ayAd=["Eylül","Ekim","Kasım"];topAd="Üç ay";
+    q=`Kasım sepeti eylül ve ekim sepetlerinin toplamı kadar. Üç sepette kaç ${ad} var?`;at=`Kasım: ${k4bN(v1)} + ${k4bN(v2)} = ${k4bN(ara)} → ${k4bN(v1)} + ${k4bN(v2)} + ${k4bN(ara)} = ${k4bN(son)}`}
+  return{t:"Toplama problemleri",hk:c[0],uk:c[1],sep,ayAd,topAd,ek,ara,son,a:`${k4bN(ara)} → ${k4bN(son)}`,q,hint:"Önce sepeti soru işaretli olan ayı bul. Sonra bütün ayları topla.",failMsg:"Önce soru işaretli sepeti bul",ansTxt:at,oktiOk:`${k4bN(ara)} → ${k4bN(son)} ${ad}!`,lvl:lv}};
+GFACT.k4biki4=[r=>k4bIkiF(r,"E",0),r=>k4bIkiF(r,"N",1),r=>k4bIkiF(r,"F",2)];
+
+// ---------------------------------------------------------------- 16) SORUYU SEÇ (verilerle toplama problemi kurma: verilerin tamamı ya da bir kısmı kullanılır) · s. 62 Soru 4, s. 64 Etkinlik 4
+const K4B_MEY=["elma","armut","mandalina"],K4B_SEB=["havuc","patates","misir"];
+const k4bSorXs=n=>[72,142,212];
+const SPEC_K4B_SORU={H:510,
+  init(f,S,A){A.c.noTheme=true;f.duz="sat";k4bPk.init(f,S,A)},
+  down(p,S,A){k4bPk.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),xs=k4bSorXs(f.ur.length);k4bPanel(x,W,"Orman pazarındaki tezgâh");
+    k4bKes(x,W,()=>{k4bOrman(x,W,150);
+      n1Img(x,"hr_deer",300,266-k4bSicra(S,dt,4),136);
+      k4bMasa(x,36,214,216,300,46);
+      f.ur.forEach((u,i)=>{const U=K4B_UR[u[0]],zp=k4bSicra(S,dt,i);k4bSepet(x,U[0],xs[i],212,64,zp);k4bEtiket(x,xs[i],246,U[1],k4bN(u[1]))})});
+    k4bOkti(x,S,A,322,354,62);
+    k4bUst(x,W,S,"Soru kartına dokun: seç ya da bırak");
+    k4bPk.ciz(x,S,A)}};
+const k4bSoruF=(r,lv,tur)=>{const ad=k=>K4B_UR[k][1],B=k4bBuyuk;let ur,dogru,yan;
+  if(tur<2){const hep=shuffle(r,K4B_MEY.concat(K4B_SEB)),on=hep.slice(0,3),yok=hep.slice(3);ur=on.map(k=>[k,ri(r,120,980)]);const ik=shuffle(r,on).slice(0,2);
+    dogru=`${B(ad(ik[0]))} ve ${ad(ik[1])} toplam kaç tane satıldı?`;
+    yan=shuffle(r,[`${B(ad(ik[0]))} ve ${ad(yok[0])} toplam kaç tane satıldı?`,`${B(ad(yok[1]))} ve ${ad(yok[2])} toplam kaç tane satıldı?`,`${B(ad(ik[1]))} kaç liradan satıldı?`]).slice(0,tur===0?1:2)}
+  else{const my=shuffle(r,K4B_MEY).slice(0,2),sb=shuffle(r,K4B_SEB),grup=ri(r,0,1);ur=shuffle(r,(grup?[my[0],sb[0],sb[1]]:[my[0],my[1],sb[0]])).map(k=>[k,ri(r,1050,4800)]);
+    dogru=grup?"Satılan sebzeler toplam kaç tanedir?":"Satılan meyveler toplam kaç tanedir?";
+    const tek=grup?my[0]:sb[0],ust=grup?K4B_MEY.filter(k=>k!==my[0]):K4B_SEB.filter(k=>k!==sb[0]);
+    yan=shuffle(r,[`${B(ad(tek))} ve ${ad(pick(r,ust))} toplam kaç tane satıldı?`,`${B(ad(grup?sb[0]:my[0]))} kaç kilogram satıldı?`,`Tezgâhtaki ürünler kaç liraya satıldı?`]).slice(0,2)}
+  const sec=shuffle(r,[dogru].concat(yan));
+  return{t:"Toplama problemleri",ur,opts:sec,ai:sec.indexOf(dogru),a:dogru,q:"Etiketlerde bugün satılanlar yazıyor. Hangi problem toplamayla çözülür?",hint:"Problemdeki her bilginin tezgâhta olup olmadığına bak. Tezgâhta olmayan bilgiyle problem çözülemez.",failMsg:"Bu sorudaki bilgi tezgâhta yok",ansTxt:dogru,oktiOk:"Bu problem çözülür!",lvl:lv}};
+GFACT.k4bsoru4=[r=>k4bSoruF(r,"E",0),r=>k4bSoruF(r,"N",1),r=>k4bSoruF(r,"F",2)];
+
+// ---------------------------------------------------------------- 17) FARKI TAHMİN ET (çıkarmada sayıları en yakın onluğa ya da yüzlüğe yuvarlayarak sonucu tahmin etme) · s. 65–67
+const k4bYuv=(n,b)=>Math.floor((n+b/2)/b)*b;
+const K4B_THC=[["kirpi","sincap","kestane"],["tavsan","kirpi","havuc"],["sincap","kirpi","elma"],["kirpi","tavsan","mantar"]];
+const SPEC_K4B_TAH={H:440,
+  init(f,S,A){A.c.noTheme=true;k4bPk.init(f,S,A)},
+  down(p,S,A){k4bPk.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),U=K4B_UR[f.uk];k4bPanel(x,W,"Orman açıklığı");
+    k4bKes(x,W,()=>{k4bOrman(x,W,150);
+      [[0,50,118],[1,212,280]].forEach(o=>{const Hy=K4B_HAY[f.hy[o[0]]],zp=k4bSicra(S,dt,o[0]);n1Img(x,Hy[0],o[1],270-zp,Hy[0]==="hr_rabbit"?64:58,true);k4bSepet(x,U[0],o[2],270,82,k4bSicra(S,dt,o[0]+2));k4bLevha(x,o[2],346,null,k4bN(f.ns[o[0]]))})});
+    k4bOkti(x,S,A,190,352,74);
+    k4bUst(x,W,S,"Tahmin kartına dokun: seç ya da bırak");
+    k4bPk.ciz(x,S,A)}};
+const k4bTahF=(r,lv,tur)=>{const c=pick(r,K4B_THC),bs=tur===2?100:10,ob=tur===2?10:100;let n1,n2,th,gs,ot;
+  do{if(tur===0){n1=ri(r,312,989);n2=ri(r,112,n1-150)}else if(tur===1){n1=ri(r,1210,4980);n2=ri(r,112,989)}else{n1=ri(r,3120,8980);n2=ri(r,1120,n1-900)}
+    th=k4bYuv(n1,bs)-k4bYuv(n2,bs);gs=n1-n2;ot=k4bYuv(n1,ob)-k4bYuv(n2,ob)}while(n1%10===0||n2%10===0||th===gs||ot===th||ot===gs||k4bYuv(n1,bs)===n1);
+  const H1=K4B_HAY[c[0]],H2=K4B_HAY[c[1]],U=K4B_UR[c[2]],ters=k4bYuv(n1,bs)-k4bYuv(n2,bs)+(n2%bs<bs/2?-bs:bs),aday=[gs,ot,ters,th+bs,th-bs],o=[th];for(const v of aday)if(o.length<4&&v>0&&!o.includes(v))o.push(v);const sh=shuffle(r,o);
+  const bk=tur===2?"yüzlüğe":"onluğa";
+  return{t:"Çıkarmada tahmin",uk:c[2],hy:[c[0],c[1]],ns:[n1,n2],opts:sh.map(k4bN),ai:sh.indexOf(th),a:k4bN(th),q:`${H1[1]} kaç ${U[1]} fazla topladı? En yakın ${bk} yuvarlayıp tahmin et.`,hint:tur===2?"İki sayıyı da en yakın yüzlüğe yuvarla. Onlar basamağı 5 ya da daha büyükse yukarı yuvarlanır. Sonra yuvarlanmış sayıları çıkar.":"İki sayıyı da en yakın onluğa yuvarla. Birler basamağı 5 ya da daha büyükse yukarı yuvarlanır. Sonra yuvarlanmış sayıları çıkar.",failMsg:`Önce iki sayıyı en yakın ${bk} yuvarla`,ansTxt:`${k4bN(k4bYuv(n1,bs))} − ${k4bN(k4bYuv(n2,bs))} = ${k4bN(th)}`,oktiOk:`Tahmin ${k4bN(th)}!`,lvl:lv}};
+GFACT.k4btah4=[r=>k4bTahF(r,"E",0),r=>k4bTahF(r,"N",1),r=>k4bTahF(r,"F",2)];
+
+// ---------------------------------------------------------------- 18) ÇIKARMA PROBLEMİ (tek adımlı çıkarma problemi: kalanı bulma) · s. 65 Örnek 2, s. 68–70
+const K4B_CPK=[{x:88,y:304,w:112,h:44}];
+const K4B_CPU=[["kurabiye","Pikniğe","Hayvanlar"],["elma","Piknik masasına","Hayvanlar"]];
+const SPEC_K4B_CP={H:440,
+  init(f,S,A){A.c.noTheme=true;k4bYazInit(f,S,A,1,()=>+S.yz[0]===f.cev?null:+S.yz[0]===f.n1+f.n2?"Yenenler azaltır: çıkarma yap":f.failMsg)},
+  down(p,S,A){k4bYazDown(p,S,K4B_CPK)},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),U=K4B_UR[f.uk];if(S.locked)S.yz=[String(f.cev)];k4bPanel(x,W,"Çimendeki piknik masası");
+    k4bKes(x,W,()=>{k4bOrman(x,W,140);
+      k4bMasa(x,96,188,206,270,30);
+      k4bSepet(x,U[0],190,204,92,k4bSicra(S,dt,1));k4bEtiket(x,190,229,null,k4bN(f.n1));
+      [[128,0],[252,1]].forEach(o=>y5Img(x,U[0],o[0],204,26));
+      n1Img(x,"hr_chipmunk",58,270-k4bSicra(S,dt,2),62,true);n1Img(x,"hr_rabbit",324,270-k4bSicra(S,dt,3),70);
+      k4bYazCiz(x,S,[{...K4B_CPK[0],birim:U[1]}],dt)});
+    k4bOkti(x,S,A,322,354,80);
+    k4bUst(x,W,S,"Rakamlara bas: cevabı kutuya yaz");
+    k4bTusCiz(x,S)}};
+const k4bCpF=(r,lv,tur)=>{const c=pick(r,K4B_CPU),ad=K4B_UR[c[0]][1];let n1,n2;
+  do{if(tur===0){n1=ri(r,350,980);n2=ri(r,110,n1-120)}else if(tur===1){n1=ri(r,1200,4980);n2=ri(r,150,980)}else{n1=1000*ri(r,2,6)+pick(r,[0,0,50,100,250,500]);n2=ri(r,1105,n1-300)}}
+  while(n2%10===0||(tur===0&&[0,1,2].some(k=>k4bBs(n1,k)<k4bBs(n2,k)))||(tur===1&&![0,1,2].some(k=>k4bBs(n1,k)<k4bBs(n2,k))));
+  const cev=n1-n2;
+  return{t:"Çıkarma problemleri",uk:c[0],n1,n2,cev,a:k4bN(cev),q:`${c[1]} ${k4bN(n1)} ${ad} getirildi, ${k4bN(n2)} tanesi yendi. Kaç ${ad} kaldı?`,hint:"Yenenler bütünden ayrılır. Kalanı bulmak için getirilenlerden yenenleri çıkarırız.",failMsg:"Getirilenlerden yenenleri yeniden çıkar",ansTxt:`${k4bN(n1)} − ${k4bN(n2)} = ${k4bN(cev)} ${ad}`,oktiOk:`${k4bN(cev)} ${ad} kaldı!`,lvl:lv}};
+GFACT.k4bcp4=[r=>k4bCpF(r,"E",0),r=>k4bCpF(r,"N",1),r=>k4bCpF(r,"F",2)];
+
+// ---------------------------------------------------------------- 19) KAÇ FAZLA (karşılaştırma problemi: iki çokluğun farkı, şerit modeliyle) · s. 65 Örnek 1, s. 68
+const K4B_FZC=[["kirpi","tavsan","mantar"],["sincap","kirpi","kestane"],["tavsan","sincap","havuc"],["kunduz","kirpi","elma"]];
+const K4B_FZ={x0:96,xm:316,y:[112,170],h:38};
+const SPEC_K4B_FAZ={H:440,
+  init(f,S,A){A.c.noTheme=true;k4bPk.init(f,S,A)},
+  down(p,S,A){k4bPk.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),Z=K4B_FZ,U=K4B_UR[f.uk],mx=Math.max(...f.ns),L=v=>(Z.xm-Z.x0)*v/mx;k4bPanel(x,W,"Ormandaki şerit tahtası");
+    k4bKes(x,W,()=>{k4bOrman(x,W,150);k4bTahta(x,30,88,320,140,252);
+      f.ns.forEach((v,i)=>{const Hy=K4B_HAY[f.hy[i]],y=Z.y[i],w=L(v);y5Img(x,Hy[0],62,y+Z.h/2+16,40,true);
+        x.fillStyle=["#f6c48a","#a9d3a0"][i];x.beginPath();x.roundRect(Z.x0,y,w,Z.h,6);x.fill();x.strokeStyle=["#c98a3c","#5e9c52"][i];x.lineWidth=2;x.stroke();
+        const kw=L(Math.min(...f.ns));label(x,k4bN(v),Z.x0+(f.ns[i]===mx?kw:w)/2,y+Z.h/2+1,18,"#2b2a33")});
+      const iu=f.ns[0]>=f.ns[1]?0:1,kw=L(Math.min(...f.ns)),y=Z.y[iu];x.strokeStyle=S.locked?"#1f9e63":"#c2410c";x.lineWidth=2.5;x.setLineDash([6,4]);x.beginPath();x.moveTo(Z.x0+kw,Z.y[0]-4);x.lineTo(Z.x0+kw,Z.y[1]+Z.h+4);x.stroke();x.setLineDash([]);
+      x.fillStyle=S.locked?"rgba(61,187,138,.35)":"rgba(255,255,255,.55)";x.fillRect(Z.x0+kw+2,y+3,L(mx)-kw-5,Z.h-6);label(x,S.locked?k4bN(f.fark):"?",Z.x0+(kw+L(mx))/2,y+Z.h/2+1-(S.locked?Math.abs(Math.sin(dt*.16))*3:0),18,S.locked?"#166534":"#c2410c");
+      [[0,58,120],[1,204,264]].forEach(o=>{const Hy=K4B_HAY[f.hy[o[0]]];n1Img(x,Hy[0],o[1],346-k4bSicra(S,dt,o[0]),Hy[0]==="hr_rabbit"||Hy[0]==="hr_beaver"?58:50,true);k4bSepet(x,U[0],o[2],346,64,k4bSicra(S,dt,o[0]+2))})});
+    k4bOkti(x,S,A,330,354,66);
+    k4bUst(x,W,S,"Cevap kartına dokun: seç ya da bırak");
+    k4bPk.ciz(x,S,A)}};
+const k4bFazF=(r,lv,tur)=>{const c=pick(r,K4B_FZC),H1=K4B_HAY[c[0]],H2=K4B_HAY[c[1]],ad=K4B_UR[c[2]][1];let n1,n2;
+  do{if(tur===0){n1=ri(r,300,980);n2=ri(r,120,n1-80)}else if(tur===1){n1=ri(r,1200,4900);n2=ri(r,400,n1-200)}else{n1=ri(r,2100,8900);n2=ri(r,1100,n1-300)}}
+  while(n1%10===0||n2%10===0||(tur>0&&![0,1,2].some(k=>k4bBs(n1,k)<k4bBs(n2,k)))||n2/n1<.35);
+  const az=tur===2&&ri(r,0,1),fark=n1-n2,sr=ri(r,0,1),ns=sr?[n2,n1]:[n1,n2],hy=sr?[c[1],c[0]]:[c[0],c[1]];
+  const bor=[0,1,2,3].map(k=>Math.abs(k4bBs(n1,k)-k4bBs(n2,k))*10**k).reduce((u,v)=>u+v,0);
+  const P=k4bSec(r,fark,[n1+n2,bor,fark+100,fark-100,fark+10].filter(v=>v!==fark));
+  return{t:"Çıkarma problemleri",uk:c[2],ns,hy,fark,...P,a:k4bN(fark),q:az?`${H1[1]} ${k4bN(n1)}, ${H2[1].toLocaleLowerCase("tr")} ${k4bN(n2)} ${ad} topladı. ${H2[1]} kaç ${ad} az topladı?`:`${H1[1]} ${k4bN(n1)}, ${H2[1].toLocaleLowerCase("tr")} ${k4bN(n2)} ${ad} topladı. ${H1[1]} kaç ${ad} fazla topladı?`,hint:"İki çokluğun farkını bulmak için büyük sayıdan küçük sayıyı çıkarırız. Şeritte uzun olanın fazlası soru işaretli kısımdır.",failMsg:"Büyük sayıdan küçük sayıyı çıkar",ansTxt:`${k4bN(n1)} − ${k4bN(n2)} = ${k4bN(fark)}`,oktiOk:`${k4bN(fark)} ${ad} fark var!`,lvl:lv}};
+GFACT.k4bfaz4=[r=>k4bFazF(r,"E",0),r=>k4bFazF(r,"N",1),r=>k4bFazF(r,"F",2)];
+
+// ---------------------------------------------------------------- 20) GEREKSİZ BİLGİ (problemde kullanılmayan bilgiyi bulma) · s. 62 ("verilerin tamamını ya da bir kısmını kullanabiliriz"), s. 68–70
+// üç bilgi: 0 = raftaki kestane sepeti, 1 = raftaki mantar sepeti, 2 = kirpinin aldığı sepet
+const K4B_GRY=[{cx:104,gy:196,bz:80,ty:228},{cx:224,gy:196,bz:80,ty:228},{cx:146,gy:296,bz:62,ty:326}];
+const SPEC_K4B_GER={H:384,
+  init(f,S,A){A.c.noTheme=true;k4bSifir(S);A.btn("Tamam",()=>{if(S.locked)return;if(S.sel==null){k4bUyar(S,"Önce bir sepete dokun");return}if(S.sel===f.ai)A.done();else{A.fail();S.bad=S.sel;S.badT=S.t;k4bUyar(S,"Bu bilgi soruyu cevaplamak için gerekli");S.sel=null}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<3;i++){const Y=K4B_GRY[i];if(Math.abs(p.x-Y.cx)<46&&p.y>Y.gy-Y.bz-10&&p.y<Y.ty+22){S.sel=S.sel===i?null:i;sfx.pop();return}}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S);k4bPanel(x,W,"Sincabın kileri");
+    k4bKes(x,W,()=>{k4bKovuk(x,W,270);n4Raf(x,48,256,196);
+      K4B_GRY.forEach((Y,i)=>{const U=K4B_UR[f.ur[i]];const sec=S.locked?i===f.ai:S.sel===i,bad=S.bad===i&&S.t-S.badT<40,dx=bad?Math.sin((S.t-S.badT)*.9)*5:0,zp=S.locked&&i!==f.ai?k4bSicra(S,dt,i):0;
+        if(sec){x.fillStyle=S.locked?"rgba(150,150,150,.45)":"rgba(255,200,40,.85)";x.beginPath();x.roundRect(Y.cx-46+dx,Y.gy-Y.bz-6,92,Y.ty-Y.gy+Y.bz+30,12);x.fill()}
+        if(S.locked&&i===f.ai)x.globalAlpha=.45;
+        k4bSepet(x,U[0],Y.cx+dx,Y.gy,Y.bz,zp);k4bEtiket(x,Y.cx+dx,Y.ty-zp,U[1],k4bN(f.ns[i]));x.globalAlpha=1;
+        if(S.locked&&i===f.ai){x.strokeStyle="#c2410c";x.lineWidth=3;x.beginPath();x.moveTo(Y.cx-28,Y.ty+9);x.lineTo(Y.cx+28,Y.ty+9);x.stroke()}});
+      n1Img(x,"hr_hedgehog",70,336,56,true);
+      n1Img(x,"hr_chipmunk",236,336-k4bSicra(S,dt,5),62)});
+    k4bOkti(x,S,A,320,352,80);
+    k4bUst(x,W,S,"Sepete dokun: seç ya da bırak");}};
+const k4bGerF=(r,lv,tur)=>{const tip=tur===0?0:tur===1?ri(r,0,1):pick(r,[0,1,2]);let n0,n1,n2;
+  do{if(tur===0){n0=ri(r,310,980);n1=ri(r,310,980);n2=ri(r,110,(tip===1?n1:n0)-100)}else{n0=ri(r,1100,4900);n1=ri(r,310,980);n2=ri(r,120,(tip===1?n1:n0)-100)}}while(n0%10===0||n1%10===0||n2%10===0||n0===n1||n2<100||new Set([n0,n1,n2]).size<3||tip===2&&n0<n1+50);
+  const ur=["kestane","mantar",tip===1?"mantar":"kestane"],ad=K4B_UR[ur[2]][1];let q,ai,at;
+  if(tip===2){ai=2;q="Başta kestane mantardan kaç fazlaydı? Hangi bilgi kullanılmaz?";at=`${k4bN(n0)} − ${k4bN(n1)} işleminde ${k4bN(n2)} kullanılmaz`}
+  else{ai=tip===0?1:0;q=`Sincap kirpiye ${ad} verdi. Kaç ${ad} kaldı? Hangi bilgi kullanılmaz?`;at=`${k4bN(tip===0?n0:n1)} − ${k4bN(n2)} işleminde ${k4bN(tip===0?n1:n0)} kullanılmaz`}
+  return{t:"Çıkarma problemleri",ur,ns:[n0,n1,n2],ai,a:k4bN([n0,n1,n2][ai]),q,hint:"Önce sorunun neyi istediğini bul. Cevabı bulmak için hangi sayılarla işlem yapacağını düşün. İşleme girmeyen sayı kullanılmayan bilgidir.",failMsg:"Bu bilgi soruyu cevaplamak için gerekli",ansTxt:at,oktiOk:"Bu bilgi kullanılmıyor!",lvl:lv}};
+GFACT.k4bger4=[r=>k4bGerF(r,"E",0),r=>k4bGerF(r,"N",1),r=>k4bGerF(r,"F",2)];
+
+// ---------------------------------------------------------------- 21) HATA NEREDE (alt alta toplamada toplamdaki yanlış rakamı bulma) · s. 38–40
+const K4B_HT={xr:248,cw:40,ry:[136,182,240],cz:208};
+const k4bHtX=c=>K4B_HT.xr-(c+.5)*K4B_HT.cw;
+const SPEC_K4B_HATA={H:384,
+  init(f,S,A){A.c.noTheme=true;k4bSifir(S);A.btn("Tamam",()=>{if(S.locked)return;if(S.sel==null){k4bUyar(S,"Önce toplamdaki bir rakama dokun");return}if(S.sel===f.hc)A.done();else{A.fail();S.bad=S.sel;S.badT=S.t;k4bUyar(S,"Bu sütunu yeniden topla, eldeyi unutma");S.sel=null}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;if(Math.abs(p.y-K4B_HT.ry[2])>28)return;for(let c=0;c<k4bUz(f.ys);c++)if(Math.abs(p.x-k4bHtX(c))<20){S.sel=S.sel===c?null:c;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=k4bSure(S),T=K4B_HT;k4bPanel(x,W,"Baykuşun tahtası");
+    k4bKes(x,W,()=>{k4bOrman(x,W,150);k4bTahta(x,32,92,248,200,318);
+      [f.n1,f.n2].forEach((n,rw)=>{for(let c=0;c<k4bUz(n);c++)label(x,String(k4bBs(n,c)),k4bHtX(c),T.ry[rw]+1,30,"#2b2a33")});
+      label(x,"+",T.xr-4.5*T.cw+2,T.ry[1]+1,32,"#3a2a10");x.strokeStyle="#3a2a10";x.lineWidth=3;x.lineCap="round";x.beginPath();x.moveTo(T.xr-4.5*T.cw-12,T.cz);x.lineTo(T.xr+6,T.cz);x.stroke();x.lineCap="butt";
+      for(let c=0;c<k4bUz(f.ys);c++){const cx=k4bHtX(c),y=T.ry[2],sec=S.sel===c||S.locked&&c===f.hc,bad=S.bad===c&&S.t-S.badT<40,dx=bad?Math.sin((S.t-S.badT)*.9)*4:0;
+        x.fillStyle=S.locked&&c===f.hc?"#dcfce7":sec?"#fff4c9":"rgba(255,255,255,.0)";x.strokeStyle=S.locked&&c===f.hc?"#1f9e63":sec?"#f2a20c":"rgba(168,118,28,.45)";x.lineWidth=sec?3:1.5;x.setLineDash(sec?[]:[4,3]);x.beginPath();x.roundRect(cx-18+dx,y-22,36,44,8);x.fill();x.stroke();x.setLineDash([]);
+        if(S.locked&&c===f.hc){const zp=Math.abs(Math.sin(dt*.16))*4;label(x,String(k4bBs(f.ys,c)),cx-9,y+1,24,"#a79f8e");x.strokeStyle="#c2410c";x.lineWidth=2.5;x.beginPath();x.moveTo(cx-17,y+9);x.lineTo(cx-1,y-9);x.stroke();label(x,String(k4bBs(f.ds,c)),cx+9,y+1-zp,26,"#166534")}
+        else label(x,String(k4bBs(f.ys,c)),cx+dx,y+1,30,"#2b2a33")}
+      n1Img(x,"hr_wood",326,262,52);y5Img(x,"hr_owl",326,221-k4bSicra(S,dt),56)});
+    k4bOkti(x,S,A,326,354,62);
+    k4bUst(x,W,S,"Toplamdaki rakama dokun: seç ya da bırak")}};
+const k4bHataF=(r,lv,tur)=>{const L1=tur?4:3,L2=tur===2?4:3;let n1,n2,ds,ys,hc,el;
+  for(;;){n1=ri(r,10**(L1-1),10**L1-1);n2=ri(r,10**(L2-1),10**L2-1);ds=n1+n2;if(ds>9999)continue;el=[0];for(let c=0;c<4;c++)el[c+1]=Math.floor((k4bBs(n1,c)+k4bBs(n2,c)+el[c])/10);const es=el.reduce((u,v)=>u+v,0);
+    if(tur===0){if(es)continue;hc=ri(r,0,L1-1);const d=k4bBs(ds,hc),yd=d+(d>=8||ri(r,0,1)&&d>0?-1:1);ys=ds+(yd-d)*10**hc;if(hc===L1-1&&yd===0)continue;break}
+    const ec=[1,2,3].filter(c=>el[c]&&c<k4bUz(ds));if(es<(tur===1?1:2)||!ec.length)continue;
+    hc=pick(r,ec);const d=k4bBs(ds,hc);if(d===0)continue;ys=ds-10**hc;break}
+  return{t:"Toplama işlemi",n1,n2,ds,ys,hc,a:`${k4bBs(ys,hc)} yerine ${k4bBs(ds,hc)}`,q:"Baykuş tahtaya bir toplama işlemi yazdı. Toplamdaki yanlış rakama dokun.",hint:"Her sütunu birlerden başlayarak yeniden topla. Toplam 10 ya da daha büyükse elde soldaki sütuna eklenir.",failMsg:"Sütunları birlerden başlayarak yeniden topla",ansTxt:`${k4bN(n1)} + ${k4bN(n2)} = ${k4bN(ds)}`,oktiOk:`Doğrusu ${k4bN(ds)}!`,lvl:lv}};
+GFACT.k4bhata4=[r=>k4bHataF(r,"E",0),r=>k4bHataF(r,"N",1),r=>k4bHataF(r,"F",2)];
+
+// ---------------------------------------------------------------- KAYIT
+const K4B_DEF={k4bonek:["On Ekle","🦉","Zihinden toplama"],k4byuzer:["Yüzer Say","🪵","Zihinden toplama"],k4btp:["Toplama Problemi","🌰","Toplama problemleri"],k4biki:["İki Adımlı Problem","👣","Toplama problemleri"],k4bsoru:["Soruyu Seç","🏪","Toplama problemleri"],
+  k4btah:["Farkı Tahmin Et","🎯","Çıkarmada tahmin"],k4bcp:["Çıkarma Problemi","🍪","Çıkarma problemleri"],k4bfaz:["Kaç Fazla","📏","Çıkarma problemleri"],k4bger:["Gereksiz Bilgi","✂","Çıkarma problemleri"],k4bhata:["Hata Nerede","🕵","Toplama işlemi"]};
+const K4B_ENG={};Object.entries({k4bonek:SPEC_K4B_ON,k4byuzer:SPEC_K4B_YZ,k4btp:SPEC_K4B_TP,k4biki:SPEC_K4B_IKI,k4bsoru:SPEC_K4B_SORU,k4btah:SPEC_K4B_TAH,k4bcp:SPEC_K4B_CP,k4bfaz:SPEC_K4B_FAZ,k4bger:SPEC_K4B_GER,k4bhata:SPEC_K4B_HATA}).forEach(([k,v])=>K4B_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
+const K4B_EV={k4bonek:HCx("Onlarla İleri","Zihinden toplama","Kâğıt, kalem",["Kâğıda bir sayı yazın: 1256.","Çocuk zihinden 30 eklesin ve sonucu söylesin.","Hangi basamakların değiştiğini birlikte bulun."],"478'e 50 ekleyince yüzler basamağı neden değişti?"),
+  k4byuzer:HCx("Yüzer Yüzer","Zihinden toplama","Kâğıt, kalem",["Bir sayı söyleyin: 373.","Çocuk bu sayıdan başlayıp yüzer yüzer beş sayı söylesin.","Hangi basamağın değiştiğini konuşun."],"973'ten sonra hangi sayı gelir?"),
+  k4btp:HCx("Alışveriş Toplamı","Toplama problemleri","Market fişi ya da kâğıt",["İki günde harcanan tutarları kâğıda yazın.","Çocuk iki günün toplamını bulsun.","Sonucu çıkarma ile kontrol etsin: toplamdan bir günü çıkarsın."],"Toplamdan bir günü çıkarınca ne buldun?"),
+  k4biki:HCx("Adım Adım","Toplama problemleri","Kâğıt, kalem",["Bir problem söyleyin: Pazartesi 120 sayfa, salı pazartesiden 40 sayfa fazla okudum.","Çocuk önce salıyı bulsun.","Sonra iki günün toplamını bulsun."],"Önce hangi sayıyı bulmak gerekti?"),
+  k4bsoru:HCx("Problem Kur","Toplama problemleri","Mutfaktaki paketler",["Üç paketin üstündeki gram yazısını birlikte okuyun.","Çocuk bu sayılarla toplama gerektiren bir soru sorsun.","Soruyu birlikte çözün."],"Sorunu cevaplamak için hangi bilgileri kullandın?"),
+  k4btah:HCx("Yaklaşık Fark","Çıkarmada tahmin","Kâğıt, kalem",["İki sayı yazın: 1742 ve 189.","Çocuk sayıları en yakın onluğa yuvarlayıp farkı tahmin etsin.","Sonra gerçek farkı bulup tahminle karşılaştırın."],"Tahmin gerçek sonuca ne kadar yakındı?"),
+  k4bcp:HCx("Ne Kadar Kaldı","Çıkarma problemleri","Bir kavanoz bakliyat ya da makarna",["Paketin üstündeki gramı okuyun.","Yemekte kullanılan miktarı söyleyin.","Çocuk pakette kalan miktarı çıkarma ile bulsun."],"Kalanı nasıl kontrol edebilirsin?"),
+  k4bfaz:HCx("Kim Daha Çok","Çıkarma problemleri","Adımsayar ya da telefon",["İki aile bireyinin bugünkü adım sayılarını okuyun.","Çocuk kimin daha çok yürüdüğünü bulsun.","Farkı çıkarma ile hesaplasın."],"Kaç adım fark var?"),
+  k4bger:HCx("Fazla Bilgi","Çıkarma problemleri","Kâğıt, kalem",["Üç bilgili bir problem söyleyin: 50 elma, 20 armut vardı, 15 elma yendi.","Soru sorun: Kaç elma kaldı?","Çocuk kullanılmayan bilgiyi bulsun."],"Armut sayısı neden gerekmedi?"),
+  k4bhata:HCx("Hata Avcısı","Toplama işlemi","Kâğıt, kalem",["Kâğıda alt alta bir toplama yazın, toplamda bir rakamı bilerek yanlış yazın.","Çocuk sütunları birlerden başlayarak kontrol etsin.","Yanlış rakamı bulup doğrusunu yazsın."],"Hata hangi sütundaydı?")};
+Object.keys(K4B_DEF).forEach(b=>{const id=b+"4";if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:K4B_DEF[b][0],ico:K4B_DEF[b][1],task:K4B_DEF[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=K4B_ENG[b];if(typeof HOME!=="undefined")HOME[id]=K4B_EV[b];if(SETS[10]&&SETS[10][4]&&!SETS[10][4].includes(id))SETS[10][4].push(id)});
+
+}catch(e){console.error("EKIM HATA ekim4b",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#fbf1e2";x.fillRect(0,0,W,H)};
 // EKİM eski 10 oyunun yeniden yazımı · ekim1c · 1. sınıf · Sonbahar Ormanı (Piknik Sofrası, Kurbağa Zıplat, Hiç Yok Sıfır, Sıralama Oyunu, Kaç Tane, Tezgâhta Kaçıncı, Rakam Avı, Doğru mu Yanlış mı, Sincap Kilerleri, Nasıl İlerliyor)
 // Kitap: MEB 1. sınıf 1. kitap, 2. tema, s. 42–136. Sayılar 20'ye kadar; toplama ve çıkarma işareti yok.
 // Kurallar: GORSEL_KURALLAR.md sabit 10 madde. Nesneler Fluent 3D (hr_*); elle yalnız zemin, su, duvar, raf, masa, tahta ve sayı şeridi.
@@ -28441,7 +29067,7 @@ const k3cPara=(x,cx,cy,v,dur)=>{const o=K3C_PR[v],hl=dur===2?"#1f9e63":dur===1?"
   x.fillStyle=o[1];x.beginPath();x.roundRect(cx-32,cy-18,64,36,6);x.fill();x.strokeStyle=o[2];x.lineWidth=2;x.stroke();x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.5;x.beginPath();x.roundRect(cx-27,cy-13,54,26,4);x.stroke();label(x,o[0],cx,cy+1,o[0].length>5?16:17,"#2b2a33")};
 
 // ---------------------------------------------------------------- 1) KESİR DOĞRUSU (genel kesri sayı doğrusunda gösterme) · s. 97–98
-const K3C_DG={x0:66,x1:284,y:262};
+const K3C_DG={x0:66,x1:270,y:262};
 const SPEC_K3C_DOG={H:384,
   init(f,S,A){A.c.noTheme=true;S.pos=0;S.mf=null;k3cTamam(f,S,A,()=>S.pos===f.kp,()=>S.pos===0?"Önce sayı doğrusundaki bir çizgiye dokun":null,()=>S.pos<f.kp?"Az gitti: paya bak, o kadar eş parça ilerle":"Fazla gitti: paya bak, o kadar eş parça ilerle")},
   down(p,S,A){const f=S.f,D=K3C_DG;if(S.locked)return;if(p.y<190||p.y>320||p.x<D.x0-24||p.x>D.x1+24)return;const ar=(D.x1-D.x0)/f.kd,k=Math.max(0,Math.min(f.kd,Math.round((p.x-D.x0)/ar)));if(k!==S.pos){S.mf=[S.pos,S.t];S.pos=k;sfx.pop()}},
@@ -28455,9 +29081,9 @@ const SPEC_K3C_DOG={H:384,
       x.strokeStyle="#4a3420";for(let j=0;j<=f.kd;j++){const ux=D.x0+j*ar,uc=j===0||j===f.kd;x.lineWidth=uc?3:2.2;x.beginPath();x.moveTo(ux,D.y-(uc?11:8));x.lineTo(ux,D.y+(uc?11:8));x.stroke()}
       label(x,"0",D.x0,D.y+24,17,"#2b2a33");label(x,"1",D.x1,D.y+24,17,"#2b2a33");
       if(S.locked){const lx=D.x0+f.kp*ar;x.fillStyle="#dcfce7";x.beginPath();x.roundRect(lx-17,D.y+12,34,44,7);x.fill();x.strokeStyle="#1f9e63";x.lineWidth=2;x.stroke();k3cKesir(x,lx,D.y+34,f.kp,f.kd,15)}
-      n1Golge(x,gx,D.y,46);y5Img(x,"hr_chipmunk",gx,D.y-2-zp-k3cSicra(S,dt),68,true)});
-    yOkti(x,S,A,W-52,354,52,null,"right",0);
-    k3cUst(x,W,S,"Sayı doğrusundaki çizgiye dokun: sincap oraya gider")}};
+      n1Golge(x,gx,D.y,46);y5Img(x,"hr_chipmunk",gx,D.y-2-zp-k3cSicra(S,dt),60,true)});
+    yOkti(x,S,A,W-56,356,76,null,"right",0);
+    k3cUst(x,W,S,"Çizgiye dokun: sincap oraya gider")}};
 const k3cDogF=(r,lv,tur)=>{const kd=tur===0?pick(r,[3,4]):tur===1?pick(r,[5,6,8]):pick(r,[8,9,10]),kp=ri(r,2,kd-1);
   return{t:"Kesirler",kd,kp,ai:kp,a:`${kp}/${kd}`,q:"Sincabı, tabeladaki kesri gösteren noktaya götür.",hint:"0 ile 1 arası bir bütündür. Payda kaç eş parçaya bölündüğünü, pay kaç parça ilerleneceğini söyler.",failMsg:"Paya bak: 0'dan o kadar eş parça ilerle",ansTxt:`0 ile 1 arası ${kd} eş parça, sincap ${kp} parça ilerledi: ${kp}/${kd}`,oktiOk:"Sincap doğru noktada!",lvl:lv}};
 GFACT.k3cdog3=[r=>k3cDogF(r,"E",0),r=>k3cDogF(r,"N",1),r=>k3cDogF(r,"F",2)];
@@ -28473,8 +29099,7 @@ const SPEC_K3C_ROM={H:384,
       f.ns.forEach((n,i)=>{const u=k3cKtYer(i),sec=sc===i,zp=S.locked&&sec?Math.abs(Math.sin(dt*.16))*10:0;
         if(sec){x.fillStyle=S.locked?"rgba(61,187,138,.55)":"rgba(255,200,40,.7)";x.beginPath();x.roundRect(u[0]-38,u[1]-86-zp,76,84,12);x.fill()}
         y5Img(x,f.kk[i],u[0],u[1]+2-zp,82);
-        x.fillStyle="#fffaf0";x.beginPath();x.roundRect(u[0]-24,u[1]-56-zp,46,28,6);x.fill();x.strokeStyle="#8a6a40";x.lineWidth=1.6;x.stroke();k3cYazi(x,k3cRom(n),u[0]-1,u[1]-41-zp,19,40);
-        if(S.locked&&sec)m6Pill(x,`${k3cRom(n)} = ${n}`,u[0],u[1]-100-zp,15,"#166534","#dcfce7")})});
+        const gn=S.locked&&sec?76:46,yz=S.locked&&sec?`${k3cRom(n)} = ${n}`:k3cRom(n);x.fillStyle=S.locked&&sec?"#dcfce7":"#fffaf0";x.beginPath();x.roundRect(u[0]-1-gn/2,u[1]-56-zp,gn,28,6);x.fill();x.strokeStyle=S.locked&&sec?"#1f9e63":"#8a6a40";x.lineWidth=1.6;x.stroke();k3cYazi(x,yz,u[0]-1,u[1]-41-zp,19,gn-6,S.locked&&sec?"#166534":"#2b2a33")})});
     yOkti(x,S,A,W-52,356,52,null,"right",0);
     k3cUst(x,W,S,"Kitaba dokun: seç ya da bırak")}};
 const k3cRomF=(r,lv,tur)=>{let ns;
@@ -28550,16 +29175,16 @@ GFACT.k3czaman3=[r=>k3cZamF(r,"E",0),r=>k3cZamF(r,"N",1),r=>k3cZamF(r,"F",2)];
 
 // ---------------------------------------------------------------- 5) AYLARIN GÜNLERİ (30 ve 31 gün süren aylar, şubat 28 gün) · s. 121–122
 const K3C_AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],K3C_AYG=[31,28,31,30,31,30,31,31,30,31,30,31];
-const k3cAyYer=(n,i)=>n===4?[110+(i%2)*160,142+Math.floor(i/2)*64]:[92+(i%3)*98,142+Math.floor(i/3)*64];
+const k3cAyYer=(n,i)=>n===4?[110+(i%2)*160,130+Math.floor(i/2)*80]:[92+(i%3)*98,130+Math.floor(i/3)*80];
 const SPEC_K3C_AY={H:384,
   init(f,S,A){A.c.noTheme=true;S.by={};const tam=()=>f.ay.every((m,i)=>!!S.by[i]===(K3C_AYG[m]===f.gs));S.tam=tam;
     k3cTamam(f,S,A,tam,()=>Object.values(S.by).some(v=>v)?null:"Önce bir ayın kartına dokun",()=>{const fz=f.ay.some((m,i)=>S.by[i]&&K3C_AYG[m]!==f.gs);return fz?`Seçtiğin bir ay ${f.gs} gün sürmüyor: ona dokunup bırak`:`${f.gs} gün süren bir ay daha var`})},
-  down(p,S,A){const f=S.f,n=f.ay.length;if(S.locked)return;for(let i=0;i<n;i++){const u=k3cAyYer(n,i);if(Math.abs(p.x-u[0])<46&&Math.abs(p.y-u[1])<25){S.by[i]=!S.by[i];sfx.pop();return}}},
+  down(p,S,A){const f=S.f,n=f.ay.length;if(S.locked)return;for(let i=0;i<n;i++){const u=k3cAyYer(n,i);if(Math.abs(p.x-u[0])<(n===4?66:46)&&Math.abs(p.y-u[1])<25){S.by[i]=!S.by[i];sfx.pop();return}}},
   draw(x,S,A){const f=S.f,W=A.W,n=f.ay.length,dt=k3cSure(S);if(S.locked&&!S.cz){S.cz=1;S.by={};f.ay.forEach((m,i)=>{if(K3C_AYG[m]===f.gs)S.by[i]=true})}
     k3cPanel(x,W,"Baykuşun ay tahtası");
-    k3cKes(x,W,()=>{k3cOrman(x,W,280);k3cTahta(x,36,94,W-72,n===4?150:150,312);
+    k3cKes(x,W,()=>{k3cOrman(x,W,280);k3cTahta(x,36,92,W-72,176,312);
       f.ay.forEach((m,i)=>{const u=k3cAyYer(n,i),sec=!!S.by[i],ok=S.locked&&sec,zp=ok?Math.max(0,Math.sin(dt*.18-i*.6))*4:0;
-        k3cKaro(x,u[0],u[1]-zp,n===4?130:90,44,K3C_AY[m],ok?2:sec?1:0,20);if(S.locked)m6Pill(x,`${K3C_AYG[m]} gün`,u[0],u[1]+27-zp,12,ok?"#166534":"#6b5a44",ok?"#dcfce7":"#fff")});
+        k3cKaro(x,u[0],u[1]-zp,n===4?130:90,40,K3C_AY[m],ok?2:sec?1:0,20);if(S.locked)m6Pill(x,`${K3C_AYG[m]} gün`,u[0],u[1]+33-zp,12,ok?"#166534":"#6b5a44",ok?"#dcfce7":"#fff")});
       n1Img(x,"hr_owl",60,350-k3cSicra(S,dt),56)});
     yOkti(x,S,A,W-50,355,52,null,"right",0);
     k3cUst(x,W,S,"Ayın kartına dokun: seç ya da bırak")}};
@@ -28588,7 +29213,7 @@ const SPEC_K3C_OLC={H:384,
     yOkti(x,S,A,W-50,356,46,null,"right",0);
     k3cUst(x,W,S,"Bir sıraya dokun: seç ya da bırak")}};
 const k3cOlcF=(r,lv,tur)=>{const yn=tur===2?shuffle(r,["b","u","s"]).slice(0,2):shuffle(r,["b","u"]),sr=shuffle(r,["d"].concat(yn)),gp=tur===0?22:tur===1?13:9;
-  return{t:"Uzunluk ölçme",sr,gp,ai:sr.indexOf("d"),a:"boşluksuz, üst üste gelmeyen ölçüm",q:"Tahtanın uzunluğunun 10 cm'lik cetvellerle doğru ölçüldüğü sıraya dokun.",hint:"Doğru ölçümde ilk cetvel tahtanın ucundan başlar, cetvellerin arasında boşluk kalmaz ve cetveller üst üste gelmez.",failMsg:"Cetvellerin arasına ve uçlara bak",ansTxt:"Cetveller uç uca, boşluksuz ve üst üste gelmeden konmuş: 3 cetvel 30 cm",oktiOk:"Doğru ölçüm bu!",lvl:lv}};
+  return{t:"Uzunluk ölçme",sr,gp,ai:sr.indexOf("d"),a:"boşluksuz, üst üste gelmeyen ölçüm",q:"Cetvellerle tahtanın uzunluğunun doğru ölçüldüğü sıraya dokun.",hint:"Doğru ölçümde ilk cetvel tahtanın ucundan başlar, cetvellerin arasında boşluk kalmaz ve cetveller üst üste gelmez.",failMsg:"Cetvellerin arasına ve uçlara bak",ansTxt:"Cetveller uç uca, boşluksuz ve üst üste gelmeden konmuş: 3 cetvel 30 cm",oktiOk:"Doğru ölçüm bu!",lvl:lv}};
 GFACT.k3colc3=[r=>k3cOlcF(r,"E",0),r=>k3cOlcF(r,"N",1),r=>k3cOlcF(r,"F",2)];
 
 // ---------------------------------------------------------------- 7) İPİN YARISI (ipin yarısının, çeyreğinin ve tamamının uzunluğu) · s. 131
@@ -28621,26 +29246,25 @@ GFACT.k3cip3=[r=>k3cIpF(r,"E",0),r=>k3cIpF(r,"N",1),r=>k3cIpF(r,"F",2)];
 // ---------------------------------------------------------------- 8) HANGİ CETVEL (uzunluğu ölçmeye uygun cetveli seçme: 10 cm, 30 cm, 50 cm, 1 m) · s. 132
 const K3C_CT=[[10,"10 cm",44],[30,"30 cm",104],[50,"50 cm",164],[100,"1 m",300]];
 // nesne: anahtar, panel adı, soru adı, uygun cetvel, çizim boyu, ölçü yönü
-const K3C_CN={mantar:["hr_mushroom","Masadaki mantar","Mantarın boyunu",10,84,"d"],yaprak:["hr_maple_leaf","Masadaki yaprak","Yaprağın boyunu",10,84,"d"],kitap:["hr_closed_book","Masadaki kitap","Kitabın uzun kenarını",30,96,"d"],kalem:["hr_pencil","Masadaki kalem","Kalemin boyunu",30,92,"d"],
-  sepet:["hr_basket","Masadaki sepet","Sepetin yüksekliğini",50,104,"d"],canta:["hr_backpack","Masadaki sırt çantası","Sırt çantasının boyunu",50,108,"d"],masa:[null,"Ormandaki piknik masası","Piknik masasının uzun kenarını",100,0,"y"]};
+const K3C_CN={mantar:["hr_mushroom","Masadaki mantar","Mantarın boyunu",10,84,10],kestane:["hr_chestnut","Masadaki kestane","Kestanenin boyunu",10,80,6],kitap:["hr_closed_book","Masadaki kitap","Kitabın uzun kenarını",30,88,5],defter:["hr_notebook","Masadaki defter","Defterin uzun kenarını",30,88,5],
+  sepet:["hr_basket","Masadaki sepet","Sepetin yüksekliğini",50,88,5],canta:["hr_backpack","Masadaki sırt çantası","Sırt çantasının boyunu",50,88,5],masa:[null,"Ormandaki piknik masası","Piknik masasının uzun kenarını",100,0,0]};
 const k3cCtY=i=>384+i*36;
 const SPEC_K3C_CET={H:530,
   init(f,S,A){A.c.noTheme=true;k3cTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir cetvele dokun":null,()=>{const c=f.cs[S.sel];return c<f.uy?"Bu cetvel kısa: birçok kez kaydırman gerekir":"Bu cetvel çok uzun: daha kısası yeter"})},
   down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.cs.length;i++){const y=k3cCtY(i);if(Math.abs(p.y-y)<17&&p.x>24&&p.x<356){S.sel=S.sel===i?null:i;sfx.pop();return}}},
   draw(x,S,A){const f=S.f,W=A.W,N=K3C_CN[f.ns],dt=k3cSure(S),sc=S.locked?f.ai:S.sel;k3cPanel(x,W,N[1]);
     k3cKes(x,W,()=>{k3cOrman(x,W,250);
-      if(N[0]){k3cMasa(x,170,256,200,340);const zp=S.locked?Math.abs(Math.sin(dt*.16))*5:0;n1Img(x,N[0],170,258-zp,N[4]);const bt=258-N[4]*.86;k3cOlcuOk(x,170+N[4]*.62,bt,170+N[4]*.62,258,"#e2503a")}
-      else{k3cMasa(x,170,210,250,330);k3cOlcuOk(x,45,192,295,192,"#e2503a");n1Img(x,"hr_basket",120,212,52);n1Img(x,"hr_red_apple",210,212,30)}
-      n1Img(x,"hr_rabbit",310,352-k3cSicra(S,dt),56,false)});
-    yOkti(x,S,A,52,355,50,null,"left",0);
+      if(N[0]){k3cMasa(x,150,258,170,344);const zp=S.locked?Math.abs(Math.sin(dt*.16))*5:0;n1Golge(x,150,259,N[4]*.8);y5Img(x,N[0],150,260+N[5]-zp,N[4]);const bt=260-N[4]*.88;k3cOlcuOk(x,150+N[4]*.56,bt,150+N[4]*.56,258,"#e2503a")}
+      else{k3cMasa(x,136,220,210,340);k3cOlcuOk(x,31,242,241,242,"#e2503a");n1Img(x,"hr_basket",100,222,52);n1Img(x,"hr_red_apple",176,222,30)}});
+    yOkti(x,S,A,W-72,355,112,null,"right",0);
     f.cs.forEach((c,i)=>{const C=K3C_CT.find(u=>u[0]===c),y=k3cCtY(i),sec=sc===i,ok=S.locked&&sec;
       if(sec){x.fillStyle=ok?"#dcfce7":"#fff4c9";x.beginPath();x.roundRect(24,y-16,W-48,32,9);x.fill();x.strokeStyle=ok?"#1f9e63":"#f2a20c";x.lineWidth=3;x.stroke()}
       const X=40;x.fillStyle="rgba(0,0,0,.18)";x.fillRect(X+2,y-8,C[2],20);x.fillStyle="#ffe58f";x.fillRect(X,y-11,C[2],20);x.strokeStyle="#a8761c";x.lineWidth=1.6;x.strokeRect(X,y-11,C[2],20);x.strokeStyle="#3a2a10";x.lineWidth=1;const nt=Math.round(C[2]/6);for(let k=1;k<nt;k++){const tx=X+k*C[2]/nt;x.beginPath();x.moveTo(tx,y-11);x.lineTo(tx,y-11+(k%5===0?8:4));x.stroke()}
       label(x,C[1],C[0]===100?X+C[2]/2:X+C[2]+36,y+1,17,ok?"#166534":"#2b2a33")});
     k3cUst(x,W,S,"Cetvele dokun: seç ya da bırak")}};
-const k3cCetF=(r,lv,tur)=>{const ns=tur===0?pick(r,["mantar","kitap","masa"]):tur===1?pick(r,["yaprak","sepet","kitap","masa"]):pick(r,["kalem","canta","sepet","yaprak"]),uy=K3C_CN[ns][3],cs=tur===0?[10,30,100]:[10,30,50,100];
+const k3cCetF=(r,lv,tur)=>{const ns=tur===0?pick(r,["mantar","kitap","masa"]):tur===1?pick(r,["kestane","sepet","defter","masa"]):pick(r,["defter","canta","sepet","kestane","masa"]),uy=K3C_CN[ns][3],cs=tur===0?[10,30,100]:[10,30,50,100];
   const ad=K3C_CT.find(u=>u[0]===uy)[1];
-  return{t:"Uzunluk ölçme",ns,uy,cs,ai:cs.indexOf(uy),a:ad,q:`${K3C_CN[ns][2]} ölçmek için hangi cetvel daha uygundur? O cetvele dokun.`,hint:"Uzunluğu bir kerede ölçebilen en kısa cetvel en uygundur. Kısa cetvel çok kez kaydırılır, çok uzun cetvel taşınması zordur.",failMsg:"Uzunluğu bir kerede ölçebilen en kısa cetveli düşün",ansTxt:`Bir kerede ölçebilen en kısa cetvel: ${ad}'lik cetvel`,oktiOk:`${ad}'lik cetvel uygun!`,lvl:lv}};
+  return{t:"Uzunluk ölçme",ns,uy,cs,ai:cs.indexOf(uy),a:ad,q:`${K3C_CN[ns][2]} ölçmek için en uygun cetvel hangisidir?`,hint:"Uzunluğu bir kerede ölçebilen en kısa cetvel en uygundur. Kısa cetvel çok kez kaydırılır, çok uzun cetvel taşınması zordur.",failMsg:"Uzunluğu bir kerede ölçebilen en kısa cetveli düşün",ansTxt:`Bir kerede ölçebilen en kısa cetvel: ${ad}'lik cetvel`,oktiOk:`${ad}'lik cetvel uygun!`,lvl:lv}};
 GFACT.k3ccet3=[r=>k3cCetF(r,"E",0),r=>k3cCetF(r,"N",1),r=>k3cCetF(r,"F",2)];
 
 // ---------------------------------------------------------------- 9) KİLOGRAMDAN GRAMA (kilogramı grama, gramı kilograma çevirme; 1 kg = 1000 g) · s. 136, 140–142
@@ -28648,17 +29272,17 @@ const SPEC_K3C_GRAM={H:440,
   init(f,S,A){A.c.noTheme=true;f.kw=108;S.ac=0;k3cPk.init(f,S,A)},
   down(p,S,A){if(k3cPk.down(p,S,A))return;if(Math.abs(p.x-190)<60&&p.y>150&&p.y<272){S.ac=S.ac?0:1;sfx.pop()}},
   draw(x,S,A){const f=S.f,W=A.W,dt=k3cSure(S),zp=S.locked?Math.abs(Math.sin(dt*.16))*6:0;k3cPanel(x,W,"Orman pazarındaki tezgâh");
-    k3cKes(x,W,()=>{k3cOrman(x,W,190);y5Img(x,"hr_deer",300,262,150);k3cMasa(x,190,260,300,344);
-      n1Img(x,"hr_red_apple",68,262,30);n1Img(x,"hr_green_apple",94,262,30);n1Img(x,"hr_pear",80,240,30);n1Img(x,"hr_potato",290,262,32);n1Img(x,"hr_potato",318,262,32);
+    k3cKes(x,W,()=>{k3cOrman(x,W,190);n1Img(x,"hr_deer",290,334,140);k3cMasa(x,190,260,300,344);
+      n1Img(x,"hr_red_apple",68,262,30);n1Img(x,"hr_green_apple",94,262,30);n1Img(x,"hr_pear",80,240,30);
       n1Img(x,"hr_basket",190,262-zp,86);[[172,202],[190,198],[208,202],[181,192],[199,192]].forEach(u=>y5Img(x,"hr_chestnut",u[0],u[1]+16-zp,24));
       x.strokeStyle="#8a6a40";x.lineWidth=1.5;x.beginPath();x.moveTo(136,188);x.lineTo(160,206-zp);x.stroke();
       x.fillStyle="#fffaf0";x.beginPath();x.roundRect(66,170,72,32,7);x.fill();x.strokeStyle="#8a6a40";x.stroke();k3cYazi(x,f.etk,102,187,18,64);
       if(S.ac||S.locked)m6Pill(x,"1 kg = 1000 g",110,124,15,"#2f5f96","#fff")});
     yOkti(x,S,A,52,355,52,null,"left",0);
-    k3cUst(x,W,S,"Sepete dokun: kilogram ile gram arasındaki ilişkiyi gör");
+    k3cUst(x,W,S,"Sepete dokun: ipucu görünür");
     k3cPk.ciz(x,S,A)}};
 const k3cGramF=(r,lv,tur)=>{let n,etk,soru,ans,ad;
-  if(tur<2){n=tur===0?ri(r,1,3):ri(r,4,9);etk=`${n} kg`;soru=`Sepetteki ${n} kilogram kestane kaç gramdır?`;ans=`${n*1000} g`;ad=[`${n*100} g`,`${n*10} g`,`${n+1000} g`]}
+  if(tur<2){n=tur===0?ri(r,2,3):ri(r,4,9);etk=`${n} kg`;soru=`Sepetteki ${n} kilogram kestane kaç gramdır?`;ans=`${n*1000} g`;ad=[`${n*100} g`,`${n*10} g`,`${n+1000} g`]}
   else{n=ri(r,2,9);etk=`${n*1000} g`;soru=`Sepetteki ${n*1000} gram kestane kaç kilogramdır?`;ans=`${n} kg`;ad=[`${n*10} kg`,`${n*100} kg`,`${n*1000} kg`]}
   const sec=[ans].concat(tur===0?ad.slice(0,2):shuffle(r,ad).slice(0,2)),opts=shuffle(r,sec);
   return{t:"Kütle ölçme",n,etk,opts,ai:opts.indexOf(ans),a:ans,q:soru,hint:"1 kilogram 1000 gramdır. Her kilogram için 1000 gram say.",failMsg:"1 kilogram 1000 gram eder",ansTxt:tur<2?`${n} kg → ${n} tane 1000 g → ${n*1000} g`:`${n*1000} g → ${n} tane 1000 g → ${n} kg`,oktiOk:`${ans}!`,lvl:lv}};
@@ -28667,26 +29291,26 @@ GFACT.k3cgram3=[r=>k3cGramF(r,"E",0),r=>k3cGramF(r,"N",1),r=>k3cGramF(r,"F",2)];
 // ---------------------------------------------------------------- 10) EN AZ PARA (ödemeyi en az sayıda kâğıt parayla yapma) · s. 148
 const K3C_KP=[500,1000,2000,5000,10000,20000];
 const k3cKpYer=i=>[100+(i%3)*90,388+Math.floor(i/3)*46];
-const k3cTpYer=i=>[86+(i%4)*70,286+Math.floor(i/4)*44];
+const k3cTpYer=i=>[76+(i%4)*76,286+Math.floor(i/4)*44];
 const k3cTop=S=>S.kon.reduce((u,v)=>u+v,0);
 // ürün: görsel, ad (belirtme hâli), çizim boyu
-const K3C_UR={bal:["hr_honey_pot","Bal kavanozunun",64],kavanoz:["hr_jar","Reçel kavanozunun",64],sepet:["hr_basket","Sepetin",76],kova:["hr_bucket","Kovanın",72],canta:["hr_backpack","Sırt çantasının",80]};
+const K3C_UR={bal:["hr_honey_pot","Bal kavanozunun",60],kavanoz:["hr_jar","Cam kavanozun",60],sepet:["hr_basket","Sepetin",76],kova:["hr_bucket","Kovanın",72],canta:["hr_backpack","Sırt çantasının",80]};
 const SPEC_K3C_ENAZ={H:490,
   init(f,S,A){A.c.noTheme=true;S.kon=[];k3cTamam(f,S,A,()=>k3cTop(S)===f.fy&&S.kon.length===f.coz.length,()=>S.kon.length?null:"Önce alttaki bir paraya dokun",()=>{const tp=k3cTop(S);return tp<f.fy?"Az oldu: bir para daha ekle":tp>f.fy?"Fazla oldu: eklediğin bir paraya dokunup geri al":"Tutar doğru ama daha az parayla ödenebilir: büyük paraları dene"})},
   down(p,S,A){const f=S.f;if(S.locked)return;
     for(let i=0;i<K3C_KP.length;i++){const u=k3cKpYer(i);if(Math.abs(p.x-u[0])<36&&Math.abs(p.y-u[1])<22){if(S.kon.length>=8){k3cUyar(S,"Tepsi doldu: bir parayı geri al");return}S.kon.push(K3C_KP[i]);S.kon.sort((u,v)=>v-u);sfx.pop();return}}
     for(let i=S.kon.length-1;i>=0;i--){const u=k3cTpYer(i);if(Math.abs(p.x-u[0])<34&&Math.abs(p.y-u[1])<20){S.kon.splice(i,1);sfx.pop();return}}},
   draw(x,S,A){const f=S.f,W=A.W,U=K3C_UR[f.ur],dt=k3cSure(S);if(S.locked&&!S.cz){S.cz=1;S.kon=f.coz.slice()}k3cPanel(x,W,"Orman pazarındaki tezgâh");
-    k3cKes(x,W,()=>{k3cOrman(x,W,150);y5Img(x,"hr_beaver",292,208,84);k3cMasa(x,190,206,260,250);
-      n1Img(x,U[0],186,208-k3cSicra(S,dt),U[2]);
-      x.strokeStyle="#8a6a40";x.lineWidth=1.5;x.beginPath();x.moveTo(142,180);x.lineTo(186-U[2]*.3,192);x.stroke();x.fillStyle="#fffaf0";x.beginPath();x.roundRect(68,164,74,32,7);x.fill();x.strokeStyle="#8a6a40";x.stroke();k3cYazi(x,`${f.fy/100} TL`,105,181,18,66);
+    k3cKes(x,W,()=>{k3cOrman(x,W,150);k3cMasa(x,200,206,170,250);n1Img(x,"hr_beaver",320,250,70);
+      n1Img(x,U[0],230,208-k3cSicra(S,dt),U[2]);
+      x.strokeStyle="#8a6a40";x.lineWidth=1.5;x.beginPath();x.moveTo(178,180);x.lineTo(230-U[2]*.3,192);x.stroke();x.fillStyle="#fffaf0";x.beginPath();x.roundRect(120,164,60,32,7);x.fill();x.strokeStyle="#8a6a40";x.stroke();k3cYazi(x,`${f.fy/100} TL`,150,181,18,54);
       x.fillStyle="rgba(60,30,10,.2)";x.beginPath();x.roundRect(44,262,300,92,14);x.fill();x.fillStyle="#c99a62";x.beginPath();x.roundRect(40,258,300,92,14);x.fill();x.fillStyle="#e2bd8a";x.beginPath();x.roundRect(48,266,284,76,10);x.fill();
       if(!S.kon.length)label(x,"?",190,305,26,"#8a5a2a");
       S.kon.forEach((v,i)=>{const u=k3cTpYer(i),zp=S.locked?Math.max(0,Math.sin(dt*.18-i*.6))*4:0;k3cPara(x,u[0],u[1]-zp,v,S.locked?2:0)})});
-    yOkti(x,S,A,W-46,352,46,null,"right",0);
+    yOkti(x,S,A,62,252,76,null,"left",0);
     K3C_KP.forEach((v,i)=>{const u=k3cKpYer(i);k3cPara(x,u[0]+4,u[1]+3,v,0);k3cPara(x,u[0],u[1],v,0)});
-    k3cUst(x,W,S,"Paraya dokun: tepsiye koy. Tepsidekine dokun: geri al")}};
-const k3cEnazF=(r,lv,tur)=>{const fy=100*pick(r,tur===0?[15,25,30,55,60,70,150,250]:tur===1?[35,65,80,75,125,160,230,350]:[185,375,465,170,180,285,395,435]),ur=tur===0?pick(r,["bal","kavanoz"]):tur===1?pick(r,["bal","kavanoz","sepet","kova"]):pick(r,["sepet","kova","canta"]),coz=[];let kl=fy;
+    k3cUst(x,W,S,"Paraya dokun: ekle ya da geri al")}};
+const k3cEnazF=(r,lv,tur)=>{const fy=100*pick(r,tur===0?[15,25,30,55,60,70,110,120]:tur===1?[35,65,80,75,125,160,230,350]:[185,375,465,170,180,285,395,435]),ur=tur===0?pick(r,["bal","kavanoz"]):tur===1?pick(r,["bal","kavanoz","sepet","kova"]):pick(r,["sepet","kova","canta"]),coz=[];let kl=fy;
   K3C_KP.slice().reverse().forEach(v=>{while(kl>=v){coz.push(v);kl-=v}});
   return{t:"Paralar",fy,ur,coz,ai:0,a:coz.map(v=>`${v/100} TL`).join(" + "),q:`${K3C_UR[ur][1]} fiyatını en az sayıda kâğıt parayla öde.`,hint:"Önce fiyatı geçmeyen en büyük parayı koy. Kalan tutar için yine en büyük parayı seç.",failMsg:"Tepsideki paraları topla, fiyatla karşılaştır",ansTxt:`${fy/100} TL → ${coz.map(v=>`${v/100} TL`).join(" + ")}: ${coz.length} kâğıt para`,oktiOk:`${coz.length} kâğıt parayla ödendi!`,lvl:lv}};
 GFACT.k3cenaz3=[r=>k3cEnazF(r,"E",0),r=>k3cEnazF(r,"N",1),r=>k3cEnazF(r,"F",2)];
@@ -28767,6 +29391,7 @@ Object.keys(K3C_DEF).forEach(b=>{const id=b+"3",D=K3C_DEF[b];if(!GFACT[id])retur
 "hr_dolphin":"data:image/webp;base64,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",
 "hr_door":"data:image/webp;base64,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",
 "hr_duck":"data:image/webp;base64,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",
+"hr_ear_of_corn":"data:image/webp;base64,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",
 "hr_egg":"data:image/webp;base64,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",
 "hr_evergreen_tree":"data:image/webp;base64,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",
 "hr_ewe":"data:image/webp;base64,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",
