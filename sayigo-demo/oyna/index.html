@@ -302,6 +302,8 @@ const DEMO=window.SAYIGO_DEMO||null;
 const LS=DEMO?"sayigo_demo_v1":"ml_v3";
 let store={grade:null,name:"",days:{},badges:{},acc:[]};
 try{const s=localStorage.getItem(LS);if(s)store=Object.assign(store,JSON.parse(s))}catch(e){}
+function daysIntoG(G,old,gr){for(const k in (old||{})){const v=old[k];if(!v)continue;const g=+v.grade||+gr||0;(G[g]=G[g]||{});const x=G[g][k];if(!x||((v.t||0)>(x.t||0)))G[g][k]=v}return G}
+(function(){const old=store.days;store.daysG=daysIntoG(store.daysG||{},old,store.grade);delete store.days;Object.defineProperty(store,"days",{configurable:true,enumerable:false,get(){const G=store.daysG||(store.daysG={});const g=+store.grade||0;return G[g]||(G[g]={})},set(v){store.daysG=daysIntoG(store.daysG||{},v,store.grade)}})})();
 if(DEMO&&DEMO.date){store.dev=DEMO.date;store.full=false}
 function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
 
@@ -8503,14 +8505,14 @@ function sayigoLogo(el,fs){if(!el)return;const sc=0.66*fs/230;el.innerHTML=`<svg
       if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
     finally{clearTimeout(to)}}
   // ---- yedek içeriği ve birleştirme ----
-  const KEEP=["grade","days","badges","acc","homeDone","full","tts","ttsRate","sinif","gozlem","_mt"];
+  const KEEP=["grade","days","daysG","badges","acc","homeDone","full","tts","ttsRate","sinif","gozlem","_mt"];
   function payload(){const o={v:1};KEEP.forEach(k=>{if(store[k]!==undefined)o[k]=store[k]});return o}
   function merge(a,b){ // a: yerel, b: bulut → birleşik (hiçbir oyun kaybolmaz)
     const out=Object.assign({},a);const newer=(b._mt||0)>(a._mt||0)?b:a;
     ["grade","name","full","tts","ttsRate","sinif"].forEach(k=>{if(newer[k]!==undefined)out[k]=newer[k]});
     out.gozlem=Object.assign({},b.gozlem||{},a.gozlem||{});
     if(!out.grade)out.grade=a.grade||b.grade;
-    const d=Object.assign({},a.days||{});Object.entries(b.days||{}).forEach(([k,v])=>{const x=d[k];if(!x||(v&&(v.t||0)>(x.t||0)))d[k]=v});out.days=d;
+    const d=Object.assign({},a.days||{});Object.entries(b.days||{}).forEach(([k,v])=>{const x=d[k];if(!x||(v&&(v.t||0)>(x.t||0)))d[k]=v});out.days=d;const G={};[a.daysG,b.daysG].forEach(z=>Object.values(z||{}).forEach(m=>daysIntoG(G,m,0)));daysIntoG(G,a.days,a.grade);daysIntoG(G,b.days,b.grade);out.daysG=G;
     const bg=Object.assign({},a.badges||{});Object.entries(b.badges||{}).forEach(([k,v])=>{if(!bg[k]||(v&&v<bg[k]))bg[k]=v});out.badges=bg;
     const ac=[...(a.acc||[])];(b.acc||[]).forEach(x=>{if(!ac.includes(x))ac.push(x)});out.acc=ac;
     const hd=Object.assign({},a.homeDone||{});Object.entries(b.homeDone||{}).forEach(([k,v])=>{if(v)hd[k]=true});out.homeDone=hd;
@@ -29710,6 +29712,7 @@ Object.keys(K4C_DEF).forEach(b=>{const id=b+"4",D=K4C_DEF[b];if(!GFACT[id])retur
 }catch(e){console.error("EKIM HATA ekim4c",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// BARIŞ DÜZELTME DURUM: biten maddeler: A1 kartopu, A2 ktanesi, A3 kolye, A4 pyolu, A5 kadam, A6 karcizgi, A7 fener, A8 dogru1, A9 tele1, A10 bterazi, A11 kdonme, A12 artma, A13 oktisay, A14 avuc, B 3-5-6-7-8-9-11-14-16-17-18-19-21-22-25-26-28-30-31 (A15-A16 tarama_aralik2.js)
 // ============ TARAMA · ARALIK 1. SINIF (yeni kurallarla düzeltmeler) ============
 // Yalnız Aralık (kış teması "buz") + 1. sınıf iken çalışır. Oyunların adı, konusu ve fikri korunur.
 // Aynı motorlar başka ay ve sınıflarda da kullanılıyor: her düzeltme TARA1_ON() ve oyun kimliğiyle sınırlı.
@@ -29761,9 +29764,11 @@ const TARA1_TXT={
 const TARA1_NOASK=new Set(["oktisay","ktanesi","balik1","kizak","kadam","isik1"]);
 function TARA1_fix(t){if(typeof t!=="string")return{t};const id=TARA1_CUR(),f=TARA1_F();
   if(TARA1_NOASK.has(id)&&f&&f.ask&&t===f.ask&&!(id==="bterazi"))return null;
-  let s;const R=(TARA1_TXT[id]||[]).concat(TARA1_TXT["*"]);for(const r of R){const [re,to,sz]=r;if(to===null){re.lastIndex=0;if(re.test(t))return null;continue}re.lastIndex=0;if(re.test(t)){re.lastIndex=0;t=t.replace(re,to);if(sz)s=sz}}return{t,s}}
+  let s,c;const R=(TARA1_TXT[id]||[]).concat(TARA1_TXT["*"]);for(const r of R){const [re,to,sz,col]=r;if(to===null){re.lastIndex=0;if(re.test(t))return null;continue}
+    if(typeof to==="function"){re.lastIndex=0;const m=t.match(re);if(m){const v=to(m,f);if(v===null)return null;t=v;if(sz)s=sz;if(col)c=col}continue}
+    re.lastIndex=0;if(re.test(t)){re.lastIndex=0;t=t.replace(re,to);if(sz)s=sz;if(col)c=col}}return{t,s,c}}
 if(typeof tip==="function"&&!window._tara1Tip){window._tara1Tip=1;const _t=window.tip;window.tip=function(x,t,px,py,W,size){if(typeof t==="string"&&TARA1_ACT()){const r=TARA1_fix(t);if(r===null)return;t=r.t;if(r.s)size=r.s}return _t.call(this,x,t,px,py,W,size)}}
-if(typeof label==="function"&&!window._tara1Lab){window._tara1Lab=1;const _l=window.label;window.label=function(x,t,px,py,size,color){if(typeof t==="string"&&TARA1_ACT()){if(TARA1_A.skip){TARA1_A.skip=0}const r=TARA1_fix(t);if(r===null)return;t=r.t;if(r.s)size=r.s}return _l.call(this,x,t,px,py,size,color)}}
+if(typeof label==="function"&&!window._tara1Lab){window._tara1Lab=1;const _l=window.label;window.label=function(x,t,px,py,size,color){if(typeof t==="string"&&TARA1_ACT()){if(TARA1_A.skip){TARA1_A.skip=0}const r=TARA1_fix(t);if(r===null)return;t=r.t;if(r.s)size=r.s;if(r.c)color=r.c}return _l.call(this,x,t,px,py,size,color)}}
 // pill() gibi yerel yardımcılarda: önce measureText, sonra fill, sonra label gelir
 if(!window._tara1Ctx){window._tara1Ctx=1;const P=CanvasRenderingContext2D.prototype;const om=P.measureText,of=P.fill,os=P.stroke;
   P.measureText=function(t){if(TARA1_A.act&&typeof t==="string"){const r=TARA1_fix(t);if(r===null){TARA1_A.skip=1;return om.call(this,"")}if(r.t!==t)return om.call(this,r.t)}return om.call(this,t)};
@@ -29851,6 +29856,7 @@ TARA1_DRAW.kurab1=function(x,S,A,od){const W=A.W;const g0=window.gBlock;window.g
 TARA1_METH.yigin1={drawPile:o=>{let F=null;return function(x,S,A){if(!F)F=tara1Re(o,[
     ['gBlock(x,20,48,W-40,40,"#22305e",12);label(x,f.plate,W/2,69,15,"#ffd85c");',''],
     ['GY-(row?0:22)+ (two?0:10)','GY-(row?0:42)+ (two?0:10)'],
+    ['for(let j=0;j<hN;j++){','for(let j=0;j<((S.locked||!f._t1gizli)?hN:0);j++){'],
     ['Math.min(24,120/Math.max(per,1))','Math.min(28,168/Math.max(per,1))'],
     ['const pw=166','const pw=196'],
     ['GY-(all>9&&!row?26:0)','GY-(all>9&&!row?42:0)']],TARA1_INJ);return F.call(this,x,S,A)}}};
@@ -29951,16 +29957,215 @@ function TARA1_patch(sp){if(!sp||sp._tara1)return;sp._tara1=1;
   if(typeof sp.draw==="function"){const od=sp.draw;sp.draw=function(x,S,A){const id=TARA1_CUR();if(!(TARA1_ON()&&TARA1_IDS.includes(id)))return od.call(this,x,S,A);
       TARA1_A.act=id;TARA1_A.skip=0;TARA1_A.cmap=TARA1_CMAP[id]||null;try{const D=TARA1_DRAW[id];if(D){try{return D.call(this,x,S,A,od)}catch(e){tara1Err("draw "+id,e);return od.call(this,x,S,A)}}return od.call(this,x,S,A)}finally{TARA1_A.act="";TARA1_A.skip=0;TARA1_A.cmap=null}}}
   if(typeof sp.bg==="function"){const ob=sp.bg;sp.bg=function(x,W,H,t){const id=TARA1_CUR();if(TARA1_ON()&&TARA1_BG[id]){try{return TARA1_BG[id](x,W,H,t)}catch(e){tara1Err("bg "+id,e)}}return ob.call(this,x,W,H,t)}}
-  TARA1_IDS.forEach(id=>{const M=TARA1_METH[id];if(!M)return;Object.keys(M).forEach(k=>{if(typeof sp[k]!=="function"||sp["_t1m_"+k])return;const o=sp[k],nf=M[k](o);sp["_t1m_"+k]=1;sp[k]=function(...a){if(TARA1_HERE(id)){try{return nf.apply(this,a)}catch(e){tara1Err("meth "+id+" "+k,e)}}return o.apply(this,a)}})})}
+  TARA1_IDS.forEach(id=>{const M=TARA1_METH[id];if(!M)return;Object.keys(M).forEach(k=>{if(typeof sp[k]!=="function"||sp["_t1m_"+id+"_"+k])return;const o=sp[k],nf=M[k](o);sp["_t1m_"+id+"_"+k]=1;sp[k]=function(...a){if(TARA1_HERE(id)){try{return nf.apply(this,a)}catch(e){tara1Err("meth "+id+" "+k,e)}}return o.apply(this,a)}})})}
 TARA1_IDS.forEach(id=>{const E=ENGINES[id];if(typeof E!=="function"||E._tara1)return;
   const Wr=function(area){const cl=E.apply(this,arguments);if(!TARA1_ON())return cl;
     try{const A=window._kA;if(A&&A.c&&area.contains(A.c))TARA1_patch(window._kSpec)}catch(e){tara1Err("patch "+id,e)}
+    try{if(window.TARA1_POST&&TARA1_POST[id])TARA1_POST[id](area)}catch(e){tara1Err("post "+id,e)}
     const st=TARA1_overlay(area,id);return function(){st();if(typeof cl==="function")return cl.apply(this,arguments)}};
   Wr._tara1=1;Object.keys(E).forEach(k=>{try{Wr[k]=E[k]}catch(_){}});ENGINES[id]=Wr});
+
+// =====================================================================================
+// BARIŞ HOCA + KARDEŞ DÜZELTMELERİ (Aralık 1. sınıf, 14 Aralık): yalnız hata ve metin
+// =====================================================================================
+const TB_ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const TB_pick=(r,a)=>a[Math.floor(r()*a.length)];
+const TB_shuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TB_up=s=>String(s).replace(/^./,c=>c.toLocaleUpperCase("tr"));
+// sayı ekleri: de/da/te/ta, den/dan/ten/tan, e/a/ye/ya
+function TB_ek(n,e){const W={0:"sıfır",1:"bir",2:"iki",3:"üç",4:"dört",5:"beş",6:"altı",7:"yedi",8:"sekiz",9:"dokuz",10:"on",20:"yirmi",30:"otuz",40:"kırk",50:"elli",60:"altmış",70:"yetmiş",80:"seksen",90:"doksan",100:"yüz"};
+  const w=n%10?W[n%10]:W[n%100||100]||W[n];const s=w||"bir";const V="aeıioöuü";let lv="e";for(let i=s.length-1;i>=0;i--)if(V.includes(s[i])){lv=s[i];break}
+  const back="aıou".includes(lv),endV=V.includes(s[s.length-1]),hard="çfhkpsşt".includes(s[s.length-1]);
+  if(e==="de")return(hard?"t":"d")+(back?"a":"e");if(e==="den")return(hard?"t":"d")+(back?"an":"en");if(e==="e")return(endV?"y":"")+(back?"a":"e");return ""}
+const TB_n=(n,e)=>`${n}'${TB_ek(n,e)}`;
+const TB_SIRA=["","birinci","ikinci","üçüncü","dördüncü","beşinci","altıncı","yedinci","sekizinci","dokuzuncu","onuncu"];
+const TB_btn=(A,txt,fn,cls,before)=>{const b=document.createElement("button");if(cls)b.className=cls;b.textContent=txt;b.onclick=fn;if(before&&before.parentNode===A.bar)A.bar.insertBefore(b,before);else A.bar.appendChild(b);return b};
+const TB_okBtn=A=>[...A.bar.querySelectorAll("button")].find(b=>/^Tamam/.test(b.textContent.trim()));
+window.TARA1_POST=window.TARA1_POST||{};
+// TXT ekleri (desen, yeni metin | işlev | null, yazı boyu, renk)
+const TB_TXT=(id,...R)=>{TARA1_TXT[id]=R.concat(TARA1_TXT[id]||[])};
+
+// ---------------- soru metinleri (TARA1_Q'dan sonra çalışır)
+const TB_Q={};
+function TB_wrapQ(){Object.keys(TB_Q).forEach(id=>{if(!GFACT[id]||GFACT[id]._tb)return;GFACT[id]=GFACT[id].map(fn=>function(r,...a){const f=fn.call(this,r,...a);try{if(f&&TARA1_ON()){TB_Q[id](f,r);if(f.alt&&typeof f.alt==="object")TB_Q[id](f.alt,r)}}catch(e){tara1Err("tbq "+id,e)}return f});GFACT[id]._tb=1})}
+
+// ---------------- A1 · 29 Aralık Kar Topu Kulesi: her hamle geri alınır (Geri al + Temizle)
+TARA1_METH.kartopu=Object.assign(TARA1_METH.kartopu||{},{
+  init:o=>function(f,S,A){const r=o.call(this,f,S,A);S.hist=[];S._prev={tw:S.tw,on:S.on};const ok=TB_okBtn(A);
+    TB_btn(A,"↩ Geri al",()=>{if(S.locked)return;const h=S.hist.pop();if(h){S.tw=h.tw;S.on=h.on;S._prev={tw:h.tw,on:h.on};S.msg=null;sfx.pop()}},"ghost",ok);
+    TB_btn(A,"Temizle",()=>{if(S.locked)return;if(S.tw||S.on){S.hist.push({tw:S.tw,on:S.on});S.tw=0;S.on=0;S._prev={tw:0,on:0};S.msg=null;sfx.pop()}},"ghost",ok);return r},
+  draw:o=>function(x,S,A){if(S.hist&&S._prev&&(S._prev.tw!==S.tw||S._prev.on!==S.on)){S.hist.push(S._prev);S._prev={tw:S.tw,on:S.on}}return o.call(this,x,S,A)}});
+
+// ---------------- A2 · 4 Aralık Kar Tanesi Ayna: çözüm gösterimi doğru, eşleşen sıra anlatılır, Yeniden dene
+function TB_aynaCift(f){const n=f.n,mid=(n-1)/2,v=f.axis!=="h";const by={};f.cells.forEach(([r,c])=>{const k=v?r:c;(by[k]=by[k]||[]).push(v?c:r)});
+  const keys=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!keys.length)return null;const k=keys[0];const L=by[k],far=L.reduce((m,q)=>Math.abs(mid-q)>Math.abs(mid-m)?q:m,L[0]);const d=Math.abs(mid-far);
+  const yer=(v?"En üst sıradaki":"En soldaki")+(L.length>1?" dıştaki":"");return{k,d,yer,src:v?[k,far]:[far,k],dst:v?[k,n-1-far]:[n-1-far,k]}}
+TB_Q.ktanesi=f=>{const c=TB_aynaCift(f);f.ansTxt=c?`${c.yer} iki kar tanesi de aynadan ${c.d} kare uzakta.`:"Her kar tanesi, görüntüsüyle aynadan aynı uzaklıkta.";
+  f._t1sol=c?`${c.yer} iki kar tanesine bak. İkisi de aynadan ${c.d} kare uzakta. Şimdi sen dene.`:"Her kar tanesi ile görüntüsü aynadan aynı uzaklıkta. Şimdi sen dene."};
+TARA1_METH.ktanesi=Object.assign(TARA1_METH.ktanesi||{},{
+  init:o=>function(f,S,A){const r=o.call(this,f,S,A);S.sol=false;const ok=TB_okBtn(A);if(ok){const of=ok.onclick;ok.onclick=function(e){if(S.sol)return;const tr=game.tries;of.call(this,e);
+      if(!S.locked&&!window._otoDry&&game.tries>tr&&game.tries>=5){const want=f.cells.map(([r,c])=>f.axis==="v"?`${r},${f.n-1-c}`:`${f.n-1-r},${c}`);S.on=new Set(want);S.sol=true;S.solT=S.t;
+        if(!S.solB)S.solB=TB_btn(A,"Yeniden dene",()=>{S.sol=false;S.on=new Set();S.msg=null;if(S.solB){S.solB.remove();S.solB=null}sfx.pop()},"",ok);ok.style.display="none"}}}
+    S._ok=ok;return r},
+  down:o=>function(p,S,A){if(S.sol)return;return o.call(this,p,S,A)},
+  draw:o=>function(x,S,A){const f=S.f;if(S.sol){if(S.on.size===0){S.sol=false}else S.msg={t:S.t,m:f._t1sol}}if(!S.sol&&S._ok&&S._ok.style.display==="none"){S._ok.style.display="";if(S.solB){S.solB.remove();S.solB=null}}
+    const r=o.call(this,x,S,A);
+    if(S.sol||S.locked){const c=TB_aynaCift(f);if(c){this._n=f.n;this._ax=f.axis;const v=f.axis!=="h",mid=(f.n-1)/2;const pulse=.55+.35*Math.sin(S.t/8);
+      const cellsOf=([r0,c0])=>{const L=[];if(v){const a=Math.min(c0,mid),b=Math.max(c0,mid);for(let c=a;c<=b;c++)if(c!==mid)L.push([r0,c])}else{const a=Math.min(r0,mid),b=Math.max(r0,mid);for(let rr=a;rr<=b;rr++)if(rr!==mid)L.push([rr,c0])}return L};
+      [c.src,c.dst].forEach(pt=>{const L=cellsOf(pt);L.sort((p1,p2)=>v?Math.abs(p1[1]-mid)-Math.abs(p2[1]-mid):Math.abs(p1[0]-mid)-Math.abs(p2[0]-mid));
+        L.forEach((q,i)=>{const b=this.cell(A,q[0],q[1]);x.save();x.globalAlpha=pulse;x.strokeStyle="#f29e4c";x.lineWidth=4;x.beginPath();x.roundRect(b.x+3,b.y+3,b.w-6,b.h-6,8);x.stroke();x.restore();
+          x.save();x.fillStyle="#f29e4c";x.beginPath();x.arc(b.x+b.w-11,b.y+11,9,0,7);x.fill();x.restore();label(x,String(i+1),b.x+b.w-11,b.y+12,12,"#fff")})})}}
+    return r}});
+
+// ---------------- A3 · 10 Aralık Boncuk Kolye: seçeneklerde kolyedeki boncuğun aynısı; sayılı kolye metni
+TB_Q.kolye=f=>{if(f.mode!=="sayi")return;f.q="Boş yere hangi sayı gelmeli?";const s=f.seq;for(let i=0;i+1<s.length;i++){if(i===f.miss||i+1===f.miss)continue;const a=s[i],b=s[i+1];f.hint=`${TB_n(a,"den")} ${TB_n(b,"e")} geçerken sayı kaç ${b<a?"azalmış":"artmış"}?`;break}};
+function TB_bead(v,s){const R=17*(s||1),P=Math.ceil(R*2+8),c=document.createElement("canvas"),d=2;c.width=P*d;c.height=P*d;c.style.width=P+"px";c.style.height=P+"px";c.style.display="block";c.style.margin="0 auto";
+  const x=c.getContext("2d");x.scale(d,d);const px=P/2,py=P/2,col=BEAD[v][0];const g=x.createRadialGradient(px-R*.35,py-R*.4,2,px,py,R*1.1);g.addColorStop(0,"#fff");g.addColorStop(.3,col);g.addColorStop(1,shade(col,-45));x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,7);x.fill();return c}
+TARA1_POST.kolye=area=>{const gr=game.round;if(!gr||gr._tb)return;const nr=function(f){const r=gr.apply(this,arguments);try{if(TARA1_HERE("kolye")&&f&&f.mode==="renk"){const keys=Object.keys(BEAD);
+      area.querySelectorAll(".opt").forEach(b=>{const t=b.textContent.trim();const k=keys.find(q=>BEAD[q][1]===t);if(!k)return;b.textContent="";b.setAttribute("aria-label",BEAD[k][2]);b.style.padding="10px 12px";b.style.minWidth="64px";b.appendChild(TB_bead(k,1))})}}catch(e){tara1Err("kolye opt",e)}return r};nr._tb=1;game.round=nr};
+
+// ---------------- A4 · 14 Aralık Penguen Yolu: okunur komut düğmeleri ve yazı; metinler
+TB_Q.pyolu=f=>{if(f.goal===10&&/10'a/.test(f.t))f.q="Adım kartlarını kullan. Penguen tam 10'un üzerinde dursun.";else f.q=`Pengueni üzerinde ${f.goal} yazan taşa götür.`;if(/^Kartların toplamı/.test(f.hint||""))f.hint=`Kartlardaki adımlar birlikte ${f.goal} etmeli.`};
+TB_TXT("pyolu",[/^Taşa dokun ya da adım kartı seç$/,(m,f)=>f&&f.fin?"Bir adım kartı seç":"Taşa dokun ya da adım kartı seç",15,"#2b2a33"],[/^(\d+)\. taş balığı geçer! Balık (\d+)\. taşta$/,m=>`Balığı geçtin. Balık ${m[2]} yazan taşta.`]);
+TARA1_METH.pyolu=Object.assign(TARA1_METH.pyolu||{},{init:o=>function(f,S,A){const r=o.call(this,f,S,A);A.bar.querySelectorAll("button").forEach(b=>{if(/adım/.test(b.textContent)){b.className="";b.style.cssText+=";background:#6c4ee0;color:#fff;border:2px solid #4b32b8;font-weight:800;opacity:1"}else if(/Baştan/.test(b.textContent)){b.style.cssText+=";color:#3b2a8c;border:2px solid #6c4ee0;font-weight:800;opacity:1"}});return r}});
+
+// ---------------- A5 · 21 Aralık Kardan Adam Boyu: buz küpleri birbirine değer; metinler
+const TB_BB={};function TB_bbox(img){const k=img.src.length+"|"+img.naturalWidth;if(TB_BB[k])return TB_BB[k];const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0);let d;try{d=x.getImageData(0,0,w,h).data}catch(e){return TB_BB[k]={x:0,y:0,w,h}}
+  let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}return TB_BB[k]=x1>x0?{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}:{x:0,y:0,w,h}}
+TB_Q.kadam=f=>{if(f.two){f.q="İki kardan adamı da ölç. Uzun olan, kısa olandan kaç küp daha uzun?";f.ask="İki kardan adamı da ölç"}else if(f.u>=30)f.q="Kardan adam kaç buz küpü boyunda? Küpleri yerden başlayarak üst üste koy. Şapkanın tepesine gelince dur ve küpleri say."};
+TARA1_METH.kadam=Object.assign(TARA1_METH.kadam||{},{draw:o=>function(x,S,A){const f=S.f,d0=SPR.d;SPR.d=function(c,k,px,py,w,op){const im=SPR.IM&&SPR.IM[k];if(im&&im.complete&&im.naturalWidth&&/^e_1f9ca$/.test(k)&&Math.abs(w-f.u*1.05)<.6){const b=TB_bbox(im),u=f.u;c.drawImage(im,b.x,b.y,b.w,b.h,px-u/2,py-u/2,u,u);return true}return d0.apply(this,arguments)};
+  try{return o.call(this,x,S,A)}finally{SPR.d=d0}}});
+
+// ---------------- A6 · 17 Aralık Kar Tanesi Çiz: turlarda noktaların yeri farklı; "Sıradaki sayı" ilk 3 noktadan sonra kalkar
+TB_Q.karcizgi=f=>{const a=f.seq[0],b=f.seq[f.seq.length-1];if(a===1&&b>a)f.q=`1'e dokun. Sonra ${TB_n(b,"e")} kadar birer ileri sayarak noktalara dokun.`;else if(b<a)f.q=`${TB_n(a,"den")} başla. ${TB_n(b,"e")} kadar birer geri say.`};
+TARA1_METH.karcizgi=Object.assign(TARA1_METH.karcizgi||{},{
+  init:o=>function(f,S,A){const r=o.call(this,f,S,A);try{const P=S.pts,n=P.length,a=f.seq[0],cx=A.W/2;if(n>3&&!(a===1&&f.seq[1]===2)){const rr=f.r||Math.random;const k=2+Math.floor(rr()*(n-3)),mir=a>=11||rr()<.5;S.pts=P.map((q,i)=>{const z=P[(i+k)%n];return mir?[2*cx-z[0],z[1]]:[z[0],z[1]]})}}catch(e){tara1Err("karcizgi pts",e)}return r},
+  down:o=>function(p,S,A){const tr=game.tries;const r=o.call(this,p,S,A);const f=S.f;if(game.tries>tr&&S.k>0){const asc=f.seq[1]>f.seq[0];S._tbh={t:S.t,m:`Son dokunduğun sayı ${f.seq[S.k-1]}. ${asc?"Bir sonraki":"Bir önceki"} sayı hangisi?`}}return r},
+  draw:o=>function(x,S,A){const f=S.f,g=f.glow;if(S.k>=3)f.glow=false;try{return o.call(this,x,S,A)}finally{f.glow=g}}});
+TB_TXT("karcizgi",[/^Sıradaki: (\S+) · \d+\/\d+$/,m=>{const S=window._kS;if(S&&S._tbh&&S.t-S._tbh.t<160)return S._tbh.m;if(S&&S.k>=3)return null;return "Sıradaki sayı: "+m[1]}]);
+
+// ---------------- A7 · 15 Aralık Fener Zinciri: başta seçili renk yok; renk düğmesi yalnız seçer
+const TB_KOL=[["bead","#ffd85c","sarı"],["bead","#5aa0f0","mavi"],["bead","#b07cff","mor"]];
+TB_TXT("fener",[/^(\d+) \/ (\d+) (\S+) · seçili: (\S+)$/,m=>{const S=window._kS;return S&&S._tbNoPal?`${m[1]} fener asıldı`:`${m[1]} fener asıldı, seçili renk: ${m[4]}`}],
+  [/^Renk seç, fenere dokun ya da sırayla ekle$/,"Bir renk seç. İşaretli boş yere dokun."],[/^Kuralı sen koy: (.*)$/,m=>TB_up(m[1])+"."]);
+TARA1_METH.fener=Object.assign(TARA1_METH.fener||{},{
+  init:o=>function(f,S,A){const r=o.call(this,f,S,A);S.pal=null;const names=TB_KOL.map(c=>c[2]);const BS=[];
+    A.bar.querySelectorAll("button").forEach(b=>{const i=names.indexOf(b.textContent.trim());if(i<0)return;BS.push(b);b.onclick=()=>{if(S.locked)return;S.pal=i;sfx.pop();BS.forEach(z=>{const on=z===b;z.style.background=on?TB_KOL[i][1]:"";z.style.color=on?"#2b2a33":"";z.style.borderColor=on?"#2b2a33":"";z.style.fontWeight=on?"900":""})}});return r},
+  down:o=>function(p,S,A){if(S.pal==null){if(!S.locked)S.msg={t:S.t,m:"Önce aşağıdan bir renk seç."};return}return o.call(this,p,S,A)},
+  draw:o=>function(x,S,A){const no=S.pal==null;S._tbNoPal=no;if(no)S.pal=0;try{return o.call(this,x,S,A)}finally{if(no)S.pal=null}}});
+// Okti final turunda yazının üstüne binmesin
+TARA1_OKTI.fener=I=>I.S&&I.S.locked?null:(I.f&&!I.f.rule?[32,I.H-30,44,0,1]:[40,I.H-36,46,0,1]);
+
+// ---------------- A8 · 20 Aralık Doğru mu Yanlış mı?: kutulara düşen kart sayısı turdan tura değişir
+const TB_DOGS=[2,4,3,5,4];
+function TB_dogru(f,r,k){if(!f.bins||!f.cards)return;const T=parseInt(f.bins[0],10);if(!T)return;const want=TB_shuf(r,[...Array(6)].map((_,i)=>i<k?0:1));
+  const bz=v=>{let w,g=0;do{w=v+TB_pick(r,[-2,-1,1,2])}while((w<=0||w===v)&&g++<20);return w};const gen=b=>{let a,c;if(T===10)a=TB_ri(r,1,9);else if(T===8)a=TB_ri(r,1,7);else a=TB_ri(r,Math.max(1,T-9),9);c=b?bz(T-a):T-a;if(c<=0||c>9&&T>10)return null;return `${a} ile ${c} birlikte`};
+  const cards=[],u=new Set();let g=0;while(cards.length<6&&g++<600){const b=want[cards.length],t=gen(b);if(t==null||u.has(t))continue;u.add(t);cards.push({t,b})}if(cards.length<6)return;f.cards=cards;f.a="ayir-"+cards.map(c=>"lr"[c.b]).join("")}
+TARA1_METH.dogru1=Object.assign(TARA1_METH.dogru1||{},{init:o=>function(f,S,A){try{if(!f._tbk){const k=TB_DOGS[(game&&game.i||0)%TB_DOGS.length];TB_dogru(f,typeof f.r==="function"?f.r:Math.random,k);f._tbk=k}}catch(e){tara1Err("dogru1 kart",e)}return o.call(this,f,S,A)}});
+
+// ---------------- A9 · 24 Aralık Teleferik Kulesi: final yolculuğu kısa (en çok 8 kat)
+TB_Q.tele1=(f,r)=>{if(f.t!=="Uzun yolculuk"||f._tbtele)return;f._tbtele=1;const s=TB_ri(r,6,9),d=TB_ri(r,5,8),a=s+d;f.start=s;f.a=a;f.nStops=d;
+  f.stopCands=TB_shuf(r,[...new Set([d,d-1,d+1,a])].filter(v=>v>0)).slice(0,4);f.ask=`Okti ${s}. katta. ${a}. kata çık`;f.q=`${s}. kattan ${a}. kata çık. Kaç kat çıkacaksın?`;f.ansTxt=`${s} → ${a}: ${d} kat çıktın`;f.hint="10. kata kadar say, sonra devam et."};
+
+// ---------------- A10 + B · 3 Aralık Buz Terazisi: seçili nesne turuncu halkayla görünür, Tamam'la karar; sıra numaraları okunur
+TB_Q.bterazi=f=>{if(f.mode==="agir"){f.q="Teraziye bak. Daha ağır olan nesneye dokun.";f.ask="Nesneye dokun, sonra Tamam'a bas"}
+  else if(f.mode==="dengele"){f.q="Sağ kefeye her dokunduğunda 1 kar topu eklenir. Teraziyi dengele.";f.ask="Sağ kefeye dokun";f.ansTxt=`${TB_up(f.item.n)} ${f.w} kar topu ağırlığında.`}};
+TARA1_METH.bterazi=Object.assign(TARA1_METH.bterazi||{},{
+  init:o=>function(f,S,A){const r=o.call(this,f,S,A);if(f.mode==="agir"){S.sel=null;TB_btn(A,"Tamam ✓",()=>{if(S.locked)return;if(S.sel==null){S.msg={t:S.t,m:"Önce bir nesneye dokun"};return}
+      if(f.items[S.sel].w>f.items[1-S.sel].w)A.done();else{A.fail();if(!window._otoDry)S.msg={t:S.t,m:"Aşağı inen kefe daha ağırdır"}}},"")}return r},
+  down:o=>function(p,S,A){const f=S.f;if(f.mode==="agir"){if(S.locked)return;S.sel=p.x<A.W/2?0:1;sfx.pop();return}return o.call(this,p,S,A)},
+  draw:o=>function(x,S,A){const f=S.f;if(f.mode==="dengele"&&!S.locked&&S.right===f.w&&!(S.msg&&S.t-S.msg.t<130))S.msg={t:S.t-60,m:`Terazi dengede. ${TB_up(f.item.n)} kaç kar topu ağırlığında?`};return o.call(this,x,S,A)}});
+TARA1_EXTRA.bterazi=(x,I)=>{const S=I.S,f=I.f,sp=window._kSpec,A=window._kA;if(!S||!f||!sp||!A)return;
+  if(f.mode==="agir"&&S.sel!=null){const t=S.tilt||0,cx=A.W/2,len=250;const sx=S.sel?1:-1,px=cx+sx*Math.cos(t)*len/2,py=96+sx*Math.sin(t)*len/2+62+2;const pu=.7+.3*Math.sin(I.t/7);
+    x.save();x.shadowColor="#ffd85c";x.shadowBlur=14;x.strokeStyle=`rgba(242,158,76,${pu})`;x.lineWidth=5;x.beginPath();x.ellipse(px,py-26,62,48,0,0,7);x.stroke();x.restore()}
+  if(f.mode==="sirala"&&S.order&&sp.slot){S.order.forEach((i,k)=>{const b=sp.slot(A,i),cx=b.x+b.w-6,cy=b.y+6;x.save();x.fillStyle="#f29e4c";x.strokeStyle="#fff";x.lineWidth=2.5;x.beginPath();x.arc(cx,cy,14,0,7);x.fill();x.stroke();x.restore();label(x,String(k+1),cx,cy+1,17,"#fff")})}};
+
+// ---------------- A11 + B · 7 Aralık Döndür Bakalım: Başa dön düğmesi, açık düğme adları, yol gösteren yanlış iletisi
+TARA1_METH.kdonme=Object.assign(TARA1_METH.kdonme||{},{
+  init:o=>function(f,S,A){const r=o.call(this,f,S,A);A.bar.querySelectorAll("button").forEach(b=>{if(/Ters yön/.test(b.textContent))b.textContent="↺ Saat yönünün tersi"});
+    const first=A.bar.querySelector("button");TB_btn(A,"Başa dön",()=>{if(S.locked)return;S.rot=0;sfx.pop()},"ghost",first);return r},
+  down:o=>function(p,S,A){const m0=S.msg;const r=o.call(this,p,S,A);const f=S.f;if(S.msg&&S.msg!==m0&&!S.locked){const k=f.rot;S.msg.m=k===3?"Başa dön. Saat yönünün tersi düğmesine bir kez dokun. Şimdi resimleri karşılaştır.":k===2?"Başa dön. Saat yönü düğmesine iki kez dokun. Şimdi resimleri karşılaştır.":"Başa dön. Saat yönü düğmesine bir kez dokun. Şimdi resimleri karşılaştır.";S.msg.t=S.t+90}return r}});
+
+// ---------------- A12 + B · 11 ve 13 Aralık Yuva (Arttı mı Azaldı mı?): soru hareket bittikten sonra, "Tekrar izle"
+TB_TXT("artma",[/^(\d+) yeni yumurta geldi.*$/,m=>+m[1]>1?`${m[1]} yumurta daha geldi. Gelen yumurtalar parlıyor.`:"1 yumurta daha geldi. Gelen yumurta parlıyor."]);
+TB_Q.artma=f=>{const n0=f.n0,k=f.k;if(f.mode==="yon"){f.q="Yavru penguenleri izle.";f.q2="Yavru sayısı arttı mı, azaldı mı?";f.ansTxt=f.up?`${k} yavru geldi. Yavru sayısı arttı: ${n0} → ${n0+k}`:`${k} yavru yuvadan gitti. Yavru sayısı azaldı: ${n0} → ${n0-k}`}
+  else if(f.mode==="kac"){f.q="Yavru penguenleri izle.";f.q2="Şimdi yuvada kaç yavru var?"}
+  else if(f.mode==="fazla"){f.q=`Yuvada ${n0} yumurta vardı. ${k} yumurta daha geldi. Şimdi yuvada kaç yumurta var?`}};
+TARA1_METH.artma=Object.assign(TARA1_METH.artma||{},{
+  show:o=>function(S,A){const was=S.shown;const r=o.call(this,S,A);const f=S.f;if(!was){if(f.q2){f.q=f.q2;const q=document.getElementById("q");if(q){const fp=q.querySelector(".fin-pill");q.textContent=f.q2;if(fp)q.prepend(fp,document.createElement("br"))}}
+      if(!S.tbAgain)S.tbAgain=TB_btn(A,"↻ Tekrar izle",()=>{S.t0=S.t;sfx.pop()},"ghost")}return r},
+  init:o=>function(f,S,A){S.tbAgain=null;return o.call(this,f,S,A)}});
+
+// ---------------- A13 · 2 Aralık Okti'nin Sayımı: sade komut, Okti balonu sayıları tekrar etmez
+TB_Q.oktisay=f=>{if(f.kind!=="say")return;f.q=f.fixQ?"Okti her kürenin altına saydığı sayıyı yazdı. Okti hangi kürede yanlış saymış? O küreye dokun. Sonra doğru sayıyı seç.":"Okti her kürenin altına saydığı sayıyı yazdı. Kar tanelerini sırayla say. Okti hangi kürede yanlış saymış? O küreye dokun.";f.ask="Yanlış sayılan küreye dokun"};
+TB_TXT("oktisay",[/^Ben saydım: .*$/,"Küreleri sırayla say."]);
+
+// ---------------- A14 · 13 Aralık Kase Tahmini: ilk turda çocuk "Başla"ya basınca şekerler görünür
+TARA1_METH.avuc=Object.assign(TARA1_METH.avuc||{},{
+  init:o=>function(f,S,A){const r=o.call(this,f,S,A);if(game&&game.i===0&&!window._otoDry){S.tbReady=true;S.tbB=TB_btn(A,"Başla",()=>{if(!S.tbReady)return;S.tbReady=false;S.ph0=Date.now();if(S.tbB){S.tbB.remove();S.tbB=null}sfx.pop()},"")}return r},
+  draw:o=>function(x,S,A){if(S.tbReady){S.phase="show";S.ph0=Date.now()}return o.call(this,x,S,A)}});
+TARA1_EXTRA.avuc=(x,I)=>{const S=I.S;if(!S||!S.tbReady)return;const W=I.W;
+  tip(x,"Şekerlere kısa süre bakacaksın. Hazır olunca Başla'ya dokun.",W/2,34,W,14)};
+TB_TXT("avuc",[/^İyi bak… saymadan!$/,m=>{const S=window._kS;return S&&S.tbReady?null:m[0]}]);
+
+// ---------------- B · metin ve komut düzeltmeleri (Barış Hoca)
+// 5 Aralık Yün Yumağı
+TB_Q.eldiv1=f=>{f.q="Soldaki kartı oku. Doğru sayıya bağla."};
+// 6 Aralık Farklı Kar Tanesi
+TB_Q.odd1=f=>{f.q="İki kartı çevirince kar taneleri aynı yerlere gelir. Farklı karta dokun.";const v=new Set((f.target||[]).filter(Boolean));if(v.has(1)&&v.has(2))f.hint="Önce mavi kar tanesine bak. Kartı çevirdiğini düşün. Mor kar tanesi nereye gelir?"};
+// 8 Aralık Aralık Takvimi: yardım komutu yöne göre; ipucu boşluğun komşusundan başlar
+TB_TXT("takvim1",[/^İki komşu kareye dokun: farkını gör$/,(m,f)=>f&&/aşağı/.test(f.q||"")?"Alt alta iki dolu kareye dokun.":"Yan yana iki dolu kareye dokun."]);
+TB_Q.takvim1=f=>{if(f.kind!=="sayi"||!f.hole||!f.grid)return;const [r0,c0]=f.hole[0];const dik=/aşağı/.test(f.q||"");
+  if(!dik&&c0>0){const v=f.grid[r0][c0-1];f.hint=`Boşluğun solundaki ${TB_n(v,"den")} başla. İleri doğru birer say.`}else if(r0>0){const v=f.grid[r0-1][c0],st=f.C||5;f.hint=`Boşluğun üstündeki ${TB_n(v,"den")} başla. ${st} ileri say.`}};
+// 9 Aralık Kar Evi Işıkları: iki yönergeli final iki cümle
+TB_Q.isik1=f=>{const m=/^Soldan (\d+)\. ve sağdan (\d+)\. ışığı yak$/.exec(f.q||"");if(m){f.q=`Soldan ${TB_SIRA[+m[1]]} ışığı yak. Şimdi sağdan ${TB_SIRA[+m[2]]} ışığı yak.`;f.ask=f.q}};
+// 16 Aralık Kızak Treni: iki olaylı turda komut aşamalı
+TB_Q.kizak1=f=>{const R=f.rows||[];if(R.length<2)return;const nn=f.noun||"penguen";const kn=R.find(r=>!r.unk),un=R.find(r=>r.unk);if(!kn||!un)return;
+  f.q=`Kızakta ${f.start} ${nn} vardı. ${kn.n} ${nn} daha ${kn.d>0?"bindi":"indi"}. Sonra kızakta ${f.endN} ${nn} kalana kadar ${nn}ler ${un.d>0?"bindi":"indi"}. Kaç ${nn} ${un.d>0?"bindi":"indi"}?`};
+// 18 Aralık Kar Topu Farkı
+TB_Q.fark1=f=>{if(f.mode==="diff"&&f.target)f.q=`İki kar topu seç. Büyük sayı, küçük sayıdan ${f.target} fazla olsun.`};
+// 19 Aralık Kurabiye Tabağı: not kısa cümlelerle
+TB_Q.kurab1=f=>{const L=f.lines||[];let m;if(L.length===2&&(m=/^Toplam (\d+) kurabiye var\.$/.exec(L[0]))){const T=m[1];let k;
+  if((k=/^Mavi tabakta (\d+) olsun, gerisi kırmızı tabakta\.$/.exec(L[1])))f.lines=[`Toplam ${T} kurabiye var.`,`Mavi tabağa ${k[1]} kurabiye koy.`,"Kalanları kırmızı tabağa koy."];
+  else if((k=/^Mavide (\d+), sarıda (\d+) olsun, gerisi kırmızıda\.$/.exec(L[1])))f.lines=[`Toplam ${T} kurabiye var.`,`Mavi tabağa ${k[1]}, sarı tabağa ${k[2]} koy.`,"Kalanları kırmızı tabağa koy."]}};
+// 22 Aralık Sıcak Çikolata
+TB_Q.cikol1=f=>{f.ask="Kupanın seviyesini ayarla";if(/ az doldur\.$/.test(f.q||""))f.hint="Ece'nin çizgisini bul. Bir alt çizgiye indiğinde “bir” diye saymaya başla.";else if(/ fazla doldur\.$/.test(f.q||""))f.hint="Ece'nin çizgisini bul. Bir üst çizgiye çıktığında “bir” diye saymaya başla."};
+// 25 Aralık Merdivenli Yol
+TB_Q.merdiven=f=>{if(f.mode==="merdiven"&&f.k===1)f.q=`Okti ${TB_n(f.s,"de")}. Merdivenden bir üst sıraya çıkacak. Varacağı kareye dokun.`;else if(f.mode==="zar")f.q=`Zar ${f.d} geldi. Okti ${TB_n(f.s,"de")}. Sağa ${f.d} kare ilerle. Varacağı kareye dokun.`};
+// 26 Aralık Kızak Durağı: sağa ve sola adım; başlangıç işaretli kalır
+TB_Q.kizak=f=>{if(!f.start||f.a==null)return;const k=Math.abs(f.a-f.start),ileri=f.a>f.start;f.q=`Kızak ${TB_n(f.start,"de")}. ${ileri?"Sağa":"Sola"} doğru ${k} adım git.`;const nx=ileri?f.start+1:f.start-1;f.hint=`${f.start} başlangıç. ${TB_n(nx,"e")} gelince bir adım atmış olursun.`};
+TARA1_EXTRA.kizak=(x,I)=>{const S=I.S,f=I.f,sp=window._kSpec,A=window._kA;if(!S||!f||!f.start||!sp||!sp.X||!A)return;const Y=I.H-82,px=sp.X(S,A,f.start);
+  x.save();x.strokeStyle="#2e9d5b";x.lineWidth=5;x.lineCap="round";x.beginPath();x.moveTo(px,Y-15);x.lineTo(px,Y+15);x.stroke();x.restore();
+  if(!(f.lab&&f.lab(f.start)))TARA1_pill(x,String(f.start),px,Y+28,{size:15,bg:"#2e9d5b",col:"#fff",pad:14})};
+// 28 Aralık Kar Yığını: ipucu turunda saklananlar tamamen gizli, cevaptan sonra görünür
+TB_Q.yigin1=f=>{if(f.kind!=="obj")return;const v=f.v,h=f.hid;if(h===v&&v<=5){f.q=`Görünen penguenleri say. Arkada ${v} penguen daha var. Toplam kaç penguen var?`;f.fail="Görünenleri say. Arkadaki penguenleri de üstüne say."}
+  else if(h===v){f.q="Önde kaç penguen varsa arkada da o kadar var. Toplam kaç penguen var?";f._t1gizli=1;f.fail="Önde kaç penguen varsa arkada da o kadar var. Önce arkadakileri bul, sonra topla."}
+  else{f._t1gizli=1;f.fail="Arkada, önde olandan 1 fazla penguen var. Önce arkadakileri bul, sonra topla."}};
+// 30 Aralık Kartpostal
+TB_Q.kart1=f=>{f.q="Kartpostaldaki renkli sayıyı oku. Ok tuşlarıyla sayıyı oluştur."};
+// 31 Aralık Kızağın Buz Yolu: komşu taş açık; çıkmazda yol gösteren ileti
+TB_Q.krota1=f=>{if(f.mode!=="sira")return;f.q=`Kızağı kardan adama götür. Her adımda yanındaki taşlardan daha ${f.desc?"küçük":"büyük"} sayılı olana dokun.`;f.ask=f.desc?"Yanındaki daha küçük taşa dokun":"Yanındaki daha büyük taşa dokun"};
+TARA1_METH.krota1=Object.assign(TARA1_METH.krota1||{},{down:o=>function(p,S,A){const n0=S.sel.length;const r=o.call(this,p,S,A);const f=S.f;
+  if(f.mode==="sira"&&S.sel.length>n0){const cur=S.sel[S.sel.length-1],goal=f.path[f.path.length-1];if(cur!==goal){const v=f.vals[cur];const ok=TB_HEXN(f.R,f.C,cur).some(i=>!S.sel.includes(i)&&(f.desc?f.vals[i]<v:f.vals[i]>v));
+    if(!ok)S.msg={t:S.t+60,m:`Buradan daha ${f.desc?"küçük":"büyük"} bir taşa geçemiyorsun. Son hamleni geri al ve başka bir yol dene.`}}}return r}});
+const TB_HEXN=(R,C,i)=>{const r=Math.floor(i/C),c=i%C,o=r%2?[[0,-1],[0,1],[-1,0],[-1,1],[1,0],[1,1]]:[[0,-1],[0,1],[-1,-1],[-1,0],[1,-1],[1,0]];return o.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&a<R&&b>=0&&b<C).map(([a,b])=>a*C+b)};
+
+// soru düzeltmelerini kur (en dışta: TARA1_Q'dan sonra çalışır)
+TB_wrapQ();
+// kardan adam karşılaştırma turunda Okti küplerin üstüne binmesin
+TARA1_OKTI.kadam=I=>I.f&&I.f.two?[I.W*.5-8,I.H-30,40,1]:[I.W-30,I.H-30,46,1];
+TB_Q.kdonme=f=>{const k=f.rot;f.hint=k===3?"Başa dön. Saat yönünün tersi düğmesine bir kez dokun. Sonra resimleri karşılaştır.":k===2?"Başa dön. Saat yönü düğmesine iki kez dokun. Sonra resimleri karşılaştır.":"Başa dön. Saat yönü düğmesine bir kez dokun. Sonra resimleri karşılaştır."};
+TB_wrapQ();
+TB_TXT("artma",[/^Yavruları izle: ne oldu\?$/,"Yavruları izle."]);
+
+// son katman: başka dosyaların metin değişikliklerinden sonra da uygula (oyun başlarken)
+if(typeof dailyFacts2==="function"&&!window._tbDF2){window._tbDF2=1;const _d2=dailyFacts2;dailyFacts2=function(g,ds,id){const out=_d2.apply(this,arguments);
+  try{if(+g===1&&String(ds).slice(5,7)==="12"&&TB_Q[id]&&Array.isArray(out))out.forEach(f=>{if(!f)return;const r=typeof f.r==="function"?f.r:Math.random;TB_Q[id](f,r);if(f.alt&&typeof f.alt==="object")TB_Q[id](f.alt,r)})}catch(e){tara1Err("tbdf "+id,e)}return out}}
 
 }catch(e){console.error("TARAMA HATA /home/claude/w/tarama_aralik1.ok.js",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// BARIŞ DÜZELTME DURUM: biten maddeler: A15 kilim (tek soru), A16 kure2 Baş Aşağı Ev (kolay numaralı, orta 2x3)
 // ================= TARAMA · ARALIK · 2. SINIF (yeni kurallarla düzeltmeler) =================
 // Bu dosya derlemede bütün öbür dosyalardan sonra çalışır. Kaynak dosyalara dokunmaz; eski tanımları sarmalar ya da ezer.
 // Oyunların adı, konusu ve fikri korunur (Aralık hocaların gördüğü demoda). Yalnız görsel, metin, zorluk ve kural hataları düzeltilir.
@@ -30105,7 +30310,7 @@ if(typeof SKIN!=="undefined"){SKIN[12]=SKIN[12]||{};Object.assign(SKIN[12],{kili
 // tuvalde soruyu tekrar eden haplar gizlenir; "·" ve parantez temizlenir
 // =====================================================================================
 const TARA2_EXT=72;
-tara2Wrap("kilim",{ext:TARA2_EXT,soz:f=>f.mode==="motif"?"Motifler hangi sırayla tekrar ediyor?":f.mode==="buyu"?"Her sırada kaç motif ekleniyor?":"Sayılar kaçar kaçar değişiyor?",ok:()=>"Kilim tamam!"});
+tara2Wrap("kilim",{ext:TARA2_EXT,gizle:[/^Her sırada kaç motif ekleniyor\?$/,/^Sayılar nasıl değişiyor\?$/],soz:f=>f.mode==="motif"?"Tekrar eden parçayı bul.":f.mode==="buyu"?"Sıradan sıraya eklenenleri say.":"Yan yana iki sayının farkını bul.",ok:()=>"Kilim tamam!"});
 tara2Wrap("mangala",{ext:TARA2_EXT,gizle:[/^Parlayan kuyudan sağa doğru dağıtılır$/,/^Taşları say, hepsini topla$/],soz:f=>f.mode==="toplam"?"Taşları say, hepsini topla.":"Her kuyuya bir taş bırak.",ok:()=>"Tam isabet!"});
 tara2Wrap("okey",{ext:TARA2_EXT,gizle:[/^Örüntüyü bozan taşı bul$/],soz:f=>f.mode==="per"?"Üç taş seç.":"Renklere ve sayılara bak.",ok:()=>"Örüntü tamam!"});
 tara2Wrap("kurekure",{ext:TARA2_EXT,gizleAsk:true,soz:"Küreyi boşluğa sürükle.",ok:()=>"Örüntü tamam!"});
@@ -30192,7 +30397,8 @@ tara2Yeni("takvim2",(sp,org)=>{const od=org.draw;sp.draw=function(x,S,A){const o
 tara2Wrap("takvim2",{ext:TARA2_EXT,soz:f=>f.kind==="sayi"?"Aşağı inince 7, sağa gidince 1 artar.":"Komşu günlere bak.",ok:()=>"Takvim tamir edildi!"});
 
 // ---------- 31. BAŞ AŞAĞI EV: pencere tabloları vardı ama ev yoktu. Artık soldaki 3D ev, aşağıda baş aşağı çevrilmiş hâli ----------
-tara2Wrap("kure2",{ext:TARA2_EXT,soz:"Üst sıra alta iner.",ok:()=>"Ev baş aşağı!",over:(x,W,H,f,st)=>{const sp=window._kSpec,A=window._kA,S=window._kS;if(!sp||!sp.geo||!A||!S||S.f!==f)return;const n=f.R*f.C;
+tara2Wrap("kure2",{ext:TARA2_EXT,soz:"Üstteki alta, soldaki sağa geçer.",ok:()=>"Ev baş aşağı!",over:(x,W,H,f,st)=>{const sp=window._kSpec,A=window._kA,S=window._kS;if(!sp||!sp.geo||!A||!S||S.f!==f)return;const n=f.R*f.C;
+  if(f._tbNum&&!S.locked){for(let i=0;i<n;i++){[[0,i+1],[1,n-i]].forEach(([sd,num])=>{const g=sp.geo(f,A,sd,i);const cx=g.x+g.s-10,cy=g.y+10;x.save();x.fillStyle="#ffffff";x.strokeStyle="#2b2a33";x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,9,0,7);x.fill();x.stroke();x.restore();label(x,String(num),cx,cy+1,12,"#2b2a33")})}}
   const a0=sp.geo(f,A,0,0),a1=sp.geo(f,A,0,n-1),b0=sp.geo(f,A,1,0),b1=sp.geo(f,A,1,n-1);const lx=Math.min(a0.x,b0.x)-14,hw=Math.min(70,lx-10);if(hw<40)return;
   const cyT=(a0.y+a1.y+a1.s)/2,cyB=(b0.y+b1.y+b1.s)/2;tara2Spr(x,"hr_house",lx-hw/2,cyT,hw);tara2Spr(x,"hr_house",lx-hw/2,cyB,hw,{rot:Math.PI})}});
 
@@ -30272,6 +30478,17 @@ tara2Wrap("kizak2",{ext:TARA2_EXT,soz:"Depodaki onluk kolileri ve hediyeleri say
 tara2Wrap("eldiven",{ext:TARA2_EXT,gizleAsk:true,soz:"Eldiveni boşluğa sürükle.",ok:()=>"Aile kuruldu!"});
 
 tara2Wrap("kurab2",{ext:TARA2_EXT,soz:"Notu oku, sonra tabaklara koy.",ok:()=>"Tabaklar hazır!"});
+
+
+// =====================================================================================
+// BARIŞ HOCA + KARDEŞ DÜZELTMELERİ (14 Aralık): 2. sınıf Baş Aşağı Ev kolaylaştırıldı, ilk turda yön numaralarla açık
+// =====================================================================================
+if(GFACT.kure2&&!GFACT.kure2._tb){const _k0=GFACT.kure2[0],_k1=GFACT.kure2[1];
+  // kolay: 2 sıra 3 pencere, 1 ışık, numaralı; orta: 2 sıra 4 pencere, 2 ışık (eski orta 3x3, 3 ışık)
+  GFACT.kure2[0]=function(r){const f=_k0.apply(this,arguments);try{if(tara2Ay()&&f){f._tbNum=1}}catch(e){}return f};
+  GFACT.kure2[1]=function(r){const f=_k0.apply(this,arguments);try{if(tara2Ay()&&f){const R=2,C=3,n=R*C;let pat;for(let g=0;g<50;g++){pat=Array(n).fill(0);const ix=[...Array(n).keys()].sort(()=>r()-.5).slice(0,3);ix.forEach(i=>pat[i]=1);if(!pat.every((v,i)=>v===pat[n-1-i]))break}
+    Object.assign(f,{R,C,pat,t:"Üç ışık"});}}catch(e){}return f};
+  GFACT.kure2._tb=1}
 
 }catch(e){console.error("TARAMA HATA /home/claude/w/tarama_aralik2.ok.js",e)}}
 
@@ -40858,4 +41075,10 @@ if(store.grade){renderHome();show("home");showTab("bugun")}else show("start");
 
 </script>
 
-</body></html>
+<script id="devam-js">(function(){if(typeof startPlay!=="function")return;
+const key=()=>game&&game.g?[game.date,store.grade,game.g.id].join("|"):"";
+const kayit=()=>{try{if(!game||game.preview||!game.i||game.i>=5)return;store.devam={k:key(),i:game.i,score:game.score,log:game.log,bonus:game.bonus||0,sec:Math.round((Date.now()-game.t0)/1000)};localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+const _nr=nextRound;nextRound=function(){kayit();return _nr.apply(this,arguments)};
+const _fi=finish;finish=function(){try{if(store.devam&&game&&store.devam.k===key())delete store.devam}catch(e){}return _fi.apply(this,arguments)};
+const _sp=startPlay;startPlay=function(dateStr,forced,preview){const r=_sp.apply(this,arguments);try{const d=store.devam;if(!preview&&d&&d.k===key()&&d.i>0&&d.i<5){game.i=d.i;game.score=d.score||0;game.log=d.log||[];game.bonus=d.bonus||0;game.t0=Date.now()-(d.sec||0)*1000;$("#score").textContent="⭐ "+game.score+(game.bonus?"  🌟 "+game.bonus:"");nextRound();setMsg("Kaldığın yerden devam ediyorsun, "+(game.i+1)+". sorudasın.","good")}}catch(e){}return r};
+})();</script></body></html>
