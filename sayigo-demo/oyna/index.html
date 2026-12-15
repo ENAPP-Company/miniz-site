@@ -30542,9 +30542,9 @@ F2A.kusbalon={
       st.p2=[g,b];st.ph=3;S.tf2.H=[];F2A_q(f,this.Q3);sfx.pop();F2A_msg(S,"İki farklı paylaşım buldun.");return}
     if(st.ph===3){if(Math.abs(g-b)!==1){F2A_fail(S,A,`Kızın ${g}, oğlanın ${b} balonu var. Biri ötekinden tam 1 fazla olmalı.`,"bir çocukta 3, ötekinde 4 balon");return}
       st.ph=4;S.tf2.H=[];F2A_q(f,this.Q4);sfx.pop();F2A_msg(S,"Şimdi balonları ikişer eşle.");return}
-    const need=Math.min(g,b);if(st.pairs.length<need){F2A_fail(S,A,"Önce bütün balonları eşle: kızın bir balonuna, sonra oğlanın bir balonuna dokun.","eşlenmemiş balonları eşle");return}
+    const need=Math.min(g,b);if(st.pairs.length<need){F2A_fail(S,A,"Önce bütün balonları eşle. Kızın bir balonuna, sonra oğlanın bir balonuna dokun.","kızın bir balonuna, sonra oğlanın bir balonuna dokun");return}
     const big=Math.max(g,b),sm=Math.min(g,b),kim=g>b?"Kızın":"Oğlanın";f.ansTxt=`${kim} bir balonu fazla: ${big}, ${F2A_n(sm,"den")} 1 fazla.`;F2A_done(S,A)},
-  near(p,P,skip){let best=-1,bd=24;P.forEach((q,i)=>{if(i===skip||!q)return;const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<bd){bd=d;best=i}});return best},
+  near(p,P,skip){let best=-1,bd=30;P.forEach((q,i)=>{if(i===skip||!q)return;const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<bd){bd=d;best=i}});return best},
   down(p,S,A){if(S.locked)return;const st=S.tf2.st,P=this.pos(A,st);const i=this.near(p,P);
     if(st.ph===4){if(i<0)return;const pr=st.pairs.findIndex(q=>q.includes(i));if(pr>=0){F2A_save(S);S.tf2.st.pairs.splice(pr,1);S.tf2.st.pk=null;sfx.pop();return}
       if(st.pk==null){st.pk=i;sfx.pop();return}if(st.pk===i){st.pk=null;return}if(st.own[st.pk]===st.own[i]){st.pk=i;sfx.pop();return}
@@ -30573,9 +30573,9 @@ F2A.kusbalon={
       if(st.ph===4&&S.locked&&!st.pairs.some(z=>z.includes(i)))F2A_ring(x,q.x,q.y+bob(i),23,26,F2A_OK,S.t)});
     // her çocuğun balon sayısı ve önceki paylaşımlar
     [1,2].forEach(w=>{const c=this.cnt(st,w);F2A_pill(x,String(c),w===1?W*.27:W*.73,H-14,{size:15,minW:34,bg:S.locked?F2A_OK:"#fff",col:S.locked?"#fff":"#2b2a33"})});
-    if(st.p1)F2A_pill(x,`1. paylaşım: ${st.p1[0]} ile ${st.p1[1]}`,W*.27,64,{size:13,bg:"#e8f0ff",col:"#2b3a8c"});
-    if(st.p2)F2A_pill(x,`2. paylaşım: ${st.p2[0]} ile ${st.p2[1]}`,W*.73,64,{size:13,bg:"#fff1e0",col:"#7a3f00"});
-    F2A_tip(x,S,A,st.ph===4?(st.pk==null?"Eşi olmayan balon kalınca Tamam'a bas":"Şimdi öbür çocuğun bir balonuna dokun"):"Balonu sürükle, bir çocuğun eline bırak")}};
+    if(st.p1&&st.ph<4)F2A_pill(x,`1. paylaşım: ${st.p1[0]} ile ${st.p1[1]}`,W*.27,64,{size:13,bg:"#e8f0ff",col:"#2b3a8c"});
+    if(st.p2&&st.ph<4)F2A_pill(x,`2. paylaşım: ${st.p2[0]} ile ${st.p2[1]}`,W*.73,64,{size:13,bg:"#fff1e0",col:"#7a3f00"});
+    F2A_tip(x,S,A,st.ph===4?(st.pk!=null?"Şimdi öbür çocuğun bir balonuna dokun":st.pairs.length<Math.min(this.cnt(st,1),this.cnt(st,2))?"Kızın bir balonuna, sonra oğlanın bir balonuna dokun":"Eşi kalmayan balonu gördün. Tamam'a bas"):"Balonu sürükle, bir çocuğun eline bırak")}};
 
 // =====================================================================================
 // 3 Aralık · Buz Terazisi: önce tahmin et (kaç kar topu?), sonra kar toplarıyla tart; sonuç tahminle karşılaştırılır
@@ -54004,7 +54004,7 @@ if(typeof dailyFacts2==="function"&&!window._z1DF){window._z1DF=1;const _dz=dail
     if(S.tf2.zch)Z1_paint(S.tf2.zch,st.pred);
     const W=A.W;
     if(st.ph===22&&st.pred!=null)Z1_pill(x,`Tahminin: ${this.PRED[st.pred]}`,W/2,96,{size:13,bg:"#fff3c4",col:"#6a4a00"});
-    if(st.res&&st.ph>=3){const [a,b,c,d]=st.res;Z1_pill(x,`Balon verince: ${a} ile ${b} → ${c} ile ${d}. Toplam yine 7.`,W/2,96,{size:13,bg:"#e8f7ef",col:"#1d6b45"})}
+    if(st.res&&st.ph===3){const [a,b,c,d]=st.res;Z1_pill(x,`Balon verince: ${a} ile ${b} → ${c} ile ${d}. Toplam yine 7.`,W/2,96,{size:13,bg:"#e8f7ef",col:"#1d6b45"})}
     return r}})();
 
 // =====================================================================================
