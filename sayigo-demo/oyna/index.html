@@ -29885,8 +29885,8 @@ TARA1_DRAW.isik1=function(x,S,A,od){const f=S.f,W=A.W,H=A.H,t=S.t,g=this.geo(f,A
   if(!this._t1off){const oc=document.createElement("canvas");oc.width=oc.height=192;const ox=oc.getContext("2d");if(TARA1_SP(ox,"bulb",96,96,160)){ox.globalCompositeOperation="source-atop";ox.fillStyle="rgba(128,138,160,.78)";ox.fillRect(0,0,192,192);this._t1off=oc}}
   for(let k=0;k<C;k++){const q=P[k],on=S.on.has(k),a=on?Math.min(1,(t-(S.lit[k]||0))/10):0;
     if(on){const gl=x.createRadialGradient(q.x,q.y,2,q.x,q.y,q.s*1.2);gl.addColorStop(0,`rgba(255,226,120,${.85*a})`);gl.addColorStop(1,"rgba(255,226,120,0)");x.fillStyle=gl;x.beginPath();x.arc(q.x,q.y,q.s*1.2,0,7);x.fill()}
-    if(on){if(!TARA1_SP(x,"bulb",q.x,q.y,q.s)){x.fillStyle="#ffd84d";x.beginPath();x.arc(q.x,q.y,q.s*.35,0,7);x.fill()}}
-    else if(this._t1off){const z=q.s*1.2;x.drawImage(this._t1off,q.x-z/2,q.y-z/2,z,z)}
+    if(on){x.save();x.translate(q.x,q.y);x.rotate(Math.PI);const okB=TARA1_SP(x,"bulb",0,0,q.s);x.restore();if(!okB){x.fillStyle="#ffd84d";x.beginPath();x.arc(q.x,q.y,q.s*.35,0,7);x.fill()}}
+    else if(this._t1off){const z=q.s*1.2;x.save();x.translate(q.x,q.y);x.rotate(Math.PI);x.drawImage(this._t1off,-z/2,-z/2,z,z);x.restore()}
     else{x.fillStyle="#8a93a8";x.beginPath();x.arc(q.x,q.y,q.s*.35,0,7);x.fill()}}
   TARA1_topTip(x,S,A,f)};
 TARA1_METH.bterazi={slot:o=>function(A,i){const b=o.call(this,A,i);return Object.assign({},b,{x:10+i*102,w:96})}};
