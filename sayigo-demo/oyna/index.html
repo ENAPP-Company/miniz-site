@@ -29873,13 +29873,26 @@ TARA1_DRAW.isik1=function(x,S,A,od){const f=S.f,W=A.W,H=A.H,t=S.t,g=this.geo(f,A
   // gökyüzü + kar
   x.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<26;i++){const px=(i*67.3)%W,py=(i*41.7+t*.35*(1+i%3))%(g.gy-10);x.beginPath();x.arc(px,py,1+(i%3)*.6,0,7);x.fill()}
   // ev (3D): tabanı kara gömülü durur (kar evin önünden geçer), havada kalmaz
-  TARA1_SP(x,"house",W/2,g.gy+20,262,{bottom:true});
+  // kış evi: 256 px'lik 3D ev bir kez ayrı tuvale çizilir; çatıya, bacaya ve eşiğe kar eklenir (kar zemin gibi elle çizilir)
+  if(!this._t1ev){const im=window.SPR&&SPR.IM&&SPR.IM.hr_house;if(im&&im.complete&&im.naturalWidth){const oc=document.createElement("canvas");oc.width=oc.height=768;const o=oc.getContext("2d");o.imageSmoothingQuality="high";o.scale(3,3);o.drawImage(im,0,0,256,256);
+      o.lineCap="round";o.lineJoin="round";
+      const cati=(dy,wd,col)=>{o.strokeStyle=col;o.lineWidth=wd;o.beginPath();o.moveTo(24,124+dy);o.lineTo(128,24+dy);o.lineTo(234,124+dy);o.stroke()};
+      cati(4,17,"#cfe0f1");cati(0,16,"#ffffff");
+      o.fillStyle="#ffffff";[[40,116,7],[58,99,6],[78,80,7],[100,59,6],[156,59,6],[178,80,7],[198,99,6],[217,116,7]].forEach(([cx,cy,r])=>{o.beginPath();o.arc(cx,cy+4,r,0,7);o.fill()});
+      o.fillStyle="#cfe0f1";o.beginPath();o.ellipse(65,37,19,8,0,0,7);o.fill();o.fillStyle="#fff";o.beginPath();o.ellipse(65,34,19,8,0,0,7);o.fill();
+      o.fillStyle="#fff";o.beginPath();o.roundRect(143,124,50,7,3.5);o.fill();o.beginPath();o.roundRect(62,124,60,6,3);o.fill();
+      const kg=o.createLinearGradient(0,214,0,256);kg.addColorStop(0,"#ffffff");kg.addColorStop(1,"#dbe9f6");o.fillStyle=kg;o.beginPath();o.moveTo(0,256);o.lineTo(0,240);o.quadraticCurveTo(30,216,70,221);o.quadraticCurveTo(128,212,186,221);o.quadraticCurveTo(228,216,256,240);o.lineTo(256,256);o.closePath();o.fill();
+      this._t1ev=oc}}
+  if(this._t1ev){const hw=262;x.drawImage(this._t1ev,W/2-hw/2,g.gy+12-hw,hw,hw)}
+  else TARA1_SP(x,"house",W/2,g.gy+20,262,{bottom:true});
   // ışık teli iki direğe bağlı; direkler kara saplı
   const P=[];for(let k=0;k<C;k++)P.push(this.win(f,A,k));const x0=Math.max(14,P[0].x-30),x1=Math.min(W-14,P[C-1].x+30),yT=g.wy+6;
   [x0,x1].forEach(px=>{const dg=x.createLinearGradient(px-5,0,px+5,0);dg.addColorStop(0,"#a9743f");dg.addColorStop(.5,"#c98f55");dg.addColorStop(1,"#8a5a2c");x.fillStyle=dg;x.beginPath();x.roundRect(px-5,yT-12,10,g.gy+14-(yT-12),3);x.fill();
     x.fillStyle="#fff";x.beginPath();x.ellipse(px,yT-12,8,4.5,0,0,7);x.fill()});
   tara1Kar(x,W,H,g.gy,8);
-  x.strokeStyle="#2c3a52";x.lineWidth=2.5;x.beginPath();x.moveTo(x0,yT);for(let k=0;k<C;k++){const q=P[k];x.lineTo(q.x,q.y-q.s*.62)}x.lineTo(x1,yT);x.stroke();
+  x.strokeStyle="#2c3a52";x.lineWidth=2.5;x.beginPath();x.moveTo(x0,yT);for(let k=0;k<C;k++){const q=P[k];x.lineTo(q.x,q.y-q.s*.46)}x.lineTo(x1,yT);x.stroke();
+  // duy teli tutar: her ampulün üstünde tele oturan küçük bağlantı
+  x.fillStyle="#2c3a52";for(let k=0;k<C;k++){const q=P[k];x.beginPath();x.roundRect(q.x-4,q.y-q.s*.5,8,q.s*.2,2.5);x.fill()}
   x.fillStyle="#2c3a52";[x0,x1].forEach(px=>{x.beginPath();x.arc(px,yT,4,0,7);x.fill()});
   // sönük ampul: x.filter her tarayıcıda yok (Safari); gri ampul ayrı tuvalde bir kez hazırlanır
   if(!this._t1off){const oc=document.createElement("canvas");oc.width=oc.height=192;const ox=oc.getContext("2d");if(TARA1_SP(ox,"bulb",96,96,160)){ox.globalCompositeOperation="source-atop";ox.fillStyle="rgba(128,138,160,.78)";ox.fillRect(0,0,192,192);this._t1off=oc}}
