@@ -40761,7 +40761,8 @@ const TKAS3_PRE={
 function tkas3Kanca(spec){if(!spec||spec._tk3)return;spec._tk3=1;const od=spec.draw,ob=spec.bg;
   spec.draw=function(x,S,A){const id=TKAS3_CUR();if(TKAS3_ON()){try{if(TKAS3_PRE[id])TKAS3_PRE[id](x,S,A)}catch(e){if(!window._tkas3E1){window._tkas3E1=1;console.error("TARAMA HATA kasim3 pre "+id,e)}}
       if(TKAS3_DRAW[id]){try{return TKAS3_DRAW[id].call(this,x,S,A,od)}catch(e){if(!window._tkas3E2){window._tkas3E2=1;console.error("TARAMA HATA kasim3 draw "+id,e)}}}}
-    return od.call(this,x,S,A)}}
+    return od.call(this,x,S,A)};
+  spec.draw._tkOrg=od} // KONTROL 16 Aralık: 3 ve 4. sınıf ortak motorlarda (asans, parca, rota) 4. sınıf yaması asıl kaynağı bulabilsin
 
 // ---------------------------------------------------------------- 5) üst katman: Okti (her oyunda, en az 40 px, zeminde) + küçük görsel düzeltmeler
 // her oyun: (I)=>[cx, zemin y, genişlik, sola bak?]  (boş dizi: o karede Okti yok)
@@ -40941,7 +40942,7 @@ function tkas4Wrap(id,o){const old=ENGINES[id];if(!old)return;
 function tkas4Yeni(id,patch){const old=ENGINES[id];if(!old)return;let neu=null;
   ENGINES[id]=function(area){if(!tkas4Ay())return old.call(this,area);if(!neu){const s0=window._kS,s1=window._kSpec,s2=window._kA,gr=game.round;const stop=old(document.createElement("div"));const sp=window._kSpec;try{stop&&stop()}catch(e){}window._kS=s0;window._kSpec=s1;window._kA=s2;game.round=gr;neu=sbEngine(patch(Object.assign({},sp),sp))}return neu(area)}}
 // eski bir işlevin kaynağında küçük metin değişikliği yap ve aynı kapsamda yeniden kur
-function tkas4Yama(fn,reps){let s=fn.toString();for(const [a,b] of reps){if(!s.includes(a))throw new Error("yama yeri bulunamadı: "+a.slice(0,50));s=s.split(a).join(b)}if(/^(async\s+)?[A-Za-z_$][\w$]*\s*\(/.test(s)&&!/^function\b/.test(s))s="function "+s;return eval("("+s+")")}
+function tkas4Yama(fn,reps){let s=(fn&&fn._tkOrg||fn).toString();for(const [a,b] of reps){if(!s.includes(a))throw new Error("yama yeri bulunamadı: "+a.slice(0,50));s=s.split(a).join(b)}if(/^(async\s+)?[A-Za-z_$][\w$]*\s*\(/.test(s)&&!/^function\b/.test(s))s="function "+s;return eval("("+s+")")}
 const TKAS4_EXT=72;
 
 // =====================================================================================
@@ -41323,6 +41324,196 @@ tkas4Wrap("kyildiz",{ext:TKAS4_EXT,rep:[[/^Kuyruklu yıldızdan bir sonraki nokt
 if(typeof SKIN!=="undefined"&&SKIN[11]){SKIN[11].kamyon=["Uzay Kargosu","🚚"]}
 
 }catch(e){console.error("TARAMA HATA /home/claude/w/tarama_kasim4.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// KASIM ÇERÇEVE DURUM (1. sınıf): 30/30 tarandı · ayrıntı KASIM_RAPOR.md · ortak altyapı window.TKC (2–4. sınıf dosyaları da kullanır)
+// ================= KASIM · GENEL ÇERÇEVE (SUBAT_CERCEVE.md'deki 10 madde) · 1. SINIF + ORTAK ALTYAPI =================
+// Görev: KASIM_OCAK_HAZIRLA.md (AJAN A). İçerik, konu ve oyun adları değişmez; yeni final yazılmadı (5. turda yalnız metin).
+// Yalnız Kasım (ay 11) çalışır. Yükleme sırası: tarama_kasim1..4 < tarama_kasimc1 < c2 < c3 < c4 (alfabetik, derlemede doğrulandı). Önek: tkc / TKC.
+// Ortak altyapı (bütün Kasım sınıfları): soru metni kısa cümleler; ipucunda noktalı virgül yok; aynı gün iki tur birebir aynı gelmesin;
+// doğru şıkkın yeri turdan tura değişsin (eski choices() aynı gün her turda aynı karıştırmayı yapıyordu: Altın Kuleler, Eksik Gezegen, Basket Skoru, Yıldız Doğrusu… hep aynı yerde).
+window.TKC=window.TKC||{H:{},TX:{}};
+(function(K){
+const E=(k,e)=>{K._E=K._E||{};if(!K._E[k]){K._E[k]=1;console.error("TARAMA HATA kasimc "+k,e)}};K.err=E;
+K.up=s=>s.charAt(0).toLocaleUpperCase("tr")+s.slice(1);
+K.ay=()=>{try{return typeof game!=="undefined"&&game&&String(game.date||"").slice(5,7)==="11"}catch(e){return false}};
+K.cur=()=>{try{return game&&game.g?game.g.id:""}catch(e){return ""}};
+K.hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h>>>0};
+K.rng=seed=>{let a=seed>>>0||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+// doğru şıkkın hedef yeri: tarih+oyun+tur ile belirlenir, art arda iki tur aynı yerde olmaz
+K.pos=(ds,id,i,n)=>{if(n<2)return 0;const h=K.hash(ds+"|"+id);let p=h%n;for(let k=1;k<=i;k++)p=(p+1+((h>>>((k*5)%27))%(n-1)))%n;return p};
+// METİN (madde 1, 10): iki işi tek cümlede isteyen komut ikiye bölünür; "x: küçük harf" ve noktalı virgül yeni cümle; sonda nokta
+K.cumle=q=>{if(typeof q!=="string"||!q)return q;let s=q.trim();
+  s=s.replace(/(?<!Dikkat): (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/; (?=\p{Lu})/gu,". "); // KONTROL: "…tasarla; Okti kuralını bulsun" (2. sınıf Yıldız Kolyesi finali)
+  s=s.split(/(?<=[.?!]) /).map(c=>/^Önce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
+  if(/[\p{L}]$/u.test(s))s+=".";return s};
+K.ipucu=h=>{if(typeof h!=="string"||!h)return h;return h.replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/;\s*/g,". ")};
+// TUR ÇEŞİTLİLİĞİ (madde 7): aynı gün iki tur birebir aynıysa önce oyuna özel çeşit (V), yoksa aynı düzeyden yeniden üretim
+K.key=f=>{const o={};for(const k in f){if(["r","alt","fin","lvl","_chk","opts","ai","wrong","keepOrder","t","hint","ansTxt"].includes(k)||typeof f[k]==="function")continue;o[k]=k==="cands"&&Array.isArray(f[k])?[...f[k]].map(String).sort():f[k]}return JSON.stringify(o)}; // KONTROL: şık sırası farkı ayrı tur sayılmasın (Gizli Paket 13 Kasım: aynı soru iki kez)
+K.tekil=(out,id,V)=>{const seen=[];out.forEach((f,i)=>{if(!f||f.fin||f._ekf)return;let k=K.key(f);
+  if(seen.includes(k)){let ok=false;if(V){try{ok=!!V(f,i)}catch(e){E("var "+id,e)}if(ok)k=K.key(f)}
+    if(!ok||seen.includes(k)){const G=typeof GFACT!=="undefined"&&GFACT[id];const li={E:0,N:1,F:2}[f.lvl];const fn=Array.isArray(G)&&G[li];const r=typeof f.r==="function"?f.r:Math.random;
+      if(typeof fn==="function")for(let t=0;t<30;t++){let nf;try{nf=fn(r)}catch(e){break}if(nf&&!seen.includes(K.key(nf))){const keep={r:f.r,lvl:f.lvl};Object.keys(f).forEach(z=>delete f[z]);Object.assign(f,nf,keep);k=K.key(f);break}}}}
+  seen.push(k)})};
+// DOĞRU ŞIK YERİ: tuvalde çizilen kartlar (opts/pieces/lanes + ai ya da a)
+K.swap=(arr,i,p)=>{const t=arr[i];arr[i]=arr[p];arr[p]=t};
+K.yer=(f,ds,id,i)=>{try{if(!f||typeof f!=="object")return;
+  for(const key of ["opts","pieces"]){const A=f[key];if(Array.isArray(A)&&A.length>=2&&typeof f.ai==="number"&&f.ai>=0&&f.ai<A.length){const p=K.pos(ds,id,i,A.length);if(p!==f.ai){K.swap(A,f.ai,p);f.ai=p}return}}
+  if(Array.isArray(f.lanes)&&f.lanes.length>=2){const j=f.lanes.findIndex(v=>String(v)===String(f.a));if(j>=0){const p=K.pos(ds,id,i,f.lanes.length);if(p!==j)K.swap(f.lanes,j,p)}}}catch(e){E("yer "+id,e)}};
+// DOĞRU ŞIK YERİ (KONTROL 16 Aralık): kendi şık dizisini (cands + keepOrder) kullanan motorlar choices()'tan geçmiyor (Uzay Mekiği, Bulutun Arkası,
+// Şimşek Sayma, Krater Feneri, Gizli UFO / Uydu / Paket / Çarpan): doğru cevap bir günde 4 tur üst üste ilk şıkta çıkabiliyordu (1. sınıf Uzay Mekiği 22 Kasım). Aynı K.pos kuralı.
+K.aday=(f,ds,id,i)=>{try{const A=f&&f.cands;if(!Array.isArray(A)||A.length<2)return;const j=A.findIndex(v=>String(v)===String(f.a));if(j<0)return;const p=K.pos(ds,id,i,A.length);if(p!==j)K.swap(A,j,p)}catch(e){E("aday "+id,e)}};
+// tek giriş: dailyFacts2 sarmalı (bütün Kasım sınıfları; kurallar K.H[sınıf] içinde: Q metin, V çeşit, YER şık yeri, F son düzen)
+if(typeof dailyFacts2==="function"&&!K._DF){K._DF=1;const _d2=dailyFacts2;dailyFacts2=function(g,ds,id){const out=_d2.apply(this,arguments);
+  try{const H=K.H[+g];if(H&&String(ds).slice(5,7)==="11"&&Array.isArray(out)){
+    K.tekil(out,id,H.V&&H.V[id]);
+    out.forEach((f,i)=>[f,f&&f.alt].forEach(z=>{if(!z||typeof z!=="object"||z._ekf)return;
+      try{if(H.Q&&H.Q[id])H.Q[id](z,i);z.q=K.cumle(z.q);if(z.hint)z.hint=K.ipucu(z.hint);if(z.failMsg)z.failMsg=K.ipucu(z.failMsg);
+        if(H.YER&&H.YER.includes(id))K.yer(z,ds,id,i);K.aday(z,ds,id,i);if(H.F&&H.F[id])H.F[id](z,ds,i)}catch(e){E("q "+g+" "+id,e)}}))}}catch(e){E("df "+id,e)}return out}}
+// choices(): aynı gün her turda aynı karıştırma → doğru şık hep aynı yerdeydi. Kasım'da hedef yer K.pos ile seçilir (yanlışlar da karışır).
+if(typeof choices==="function"&&!K._CH){K._CH=1;const _ch=choices;choices=function(area,r,a,wrong,onPick,fmt){
+  try{if(K.ay()&&Array.isArray(wrong)&&wrong.length>=1&&typeof game!=="undefined"&&game&&game.g){const n=wrong.length+1;try{shuffle(r,[a,...wrong])}catch(e){}
+    const ds=game.date,id=game.g.id,i=game.i|0,p=K.pos(ds,id,i,n),rs=K.rng(K.hash(ds+id+i));
+    const idx=shuffle(rs,[...Array(n).keys()].slice(1));idx.splice(p,0,0);const work=[...Array(n).keys()],vals=[];
+    for(let k=n-1;k>0;k--){const j=work.indexOf(idx[k]);vals.push((j+.5)/(k+1));const t=work[k];work[k]=work[j];work[j]=t}
+    const r2=()=>vals.length?vals.shift():.5;return _ch.call(this,area,r2,a,wrong,onPick,fmt)}}catch(e){E("choices",e)}
+  return _ch.apply(this,arguments)}}
+// tuval yazıları: K.TX[sınıf][oyun] = [[düzenli ifade, yerine]]
+if(!K._FT){K._FT=1;const P=CanvasRenderingContext2D.prototype,o=P.fillText;P.fillText=function(t,...a){try{if(typeof t==="string"&&K.ay()){const L=(K.TX[+store.grade]||{})[K.cur()];if(L)for(const [re,to] of L)t=t.replace(re,to)}}catch(e){}return o.call(this,t,...a)}}
+// ŞIK KİLİDİ uyumu: tuvale dokunuşun doğrudan cevap verdiği oyunlarda (Uzay Bowlingi: kulvara dokununca top atılıyordu) kilitliyken sahne dokunuşu
+// yeni deneme sayılıyor ve kilit yeniden kapanıyordu. Kilitliyken tuval dokunuşu yalnız kilidi açar (KILIT_SECIM.md: "karta dokunuş seçim yapmasın").
+K.TUVAL_AC=K.TUVAL_AC||[];
+if(!K._TA){K._TA=1;let yut=false,yT=0;const dur=e=>{e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()};
+  addEventListener("pointerdown",e=>{try{if(!K.ay()||!game||!game.kilit||!K.TUVAL_AC.includes(K.cur()))return;const area=document.getElementById("area");
+    if(!area||!area.contains(e.target)||e.target.tagName!=="CANVAS")return;dur(e);yut=true;clearTimeout(yT);yT=setTimeout(()=>{yut=false},600);
+    if(typeof tkltAc==="function")tkltAc();else game.kilit=false;try{beep(660,.06,"triangle",.05)}catch(_){}}catch(_){}},true);
+  ["pointerup","pointercancel","mousedown","mouseup","touchstart","touchend","click"].forEach(t=>addEventListener(t,e=>{if(yut){dur(e);if(t==="click"){clearTimeout(yT);yut=false}}},{capture:true,passive:false}))}
+})(window.TKC);
+
+// ================= 1. SINIF =================
+TKC.H[1]={YER:["parca1","donen1"],
+ Q:{
+  // 10. YILDIZ KAVANOZU (madde 1, ARALIK Kar Evi Işıkları dersi): "6 olunca Tamam'a bas" çocuğu yıldız eklemeden Tamam'a bastırıyordu
+  meteor:f=>{const m=/^Kavanozda (\d+) yıldız var\. (\d+) olunca Tamam'a bas\.?$/.exec(f.q||"");if(m)f.q=`Kavanozda ${m[1]} yıldız var. Yıldız ekle, ${m[2]} olsun. Sonra Tamam'a bas.`},
+  // 12. YILDIZ TAHTASI final (madde 1): "3 yıldızı çıkar; 6 kalınca Tamam'a bas"
+  ytahta:f=>{const m=/^Lastik (\d+) yıldızdan geçiyor\. (\d+) yıldızı çıkar; \d+ kalınca Tamam'a bas\.?$/.exec(f.q||"");if(m)f.q=`Lastik ${m[1]} yıldızdan geçiyor. ${m[2]} yıldızı lastikten çıkar. Sonra Tamam'a bas.`},
+  // 15. SIRA PODYUMU final (madde 1): iki bayrak tek cümlede
+  podyum:f=>{const m=/^(\d+) roket var\. (Soldan|Sağdan) (\S+) ve (soldan|sağdan) (\S+) roketlere bayrak dik\.?$/.exec(f.q||"");if(m)f.q=`${m[1]} roket var. ${m[2]} ${m[3]} rokete bayrak dik. Sonra ${m[4]} ${m[5]} rokete bayrak dik.`},
+  // 17. UZAY ASANSÖRÜ final (madde 1)
+  asans1:f=>{const m=/^(\d+)\. kattan (\d+) kat yukarı, (\d+) kat aşağı: hangi kat\?$/.exec(f.q||"");if(m)f.q=`${m[1]}. kattan ${m[2]} kat yukarı çık. Sonra ${m[3]} kat aşağı in. Hangi kata vardın?`},
+  // 24. UZAY KANTİNİ (madde 2): ipucu "artıya basarken say" diyordu, ekranda Koy düğmesi var
+  kantin1:f=>{if(/artıya basarken say/.test(f.hint||""))f.hint="Her satırdaki sayıyı oku. Koy düğmesine her basışta bir sayı say."},
+  // 8. ŞEKİL YAPBOZU (madde 1, 10): "Evi şekillerle tamamla: üçgen, kare, dikdörtgen"; cevap yazısında "+" ve noktalı virgül
+  tangram:f=>{if(typeof f.ansTxt==="string")f.ansTxt=f.ansTxt.replace(/; (\p{Ll})/u,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/ \+ (?=[^+]*$)/," ve ").replace(/ \+ /g,", ");
+    if(/^Evi şekillerle tamamla: üçgen, kare, dikdörtgen\.?$/.test(f.q||""))f.q="Evi üçgen, kare ve dikdörtgenle tamamla."},
+  // 3. ALTIN KULELER (madde 10): cevap yazısında "=" → ":"
+  kupa1:f=>{if(typeof f.ansTxt==="string")f.ansTxt=f.ansTxt.replace(/^(\d+ onluk \d+ birlik) = (\d+)$/,"$1: $2")},
+  // 26. ŞİMŞEK SAYMA (madde 1)
+  flas1:f=>{if(/^Ekrana dokun, yıldızlara hızlıca bak: kaç tane\?$/.test(f.q||""))f.q="Ekrana dokun ve yıldızlara hızlıca bak. Kaç tane?"}
+ },
+ V:{
+  // 14. SAYI BOYAMA (madde 7): orta iki tur 30/30 gün birebir aynıydı (2'şer, 20'ye kadar) → ikincisi 10'a kadar
+  mboya:f=>{if(!Array.isArray(f.set)||f.set.join()!=="2,4,6,8,10,12,14,16,18,20")return false;Object.assign(f,{set:[2,4,6,8,10],ask:"2'şer sayarken 10'a kadar saydığın sayıları boya",q:"2'şer say. 10'a kadar saydığın sayıları boya.",hint:"2, 4, 6… bir atla bir boya. 10'da dur.",ansTxt:"2'şer: 2, 4, 6, 8, 10"});return true}
+ },
+ F:{
+  // 1. İKİ BALON (doğru şık yeri): kartlar hep a−2…a+1 ya da a−1…a+2 → doğru cevap hiç kenarda değildi
+  kusbalon:(f,ds,i)=>{if(!Array.isArray(f.cards)||f.cards.length!==4)return;const a=+f.a;if(!f.cards.map(Number).includes(a))return;for(let k=1;k<4;k++)if(+f.cards[k]!==+f.cards[k-1]+1)return;
+    const p=TKC.pos(ds,"kusbalon",i,4);let s=a-p;if(s<0)s=0;if(s+3>20)s=17;f.cards=[s,s+1,s+2,s+3]}
+ }};
+// 3. ALTIN KULELER (madde 10): 1. sınıfta Kasım'da işlem işareti yok: "1 kule = 10 altın" → "1 kule 10 altın"
+TKC.TX[1]={kupa1:[[/^1 kule = 10 altın$/,"1 kule 10 altın"]]};
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_kasimc1.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// KASIM ÇERÇEVE DURUM (2. sınıf): 30/30 tarandı · ayrıntı KASIM_RAPOR.md · altyapı window.TKC (tarama_kasimc1.js)
+// ================= KASIM · 2. SINIF · GENEL ÇERÇEVE =================
+// Yalnız Kasım (ay 11) + 2. sınıf. İçerik/konu/ad değişmez; yeni final yok. Yükleme: tarama_kasim2 < tarama_kasimc1 < tarama_kasimc2.
+if(window.TKC)TKC.H[2]={YER:["parca2","donen2"],
+ Q:{
+  // 6. ROVER YÜZLÜK TABLO (madde 10): ipucunda parantez "(↓)", "(→)"
+  rovery:f=>{f.hint=String(f.hint||"").replace(/^Önce onlukları ekle \(↓\), sonra birlikleri \(→\)\. ?/,"Önce ↓ ile onlukları ekle. Sonra → ile birlikleri ekle. ")},
+  // 8. UZAY TERAZİSİ (madde 1, 2): "Dengelemek için ne kadar eklemeli?" nereye ekleneceğini söylemiyordu; ipucu genel bir cümleydi
+  uterazi:f=>{const m=/^Sol kefe (\d+), sağ kefe (\d+)\. Dengelemek için ne kadar eklemeli\?$/.exec(f.q||"");if(m){f.q=`Sol kefe ${m[1]}, sağ kefe ${m[2]}. Sağ kefeye ağırlık ekleyerek teraziyi dengele.`;
+    if(/^Eşitlikte iki taraf aynı değerde olur\.?$/.test(f.hint||""))f.hint=`${m[2]} ile ${m[1]} arasında kaç var? Önce 10'luk, sonra 5'lik ve 1'lik ağırlık ekle.`}},
+  // 11. YÜZLÜK TABLO BOYAMA (madde 1): üç iş tek cümlede
+  yboya:f=>{const m=/^(\d+) sayısından başla, (\S+) ileri say, saydığın sayıları boya\.?$/.exec(f.q||"");if(m){f.q=`${m[1]} sayısından başla. ${m[2]} ileri say ve saydığın sayıları boya.`;
+    // KONTROL 16 Aralık (içerik hatası, temel üreteç): sayStep(adım, başlangıç, son) ters çağrılmış; "8'den başla, 10'ar say" turunda beklenen küme 10, 18, 26… idi
+    // (doğru boyayan çocuk yanlış sayılıyordu; "1'den başla" gününde 82 kutu isteniyordu). Küme soruya göre yeniden kurulur: 8, 18, 28 … 98.
+    const s0=+m[1];if(m[2]==="10'ar"&&s0>=1&&s0<=9){const S=[];for(let v=s0;v<=100;v+=10)S.push(v);f.set=S}}},
+  // 14. ONLUK SUDOKU (madde 1)
+  gsud10:f=>{f.q=String(f.q||"").replace(/ olsun: (\d+) boş kutuyu doldur\.?$/," olsun. $1 boş kutuyu doldur.")},
+  // 16. UZAY ASANSÖRÜ (madde 1): "20 + 20 = ? Asansörü o kata götür"
+  asans2:f=>{const m=/^(.+?) = \? Asansörü o kata götür\.?$/.exec(f.q||"");if(m)f.q=`${m[1]} kaç eder? Asansörü o kata götür.`}
+ },
+ F:{
+  // 15. YILDIZ KÜMELERİ (doğru şık yeri): şıklar küçükten büyüğe dizili ve hep n−10, n, n+5, n+10 → doğru cevap hep 2. sırada
+  // KONTROL 16 Aralık: eski kural 20'de (n−20 = 0) ve finalde (64 gibi onluk olmayan sayı) devreye girmiyor, doğru şık 3 tur üst üste 2. sırada kalıyordu.
+  ykume:(f,ds,i)=>{if(!Array.isArray(f.wrong)||f.wrong.length!==3)return;const n=+f.a;if(!(n>=10))return;const p=TKC.pos(ds,"ykume",i,4),t=n-n%10;
+    const L=n%10===0?[[n+5,n+10,n+20],[n-10,n+5,n+10],[n-10,n-5,n+10],n>20?[n-20,n-10,n-5]:[n-15,n-10,n-5]]:[[t+10,n+10,n+20],[n-10,n+10,n+20],[n-10,t,n+10],[n-20,n-10,t]];
+    for(const q of [p,(p+1)%4,(p+3)%4,(p+2)%4]){const W=L[q];if(W.every(v=>v>0&&v!==n)&&new Set(W).size===3){f.wrong=W;return}}}
+ }};
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_kasimc2.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// KASIM ÇERÇEVE DURUM (3. sınıf): 30/30 tarandı · ayrıntı KASIM_RAPOR.md · altyapı window.TKC (tarama_kasimc1.js)
+// ================= KASIM · 3. SINIF · GENEL ÇERÇEVE =================
+// Yalnız Kasım (ay 11) + 3. sınıf. İçerik/konu/ad değişmez; yeni final yok. Yükleme: tarama_kasim3 < tarama_kasimc1 < c2 < c3.
+if(window.TKC)TKC.H[3]={YER:["parca3","donen3"],
+ Q:{
+  // 1. AY ÜSSÜ (madde 10): ipucunda parantez "(pay)", "(payda)"
+  ayussu:f=>{let h=String(f.hint||"");h=h.replace(/^Mavi panelleri say \(pay\), tüm panelleri say \(payda\)\.$/,"Mavi panelleri say: bu sayı pay. Tüm panelleri say: bu sayı payda.");
+    h=h.replace(/^Panel (\d+) tane \(payda\)\. (\d+) tanesine dokun \(pay\)\.$/,"Payda $1: $1 panel var. Pay $2: $2 panele dokun.");f.hint=h},
+  // 3. UZAY ZAMANI (madde 10): "(100 değil!)"; cevap yazısı "28 (1 hafta = 7 gün)"
+  zaman:f=>{if(typeof f.ansTxt==="string")f.ansTxt=f.ansTxt.replace(/^(.+?) \((.+)\)$/,"$1. $2");f.hint=String(f.hint||"").replace(/^1 saat = 60 dakika \(100 değil!\)\./,"1 saat 60 dakikadır, 100 değil.")},
+  // 6. GEZEGEN DİLİMLE (madde 1): iki iş tek cümlede
+  gdilim:f=>{const m=/^Gezegeni (\d+) eşit parçaya böl, (.+) boya\.?$/.exec(f.q||"");if(m)f.q=`Gezegeni ${m[1]} eşit parçaya böl. Sonra ${m[2]} boya.`},
+  // 9. SAAT HAFIZASI (madde 10): "buçuk (30), …"
+  shafiza:f=>{f.hint=String(f.hint||"").replace(/^Uzun kol 6'da: buçuk \(30\), 3'te: çeyrek geçe \(15\), 9'da: 45\.$/,"Uzun kol 6'daysa buçuk: 30 dakika. 3'teyse çeyrek geçe: 15 dakika. 9'daysa 45 dakika.")},
+  // 12. SAATİ KUR (madde 1): "Saat 5: akrebi 5'e, …"
+  saatkur:f=>{f.q=String(f.q||"").replace(/^Saat (\d+): akrebi/,"Saat $1 olsun. Akrebi")},
+  // 10. KESİR KULESİ (madde 1): "Sadece çeyreklerle, 1/4 tam 1 bütün kur" anlaşılmıyordu
+  kkule:f=>{if(/^Sadece çeyreklerle, 1\/4 tam 1 bütün kur\.?$/.test(f.q||""))f.q="Yalnız 1/4 bloklarla tam 1 bütün kur."}
+ },
+ V:{
+  // 6. GEZEGEN DİLİMLE (madde 7): kolay iki tur 30/30 gün aynıydı (4 parça, yarısı) → ikincisi 8 parça, yarısı
+  gdilim:f=>{if(f.den!==4||f.num!==2)return false;Object.assign(f,{den:8,num:4,q:"Gezegeni 8 eşit parçaya böl, yarısını boya",hint:"Yarısı: 8 parçanın 4'ü. \"+ dilim\" ile 8 parça yap.",ansTxt:"Yarısı: 8 eş parçadan 4'ü"});return true},
+  // 11. KESİR TERAZİSİ (madde 7): kolay iki tur 30/30 gün aynıydı (1/2 ile çeyrekler) → ikincisi iki yarım ile çeyrekler
+  kterazi:f=>{if(f.left!==0.5)return false;Object.assign(f,{left:1,leftBlocks:[0,0],leftTxt:"1/2 + 1/2",pieces:[1],ask:"",q:"Sol kefede iki tane 1/2 var. Sağ kefeye 1/4 blokları koy ve teraziyi dengele.",hint:"Bir yarım iki çeyrek eder. İki yarım kaç çeyrek eder?",ansTxt:"İki yarım, dört çeyrek eder."});return true},
+  // 15. ZAMAN HATA AVCISI (madde 7): orta iki tur 30/30 gün aynı programdı → ikincisinde hata başka satırda
+  zhata:f=>{if(!Array.isArray(f.rows)||!/^Günlük program/.test(f.q||""))return false;
+    Object.assign(f,{rows:[{t:"08:00 Okula gidiş"},{t:"08:30 Birinci ders başlar"},{t:"09:10 Ders 50 dakika sürdü"},{t:"12:00 Öğle yemeği"},{t:"15:00 Okul 7 saat sürdü"}],bad:[2],
+      fixes:[{opts:["30 dakika","40 dakika","50 dakika"],a:"40 dakika",txt:"09:10 Ders 40 dakika sürdü"}],hint:"Her satırda saatlere bak: aradan kaç saat, kaç dakika geçmiş?",ansTxt:"08:30 → 09:10 = 40 dakika"});return true} // KONTROL: cevap yazısı eski programın yazısı kalmıştı (08:00 → 16:30)
+ }};
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_kasimc3.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// KASIM ÇERÇEVE DURUM (4. sınıf): 30/30 tarandı · ayrıntı KASIM_RAPOR.md · altyapı window.TKC (tarama_kasimc1.js)
+// ================= KASIM · 4. SINIF · GENEL ÇERÇEVE =================
+// Yalnız Kasım (ay 11) + 4. sınıf. İçerik/konu/ad değişmez; yeni final yok. Yükleme: tarama_kasim4 < tarama_kasimc1 < … < c4.
+// 1. UZAY BOWLİNGİ (şık kilidi): kilitliyken kulvara dokunuş topu atıyor, yeni yanlış sayılıyordu → yalnız kilidi açar (altyapı tarama_kasimc1.js)
+if(window.TKC)TKC.TUVAL_AC.push("top");
+if(window.TKC)TKC.H[4]={YER:["parca4","donen4","top"],
+ Q:{
+  // 1. UZAY BOWLİNGİ (madde 10): ipucunda parantez "yukarı (3800)"
+  top:f=>{f.hint=String(f.hint||"").replace(/5 ve üstüyse yukarı \(([\d ]+)\), altındaysa aşağı \(([\d ]+)\)\./,"5 ve üstüyse yukarı yuvarla: $1. Altındaysa aşağı: $2.")},
+  // 4. GEZEGEN İŞLEMİ (madde 10): "1 onluk/yüzlük boz"
+  islem4:f=>{f.hint=String(f.hint||"").replace(/1 onluk\/yüzlük boz/,"1 onluk ya da 1 yüzlük boz")}
+ },
+ F:{
+  // 12. MASA ÇARPIMI (doğru şık yeri, KONTROL 16 Aralık): şıklar küçükten büyüğe dizili; doğru cevap her gün 3., 3., 2., 2., 2. sıradaydı.
+  // Kavram yanılgısı çeldiricisi (ayrı masada 2n+2, bitişikte 4n, altıgende 6n) korunur; yakın çeldiriciler (±2, ±4, ±8) tura göre alta ya da üste alınır.
+  masacarp:(f,ds,i)=>{if(!Array.isArray(f.wrong)||f.wrong.length!==3)return;const a=+f.a,n=+((String(f.q).match(/(\d+) masada/)||[])[1]);if(!(a>0&&n>0))return;
+    const k=(TKC.hash(ds+"|masacarp")+i)%3;let W=null;
+    if(f.kind==="ayri"&&a===4*n){const m=2*n+2;W=[[m,a+4,a+8],[m,a-4,a+4],[m,a-8,a-4]][k]}
+    else if(f.kind==="bitisik"&&a===2*n+2){const b=4*n;W=[[a-2,a+2,b],[a-4,a-2,b],[a+2,a+4,b]][k]}
+    else if(f.kind==="altigen"&&a===4*n+2){const b=6*n;W=[[a-2,a+2,b],[a-4,a-2,b],[a+2,a+4,b]][k]}
+    if(W&&W.every(v=>v>0&&v!==a)&&new Set(W).size===3)f.wrong=W}
+ }};
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_kasimc4.ok.js",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
 // ================= TARAMA · MART · 1. SINIF (yeni kurallarla düzeltmeler) =================
@@ -50128,7 +50319,7 @@ TOCA1_DRAW.dboy=function(x,S,A,od){const G=A.H-34;let fl=0;x.fillRect=function(a
 function toca1MiniKabuk(x,cx,cy,w){x.save();x.fillStyle="#f4b6c8";x.strokeStyle="#b0567a";x.lineWidth=1;x.beginPath();x.moveTo(cx-w*.45,cy+w*.3);x.quadraticCurveTo(cx-w*.5,cy-w*.45,cx,cy-w*.48);x.quadraticCurveTo(cx+w*.5,cy-w*.45,cx+w*.45,cy+w*.3);x.closePath();x.fill();x.stroke();x.restore()}
 TOCA1_METH.balikboy={fish:o=>function(x,b,k,S,lift){const f=S.f,h0=f.hideShell;f.hideShell=true;try{o.call(this,x,b,k,S,lift)}finally{f.hideShell=h0}if(h0)return;const v=f.vals[k],mx=Math.max(...f.vals),len=Math.max(30,(b.w-14)*v/mx),u=len/v,fx=b.x+b.w/2;for(let q=0;q<v;q++)toca1MiniKabuk(x,fx-len/2+u*(q+.5),b.y+74,Math.min(14,u*.95))}};
 // --- pbal1: elle çizilmiş balon balığı yerine 3D balon balığı (şiştikçe büyür)
-TOCA1_METH.pbal1={puffer:o=>function(x,cx,cy,r,t){const im=TOCA1_IM("hr_blowfish");if(!im)return o.call(this,x,cx,cy,r,t);const w=r*2.7,h=w*im.naturalHeight/im.naturalWidth;x.drawImage(im,cx-w/2,cy-h/2,w,h)}};
+TOCA1_METH.pbal1={puffer:o=>function(x,cx,cy,r,t){const im=TOCA1_IM("hr_blowfish");if(!im)return o.call(this,x,cx,cy,r,t);const w=Math.min(68,30+r*.42),h=w*im.naturalHeight/im.naturalWidth;if(window._OR&&!window._ORx)window._OR.push(["hr_blowfish",Math.round(w)]);x.drawImage(im,cx-w/2,cy-h/2,w,h)}};
 // --- mask1: "+" ve "=" işareti yerine sözel satır: 🐚 ile 🐚 birlikte 8
 TOCA1_DRAW.mask1=function(x,S,A,od){const f=S.f,W=A.W,MK=["🐚","🐠","🦀"];const n=f.eqs.length,y0=58,lh=Math.min(64,Math.floor((A.H-136-y0)/n));
   f.eqs.forEach((e,j)=>{const cy=y0+j*lh+lh/2;const toks=[];e.l.forEach((t,ix)=>{if(typeof t==="number"&&f.syms.includes(t))toks.push({s:t});else if(t==="+"){toks.push({w:toks.length>=3?",":"ile"})}else if(typeof t==="number")toks.push({n:t})});
@@ -50205,7 +50396,7 @@ const TOCA1_OKTI={
   agla1:I=>[I.W-44,I.H-14,52,1],
   halat1:I=>[40,I.H-14,46,0,1],
   fkod1:I=>[52,I.H-14,48,0,1],
-  pbal1:I=>[I.W-40,I.H-14,48,1,1],
+  pbal1:I=>[I.W-50,I.H-10,86,1,1],
   ypus1:I=>[40,I.H-14,46,0,1],
   ksif1:I=>[I.W-44,I.H-16,56,1]
 };
@@ -50261,7 +50452,7 @@ const TOCA1_SPEC_GERI={H:372,
     // yengeç: direğin önünde kumda; doğru cevapta direk direk geriye yürür
     const p0=adim>0?yol[adim-1]:f.s,p1=adim<f.k?yol[adim]:p0,cx=TOCA1_GX(f,p0)+(TOCA1_GX(f,p1)-TOCA1_GX(f,p0))*pr,hop=Math.sin(pr*Math.PI)*16;
     toca1Golge(x,cx,TOCA1_GY+52,46);toca1Img(x,"hr_crab",cx,TOCA1_GY+50-hop,48);
-    toca1Okti(x,44,H-10,52,S.locked,false,S.t);
+    toca1Okti(x,44,H-10,62,S.locked,false,S.t);
     const m=S.locked?f.ansTxt:S.msg&&S.t-S.msg.t<150?S.msg.m:S.sel!=null?"Seçtiğin direk: "+S.sel+". Şimdi Tamam'a bas":"Direğe dokun, sonra Tamam'a bas";
     toca1Pill(x,m,W/2,26,{size:14,col:S.msg&&!S.locked&&S.t-S.msg.t<150?"#8a3b12":"#22314d"})}};
 function toca1GeriF(r,lv){let s,k,st;if(lv==="E"){s=toca1Ri(r,6,10);k=toca1Ri(r,2,3);st=1}else if(lv==="N"){s=toca1Ri(r,13,20);k=toca1Ri(r,3,5);st=1}else{s=2*toca1Ri(r,7,10);k=3;st=2}
@@ -50528,9 +50719,9 @@ function toca2ArabaEng(area){
     x.strokeStyle="#fff";x.lineWidth=2;x.setLineDash([14,12]);for(let i=1;i<4;i++){const y=LY(i)-58;x.beginPath();x.moveTo(0,y);x.lineTo(W-34,y);x.stroke()}x.setLineDash([]);
     for(let j=0;j<Math.ceil((H-84)/10);j++)for(let i=0;i<2;i++){x.fillStyle=(i+j)%2?"#fff":"#222";x.fillRect(W-30+i*10,84+j*10,10,10)}
     for(const k of cars){if(!k.dead&&!locked){k.x+=k.sp*(reduced?0:1);if(k.x>W-150)k.x=W-150}if(k.boost){k.x+=reduced?300:6;if(k.x>W-70&&winner===k&&!k.won){k.won=1;confetti(parts,W-50,k.y-20,40)}}
-      const X=Math.min(k.x,W-46);x.save();if(k.dead){x.translate(X,k.y);x.rotate(.12);x.translate(-X,-k.y);x.globalAlpha=.55;x.filter="grayscale(1)"}
+      const X=Math.min(k.x,W-46);x.save();if(k.dead){x.translate(X,k.y);x.rotate(.12);x.translate(-X,-k.y);x.globalAlpha=.55}
       x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.ellipse(X,k.y+1,36,5,0,0,7);x.fill();
-      if(!k.dead&&k.hue)x.filter=`hue-rotate(${k.hue}deg)`;toca2Spr(x,k.k,X,k.y+2,76,{bottom:true,flip:TOCA2_ARABA_FLIP});x.filter="none";x.restore();
+      if(k.dead&&window.tocGri)tocGri(x,toca2Spr,k.k,X,k.y+2,76,{bottom:true,flip:TOCA2_ARABA_FLIP},"rgba(128,138,160,.78)");else{if(!k.dead&&k.hue)x.filter=`hue-rotate(${k.hue}deg)`;toca2Spr(x,k.k,X,k.y+2,76,{bottom:true,flip:TOCA2_ARABA_FLIP});x.filter="none"}x.restore();
       if(k.boost&&!reduced){x.fillStyle="rgba(255,255,255,.7)";for(let q=1;q<5;q++){x.beginPath();x.arc(X-40-q*12,k.y-8+Math.sin(t/3+q)*3,5-q*.8,0,7);x.fill()}}
       // numara kartı arabanın tavanının üstünde
       const tg=String(k.v);x.save();x.font="900 17px Nunito,sans-serif";const tw=Math.max(38,x.measureText(tg).width+18);x.restore();
@@ -50591,7 +50782,7 @@ toca2Yeni("ypus2",(sp,org)=>{const od=org.draw;sp.draw=function(x,S,A){const fl=
     x.fillStyle="rgba(255,255,255,.7)";for(let q=0;q<4;q++){x.beginPath();x.arc(Math.sin(q*2.1+S.t/9)*6,54+q*8,2.2,0,7);x.fill()}x.restore()};return sp});
 
 // ---------- 28. BALON BALIĞI: "2 katı" 2. sınıf kitabında yok; şişme artık kendisiyle toplama olarak yazılıyor ("Şiş: 6 + 6"). Elle çizilmiş balık yerine 3D balon balığı ----------
-toca2Yeni("pbal2",(sp,org)=>{sp.puffer=function(x,cx,cy,r,t){x.save();x.globalAlpha=1;x.globalCompositeOperation="source-over";x.filter="none";toca2Spr(x,"hr_blowfish",cx,cy,r*2.3);x.restore()};return sp});
+toca2Yeni("pbal2",(sp,org)=>{sp.puffer=function(x,cx,cy,r,t){x.save();x.globalAlpha=1;x.globalCompositeOperation="source-over";x.filter="none";toca2Spr(x,"hr_blowfish",cx,cy,Math.min(84,30+r*.6));x.restore()};return sp});
 TOCA2_FIX.pbal2=(f=>{const o=TOCA2_FIX.pbal2;return z=>{o(z);if(typeof z.ansTxt==="string"){let v=z.start;z.ansTxt=String(z.start)+(z.path||[]).map(op=>{const p=v;v=op==="d2"?v*2:op==="p1"?v+1:op==="p10"?v+10:op==="m1"?v-1:v;return op==="d2"?` → şişti, ${p} + ${p} = ${v}`:op==="p1"?` → 1 yem: ${v}`:op==="p10"?` → 10 yem: ${v}`:` → söndü: ${v}`}).join("")}
   if(typeof z.hint==="string")z.hint=z.hint.replace(/Her şişişte iki katına çıkar: 3, 6, 12…/,"Balık şişince sayısı kendisiyle toplanır: 3 + 3 = 6, 6 + 6 = 12.").replace(/hedef çift ise yarısından gelmiş olabilir\./,"hedef çift ise, kendisiyle toplanan bir sayıdan gelmiş olabilir.")}})(TOCA2_FIX.pbal2);
 
@@ -50699,7 +50890,7 @@ toca2Wrap("tdal2",{gizleAsk:true});
 // 27. FENER IŞIK KODU
 toca2Wrap("fkod2",{ext:TOCA2_EXT,gizleAsk:true,soz:"Işıkları izle, değerleri topla.",ok:()=>"Kod çözüldü!"});
 // 28. BALON BALIĞI
-toca2Wrap("pbal2",{ext:TOCA2_EXT,gizleAsk:true,soz:"Düğmelerle balığı değiştir.",ok:()=>"Hedefe vardın!",rep:[[/^2 katı → /,"şişti → "]],btn:[[/^Yem ye \((.)(\d+)\)$/,"Yem ye: $1$2"],[/^Sön \((.)(\d+)\)$/,"Sön: $1$2"]],
+toca2Wrap("pbal2",{ext:122,ow:106,ox:66,gizleAsk:true,soz:"Düğmelerle balığı değiştir.",ok:()=>"Hedefe vardın!",rep:[[/^2 katı → /,"şişti → "]],btn:[[/^Yem ye \((.)(\d+)\)$/,"Yem ye: $1$2"],[/^Sön \((.)(\d+)\)$/,"Sön: $1$2"]],
   over:(x,W,H,f,st)=>{const S=st.S;if(!S)return;document.querySelectorAll("#area button").forEach(b=>{if(b.dataset.t2==="sis"||/^Şiş/.test(b.textContent)){b.dataset.t2="sis";const t=`Şiş: ${S.cur} + ${S.cur}`;if(b.textContent!==t)b.textContent=t}})}});
 // 29. PUSULA
 toca2Wrap("ypus2",{ext:TOCA2_EXT,gizleAsk:true,soz:"Teknenin içindeymişsin gibi düşün.",ok:()=>"Doğru yön!"});
@@ -51010,9 +51201,9 @@ toca3Wrap("blok",{ext:TOCA3_EXT,soz:f=>f.mode==="yap"?"10 birlik 1 onluk eder.":
 // 4. MERCAN LABİRENTİ
 toca3Wrap("labirent",{gizle:[/^Okla Okti'yi doğru sayılı kapıya götür$/],skipRect:x=>TOCA3_KAPI.has(String(x.fillStyle).toLowerCase()),skipFill:x=>TOCA3_KAPI.has(String(x.fillStyle).toLowerCase())||String(x.fillStyle).toLowerCase()==="#3dbb8a",
   over:(x,W,H,f,st)=>{const D=game.dbg&&game.dbg.doors&&game.dbg.doors();if(!D)return;const N=6,S=54,OX=24,OY=46;
-    D.forEach(d=>{const cx=OX+N*S+4+28,cy=OY+d.y*S+S/2;x.save();if(d.closed){x.globalAlpha=.55;x.filter="grayscale(1)"}
+    D.forEach(d=>{const cx=OX+N*S+4+28,cy=OY+d.y*S+S/2;x.save();if(d.closed){x.globalAlpha=.55}
       if(d.open){const g=x.createRadialGradient(cx,cy,4,cx,cy,40);g.addColorStop(0,"rgba(255,230,120,.8)");g.addColorStop(1,"rgba(255,230,120,0)");x.fillStyle=g;x.beginPath();x.arc(cx,cy,40,0,7);x.fill()}
-      toca3Spr(x,"hr_door",cx,cy,76);x.filter="none";x.restore();toca3Pill(x,d.closed?"✕":String(d.v),cx,cy+4,d.v>=100?14:16,d.open?"#d9ffe9":"#fff")})}});
+      if(d.closed&&window.tocGri)tocGri(x,toca3Spr,"hr_door",cx,cy,76,null,"rgba(128,138,160,.78)");else toca3Spr(x,"hr_door",cx,cy,76);x.restore();toca3Pill(x,d.closed?"✕":String(d.v),cx,cy+4,d.v>=100?14:16,d.open?"#d9ffe9":"#fff")})}});
 // 5. AKVARYUM
 toca3Wrap("akvaryum",{ext:TOCA3_EXT,soz:f=>window._kS&&_kS.f===f&&_kS.phase?"Bir akvaryumdaki balıkları say.":"Balıkları sırayla birer birer dağıt.",ok:()=>"Hepsi eşit!"});
 // 6. MERCAN EŞLEŞTİR
@@ -51446,7 +51637,7 @@ toca4Wrap("fenertf",{ext:TOCA4_EXT,soz:f=>f.t==="Kalan bölenden küçük"?"Kala
 // =====================================================================================
 toca4Yeni("mercankesir",(sp,org)=>{sp.bg=(x,W,H,t)=>toca4Deniz(x,W,H,t,H-24);sp.draw=function(x,S,A){const f=S.f,N=f.rows*f.cols;const m=String(f.tip||"").match(/(\d+)\/(\d+)/),d=m?+m[2]:0,g=d?N/d:0;
     if(f.lvl==="E"&&g&&g%f.rows===0){const gc=g/f.rows;for(let k=0;k<d;k++){const a=this.cell(S,A,k*gc),b=this.cell(S,A,(f.rows-1)*f.cols+k*gc+gc-1);x.save();x.setLineDash([6,4]);x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=2.5;x.beginPath();x.roundRect(a.x-3,a.y-3,b.x+b.w-a.x+6,b.y+b.h-a.y+6,10);x.stroke();x.restore()}}
-    for(let i=0;i<N;i++){const b=this.cell(S,A,i),on=S.on.has(i);x.fillStyle=on?"#ffd1dc":"rgba(255,255,255,.88)";x.beginPath();x.roundRect(b.x+3,b.y+3,b.w-6,b.h-6,8);x.fill();x.strokeStyle=on?"#e64980":"#ffc2cc";x.lineWidth=on?3:2;x.stroke();x.save();if(!on){x.globalAlpha=.5;x.filter="grayscale(.7)"}toca4Spr(x,"hr_coral",b.x+b.w/2,b.y+b.h/2+1,Math.min(b.w,b.h)-12);x.restore()}
+    for(let i=0;i<N;i++){const b=this.cell(S,A,i),on=S.on.has(i);x.fillStyle=on?"#ffd1dc":"rgba(255,255,255,.88)";x.beginPath();x.roundRect(b.x+3,b.y+3,b.w-6,b.h-6,8);x.fill();x.strokeStyle=on?"#e64980":"#ffc2cc";x.lineWidth=on?3:2;x.stroke();x.save();if(!on)x.globalAlpha=.5;if(!on&&window.tocGri)tocGri(x,toca4Spr,"hr_coral",b.x+b.w/2,b.y+b.h/2+1,Math.min(b.w,b.h)-12,null,"rgba(150,156,172,.7)");else toca4Spr(x,"hr_coral",b.x+b.w/2,b.y+b.h/2+1,Math.min(b.w,b.h)-12);x.restore()}
     toca4Pill(x,S.locked?toca4Temiz(f.ansTxt):S.phase?f.after:`Boyanan mercan: ${S.on.size}`,A.W/2,22,14)};return sp});
 toca4Wrap("mercankesir",{ext:TOCA4_EXT,soz:f=>{const m=String(f.tip||"").match(/(\d+)\/(\d+)/);return m?`Mercanları ${m[2]} eşit gruba ayır, ${m[1]} grubu boya.`:"Mercanlara dokun."},ok:()=>"Bahçe renklendi!"});
 
@@ -51588,6 +51779,207 @@ toca4Wrap("ksif4",{ext:TOCA4_EXT,gizleAsk:true,rep:[[/^ŞİFRE TABLOSU · harfe 
 toca4Wrap("scub4",{ext:TOCA4_EXT,gizleAsk:true,soz:"Çubuğu sürükle, başka yere bırak.",ok:()=>"İşlem doğru!"});
 
 }catch(e){console.error("TARAMA HATA /home/claude/w/tarama_ocak4.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// OCAK ÇERÇEVE DURUM (1. sınıf): 31/31 tarandı (16 Aralık, AJAN B) · düzeltilen: boy, dhazine, tdal1, ksif1 (ipucu), dboya (aynı gün iki tur aynı), iskel1, fkod1 (tuval yazısı) · ayrıntı OCAK_RAPOR.md
+// SAFARİ: x.filter (grayscale) çalışmaz → sönük/gri sprite ayrı tuvalde hazırlanır (source-atop gri dolgu), önbelleğe alınır. Kullanan: tarama_ocak2 (Araba Yarışı), ocak3 (Mercan Labirenti kapısı), ocak4 (Mercan Kesirleri). (16 Aralık, kontrol)
+window.tocGri=function(x,spr,k,cx,cy,w,o,fill){if(window._OR&&!window._ORx)window._OR.push([k,Math.round(w)]);
+  const C=window._tocGriC=window._tocGriC||{},id=[k,Math.round(w),o&&o.bottom?1:0,o&&o.flip?1:0,fill].join("|"),ay=o&&o.bottom?1.7*w:w;let oc=C[id];
+  if(!oc){const c=document.createElement("canvas");c.width=c.height=Math.ceil(w*4);const ox=c.getContext("2d");ox.scale(2,2);const e=window._ORx;window._ORx=1;let ok=false;try{ok=spr(ox,k,w,ay,w,o||{})}catch(_){ok=false}window._ORx=e;
+    if(!ok){const e2=window._ORx;window._ORx=1;try{spr(x,k,cx,cy,w,o||{})}finally{window._ORx=e2}return false}
+    ox.globalCompositeOperation="source-atop";ox.fillStyle=fill;ox.fillRect(0,0,2*w,2*w);C[id]=oc=c}
+  x.drawImage(oc,cx-w,cy-ay,2*w,2*w);return true};
+// 30. KAPTANIN ŞİFRESİ (1–4. sınıf): tuvalin kenarı saydamdı; tuval ekrana sığmak için daralınca yan boşluk tuvalin kenar renkleriyle doldurulurken (eylul_son.js) saydam nokta siyah okunuyor, oyunun çevresi ve düğmelerin arkası siyah kalıyordu → tuvale opak güverte rengi zemin (yalnız Ocak)
+const tocOcakMi=()=>typeof game!=="undefined"&&game&&String(game.date||"").slice(5,7)==="01";
+if(typeof ENGINES!=="undefined")["ksif1","ksif2","ksif3","ksif4"].forEach(id=>{const old=ENGINES[id];if(!old||old._tocBg)return;
+  const neu=function(area){const stop=old.apply(this,arguments);try{const sp=window._kSpec;if(tocOcakMi()&&sp&&!sp._tocBg){sp._tocBg=1;const b=sp.bg;sp.bg=function(x,W,H,t){if(tocOcakMi()){x.fillStyle="#7a5230";x.fillRect(0,0,W,H)}if(b)return b.apply(this,arguments)}}}catch(e){console.error("TARAMA HATA ocakc1 ksifbg",e)}return stop};
+  neu._tocBg=1;ENGINES[id]=neu});
+// ================= OCAK · 1. SINIF · GENEL ÇERÇEVE (SUBAT_CERCEVE.md'deki 10 madde; KASIM_OCAK_HAZIRLA.md) =================
+// İçerik, konu ve oyun adları değişmez. Yalnız komut, ipucu, yanlış mesajı ve tur çeşitliliği. Final (5. tur) sonra yenilenecek.
+// Yükleme sırası: tarama_ocak1 … ocak4 < tarama_ocakc1 < c2 < c3 < c4 (alfabetik; "tarama_ocak4" < "tarama_ocakc1"). Yalnız Ocak (ay 01) + 1. sınıfta çalışır. Önek: toc1 / TOC1_.
+// 1. sınıf Ocak: MEB 1. kitap 2. tema (rakamlar ve sayılar, ritmik sayma); ekranda "+", "−", "=" yok.
+const toc1Err=(k,e)=>{window._toc1E=window._toc1E||{};if(!window._toc1E[k]){window._toc1E[k]=1;console.error("TARAMA HATA ocakc1 "+k,e)}};
+// tarih + oyun + tur ile tohumlanan küçük üreteç (aynı gün aynı sonuç)
+function toc1Rng(s){let h=2166136261;String(s).split("").forEach(c=>{h=Math.imul(h^c.charCodeAt(0),16777619)>>>0});return()=>{h=h+0x6D2B79F5>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const TOC1_DEN={4:"4'ten",6:"6'dan",7:"7'den",8:"8'den",9:"9'dan"};
+const TOC1_Q={
+  // 11. GİZLİ HAZİNE: 1. sınıf ipucunda "+" işareti vardı (madde 10)
+  dhazine:f=>{if(typeof f.hint==="string")f.hint=f.hint.replace(/^10'dan büyük ve birliği belli: 1 onluk \+ birlik\.?$/,"Sayı 10'dan büyük: 1 onluk ve birlikler. İpucundaki birliğe bak.").replace(/ \+ /g," ve ")},
+  // 3. BALIK BOYU: ipucu "büyükten küçüğü çıkar" (1. sınıfta çıkarma yok, madde 10)
+  boy:f=>{if(/büyükten küçüğü çıkar/.test(f.hint||""))f.hint="Kabukları alt alta eşle. Uzun balıkta fazla kalan kabukları say."},
+  // 26. TERSİNE DALIŞ: ipucunda cümle küçük harfle başlıyordu; yol: oktaki sözcüğün tersine say (madde 1, 10)
+  tdal1:f=>{if(typeof f.hint==="string")f.hint=/tersine çevir/.test(f.hint)||/ekle yerine/.test(f.hint)?"Hazineden başla, yukarı çık. Okta ekle yazıyorsa o kadar geri say. Çıkar yazıyorsa o kadar ileri say.":f.hint},
+  // 28. BALON BALIĞI: 5. tur ipucu "hedef çift ise yarısından gelmiş olabilir" (1. sınıf Ocak'ta çift sayı ve yarım yok, madde 10)
+  pbal1:f=>{if(/yarısından/.test(f.hint||""))f.hint="Hedeften geriye düşün: son basışta hangi düğme seni hedefe götürür?"},
+  // 30. KAPTANIN ŞİFRESİ: "Önce işlemi yap" (1. sınıfta işlem yok; kutuda "… ile … birlikte" yazıyor)
+  ksif1:f=>{if(/işlemi yap/.test(f.hint||""))f.hint="Önce kutudaki sayıyı bul. Sonra tabloda o sayının harfine dokun."}
+};
+// 12. MERCAN BOYAMA: 1. ve 2. tur birebir aynı (ikişer 2'den), 3. ve 4. tur birebir aynı (beşer) — 31 günün hepsinde (madde 7)
+function toc1Boya(out,ds){const r=toc1Rng(ds+"|dboya");
+  const f1=out[1];if(f1&&f1.t==="İkişer sayma"&&out[0]&&out[0].t==="İkişer sayma"){const s=[4,6,8][Math.floor(r()*3)];const set=[];for(let v=s;v<=20;v+=2)set.push(v);
+    Object.assign(f1,{set,q:`${TOC1_DEN[s]} başla, ikişer sayarak 20'ye kadar say. Söylediğin sayıları boya.`,ask:"İkişer sayarken söylediğin sayıları boya",hint:`${s}, ${s+2}, ${s+4}… ikişer say.`,ansTxt:`${s}, ${s+2}, ${s+4} … 20`})}
+  const f3=out[3];if(f3&&f3.t==="Beşer sayma"&&out[2]&&out[2].t==="Beşer sayma"){const k=[7,8,9][Math.floor(r()*3)];const set=[];for(let v=1;v<k;v++)set.push(v);
+    Object.assign(f3,{t:"Küçük sayılar",set,q:`${TOC1_DEN[k]} küçük sayıları boya.`,ask:`${TOC1_DEN[k]} küçük sayıları boya`,tipC:"Doğru sayıların kutusuna dokun, boya",hint:`${k} boyanmaz. ${k-1}, ${k-2}… diye 1'e kadar geri say.`,ansTxt:`1 … ${k-1}`})}}
+const TOC1_P={dboya:toc1Boya};
+if(typeof dailyFacts2==="function"&&!window._toc1DF){window._toc1DF=1;const _d2=dailyFacts2;dailyFacts2=function(g,ds,id){const out=_d2.apply(this,arguments);
+  try{if(+g===1&&String(ds).slice(5,7)==="01"&&Array.isArray(out)){
+      if(TOC1_P[id])try{TOC1_P[id](out,String(ds))}catch(e){toc1Err("p "+id,e)}
+      if(TOC1_Q[id])out.forEach(f=>[f,f&&f.alt].forEach(z=>{if(!z||typeof z!=="object")return;try{TOC1_Q[id](z)}catch(e){toc1Err("q "+id,e)}}))}}catch(e){toc1Err("df "+id,e)}
+  return out}}
+// Tuval yazıları (yazı testi): 23. İSKELE DİREKLERİ "2 direk · 1 tahta" ("·" yasak, madde 10); 27. FENER IŞIK KODU göstergesinde "= 10", "= 1" (1. sınıfta "=" yok)
+const TOC1_HERE=id=>typeof game!=="undefined"&&game&&game.g&&game.g.id===id&&typeof store!=="undefined"&&+store.grade===1&&String(game.date||"").slice(5,7)==="01";
+if(typeof CanvasRenderingContext2D!=="undefined"&&!window._toc1FT){window._toc1FT=1;const P=CanvasRenderingContext2D.prototype,_ft=P.fillText;
+  P.fillText=function(t,...a){try{if(typeof t==="string"){if(TOC1_HERE("iskel1"))t=t.replace(/^(\d+) direk · (\d+) tahta$/,"$1 direk, $2 tahta");else if(TOC1_HERE("fkod1"))t=t.replace(/^= (\d+)$/,"$1 demek")
+      // 7. DENİZ TERAZİSİ (kontrol): üst yazı terazi eğikken, daha çocuk kabuk koymadan "Terazi dengede" diyordu → doğru cevaba kadar "Teraziyi dengele" (hap genişliği eski yazıya göre ölçüldüğü için kısa tutuldu)
+      else if(t==="Terazi dengede"&&TOC1_HERE("dterazi")&&!(window._kS&&window._kS.locked))t="Teraziyi dengele"}}catch(e){toc1Err("ft",e)}return _ft.call(this,t,...a)}}
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_ocakc1.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// OCAK ÇERÇEVE DURUM (2. sınıf): 31/31 tarandı (16 Aralık, AJAN B) · düzeltilen: araba (ipucu), inci, aile (doğru şık yeri), yengec, dhata (değişme ikizi) · ayrıntı OCAK_RAPOR.md
+// ================= OCAK · 2. SINIF · GENEL ÇERÇEVE (SUBAT_CERCEVE.md'deki 10 madde; KASIM_OCAK_HAZIRLA.md) =================
+// İçerik, konu ve oyun adları değişmez. Yalnız komut, ipucu, yanlış mesajı ve tur çeşitliliği. Final (5. tur) sonra yenilenecek.
+// Yükleme sırası: tarama_ocak1 … ocak4 < tarama_ocakc1 < c2 < c3 < c4. Yalnız Ocak (ay 01) + 2. sınıfta çalışır. Önek: toc2 / TOC2_.
+const toc2Err=(k,e)=>{window._toc2E=window._toc2E||{};if(!window._toc2E[k]){window._toc2E[k]=1;console.error("TARAMA HATA ocakc2 "+k,e)}};
+const TOC2_Q={
+  // 4. ARABA YARIŞI: "Onlukları topla, yani 40+40, sonra birlikleri." (madde 1, boşluksuz işlem)
+  araba:f=>{const m=/^Onlukları topla, yani (\d+)\+(\d+), sonra birlikleri\.?$/.exec(f.hint||"");if(m)f.hint=`Önce onlukları topla: ${m[1]} + ${m[2]}. Sonra birlikleri topla.`}
+};
+function toc2Rng(s){let h=2166136261;String(s).split("").forEach(c=>{h=Math.imul(h^c.charCodeAt(0),16777619)>>>0});return()=>{h=h+0x6D2B79F5>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+// DEĞİŞME İKİZİ (Aralık doğrulama dersi: "aynı ekranda 5 × 7 ve 7 × 5"): aynı ekranda a + b ile b + a ya da a × b ile b × a çıkmasın.
+// Yanlış (Okti'nin/defterin hatalı) satırına dokunulmaz; doğru olan ikiz başka sayılarla yazılır (toplamada toplam aynı kalır).
+function toc2IkizKey(s){const m=/^(\d+) ([+×]) (\d+)/.exec(s||"");return m?m[2]+[+m[1],+m[3]].sort((a,b)=>a-b).join(","):null}
+function toc2IkizYeni(s,r,S){const m=/^(\d+) ([+×]) (\d+)(.*)$/.exec(s);if(!m)return null;const x=+m[1],y=+m[3];
+  for(let t=0;t<60;t++){if(m[2]==="+"){const d=(1+Math.floor(r()*5))*(r()<.5?-1:1),x2=x+d,y2=y-d,lo=x>=10&&y>=10?10:1;if(x2<lo||y2<lo||x2===y2)continue;const k=toc2IkizKey(`${x2} + ${y2}`);if(S.has(k))continue;return{s:`${x2} + ${y2}${m[4]}`,k}}
+    else{const x2=2+Math.floor(r()*8),y2=2+Math.floor(r()*8);if(x2===y2)continue;const k=toc2IkizKey(`${x2} × ${y2}`);if(S.has(k))continue;const p=x2*y2;return{s:`${x2} × ${y2}`+m[4].replace(/= ?\d+/,"= "+p),k,p,x2}}}return null}
+function toc2Ikiz(out,ds,id){out.forEach((f,fi)=>[f,f&&f.alt].forEach((z,zi)=>{if(!z||typeof z!=="object")return;const r=toc2Rng(ds+"|ikiz|"+id+"|"+fi+"|"+zi);
+  if(Array.isArray(z.rows)){const bad=new Set([].concat(z.bad==null?[]:z.bad));const S=new Map();z.rows.forEach((row,j)=>{const fl=row.txt!=null?"txt":"t";const k=toc2IkizKey(row[fl]);if(!k)return;
+      if(!S.has(k)){S.set(k,j);return}const i=S.get(k),tg=!bad.has(j)?j:!bad.has(i)?i:-1;if(tg<0)return;const rw=z.rows[tg],f2=rw.txt!=null?"txt":"t";const n=toc2IkizYeni(rw[f2],r,S);if(!n)return;
+      if(f2==="txt"&&n.p!=null&&typeof rw.right==="string")rw.right=rw.right.replace(/\d+/,String(n.p));rw[f2]=n.s;S.set(n.k,tg);if(tg===i)S.set(k,j)})}
+  if(Array.isArray(z.qs)){const S=new Set();z.qs.forEach(qq=>{const k=toc2IkizKey(qq.q);if(!k)return;if(!S.has(k)){S.add(k);return}const n=toc2IkizYeni(qq.q,r,S);if(!n||n.p==null)return;
+      const p=n.p,w=[p-n.x2,p+n.x2,p+1,p-1].filter(v=>v>0&&v!==p);const o=[p,w[0],w[1]];for(let a=o.length-1;a>0;a--){const b=Math.floor(r()*(a+1));[o[a],o[b]]=[o[b],o[a]]}Object.assign(qq,{q:n.s,a:p,opts:o});S.add(n.k)})}}))}
+const TOC2_IKIZ=["yengec","dhata"];
+// DOĞRU ŞIK YERİ (madde: doğru cevap hep aynı şıkta olmasın): şıklar f.r ile karışıyor; f.r her turda aynı tohumla başladığı için bir günün bütün turlarında doğru şık aynı yerdeydi
+// (2. sınıf İnci Hazinesi: 10 günün 6'sında; 4. sınıf Balıkçı Bölmesi: 10 günün 10'unda). Her tura ayrı tohumlu üreteç.
+const TOC2_YER=["inci","aile"];
+function toc2Yer(out,ds,id){out.forEach((f,i)=>[f,f&&f.alt].forEach((z,zi)=>{if(z&&typeof z==="object"&&typeof z.r==="function")z.r=toc2Rng(ds+"|yer|"+id+"|"+i+"|"+zi)}))}
+if(typeof dailyFacts2==="function"&&!window._toc2DF){window._toc2DF=1;const _d2=dailyFacts2;dailyFacts2=function(g,ds,id){const out=_d2.apply(this,arguments);
+  try{if(+g===2&&String(ds).slice(5,7)==="01"&&Array.isArray(out)&&TOC2_YER.includes(id))toc2Yer(out,String(ds),id)}catch(e){toc2Err("yer "+id,e)}
+  try{if(+g===2&&String(ds).slice(5,7)==="01"&&Array.isArray(out)&&TOC2_IKIZ.includes(id))try{toc2Ikiz(out,String(ds),id)}catch(e){toc2Err("ikiz "+id,e)}}catch(e){toc2Err("ikiz0 "+id,e)}
+  try{if(+g===2&&String(ds).slice(5,7)==="01"&&Array.isArray(out)&&TOC2_Q[id])
+      out.forEach(f=>[f,f&&f.alt].forEach(z=>{if(!z||typeof z!=="object")return;try{TOC2_Q[id](z)}catch(e){toc2Err("q "+id,e)}}))}catch(e){toc2Err("df "+id,e)}
+  return out}}
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_ocakc2.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// OCAK ÇERÇEVE DURUM (3. sınıf): 31/31 tarandı (16 Aralık, AJAN B) · düzeltilen: veral, labirent, fkod3 (ipucu/soru), ypus3 (final sorusu), sonar ve dtahmin (zaten yuvarlak sayı), balinatf (aynı gün iki tur aynı), dyunus3, dhata3 (değişme ikizi) · ayrıntı OCAK_RAPOR.md
+// ================= OCAK · 3. SINIF · GENEL ÇERÇEVE (SUBAT_CERCEVE.md'deki 10 madde; KASIM_OCAK_HAZIRLA.md) =================
+// İçerik, konu ve oyun adları değişmez. Yalnız komut, ipucu, yanlış mesajı ve tur çeşitliliği. Final (5. tur) sonra yenilenecek.
+// Yükleme sırası: tarama_ocak1 … ocak4 < tarama_ocakc1 < c2 < c3 < c4. Yalnız Ocak (ay 01) + 3. sınıfta çalışır. Önek: toc3 / TOC3_.
+const toc3Err=(k,e)=>{window._toc3E=window._toc3E||{};if(!window._toc3E[k]){window._toc3E[k]=1;console.error("TARAMA HATA ocakc3 "+k,e)}};
+function toc3Rng(s){let h=2166136261;String(s).split("").forEach(c=>{h=Math.imul(h^c.charCodeAt(0),16777619)>>>0});return()=>{h=h+0x6D2B79F5>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+// Uzun dönüş sorusu (Pusula finali): "Gemi X bakıyor. A, sonra B dönüş yaparsa hangi yöne bakar?" → kısa cümleler
+function toc3Pus(q){const m=/^(Gemi \S+ bakıyor\.) (.+?) dönüş yaparsa hangi yöne bakar\?$/.exec(q||"");if(!m||!/, sonra /.test(m[2]))return q;const P=m[2].split(", sonra ").map(s=>s.trim().toLocaleLowerCase("tr"));
+  return `${m[1]} Sırayla ${P.length===2?"iki":"üç"} dönüş yapıyor: ${P.join(", ")}. En son hangi yöne bakar?`}
+const TOC3_Q={
+  // 2. VER-AL KÖPRÜSÜ: parçalama ipucu "2 onluk + 1 onluk." nereden başlanacağını söylemiyor (madde 2)
+  veral:f=>{if(f.mode==="parcala"&&/^\d+ onluk \+ \d+ onluk\.?$/.test(f.hint||"")&&f.x&&f.y){const ox=Math.floor(f.x/10)*10,oy=Math.floor(f.y/10)*10;f.hint=`Önce onlukları topla: ${ox} + ${oy} = ${ox+oy}. Sonra birlikleri ekle: ${f.x%10} + ${f.y%10}.`}
+    // kontrol (16 Aralık): ekranda adımın kendi ipucu (S[k].hint) görünüyor, yukarıdaki düzeltme oraya ulaşmıyordu; adım ipucu cevabı söylemeden tam cümle
+    if(f.mode==="parcala"&&Array.isArray(f.S)&&f.x&&f.y)f.S.forEach(z=>{if(z&&/^\d+ onluk \+ \d+ onluk\.?$/.test(z.hint||""))z.hint=`${f.x} sayısında ${Math.floor(f.x/10)} onluk, ${f.y} sayısında ${Math.floor(f.y/10)} onluk var. Onlukları topla.`})},
+  // 4. MERCAN LABİRENTİ: çevre sorusunda "…kaç cm'dir? Kaç eder?" iki soru (madde 1); ipucu yalnız işlem; "4×5" boşluksuz
+  labirent:f=>{if(typeof f.q==="string")f.q=f.q.replace(/(kaç cm'dir\?) Kaç eder\?/,"$1");
+    if(f.t==="Çevre"&&/^\d+ \+ \d+ \+ \d+ \+ \d+$/.test(f.hint||""))f.hint=`Dört kenarı topla: ${f.hint}.`;
+    if(typeof f.hint==="string")f.hint=f.hint.replace(/(\d)×(\d)/g,"$1 × $2")},
+  // 27. FENER IŞIK KODU: 3. sınıfta yüzlük de var; yanlış mesajı yalnız onluk-birlik diyordu (madde 3)
+  fkod3:f=>{if(/onlukları ve birlikleri ayrı say/.test(f.failMsg||""))f.failMsg="Işıkları türüne göre ayır: yüzlük, onluk, birlik"},
+  // 29. PUSULA: finalde üç dönüşlü uzun tek cümle (madde 1)
+  ypus3:f=>{if(typeof f.q==="string")f.q=toc3Pus(f.q)}
+};
+// 1. SONAR TAHMİNİ: "59 + 50" gibi zaten yuvarlak sayı yuvarlatılıyordu (31 günde 11 tur). Aynı adımlarla, yuvarlak olmayan sayılarla yeniden kur.
+function toc3Sonar(out,ds){out.forEach((f0,i)=>[f0,f0&&f0.alt].forEach((f,zi)=>{if(!f||f.mode!=="tahmin"||!f.U||!Array.isArray(f.S)||f.S.length!==3)return;const U=f.U,x0=f.x,y0=f.y;if(x0%U&&y0%U)return;
+  const r=toc3Rng(ds+"|sonar|"+i+"|"+zi),R=v=>Math.round(v/U)*U,cik=f.op==="−";let x,y,n=0;
+  do{const sp=v=>{const lo=Math.max(U+1,Math.round(v*.6)),hi=Math.round(v*1.3);return lo+Math.floor(r()*(hi-lo+1))};x=sp(x0);y=sp(y0);if(cik&&y>=x){const t=x;x=y;y=t}n++}while(n<300&&(x%U===0||y%U===0||x===y||(U===10&&(x>99||y>99))||(U===100&&(x>999||y>999))||(cik&&R(x)-R(y)<=0)));
+  if(x%U===0||y%U===0)return;const op=cik?"−":"+",a=cik?R(x)-R(y):R(x)+R(y),bs=U===10?"Birler":"Onlar",dg=v=>Math.floor(v%U/(U/10));
+  const st=v=>({a:R(v),w:[R(v)-U,R(v)+U,R(v)+2*U,R(v)-2*U].filter(q=>q>0&&q!==R(v)).slice(0,3),q:`${v} en yakın ${U===10?"onluğa":"yüzlüğe"} yuvarlanınca kaç olur?`,hint:`${bs} basamağı ${dg(v)}: ${dg(v)>=5?"5 ve üstü, yukarı yuvarla.":"5'ten küçük, aşağı yuvarla."}`,n:v});
+  f.S=[st(x),st(y),{a,w:[a-1,a+U,a-U].filter(q=>q>0&&q!==a),q:`${R(x)} ${op} ${R(y)} = ?`,hint:f.S[2].hint}];
+  Object.assign(f,{x,y,a,q:`${x} ${op} ${y} işleminin sonucunu yuvarlayarak tahmin et.`,ansTxt:`${x} ${op} ${y} ≈ ${R(x)} ${op} ${R(y)} = ${a}`,hint:f.S[0].hint})}))}
+// 11. KABARCIK TAHMİNİ: "20 + 13" gibi zaten yuvarlak sayı yuvarlatılıyordu (31 günde 15 tur). Aynı kuralla, yuvarlak olmayan sayılarla yeniden kur.
+function toc3Tahmin(out,ds){out.forEach((f0,i)=>[f0,f0&&f0.alt].forEach((f,zi)=>{if(!f||!f.expr)return;const yz=/Yüzlüğe/.test(f.t||""),u=yz?100:10,cik=/−/.test(f.expr);const ns=String(f.expr).match(/\d+/g).map(Number);if(!ns.some(v=>v%u===0))return;
+  const r=toc3Rng(ds+"|dtahmin|"+i+"|"+zi),ri=(lo,hi)=>lo+Math.floor(r()*(hi-lo+1)),R=v=>Math.round(v/u)*u,sh=A=>{A=A.slice();for(let k=A.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[A[k],A[j]]=[A[j],A[k]]}return A};
+  let a,b,n=0;do{if(!yz){a=ri(12,48);b=ri(12,48)}else if(!cik){a=ri(120,480);b=ri(120,480)}else{a=ri(520,980);b=ri(120,460)}n++}while(n<400&&(a%u===0||b%u===0||Math.abs((cik?R(a)-R(b):R(a)+R(b))-(cik?a-b:a+b))>(yz?45:4)));
+  const est=cik?R(a)-R(b):R(a)+R(b),ex=cik?a-b:a+b,op=cik?"−":"+";
+  Object.assign(f,{expr:`${a} ${op} ${b}`,a:est,opts:sh([est,est-u,est+u]),exact:{a:ex,opts:sh(yz?[ex,ex+100,ex-10]:[ex,ex+10,ex-10])},q:`Sayıları en yakın ${yz?"yüzlüğe":"onluğa"} yuvarla. ${a} ${op} ${b} işleminin sonucu yaklaşık kaçtır?`,hint:`${a} ≈ ${R(a)}, ${b} ≈ ${R(b)}.`,ansTxt:`${R(a)} ${op} ${R(b)} = ${est}, tam sonuç ${ex}`})}))}
+// 9. BALİNA SORAR: 3. ve 4. tur 31 günün 10'unda birebir aynı (madde 7). Aynı türde (çarpma/bölme, doğru/yanlış dizilişi aynı) yeni kartlar.
+function toc3Balina(out,ds){const seen=new Set();out.forEach((f,i)=>{if(!f||i>3||!Array.isArray(f.items))return;let k=JSON.stringify(f.items);
+  if(seen.has(k)){const r=toc3Rng(ds+"|balina|"+i),ri=(lo,hi)=>lo+Math.floor(r()*(hi-lo+1));let it,t=0;
+    do{it=f.items.map(z=>{const bol=/÷/.test(z.s),x=ri(2,9),y=ri(2,9),p=x*y;let v=bol?y:p;if(!z.ok){const d=bol?ri(1,2):[1,2,x,y][ri(0,3)];v=r()<.5&&v-d>0?v-d:v+d}return{s:bol?`${p} ÷ ${x} = ${v}`:`${x} × ${y} = ${v}`,ok:!!z.ok}});t++}
+    while(t<50&&(seen.has(JSON.stringify(it))||new Set(it.map(z=>{const m=/^(\d+) ([×÷]) (\d+)/.exec(z.s);return m[2]==='×'?[+m[1],+m[3]].sort((p,q)=>p-q).join('x'):z.s.split(' =')[0]})).size<it.length));f.items=it;k=JSON.stringify(it)}
+  seen.add(k)})}
+const TOC3_P={sonar:toc3Sonar,dtahmin:toc3Tahmin,balinatf:toc3Balina};
+// DEĞİŞME İKİZİ (Aralık doğrulama dersi: "aynı ekranda 5 × 7 ve 7 × 5"): aynı ekranda a + b ile b + a ya da a × b ile b × a çıkmasın.
+// Yanlış (Okti'nin/defterin hatalı) satırına dokunulmaz; doğru olan ikiz başka sayılarla yazılır (toplamada toplam aynı kalır).
+function toc3IkizKey(s){const m=/^(\d+) ([+×]) (\d+)/.exec(s||"");return m?m[2]+[+m[1],+m[3]].sort((a,b)=>a-b).join(","):null}
+function toc3IkizYeni(s,r,S,A){const m=/^(\d+) ([+×]) (\d+)(.*)$/.exec(s);if(!m)return null;const x=+m[1],y=+m[3];
+  for(let t=0;t<60;t++){if(m[2]==="+"){const d=(1+Math.floor(r()*5))*(r()<.5?-1:1),x2=x+d,y2=y-d,lo=x>=10&&y>=10?10:1;if(x2<lo||y2<lo||x2===y2)continue;const k=toc3IkizKey(`${x2} + ${y2}`);if(S.has(k))continue;return{s:`${x2} + ${y2}${m[4]}`,k}}
+    else{const x2=2+Math.floor(r()*8),y2=2+Math.floor(r()*8);if(x2===y2||(A&&!A.includes(x2)&&!A.includes(y2)))continue;const k=toc3IkizKey(`${x2} × ${y2}`);if(S.has(k))continue;const p=x2*y2;return{s:`${x2} × ${y2}`+m[4].replace(/= ?\d+/,"= "+p),k,p,x2}}}return null}
+function toc3Ikiz(out,ds,id){out.forEach((f,fi)=>[f,f&&f.alt].forEach((z,zi)=>{if(!z||typeof z!=="object")return;const r=toc3Rng(ds+"|ikiz|"+id+"|"+fi+"|"+zi);
+  if(Array.isArray(z.rows)){const bad=new Set([].concat(z.bad==null?[]:z.bad));const S=new Map();z.rows.forEach((row,j)=>{const fl=row.txt!=null?"txt":"t";const k=toc3IkizKey(row[fl]);if(!k)return;
+      if(!S.has(k)){S.set(k,j);return}const i=S.get(k),tg=!bad.has(j)?j:!bad.has(i)?i:-1;if(tg<0)return;const rw=z.rows[tg],f2=rw.txt!=null?"txt":"t";const n=toc3IkizYeni(rw[f2],r,S);if(!n)return;
+      if(f2==="txt"&&n.p!=null&&typeof rw.right==="string")rw.right=rw.right.replace(/\d+/,String(n.p));rw[f2]=n.s;S.set(n.k,tg);if(tg===i)S.set(k,j)})}
+  if(Array.isArray(z.qs)){const S=new Set(),A=[...new Set([].concat(...z.qs.map(qq=>String(qq.q).match(/\d+/g)||[])).map(Number).filter(v=>v<=9))];z.qs.forEach(qq=>{const k=toc3IkizKey(qq.q);if(!k)return;if(!S.has(k)){S.add(k);return}const n=toc3IkizYeni(qq.q,r,S,A);if(!n||n.p==null)return;
+      const p=n.p,w=[p-n.x2,p+n.x2,p+1,p-1].filter(v=>v>0&&v!==p);const o=[p,w[0],w[1]];for(let a=o.length-1;a>0;a--){const b=Math.floor(r()*(a+1));[o[a],o[b]]=[o[b],o[a]]}Object.assign(qq,{q:n.s,a:p,opts:o});S.add(n.k)})}}))}
+const TOC3_IKIZ=["dhata3","dyunus3"];
+if(typeof dailyFacts2==="function"&&!window._toc3DF){window._toc3DF=1;const _d2=dailyFacts2;dailyFacts2=function(g,ds,id){const out=_d2.apply(this,arguments);
+  try{if(+g===3&&String(ds).slice(5,7)==="01"&&Array.isArray(out)&&TOC3_IKIZ.includes(id))try{toc3Ikiz(out,String(ds),id)}catch(e){toc3Err("ikiz "+id,e)}}catch(e){toc3Err("ikiz0 "+id,e)}
+  try{if(+g===3&&String(ds).slice(5,7)==="01"&&Array.isArray(out)){
+      if(TOC3_P[id])try{TOC3_P[id](out,String(ds))}catch(e){toc3Err("p "+id,e)}
+      if(TOC3_Q[id])out.forEach(f=>[f,f&&f.alt].forEach(z=>{if(!z||typeof z!=="object")return;try{TOC3_Q[id](z)}catch(e){toc3Err("q "+id,e)}}))}}catch(e){toc3Err("df "+id,e)}
+  return out}}
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_ocakc3.ok.js",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
+// OCAK ÇERÇEVE DURUM (4. sınıf): 31/31 tarandı (16 Aralık, AJAN B) · düzeltilen: mercankesir, iskel4, fkod4, ypus4 (ipucu/yanlış mesajı/final sorusu), dkesir, dboya4, dalan (aynı gün iki tur aynı), balikci (doğru şık yeri) · ayrıntı OCAK_RAPOR.md
+// ================= OCAK · 4. SINIF · GENEL ÇERÇEVE (SUBAT_CERCEVE.md'deki 10 madde; KASIM_OCAK_HAZIRLA.md) =================
+// İçerik, konu ve oyun adları değişmez. Yalnız komut, ipucu, yanlış mesajı ve tur çeşitliliği. Final (5. tur) sonra yenilenecek.
+// Yükleme sırası: tarama_ocak1 … ocak4 < tarama_ocakc1 < c2 < c3 < c4. Yalnız Ocak (ay 01) + 4. sınıfta çalışır. Önek: toc4 / TOC4_.
+const toc4Err=(k,e)=>{window._toc4E=window._toc4E||{};if(!window._toc4E[k]){window._toc4E[k]=1;console.error("TARAMA HATA ocakc4 "+k,e)}};
+function toc4Rng(s){let h=2166136261;String(s).split("").forEach(c=>{h=Math.imul(h^c.charCodeAt(0),16777619)>>>0});return()=>{h=h+0x6D2B79F5>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function toc4Pus(q){const m=/^(Gemi \S+ bakıyor\.) (.+?) dönüş yaparsa hangi yöne bakar\?$/.exec(q||"");if(!m||!/, sonra /.test(m[2]))return q;const P=m[2].split(", sonra ").map(s=>s.trim().toLocaleLowerCase("tr"));
+  return `${m[1]} Sırayla ${P.length===2?"iki":"üç"} dönüş yapıyor: ${P.join(", ")}. En son hangi yöne bakar?`}
+const TOC4_Q={
+  // 7. MERCAN KESİRLERİ: "10 ÷ 10 = 1. 2 tane 1." nereden başlanacağını söylemiyor (madde 2)
+  mercankesir:f=>{const m=/^(\d+) ÷ (\d+) = (\d+)\. (\d+) tane \d+\.?$/.exec(f.hint||"");if(m)f.hint=`${m[1]} mercanı ${m[2]} eş gruba ayır: her grupta ${m[3]} mercan var. ${m[4]} grubu boya.`},
+  // 23. İSKELE DİREKLERİ: "15 aralık × 4." yarım cümle (madde 1, 2)
+  iskel4:f=>{const m=/^(\d+) aralık × (\d+)\.?$/.exec(f.hint||"");if(m)f.hint=`${+m[1]+1} direk arasında ${m[1]} aralık var. Her aralığa ${m[2]} tahta: ${m[1]} × ${m[2]}.`},
+  // 27. FENER IŞIK KODU: 4. sınıfta binlik ve yüzlük de var; yanlış mesajı yalnız onluk-birlik diyordu (madde 3)
+  fkod4:f=>{if(/onlukları ve birlikleri ayrı say/.test(f.failMsg||""))f.failMsg="Işıkları türüne göre ayır: her basamağı ayrı say"},
+  // 29. PUSULA: pusula sorularında ipucu "sağ elin, sol elin" diyordu (soru saat yönü ve yarım dönüş); final uzun tek cümle (madde 1, 2)
+  ypus4:f=>{if(/^Gemi /.test(f.q||"")&&/sağ elin/.test(f.hint||""))f.hint=/Yarım dönüş/.test(f.q)?"Yarım dönüş iki çeyrek dönüştür: gemi tam ters yöne bakar.":"Saat yönü: K → D → G → B → K. Tersi geri gider.";if(typeof f.q==="string")f.q=toc4Pus(f.q)}
+};
+// 8. DENİZ KESİR TERAZİSİ: 1.–2. tur ve 3.–4. tur 31 günün hepsinde birebir aynıydı (madde 7). Kitap (s. 120) yarımın 2/4, 4/8 ettiğini, çeyreğin 2 sekizde bir ettiğini kullanır.
+function toc4Kesir(out){const f1=out[1],f3=out[3];
+  if(f1&&out[0]&&JSON.stringify(f1.pieces)===JSON.stringify(out[0].pieces)&&f1.left===out[0].left)Object.assign(f1,{t:"Bütün = 4 çeyrek",left:1,leftBlocks:[0,0],leftTxt:"1",pieces:[1],q:"Sol kefede 1 bütün var. Sağ kefeye çeyrekler koy. Kaç çeyrek koyunca terazi dengede olur?",hint:"Bir bütün 2 yarım, bir yarım 2 çeyrek eder. Çeyrekleri tek tek koy.",ansTxt:"1 = 4/4"});
+  if(f3&&out[2]&&JSON.stringify(f3.pieces)===JSON.stringify(out[2].pieces)&&f3.left===out[2].left)Object.assign(f3,{t:"Çeyrek = 2 sekizde bir",left:.25,leftBlocks:[1],leftTxt:"1/4",pieces:[2],q:"Sol kefede 1/4 var. Sağ kefeye sekizde birler koy. Kaç sekizde bir koyunca terazi dengede olur?",hint:"Sekizde bir, çeyreğin yarısıdır.",ansTxt:"1/4 = 2/8"})}
+// 12. BÖLÜNEBİLME BOYAMA: 1. ve 2. tur birebir aynı (hem 2'ye hem 5'e) 31 günün hepsinde (madde 7) → 2. tur 8'in katları (12 kutu)
+function toc4Boya(out){const f1=out[1];if(f1&&out[0]&&JSON.stringify(f1.set)===JSON.stringify(out[0].set)){const set=[];for(let v=8;v<=100;v+=8)set.push(v);
+  Object.assign(f1,{t:"8'e bölünenler",set,q:"1'den 100'e kadar olan sayılardan 8'e kalansız bölünenleri boya.",hint:"8'er ritmik say: 8, 16, 24…",ansTxt:"8, 16, 24 … 96",ask:"",tipC:""})}}
+// 13. MERCAN BAHÇESİ: aynı gün iki tur aynı çevre (31 günde 4 gün) → komşu çift sayı
+function toc4Alan(out){[[0,1],[2,3]].forEach(([i,j])=>{const a=out[i],b=out[j];if(!a||!b||a.mode!=="cevre"||b.mode!=="cevre"||a.target!==b.target)return;const lo={0:8,2:12}[i],hi={0:10,2:14}[i];const n=b.target+2<=hi?b.target+2:b.target-2;if(n<lo)return;b.target=n;b.q=`Mercan bahçesine çit çek: çivili tahtada çevresi ${n} cm olan bir dikdörtgen ger. İki çivinin arası 1 cm.`;b.ansTxt=`Çevre ${n} cm oldu`})}
+const TOC4_P={dkesir:toc4Kesir,dboya4:toc4Boya,dalan:toc4Alan};
+// DOĞRU ŞIK YERİ (madde: doğru cevap hep aynı şıkta olmasın): şıklar f.r ile karışıyor; f.r her turda aynı tohumla başladığı için bir günün bütün turlarında doğru şık aynı yerdeydi
+// (2. sınıf İnci Hazinesi: 10 günün 6'sında; 4. sınıf Balıkçı Bölmesi: 10 günün 10'unda). Her tura ayrı tohumlu üreteç.
+const TOC4_YER=["balikci"];
+function toc4Yer(out,ds,id){out.forEach((f,i)=>[f,f&&f.alt].forEach((z,zi)=>{if(z&&typeof z==="object"&&typeof z.r==="function")z.r=toc4Rng(ds+"|yer|"+id+"|"+i+"|"+zi)}))}
+if(typeof dailyFacts2==="function"&&!window._toc4DF){window._toc4DF=1;const _d2=dailyFacts2;dailyFacts2=function(g,ds,id){const out=_d2.apply(this,arguments);
+  try{if(+g===4&&String(ds).slice(5,7)==="01"&&Array.isArray(out)&&TOC4_YER.includes(id))toc4Yer(out,String(ds),id)}catch(e){toc4Err("yer "+id,e)}
+  try{if(+g===4&&String(ds).slice(5,7)==="01"&&Array.isArray(out)){
+      if(TOC4_P[id])try{TOC4_P[id](out,String(ds))}catch(e){toc4Err("p "+id,e)}
+      if(TOC4_Q[id])out.forEach(f=>[f,f&&f.alt].forEach(z=>{if(!z||typeof z!=="object")return;try{TOC4_Q[id](z)}catch(e){toc4Err("q "+id,e)}}))}}catch(e){toc4Err("df "+id,e)}
+  return out}}
+
+}catch(e){console.error("TARAMA HATA /home/claude/w/tarama_ocakc4.ok.js",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
 // ================= TARAMA · ŞUBAT · 1. SINIF (yeni kurallarla düzeltmeler) =================
@@ -58336,7 +58728,7 @@ if(window._TARA1_OKTI){const TO=window._TARA1_OKTI,_ok=TO.kurab1;TO.kurab1=I=>{i
 // ipucu/"Tekrar izle" düğmesine basınca ya da TKLT_SN saniye geçince yeniden açılır.
 // Kilit yalnız DOKUNUŞLARI engeller: judge() hiçbir zaman engellenmez (otomatik testler takılmaz).
 // Temel choices() içindeki kalıcı eleme kaldırıldı: yanlış şık kırmızı kalır, kilit açılınca yeniden seçilebilir.
-const TKLT_SN=6; // kilidin kendiliğinden açılma süresi (saniye)
+const TKLT_SN=0; // kilidin kendiliğinden açılma süresi (saniye); 0 = kendiliğinden açılmaz (kullanıcı kararı 16 Aralık: yalnız sahne/ipucu açar)
 const TKLT_NOT="🔒 Sahneye dokun ve ipucuna bak. Sonra yeniden seç.";
 const TKLT_UTIL=/Geri al|Geri$|Temizle|Baştan|Başa dön|Boşalt|Sil$|^Sil|Grupları sil|^↩|🔊|Haritaya/i;
 const TKLT_IPUCU=/Tekrar izle|İpucu|Defteri|Hazırım|Cevabı göster/i;
@@ -58362,7 +58754,7 @@ function tkltKilitle(){if(!game)return;game.kilit=true;const s=tkltSt.son,area=d
     // hamle düğmesi doğrudan karar verdiyse (ör. Penguen Yolu'nda adım düğmeleri) aynı çubuktaki öbür hamle düğmeleri de kilitlenir
     if(k==="unlock"&&s.el.parentElement)[...s.el.parentElement.children].forEach(z=>{if(z.tagName==="BUTTON"&&tkltTur(z)==="unlock"&&!TKLT_IPUCU.test(z.textContent||""))z.dataset.tkltLock="1"})}}
   const sp=document.getElementById("screen-play");if(sp)sp.classList.add("tklt");clearInterval(tkltSt.iv);clearTimeout(tkltSt.to);tkltIsaretle();setTimeout(tkltIsaretle,0);
-  tkltSt.iv=setInterval(tkltIsaretle,250);const my=game;tkltSt.to=setTimeout(()=>{if(game===my&&game.kilit)tkltAc()},TKLT_SN*1000)}
+  tkltSt.iv=setInterval(tkltIsaretle,250);const my=game;if(TKLT_SN>0)tkltSt.to=setTimeout(()=>{if(game===my&&game.kilit)tkltAc()},TKLT_SN*1000)}
 // judge'u sarmala: yanlışta kilitle (5. yanlıştan sonra cevap gösterilir, kilit yok), doğruda aç
 {const _tkltJ=judge;judge=function(v){const r=_tkltJ.apply(this,arguments);try{if(r===false&&game&&game.tries<5)tkltKilitle();else tkltAc()}catch(e){}return r}}
 {const _n=nextRound;nextRound=function(){tkltAc();return _n.apply(this,arguments)}}
