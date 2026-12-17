@@ -29718,7 +29718,7 @@ Object.keys(K4C_DEF).forEach(b=>{const id=b+"4",D=K4C_DEF[b];if(!GFACT[id])retur
 // Yalnız Aralık (kış teması "buz") + 1. sınıf iken çalışır. Oyunların adı, konusu ve fikri korunur.
 // Aynı motorlar başka ay ve sınıflarda da kullanılıyor: her düzeltme TARA1_ON() ve oyun kimliğiyle sınırlı.
 // Teleferik Kulesi (tele1-4): her katta iki pencere, zemin katta giriş kapısı (kullanıcı 17 Aralık). Kat bandının ortasına, düzenli; çizgilerin üstüne binmez.
-window.KULE_SUS=function(x,f,S,cx,y,FH,st,lo,hi){for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);
+window.KULE_SUS=function(x,f,S,cx,y,FH,st,lo,hi,H){for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);
   [cx-46,cx+46].forEach((px,j)=>{const zem=v===f.min&&j===0;
     if(zem){const dw=24,dh=FH-6,dy=fy+FH/2-2-dh;x.fillStyle="#5b3a22";x.beginPath();x.roundRect(px-dw/2-3,dy-3,dw+6,dh+3,[5,5,0,0]);x.fill();
       const dg=x.createLinearGradient(0,dy,0,dy+dh);dg.addColorStop(0,"#bfe4ff");dg.addColorStop(1,"#7fb6e6");x.fillStyle=dg;x.fillRect(px-dw/2,dy,dw/2-1,dh);x.fillRect(px+1,dy,dw/2-1,dh);
@@ -29727,7 +29727,12 @@ window.KULE_SUS=function(x,f,S,cx,y,FH,st,lo,hi){for(let v=lo;v<=hi;v+=st){if(v<
     const vi=Math.round(v/st),lit=((vi*7+j*3)%5+5)%5<3,ww=26,wh=FH-14,wy=fy-wh/2+1;
     x.fillStyle="#e9eefb";x.beginPath();x.roundRect(px-ww/2-2,wy-2,ww+4,wh+4,4);x.fill();
     const g=x.createLinearGradient(0,wy,0,wy+wh);if(lit){g.addColorStop(0,"#ffe9a3");g.addColorStop(1,"#f6c445")}else{g.addColorStop(0,"#5d7bb5");g.addColorStop(1,"#2c3f72")}
-    x.fillStyle=g;x.beginPath();x.roundRect(px-ww/2,wy,ww,wh,3);x.fill();x.fillStyle="#e9eefb";x.fillRect(px-1,wy,2,wh)})}};
+    x.fillStyle=g;x.beginPath();x.roundRect(px-ww/2,wy,ww,wh,3);x.fill();x.fillStyle="#e9eefb";x.fillRect(px-1,wy,2,wh)})}
+};
+// zemin kat görünüyorsa kule karın üstünde biter: kapının altında boş gövde kalmaz (kırpma dışında, tam genişlik)
+window.KULE_ZEMIN=function(x,f,cx,y,FH,W,H){const gy=y(f.min)+FH/2-1;if(gy>=H||gy<40)return;const kg=x.createLinearGradient(0,gy,0,H);kg.addColorStop(0,"#ffffff");kg.addColorStop(1,"#d6e4f3");x.fillStyle=kg;
+  x.beginPath();x.moveTo(0,H);x.lineTo(0,gy+10);x.quadraticCurveTo(W*.25,gy+2,cx-80,gy);x.lineTo(cx+80,gy);x.quadraticCurveTo(W*.8,gy+2,W,gy+12);x.lineTo(W,H);x.closePath();x.fill();
+  x.fillStyle="rgba(120,150,190,.25)";x.fillRect(cx-74,gy,148,3)};
 const TARA1_IDS=["kusbalon","merdiven","kolye","avuc","artma","kuptren","karcizgi","kartopu","kizak","oktisay","pyolu","kadam","bterazi","kdonme","fener","ktanesi","tele1","cikol1","balik1","krota1","eldiv1","kizak1","fark1","kurab1","dogru1","takvim1","isik1","tflas1","odd1","kart1","yigin1"];
 const TARA1_ON=()=>typeof thKey==="function"&&thKey()==="buz"&&typeof store!=="undefined"&&+store.grade===1;
 const TARA1_CUR=()=>typeof game!=="undefined"&&game&&game.g?game.g.id:"";
@@ -29953,8 +29958,8 @@ const TARA1_EXTRA={
     let bot=H;if(S.vis<f.min+4)bot=Math.min(H,Math.max(H-22,y(f.min)+FH/2+2));
     x.save();x.beginPath();x.rect(0,40,W,Math.max(0,bot-40));x.clip();
     const tg=x.createLinearGradient(cx-70,0,cx+70,0);tg.addColorStop(0,"#56608a");tg.addColorStop(.5,"#aab4d8");tg.addColorStop(1,"#4a5480");x.fillStyle=tg;x.fillRect(cx-70,40,48,H-40);x.fillRect(cx+22,40,48,H-40);
-    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.6)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi);
-    x.restore();
+    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.6)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi,H);
+    x.restore();if(window.KULE_ZEMIN)KULE_ZEMIN(x,f,cx,y,FH,W,H);
     const topV=Math.ceil(S.vis/st)*st+4*st;if(f.max>topV&&!S.locked){x.font="700 14px Baloo2, Nunito, sans-serif";const tw=x.measureText("▲ yukarısı da var").width+20;x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.roundRect(cx-tw/2,44,tw,22,11);x.fill();label(x,"▲ yukarısı da var",cx,55,14,"#22314d")}},
   // fener: oyunun adı Fener Zinciri: asılan her boncuk renkli bir 3D fener olur
   fener:(x,I)=>{const sp=window._kSpec,A=window._kA,S=I.S,f=I.f;if(!sp||!sp.slot||!A||!S||!f||!S.chain)return;const n=f.n;
@@ -31728,9 +31733,9 @@ tara2Yeni("tele2",(sp,org)=>{const od=org.draw;sp.draw=function(x,S,A){const o=w
     let bot=H;if(S.vis<f.min+4)bot=Math.min(H,(f.th==="kis"?Math.max(H-22,y(f.min)+FH/2+2):y(f.min)+FH/2+2));
     x.save();x.beginPath();x.rect(0,66,W,Math.max(0,bot-66));x.clip();
     const tg=x.createLinearGradient(cx-70,0,cx+70,0);tg.addColorStop(0,"#56608a");tg.addColorStop(.5,"#aab4d8");tg.addColorStop(1,"#4a5480");x.fillStyle=tg;x.fillRect(cx-70,40,48,H-40);x.fillRect(cx+22,40,48,H-40);
-    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.55)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi);
+    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.55)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi,H);
     // kabin: içi boş pencere (Okti şeritte)
-    const cy=y(S.vis);x.restore();x.save();x.beginPath();x.rect(0,40,W,H-40);x.clip();gBlock(x,cx-21,cy-14,42,28,"#ef6f4b",7);x.fillStyle="#cfeaff";x.beginPath();x.roundRect(cx-14,cy-9,28,16,4);x.fill();x.restore()};return sp});
+    const cy=y(S.vis);x.restore();if(window.KULE_ZEMIN)KULE_ZEMIN(x,f,cx,y,FH,W,H);x.save();x.beginPath();x.rect(0,40,W,H-40);x.clip();gBlock(x,cx-21,cy-14,42,28,"#ef6f4b",7);x.fillStyle="#cfeaff";x.beginPath();x.roundRect(cx-14,cy-9,28,16,4);x.fill();x.restore()};return sp});
 tara2Wrap("tele2",{ext:TARA2_EXT,soz:f=>window._kS&&_kS.phase2?"Kaç kez 10, kaç kez 1 bastın?":"Önce onar onar, sonra birer birer git.",ok:()=>"Doğru kat!"});
 
 // ---------- 25. ARALIK TAKVİMİ: Okti takvimin son karesinin (28, 30) üstüne biniyordu; artık takvimin altında karlı şeritte ----------
@@ -32088,8 +32093,8 @@ tara3Yeni("tele3",(sp,org)=>{const od=org.draw;sp.draw=function(x,S,A){const o=w
     let bot=H;if(S.vis<f.min+4*st)bot=Math.min(H,(f.th==="kis"?Math.max(H-22,y(f.min)+FH/2+2):y(f.min)+FH/2+2));
     x.save();x.beginPath();x.rect(0,40,W,Math.max(0,bot-40));x.clip();
     const tg=x.createLinearGradient(cx-70,0,cx+70,0);tg.addColorStop(0,"#56608a");tg.addColorStop(.5,"#aab4d8");tg.addColorStop(1,"#4a5480");x.fillStyle=tg;x.fillRect(cx-70,40,48,H-40);x.fillRect(cx+22,40,48,H-40);
-    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.55)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi);
-    const cy=y(S.vis);x.restore();
+    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.55)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi,H);
+    const cy=y(S.vis);x.restore();if(window.KULE_ZEMIN)KULE_ZEMIN(x,f,cx,y,FH,W,H);
     const topV=Math.ceil(S.vis/st)*st+4*st;if(f.max>topV&&!S.locked){x.font="700 14px Baloo2, Nunito, sans-serif";const tw=x.measureText("▲ yukarısı da var").width+20;x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.roundRect(cx-tw/2,44,tw,22,11);x.fill();label(x,"▲ yukarısı da var",cx,55,14,"#22314d")}x.save();x.beginPath();x.rect(0,40,W,H-40);x.clip();gBlock(x,cx-21,cy-14,42,28,"#ef6f4b",7);x.fillStyle="#cfeaff";x.beginPath();x.roundRect(cx-14,cy-9,28,16,4);x.fill();x.restore()};return sp});
 tara3Wrap("tele3",{ext:TARA3_EXT,gizleAsk:true,soz:f=>window._kS&&_kS.phase2?"Kaç kez 100, kaç kez 10 bastın?":"Önce yüzer yüzer, sonra onar onar git.",ok:()=>"Doğru yükseklik!"});
 // ---------- 17. SICAK ÇİKOLATA: soruda "2 × 100 = ?" vardı; Okti yoktu ----------
@@ -32516,8 +32521,8 @@ tara4Yeni("tele4",(sp,org)=>{const od=org.draw;sp.draw=function(x,S,A){const o=w
     let bot=H;if(S.vis<f.min+4*st)bot=Math.min(H,(f.th==="kis"?Math.max(H-22,y(f.min)+FH/2+2):y(f.min)+FH/2+2));
     x.save();x.beginPath();x.rect(0,40,W,Math.max(0,bot-40));x.clip();
     const tg=x.createLinearGradient(cx-70,0,cx+70,0);tg.addColorStop(0,"#56608a");tg.addColorStop(.5,"#aab4d8");tg.addColorStop(1,"#4a5480");x.fillStyle=tg;x.fillRect(cx-70,40,48,H-40);x.fillRect(cx+22,40,48,H-40);x.fillStyle="#1d2550";x.fillRect(cx-22,40,44,H-40);x.fillStyle="rgba(170,180,216,.35)";x.fillRect(cx-1,40,2,H-40);
-    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.55)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi);
-    x.restore();
+    const lo=Math.floor(S.vis/st)*st-4*st,hi=Math.ceil(S.vis/st)*st+5*st;x.fillStyle="rgba(20,26,60,.55)";for(let v=lo;v<=hi;v+=st){if(v<f.min||v>f.max)continue;const fy=y(v);x.fillRect(cx-70,fy+FH/2-2,48,3);x.fillRect(cx+22,fy+FH/2-2,48,3)}if(window.KULE_SUS)KULE_SUS(x,f,S,cx,y,FH,st,lo,hi,H);
+    x.restore();if(window.KULE_ZEMIN)KULE_ZEMIN(x,f,cx,y,FH,W,H);
     const cy=y(S.vis);x.save();x.beginPath();x.rect(0,40,W,H-40);x.clip();gBlock(x,cx-21,cy-14,42,28,"#ef6f4b",7);x.fillStyle="#cfeaff";x.beginPath();x.roundRect(cx-14,cy-9,28,16,4);x.fill();x.restore();
     const topV=Math.ceil(S.vis/st)*st+4*st;if(f.max>topV&&!S.locked){x.save();x.font="800 13px Nunito, sans-serif";const tw=x.measureText("▲ yukarısı da var").width+20;x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.roundRect(cx-tw/2,44,tw,22,11);x.fill();x.restore();label(x,"▲ yukarısı da var",cx,55,14,"#22314d")}};return sp});
 tara4Wrap("tele4",{ext:TARA4_EXT,gizle:[/^Teleferik \d+ metrede/],soz:f=>window._kS&&_kS.phase2?"Kaç kez 1000, kaç kez 100 bastın?":"Önce biner biner, sonra yüzer yüzer git.",ok:()=>"Doğru yükseklik!"});
