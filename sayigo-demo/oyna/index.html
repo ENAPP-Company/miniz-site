@@ -30124,7 +30124,10 @@ TARA1_METH.avuc=Object.assign(TARA1_METH.avuc||{},{
   init:o=>function(f,S,A){const r=o.call(this,f,S,A);if(game&&!window._otoDry){S.tbReady=true;S.tbGo=()=>{if(!S.tbReady)return;S.tbReady=false;S.ph0=Date.now();S.dur=6000;if(S.tbB){S.tbB.remove();S.tbB=null}sfx.pop()};S.tbB=TB_btn(A,"Başla",S.tbGo,"");
       // sahneye dokunmak da başlatır (düğme bir sebeple görünmezse çocuk takılmasın)
       if(A.c&&!A.c._tbKase){A.c._tbKase=1;A.c.addEventListener("pointerdown",()=>{const T=window._kS;if(T&&T.tbReady&&T.tbGo)T.tbGo()})}}return r},
-  draw:o=>function(x,S,A){if(S.tbReady){S.phase="show";S.ph0=Date.now();if((!S.tbB||!S.tbB.isConnected)&&S.tbGo)S.tbB=TB_btn(A,"Başla",S.tbGo,"")}if(S.phase==="peek"&&S.dur===2500)S.dur=4000;return o.call(this,x,S,A)}});
+  draw:o=>function(x,S,A){if(S.tbReady){S.phase="show";S.ph0=Date.now();if((!S.tbB||!S.tbB.isConnected)&&S.tbGo)S.tbB=TB_btn(A,"Başla",S.tbGo,"")}if(S.phase==="peek"&&S.dur===2500)S.dur=4000;
+    // doğru cevaptan sonra sayma, sonraki tura geçmeden bitsin: kaç şeker olursa olsun ~1 saniyede sayılır
+    if(S.phase==="reveal"&&S.f&&S.f.n){if(S.tRev==null)S.tRev=S.t;const n=S.f.n,st=Math.max(2,Math.floor(60/n));S.cnt=Math.max(S.cnt||0,Math.min(n-1,Math.floor((S.t-S.tRev)/st)));if(S.cnt===n-1&&S.t%7!==0&&S.t-S.tRev>st*(n-1))S.cnt=n-1}else S.tRev=null;
+    return o.call(this,x,S,A)}});
 TARA1_EXTRA.avuc=(x,I)=>{const S=I.S;if(!S||!S.tbReady)return;const W=I.W;
   tip(x,"Şekerlere kısa süre bakacaksın. Hazır olunca Başla'ya dokun.",W/2,34,W,14)};
 TB_TXT("avuc",[/^İyi bak… saymadan!$/,m=>{const S=window._kS;return S&&S.tbReady?null:m[0]}]);
