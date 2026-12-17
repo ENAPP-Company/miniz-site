@@ -7737,18 +7737,18 @@ const ENG_TREN=AK.aEngine({H:230,bg:(x,W,H)=>{const g=x.createLinearGradient(0,0
   init(f,S,A){S.pick=null;S.msg=null;const bs=[];shuffle(f.r,Object.keys(KR)).forEach(k=>{const b=A.btn(KR[k][0],()=>{if(S.locked)return;S.pick=k;sfx.pop();bs.forEach(([kk,bb])=>{bb.style.outline=kk===k?"4px solid #2b2a33":"none";bb.style.transform=kk===k?"scale(1.08)":"none"})},"");b.style.background=KR[k][1];b.style.borderColor=KR[k][2];b.style.color=k==="S"?"#4a3b00":"#fff";b.style.minWidth="70px";bs.push([k,b])});
     const ok=A.btn("Tamam ✓",()=>{if(S.locked)return;if(!S.pick){S.msg=S.t;return}if(KR[S.pick][0]===f.a)A.done();else{A.fail();S.pick=null;bs.forEach(([kk,bb])=>{bb.style.outline="none";bb.style.transform="none"})}},"");ok.style.flexBasis="100%";ok.style.maxWidth="180px"},
   draw(x,S,A){const f=S.f,W=A.W,N=f.k,LW=86,s=Math.min(46,(W-LW-20)/N-6),gap=s+6,X0=LW+10+(W-LW-10-N*gap+6)/2,RY=A.H-56,Y=RY-s-10;
-    // hareket: arka plan kayar, tren yerinde
+    // hareket: arka plan sağa kayar (tren sola, lokomotifin baktığı yöne gider), tren yerinde
     const spd=S.locked?2.6:1.1;S.sc=(S.sc||0)+spd;
     // uzak tepeler + bulutlar (paralaks)
-    x.fillStyle="rgba(255,255,255,.7)";for(let q=0;q<4;q++){const cx=((q*131-S.sc*.25)%(W+120)+W+120)%(W+120)-60,cy=34+(q%2)*18;x.beginPath();x.ellipse(cx,cy,26,9,0,0,7);x.ellipse(cx+16,cy-5,16,8,0,0,7);x.fill()}
-    x.fillStyle="rgba(120,180,140,.35)";x.beginPath();x.moveTo(0,RY-6);for(let px=0;px<=W+20;px+=20){const gx=px+(S.sc*.5)%40;x.lineTo(px,RY-14-12*Math.sin((px+S.sc*.5)/40))}x.lineTo(W,RY-6);x.closePath();x.fill();
+    x.fillStyle="rgba(255,255,255,.7)";for(let q=0;q<4;q++){const cx=((q*131+S.sc*.25)%(W+120)+W+120)%(W+120)-60,cy=34+(q%2)*18;x.beginPath();x.ellipse(cx,cy,26,9,0,0,7);x.ellipse(cx+16,cy-5,16,8,0,0,7);x.fill()}
+    x.fillStyle="rgba(120,180,140,.35)";x.beginPath();x.moveTo(0,RY-6);for(let px=0;px<=W+20;px+=20){const gx=px+(S.sc*.5)%40;x.lineTo(px,RY-14-12*Math.sin((px-S.sc*.5)/40))}x.lineTo(W,RY-6);x.closePath();x.fill();
     // direkler
-    x.fillStyle="rgba(90,90,110,.35)";for(let px=-((S.sc*1.2)%120);px<W;px+=120){x.fillRect(px,RY-70,3,64);x.fillRect(px-6,RY-70,15,3)}
+    x.fillStyle="rgba(90,90,110,.35)";for(let px=((S.sc*1.2)%120)-120;px<W;px+=120){x.fillRect(px,RY-70,3,64);x.fillRect(px-6,RY-70,15,3)}
     // zemin + tek ray (traversler kayar)
     x.fillStyle="rgba(255,255,255,.35)";x.fillRect(0,RY+8,W,A.H-RY-8);
-    x.fillStyle="#9a7b57";for(let px=-(S.sc%16);px<W;px+=16){x.fillRect(px,RY+3,10,7)}const rg=x.createLinearGradient(0,RY,0,RY+5);rg.addColorStop(0,"#d6dbe6");rg.addColorStop(1,"#6b7184");x.fillStyle=rg;x.fillRect(0,RY,W,5);
+    x.fillStyle="#9a7b57";for(let px=(S.sc%16)-16;px<W;px+=16){x.fillRect(px,RY+3,10,7)}const rg=x.createLinearGradient(0,RY,0,RY+5);rg.addColorStop(0,"#d6dbe6");rg.addColorStop(1,"#6b7184");x.fillStyle=rg;x.fillRect(0,RY,W,5);
     // lokomotif önde (solda), burnu gidiş yönüne (sola) bakar; vagonlar arkasında
-    const lx=X0-40;x.strokeStyle="#3a3a48";x.lineWidth=5;x.lineCap="round";x.beginPath();x.moveTo(lx+20,Y+s*.75);x.lineTo(X0+2,Y+s*.75);x.stroke();x.fillStyle="#3a3a48";x.beginPath();x.arc(X0-4,Y+s*.75,4,0,7);x.fill();if(!(window.SPR&&SPR.d(x,"locomotive",lx,RY+2+Math.sin(S.t/5)*.8,84,{bottom:true}))){x.fillStyle="#e8574a";x.beginPath();x.roundRect(lx-26,Y+s*.3,52,s*.7,6);x.fill()}
+    const lx=X0-40;x.strokeStyle="#3a3a48";x.lineWidth=5;x.lineCap="round";x.beginPath();x.moveTo(lx+20,Y+s*.75);x.lineTo(X0+2,Y+s*.75);x.stroke();x.fillStyle="#3a3a48";x.beginPath();x.arc(X0-4,Y+s*.75,4,0,7);x.fill();{const lyB=RY+2+Math.sin(S.t/5)*.8;if(window.SPR&&SPR.d(x,"locomotive",lx,lyB,84,{bottom:true})){const L0=lx-42,T0=lyB-84;[[.66,.83,6.6],[.84,.83,6.6],[.36,.86,4.4],[.48,.86,4.4]].forEach(([u,v,r])=>{const wx=L0+u*84,wy=T0+v*84;x.fillStyle="#cfc8db";x.beginPath();x.arc(wx,wy,r*.78,0,7);x.fill();x.strokeStyle="#4d3f5c";x.lineWidth=1.6;for(let q=0;q<3;q++){const a=-S.sc/6*(6.6/r)+q*Math.PI/3;x.beginPath();x.moveTo(wx-Math.cos(a)*r*.72,wy-Math.sin(a)*r*.72);x.lineTo(wx+Math.cos(a)*r*.72,wy+Math.sin(a)*r*.72);x.stroke()}x.fillStyle="#4d3f5c";x.beginPath();x.arc(wx,wy,r*.22,0,7);x.fill()})}}if(!(window.SPR&&SPR.IM&&SPR.IM.locomotive)){x.fillStyle="#e8574a";x.beginPath();x.roundRect(lx-26,Y+s*.3,52,s*.7,6);x.fill()}
     {const ph=(S.t/7)%3;x.fillStyle="rgba(255,255,255,.75)";for(let k=0;k<3;k++){const q=((ph+k)%3)/3;x.beginPath();x.arc(lx-24+q*8,Y-18-q*26,4+q*6,0,7);x.fill()}}
     for(let i=0;i<N;i++){const X=X0+i*gap;const known=i<f.show||(S.locked&&i<f.k);const c=known?KR[f.pat[i%f.pat.length]]:null;const ask=i===f.k-1;
       x.strokeStyle="#5b5b66";x.lineWidth=3;x.beginPath();x.moveTo(X-6,Y+s*.75);x.lineTo(X,Y+s*.75);x.stroke();
@@ -7756,7 +7756,7 @@ const ENG_TREN=AK.aEngine({H:230,bg:(x,W,H)=>{const g=x.createLinearGradient(0,0
       if(c){x.fillStyle=c[1];x.beginPath();x.roundRect(X,Y,s,s,7);x.fill();x.fillStyle=c[2];x.fillRect(X,Y+s*.72,s,s*.28);x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.roundRect(X+5,Y+5,s*.45,s*.3,4);x.fill()}
       else{x.fillStyle="rgba(255,255,255,.6)";x.beginPath();x.roundRect(X,Y,s,s,7);x.fill();x.setLineDash([5,4]);x.strokeStyle=ask?"#7c3aed":"#8a8aa0";x.lineWidth=2.5;x.stroke();x.setLineDash([]);if(ask)label(x,"?",X+s/2,Y+s/2+1,24,"#7c3aed")}
       if(S.locked&&ask){x.strokeStyle="#ffd85c";x.lineWidth=4;x.beginPath();x.roundRect(X-3,Y-3,s+6,s+6,9);x.stroke()}
-      [s*.25,s*.75].forEach(dx=>{const wx=X+dx,wy=RY-6;x.fillStyle="#3a3a48";x.beginPath();x.arc(wx,wy,6,0,7);x.fill();x.strokeStyle="#b9bfcc";x.lineWidth=1.4;for(let q=0;q<3;q++){const a=S.sc/6+q*Math.PI/3;x.beginPath();x.moveTo(wx-Math.cos(a)*4.5,wy-Math.sin(a)*4.5);x.lineTo(wx+Math.cos(a)*4.5,wy+Math.sin(a)*4.5);x.stroke()}x.fillStyle="#b9bfcc";x.beginPath();x.arc(wx,wy,1.8,0,7);x.fill()});x.restore();
+      [s*.25,s*.75].forEach(dx=>{const wx=X+dx,wy=RY-6;x.fillStyle="#3a3a48";x.beginPath();x.arc(wx,wy,6,0,7);x.fill();x.strokeStyle="#b9bfcc";x.lineWidth=1.4;for(let q=0;q<3;q++){const a=-S.sc/6+q*Math.PI/3;x.beginPath();x.moveTo(wx-Math.cos(a)*4.5,wy-Math.sin(a)*4.5);x.lineTo(wx+Math.cos(a)*4.5,wy+Math.sin(a)*4.5);x.stroke()}x.fillStyle="#b9bfcc";x.beginPath();x.arc(wx,wy,1.8,0,7);x.fill()});x.restore();
       {const bw=Math.min(26,s);x.fillStyle=ask?"#7c3aed":"rgba(255,255,255,.92)";x.beginPath();x.roundRect(X+s/2-bw/2,Y-28,bw,20,6);x.fill();label(x,String(i+1),X+s/2,Y-18,bw<22?11:13,ask?"#fff":"#4a4660")}}
     if(!S.locked&&S.pick){const X=X0+(f.k-1)*gap;x.save();x.globalAlpha=.55;x.fillStyle=KR[S.pick][1];x.beginPath();x.roundRect(X+3,Y+3,s-6,s-6,6);x.fill();x.restore()}
     if(S.locked)tip(x,f.ansTxt,W/2,26,W,14);else if(S.msg!=null&&S.t-S.msg<90)tip(x,"Önce bir renk seç",W/2,26,W,14);else if(S.pick)tip(x,"Seçtin! Tamam'a bas",W/2,26,W,14)}});
