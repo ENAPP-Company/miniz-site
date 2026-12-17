@@ -22918,7 +22918,7 @@ const SPEC_E1A_BAK={H:440,
     s2Pick.cards(x,S,A,m1Opt)}};
 const e1aBakF=(r,lv,n0,n1,sur,iki)=>{const km=iki&&ri(r,0,1)?(ri(r,0,1)?[3,2]:[2,3]):[ri(r,n0,n1)],n=km.reduce((u,v)=>u+v,0),o=e1aUc(r,n,n>1?[n+1,n-1]:[2,3]);
   return{t:"Saymadan tanıma",km,sur,a:n,opts:o.opts,ai:o.ai,q:"Tepside kaç elma gördün?",hint:"Zarın yüzlerini düşün.",failMsg:"Örtüyü yeniden aç ve bak",ansTxt:`Tepside ${n} elma var`,oktiOk:"Şipşak bildin!",lvl:lv}};
-GFACT.e1abak1=[r=>e1aBakF(r,"E",1,3,84,0),r=>e1aBakF(r,"N",4,5,64,0),r=>e1aBakF(r,"F",6,6,54,1)];
+GFACT.e1abak1=[r=>e1aBakF(r,"E",1,3,110,0),r=>e1aBakF(r,"N",4,5,100,0),r=>e1aBakF(r,"F",6,6,90,1)];
 
 // ---------------------------------------------------------------- KAYIT
 const E1A_DEF={e1aon:["Önünde Arkasında","🎒","Önünde, arkasında"],e1atop:["Top Sepeti","⚽","İçinde, dışında"],e1ayak:["Yakın Uzak","🏫","Yakın, uzak"],e1aetr:["Etrafında","🌳","Etrafında"],e1atum:["Tümsekte Çukurda","⛰️","Tümsekte, çukurda"],e1araf:["Yüksek Raf","📚","Yüksekte, alçakta"],e1agoz:["Raf Gözü","🧸","İki bilgiyle yer bulma"],e1aes:["Eşini Bul","🎒","Eş nesneler"],e1asr:["Kaçıncı Sırada","🥯","Sıra sayıları"],e1abak:["Bakıp Söyle","🍎","Saymadan tanıma"]};
@@ -38068,7 +38068,7 @@ EYA_reg(1,"e1abak1",{H:420,bg:EYA_masaBg(),
   down(p,S,A){if(S.locked)return;const st=S.tf2.st,f=S.f;if(st.ph===1){EYA_msg(S,"Bak'a dokun, sonra tahminini seç.");return}
     if(!st.acik){if(Math.abs(p.x-190)<110&&Math.abs(p.y-196)<110){EYA_save(S);st.acik=true;S.tf2.msg=null;sfx.pop()}return}
     for(let i=0;i<f.n;i++){const q=this.ap(f,i);if(Math.hypot(p.x-q[0],p.y-(q[1]-16))<28){if(st.say.includes(i)){EYA_msg(S,"Bu elmayı saydın.");return}EYA_save(S);st.say.push(i);S.tf2.msg=null;sfx.pop();return}}},
-  draw(x,S,A){const f=S.f,st=S.tf2.st,win=S.locked?S.t-S.tf2.win:-1,acik=st.acik||S.locked||st.ph===1&&S.t-st.bak<70;
+  draw(x,S,A){const f=S.f,st=S.tf2.st,win=S.locked?S.t-S.tf2.win:-1,acik=st.acik||S.locked||st.ph===1&&S.t-st.bak<100;
     x.fillStyle="rgba(0,0,0,.18)";x.beginPath();x.roundRect(73,83,240,240,18);x.fill();x.fillStyle=sGrad(x,0,80,0,320,[[0,"#d9a25e"],[1,"#b98242"]]);x.beginPath();x.roundRect(70,78,240,240,18);x.fill();x.fillStyle="#e8c08a";x.beginPath();x.roundRect(84,92,212,212,12);x.fill();
     if(acik){for(let i=0;i<f.n;i++){const q=this.ap(f,i),sy=st.say.indexOf(i);if(sy>=0&&!S.locked)EYA_ring(x,q[0],q[1]-2,22,7,EYA_SEL,S.t);EYA_img(x,"hr_red_apple",q[0],q[1],44);if(S.locked&&win>i*9)EYA_badge(x,q[0]+16,q[1]-44,i+1,EYA_OK,10)}}
     else{x.fillStyle="#5b8def";x.beginPath();x.roundRect(80,88,220,220,14);x.fill();x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=3;x.setLineDash([8,6]);x.beginPath();x.roundRect(92,100,196,196,10);x.stroke();x.setLineDash([]);label(x,"?",190,198,48,"#fff")}
