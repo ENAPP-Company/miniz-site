@@ -68,8 +68,8 @@ const OY=[
  k.onpointerdown=async e=>{if(api.bitti||at>=N||top.dataset.u)return;top.dataset.u=1;const sr=st.getBoundingClientRect(),kr=k.getBoundingClientRect();const isM=miss.includes(at);
   const px=(e.clientX-sr.left)/sr.width*100,kl=(kr.left-sr.left)/sr.width*100,kw=kr.width/sr.width*100,kt=(kr.top-sr.top)/sr.height*100,kh=kr.height/sr.height*100;
   okt.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg) translateX(8%)'},{transform:'rotate(0)'}],{duration:350});await new Promise(r=>setTimeout(r,180));
-  if(isM){const sag=px>kl+kw/2;const dx=sag?kl+kw-1.2:kl+1.2;await vur(dx-2,kt+kh*.35,3.6,420);api.mesaj('Direğe çarptı!');salla(k.firstChild);await vur(dx+(sag?8:-12),kt+kh*.9,4,450)}
-  else{const gx=Math.min(kl+kw-8,Math.max(kl+4,px-2)),gy=kt+kh*(.25+Math.random()*.4);await vur(gx,gy,3.4,480);api.mesaj('GOL! ⚽');k.firstChild.animate([{transform:'none'},{transform:'scale(1.03,.98)'},{transform:'none'}],{duration:300})}
+  if(isM){const sag=px>kl+kw/2;const dx=sag?kl+kw-1.2:kl+1.2;await vur(dx-2,kt+kh*.35,3.6,420);api.mesaj('Direğe çarptı!');await vur(dx+(sag?8:-12),kt+kh*.9,4,450)}
+  else{const gx=Math.min(kl+kw-8,Math.max(kl+4,px-2)),gy=kt+kh*(.25+Math.random()*.4);await vur(gx,gy,3.4,480);api.mesaj('GOL! ⚽')}
   ck[at].textContent=isM?'✗':'⚽';ck[at].className=isM?'kacti':'gol';at++;if(!isM)gol++;
   await new Promise(r=>setTimeout(r,500));top.style.opacity=0;yer();top.style.opacity=1;delete top.dataset.u;
   if(at==N){api.mesaj('');top.style.display='none';sec(api,[gol-1,gol,gol+1].filter(v=>v>=0),gol,`5 atıştan ${kac} tanesi direğe çarptı. Kaç gol oldu?`)}}},
@@ -97,9 +97,9 @@ const OY=[
  st.onpointerdown=e=>{tasi(e)};st.onpointermove=e=>{if(e.buttons||e.pointerType=='touch')tasi(e)};
  const L=[];let son=0,onc=0;
  const dongu=now=>{if(dur||!st.isConnected)return;const dt=onc?Math.min(.05,(now-onc)/1000):0;onc=now;const W=st.clientWidth,Hh=st.clientHeight;
-  if(now-son>1100&&L.length<2){son=now;const l=IMG(['yaprak_turuncu','yaprak_sari','yaprak_kirmizi'][R(0,2)],'yaprak',st);l._x=R(16,68);l._y=-12;l._v=26+Math.random()*8;l._r=R(-60,60);l._w=Math.random()*6;L.push(l)}
+  if(now-son>1100&&L.length<2){son=now;const l=IMG(['yaprak_turuncu','yaprak_sari','yaprak_kirmizi'][R(0,2)],'yaprak',st);let xx;do{xx=R(16,68)}while(Math.abs(xx-sx)<20);l._x=xx;l._y=-12;l._v=26+Math.random()*8;l._r=R(-60,60);l._w=Math.random()*6;L.push(l)}
   for(let i=L.length-1;i>=0;i--){const l=L[i];l._y+=l._v*dt;l._r+=50*dt;const x2=l._x+Math.sin(now/450+l._w)*1.5;
-   l.style.transform=`translate3d(${(x2/100*W-l.offsetWidth/2).toFixed(1)}px,${(l._y/100*Hh).toFixed(1)}px,0) rotate(${l._r.toFixed(0)}deg)`;
+   l.style.transform=`translate(${(x2/100*W-W*.045).toFixed(1)}px,${(l._y/100*Hh).toFixed(1)}px) rotate(${l._r.toFixed(0)}deg)`;
    if(l._y>52&&l._y<66&&Math.abs(x2-sx)<11){L.splice(i,1);l.remove();c++;sy.textContent=c+' / '+n;
      const m=IMG(['yaprak_turuncu','yaprak_sari','yaprak_kirmizi'][c%3],'ici',sic,{left:(8+((c*23)%62))+'%',transform:`rotate(${R(-70,70)}deg)`});m.animate([{transform:'translateY(-120%)'},{transform:m.style.transform}],{duration:260,easing:'ease-in'});
      if(c==n){dur=true;setTimeout(api.kazan,250)}}
