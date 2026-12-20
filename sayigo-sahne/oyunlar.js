@@ -1,8 +1,11 @@
-(()=>{
+(()=>{let EXT='.webp';
+const DEG=()=>{EXT='.png';document.querySelectorAll('.oyun').forEach(o=>{const b=o.getAttribute('style')||'';o.setAttribute('style',b.replace(/oyunbg\/(\w+)\.webp/g,'oyunbg/$1.jpg'))});document.querySelectorAll('img[src$=".webp"]').forEach(im=>{im.src=im.src.replace(/\/ay\/(\w+)\.webp$/,'/ay/$1.jpg').replace(/\/sp\/(\w+)\.webp$/,'/sp/$1.png')})};
+(window.WEBPOK||Promise.resolve(true)).then(ok=>{if(!ok)DEG()});
+
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),K=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const OV=['Aferin!','Harika!','Süpersin!','Bravo!','Çok güzel!'];
 const E=(t,c,p,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(p)p.appendChild(e);return e};
-const IMG=(k,c,p,st)=>{const e=E('img','spr '+(c||''),p);e.src='sp/'+k+'.webp';e.alt='';e.draggable=false;if(st)Object.assign(e.style,st);return e};
+const IMG=(k,c,p,st)=>{const e=E('img','spr '+(c||''),p);e.src='sp/'+k+EXT;e.alt='';e.draggable=false;if(st)Object.assign(e.style,st);return e};
 const ZEMIN=(st,renk,h)=>{const z=E('div','zemin',st);z.style.background=renk;z.style.height=h+'%';return z};
 function ucur(el,hedef,ms=600,sonra){const a=el.getBoundingClientRect(),b=hedef.getBoundingClientRect();const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height*.3-(a.top+a.height/2);
  el.style.pointerEvents='none';el.style.zIndex=9;el.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(.85)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.45)`,opacity:.2}],{duration:ms,easing:'ease-in',fill:'forwards'}).onfinish=()=>{sonra&&sonra()}}
@@ -29,7 +32,7 @@ const OY=[
  IMG('dino_anne','anne',st);const yv=E('div','yuva',st);IMG('yuva','yv-arka',yv);const ic=E('div','yuva-ic',yv);IMG('yuva_on','yv-on',yv);
  let c=0;
  for(let i=0;i<n;i++){const e=IMG('dino_yumurta','yum',ic,{left:(51+(i-(n-1)/2)*17)+'%'});
-  e.onpointerdown=()=>{if(e.dataset.k)return;e.dataset.k=1;e.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-14deg)'},{transform:'translateX(-50%) rotate(14deg)'},{transform:'translateX(-50%) rotate(0)'}],{duration:420}).onfinish=()=>{e.src='sp/dino_yavru.webp';e.classList.add('yavru');zipla(e);c++;if(c==n)setTimeout(()=>sec(api,[n-1,n,n+1],n,'Yuvadan kaç yavru çıktı?').classList.add('yukari'),700)}}}},
+  e.onpointerdown=()=>{if(e.dataset.k)return;e.dataset.k=1;e.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-14deg)'},{transform:'translateX(-50%) rotate(14deg)'},{transform:'translateX(-50%) rotate(0)'}],{duration:420}).onfinish=()=>{e.src='sp/dino_yavru'+EXT;e.classList.add('yavru');zipla(e);c++;if(c==n)setTimeout(()=>sec(api,[n-1,n,n+1],n,'Yuvadan kaç yavru çıktı?').classList.add('yukari'),700)}}}},
 // 3 Mart – örüntü
 (st,api)=>{const P=K([['koyun','horoz'],['inek','koyun'],['horoz','inek']])[0];api.soru('Sırada hangi hayvan gelir?');
  const r=E('div','oruntu',st);for(let i=0;i<4;i++){const h=E('div','hucre',r);IMG(P[i%2],'',h)}const bos=E('div','hucre bos',r,'?');
@@ -49,7 +52,7 @@ const OY=[
 (st,api)=>{const n=R(2,5);api.soru(n+' katlı bir kule yap! Kat ekle ya da çıkar, sonra Tamam.');
  E('div','tabela',st,n+' katlı kule');const ku=E('div','kule',st);E('div','temel',ku);const cati=IMG('cati','cati',ku);
  const C=['#ff7a59','#ffc928','#4fc3f7','#7cd36b','#b48cff','#ff9a3c','#5ad1c8','#f78fd0','#ff5a7a'];let h=0;
- const ek=()=>{if(api.bitti)return;if(h>=6){salla(ku);api.yanlis('Kule daha fazla yükselemez!');return}const k=document.createElement('img');k.src='sp/kat.webp';k.className='kat';k.style.filter=`hue-rotate(${[0,150,260,90,320,40,200][h%7]}deg)`;ku.insertBefore(k,cati);k.animate([{transform:'translateY(-200%)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.3,.5,1)'});h++};
+ const ek=()=>{if(api.bitti)return;if(h>=6){salla(ku);api.yanlis('Kule daha fazla yükselemez!');return}const k=document.createElement('img');k.src='sp/kat'+EXT;k.className='kat';k.style.filter=`hue-rotate(${[0,150,260,90,320,40,200][h%7]}deg)`;ku.insertBefore(k,cati);k.animate([{transform:'translateY(-200%)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.3,.5,1)'});h++};
  const cik=()=>{if(api.bitti||!h)return;ku.querySelectorAll('.kat')[h-1].remove();h--};
  const tus=E('div','kuletus',st);E('button','sbtn kucuk',tus,'＋ Kat ekle').onclick=ek;E('button','sbtn kucuk',tus,'－ Kat çıkar').onclick=cik;
  const t=E('button','sbtn kucuk tamam2',tus,'Tamam ✓');t.onclick=()=>{if(api.bitti)return;if(h==n){zipla(ku);api.kazan()}else{salla(ku);api.yanlis(h<n?'Kule daha kısa, kat ekle!':'Kule çok yüksek, kat çıkar!')}}},
@@ -128,7 +131,7 @@ document.querySelectorAll('.oyun').forEach(kutu=>{const i=+kutu.dataset.g,h3=kut
  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();kur()}},{threshold:.3});io.observe(kutu)});
 const ON=['balik_mavi','balik_kirmizi','balik_yesil','balik_sari','denizanasi','yengec','denizyildizi','kova','dino_anne','yuva','yuva_on','dino_yumurta','dino_yavru','koyun','horoz','inek','balon_kirmizi','balon_sari','balon_mavi','balon_yesil','balon_mor','balon_turuncu','kat','cati','denizyildizi_pembe','kale','top','kupa','kursu','tahta','yaprak_turuncu','yaprak_sari','yaprak_kirmizi','sepet','roket','rampa','gezegen','kardanadam'];
  const BG=['ocak','subat','mart','nisan','mayis','haziran','temmuz','agustos','eylul','ekim','kasim','aralik'];
- setTimeout(()=>{const q=[...BG.map(b=>'oyunbg/'+b+'.webp'),...ON.map(k=>'sp/'+k+'.webp')];let i=0;const yuk=()=>{if(i>=q.length)return;const im=new Image();im.onload=im.onerror=yuk;im.src=q[i++]};yuk();yuk();yuk()},2500);
+ setTimeout(()=>{const q=[...BG.map(b=>'oyunbg/'+b+(EXT=='.png'?'.jpg':'.webp')),...ON.map(k=>'sp/'+k+EXT)];let i=0;const yuk=()=>{if(i>=q.length)return;const im=new Image();im.onload=im.onerror=yuk;im.src=q[i++]};yuk();yuk();yuk()},2500);
 function konfeti(st){const C=['#ff5a7a','#ffc928','#4fc3f7','#7cd36b','#b48cff'];for(let j=0;j<26;j++){const p=E('i','konf',st);p.style.background=C[j%5];p.style.left=R(10,90)+'%';
  p.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translate(${R(-60,60)}px,${R(160,300)}px) rotate(${R(-400,400)}deg)`,opacity:0}],{duration:R(900,1500),easing:'ease-out'}).onfinish=()=>p.remove()}}
 })();
