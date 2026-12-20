@@ -59715,7 +59715,7 @@ const _sp=startPlay;startPlay=function(dateStr,forced,preview){const r=_sp.apply
 // Eski çok adımlı final (_fsb vb.) bu kapsamda devre dışı kalır.
 // =====================================================================================
 ;(function(){
-const SADE_KAPSAM=window.SADE_KAPSAM||{"02":[3,4]};
+const SADE_KAPSAM=window.SADE_KAPSAM||{"09":[3,4],"10":[3,4],"11":[3,4],"12":[3,4],"01":[3,4],"02":[3,4],"03":[3,4]};
 const KEL={1:15,2:15,3:20,4:20};
 function nums(f){const parts=[];const add=v=>{if(v==null)return;if(Array.isArray(v))v.forEach(add);else if(typeof v==="object"){if(v.t!=null)add(v.t);if(v.txt!=null)add(v.txt)}else parts.push(String(v))};
   ["q","ask","ansTxt","a","cands","cards","lines","rows","L","Rt","bins","plate","wrong","opts"].forEach(k=>{try{add(f[k])}catch(e){}});
@@ -59729,11 +59729,12 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
  dailyFacts2=function(g,ds,id){
   const ay=String(ds).slice(5,7);const gg=+g;
   if(!(SADE_KAPSAM[ay]&&SADE_KAPSAM[ay].includes(gg)))return _d.apply(this,arguments);
-  let aday=[];
+  let aday=[],aday2=[];
   try{const gun=+String(ds).slice(8,10);
     for(let k=1;k<=12;k++){const d2=((gun-1+k*5)%28)+1;const ds2=String(ds).slice(0,8)+String(d2).padStart(2,"0");
-      try{const o=_d.call(this,g,ds2,id);if(Array.isArray(o)&&o.length>=5){[o[2],o[3],o[4]].forEach(f=>{if(f&&!f._fsb&&typeof f.q==="string"&&f.q)aday.push(f)})}}catch(e){}}
+      try{const o=_d.call(this,g,ds2,id);if(Array.isArray(o)&&o.length>=5){[o[2],o[3]].forEach(f=>{if(f&&!f._fsb&&typeof f.q==="string"&&f.q)aday2.push(f)});[o[2],o[3],o[4]].forEach((f,j)=>{if(f&&!f._fsb&&!(j===2&&(f.fin||f.lvl==="F"))&&!/Okti [^.]*\bama\b|yanlış yap|yanıl|1\. yol/i.test(String(f.q))&&typeof f.q==="string"&&f.q)aday.push(f)})}}catch(e){}}
   }catch(e){}
+  if(!aday.length)aday=aday2;
   const out=_d.apply(this,arguments);
   try{if(!Array.isArray(out)||out.length<5)return out;
    const cap=Math.max(mx(out[2]),mx(out[3]),1);const seen=new Set();out.slice(0,4).forEach(f=>seen.add(key(f)));const KL=Math.max(KEL[gg],kel(out[3])),AD=adim(out[3]);
