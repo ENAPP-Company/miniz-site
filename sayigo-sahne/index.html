@@ -114,7 +114,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 .ay{grid-template-columns:1fr 1.15fr!important}.ay.ters{grid-template-columns:1.15fr 1fr!important}
 .oyun{padding:14px!important}.oyun h3{min-height:2.5em;display:flex;align-items:center;justify-content:center}
-.sahne{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--bg) 0% 100%/auto 165%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sahne{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--bg) center/cover;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .spr{position:absolute;pointer-events:auto;cursor:pointer;-webkit-user-drag:none}
 .zemin{position:absolute;left:0;right:0;bottom:0;pointer-events:none;border-top:3px solid rgba(255,255,255,.35)}
 .golge{position:absolute;aspect-ratio:5/1;border-radius:50%;background:rgba(0,0,0,.18);pointer-events:none}
@@ -128,9 +128,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .damla{position:absolute;width:10px;height:10px;border-radius:50%;z-index:9;pointer-events:none}
 .konf{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;z-index:9;pointer-events:none}
 /* ocak */
-.balik{width:16%;left:105%;animation:yuz linear infinite;z-index:3}@keyframes yuz{0%{left:105%}100%{left:-22%}}
+.balik{width:17%;left:-22%;animation:yuz linear infinite;z-index:3}@keyframes yuz{0%{left:-22%}100%{left:105%}}
+.suslu{pointer-events:none;z-index:1}.jel{left:4%;top:24%;width:10%;animation:jel 4s ease-in-out infinite}@keyframes jel{50%{transform:translateY(-10%)}}.yengec{left:62%;bottom:6%;width:12%}.yildizS{left:6%;bottom:5%;width:10%;transform:rotate(-12deg)}
 .kova-kutu{position:absolute;left:30%;bottom:3%;width:26%;z-index:4}.kova-kutu .kova{position:relative;width:100%;pointer-events:none}
-.kova-ic{position:absolute;left:12%;right:12%;top:2%;height:30%}.kova-ic .mini{position:absolute;width:32%;top:0;pointer-events:none;transform:rotate(-70deg)}
+.kova-ic{position:absolute;left:12%;right:12%;top:2%;height:30%}.kova-ic .mini{position:absolute;width:40%;top:-6%;pointer-events:none;transform:rotate(-60deg)}
 /* şubat */
 .anne{left:4%;bottom:13%;width:36%;pointer-events:none;z-index:2}
 .yuva{position:absolute;left:42%;bottom:8%;width:54%;aspect-ratio:200/70;z-index:3}
@@ -165,6 +166,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* ağustos */
 .raf{position:absolute;left:8%;right:22%;top:6%;height:26%}.rafust{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:flex-end;border-bottom:12px solid #a26a34;border-radius:0 0 6px 6px;padding:0 4%}
 .rafust .kupa{position:static}
+.raf:before,.raf:after{content:"";position:absolute;top:100%;width:12px;height:205%;background:linear-gradient(90deg,#8a5528,#a26a34);border-radius:3px}.raf:before{left:3%}.raf:after{right:3%}
 .kursu{position:absolute;left:12%;right:24%;bottom:6%;height:46%;display:flex;align-items:flex-end;gap:3%}
 .bas{flex:1;background:linear-gradient(#fff,#e2dcff);border-radius:10px 10px 0 0;position:relative;display:flex;justify-content:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}.bas i{position:absolute;bottom:10%;font:800 clamp(20px,2.4vw,34px) Baloo2;font-style:normal;color:#7c5cff}
 .b0{height:32%}.b1{height:58%}.b2{height:84%}.kupa.yer{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);pointer-events:none}
@@ -205,29 +207,29 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <div class="vkutu" id="vk"><img src="okti_kapak.jpg" alt="Okti tanıtım videosu"><button aria-label="Videoyu oynat"><span>▶</span></button></div></div></section>
 <section id="aylar"><header class="ah"><p class="ust2">Okti'nin dünyası</p><h2>12 ay, 12 macera!</h2><p>Sayıgo takviminde her ay yeni bir dünya ve her gün farklı bir oyun seni bekliyor. Her aydan bir oyun dene!</p></header>
 <article class="ay"><figure><img src="ay/ocak.jpg" alt="Ocak: Deniz Altı sahnesinde Okti" loading="lazy"><figcaption><b>Ocak</b><span>🐠 Deniz Altı</span></figcaption><em>1/12</em></figure>
-<div class="say-kutu oyun" data-g="0" style="--bg:url(ayb/ocak.jpg)"><span class="tur">Balık yakala</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="0" style="--bg:url(oyunbg/ocak.jpg)"><span class="tur">Balık yakala</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay ters"><figure><img src="ay/subat.jpg" alt="Şubat: Dinozor Vadisi sahnesinde Okti" loading="lazy"><figcaption><b>Şubat</b><span>🦕 Dinozor Vadisi</span></figcaption><em>2/12</em></figure>
-<div class="say-kutu oyun" data-g="1" style="--bg:url(ayb/subat.jpg)"><span class="tur">Yumurta çatlat</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="1" style="--bg:url(oyunbg/subat.jpg)"><span class="tur">Yumurta çatlat</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay"><figure><img src="ay/mart.jpg" alt="Mart: Çiftlik Baharı sahnesinde Okti" loading="lazy"><figcaption><b>Mart</b><span>🌱 Çiftlik Baharı</span></figcaption><em>3/12</em></figure>
-<div class="say-kutu oyun" data-g="2" style="--bg:url(ayb/mart.jpg)"><span class="tur">Sıradaki ne?</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="2" style="--bg:url(oyunbg/mart.jpg)"><span class="tur">Sıradaki ne?</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay ters"><figure><img src="ay/nisan.jpg" alt="Nisan: Bahar Parkı sahnesinde Okti" loading="lazy"><figcaption><b>Nisan</b><span>🌸 Bahar Parkı</span></figcaption><em>4/12</em></figure>
-<div class="say-kutu oyun" data-g="3" style="--bg:url(ayb/nisan.jpg)"><span class="tur">Göz kararı</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="3" style="--bg:url(oyunbg/nisan.jpg)"><span class="tur">Göz kararı</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay"><figure><img src="ay/mayis.jpg" alt="Mayıs: Şehir ve Şantiye sahnesinde Okti" loading="lazy"><figcaption><b>Mayıs</b><span>🏗️ Şehir ve Şantiye</span></figcaption><em>5/12</em></figure>
-<div class="say-kutu oyun" data-g="4" style="--bg:url(ayb/mayis.jpg)"><span class="tur">Kule yap</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="4" style="--bg:url(oyunbg/mayis.jpg)"><span class="tur">Kule yap</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay ters"><figure><img src="ay/haziran.jpg" alt="Haziran: Plaj Günleri sahnesinde Okti" loading="lazy"><figcaption><b>Haziran</b><span>🏖️ Plaj Günleri</span></figcaption><em>6/12</em></figure>
-<div class="say-kutu oyun" data-g="5" style="--bg:url(ayb/haziran.jpg)"><span class="tur">Toplama</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="5" style="--bg:url(oyunbg/haziran.jpg)"><span class="tur">Toplama</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay"><figure><img src="ay/temmuz.jpg" alt="Temmuz: Yaz Ligi sahnesinde Okti" loading="lazy"><figcaption><b>Temmuz</b><span>⚽ Yaz Ligi</span></figcaption><em>7/12</em></figure>
 <div class="say-kutu oyun" data-g="6" style="--bg:url(ayb/temmuz.jpg)"><span class="tur">Penaltı</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay ters"><figure><img src="ay/agustos.jpg" alt="Ağustos: Yaz Ligi Finali sahnesinde Okti" loading="lazy"><figcaption><b>Ağustos</b><span>🏆 Yaz Ligi Finali</span></figcaption><em>8/12</em></figure>
-<div class="say-kutu oyun" data-g="7" style="--bg:url(ayb/agustos.jpg)"><span class="tur">Kürsüye diz</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="7" style="--bg:url(oyunbg/agustos.jpg)"><span class="tur">Kürsüye diz</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay"><figure><img src="ay/eylul.jpg" alt="Eylül: Okul Zamanı sahnesinde Okti" loading="lazy"><figcaption><b>Eylül</b><span>🎒 Okul Zamanı</span></figcaption><em>9/12</em></figure>
-<div class="say-kutu oyun" data-g="8" style="--bg:url(ayb/eylul.jpg)"><span class="tur">Şekil yapbozu</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="8" style="--bg:url(oyunbg/eylul.jpg)"><span class="tur">Şekil yapbozu</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay ters"><figure><img src="ay/ekim.jpg" alt="Ekim: Sonbahar Ormanı sahnesinde Okti" loading="lazy"><figcaption><b>Ekim</b><span>🍂 Sonbahar Ormanı</span></figcaption><em>10/12</em></figure>
-<div class="say-kutu oyun" data-g="9" style="--bg:url(ayb/ekim.jpg)"><span class="tur">Yaprak yakala</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="9" style="--bg:url(oyunbg/ekim.jpg)"><span class="tur">Yaprak yakala</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay"><figure><img src="ay/kasim.jpg" alt="Kasım: Uzay Yolculuğu sahnesinde Okti" loading="lazy"><figcaption><b>Kasım</b><span>🚀 Uzay Yolculuğu</span></figcaption><em>11/12</em></figure>
-<div class="say-kutu oyun" data-g="10" style="--bg:url(ayb/kasim.jpg)"><span class="tur">Onar onar say</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="10" style="--bg:url(oyunbg/kasim.jpg)"><span class="tur">Onar onar say</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 <article class="ay ters"><figure><img src="ay/aralik.jpg" alt="Aralık: Kutup Kışı sahnesinde Okti" loading="lazy"><figcaption><b>Aralık</b><span>❄️ Kutup Kışı</span></figcaption><em>12/12</em></figure>
-<div class="say-kutu oyun" data-g="11" style="--bg:url(ayb/aralik.jpg)"><span class="tur">İkişer ikişer say</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
+<div class="say-kutu oyun" data-g="11" style="--bg:url(oyunbg/aralik.jpg)"><span class="tur">İkişer ikişer say</span><h3>&nbsp;</h3><div class="sahne"><img class="ok-okti" src="sp/okti.svg" alt=""></div><p class="sonuc" aria-live="polite"></p><button class="tekrar" hidden>↻ Tekrar oyna</button></div></article>
 </section>
 <section id="son"><div class="son-ic"><h2>Sayıgo Takvimi 2027</h2><p class="buyuk">Takvimdeki kodu okut, Okti seni bekliyor!</p><p>Sevgili veliler, her gün çocuğunuzla takvimin o günkü taşına bakın. Birlikte sayın, şekilleri keşfedin ve günün matematik oyununu oynayın. Oynadığı günün taşını boyamak, çocuğunuzun her gün biraz daha ilerlediğini görmesini sağlar.</p><p class="kucuk">İlkokul 1, 2, 3 ve 4. sınıf · Çok yakında</p><button id="basa">↑ Sahneye dön</button></div></section>
 <script>

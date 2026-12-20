@@ -14,15 +14,18 @@ function sec(api,secenek,dogru,soru){api.soru(soru);const r=E('div','secenekler'
 const YILDIZ=c=>`<svg viewBox="0 0 100 100"><path d="M50 6 C54 6 56 30 62 36 C68 42 94 40 95 45 C96 50 74 60 72 68 C70 76 80 96 75 98 C70 100 56 84 50 84 C44 84 30 100 25 98 C20 96 30 76 28 68 C26 60 4 50 5 45 C6 40 32 42 38 36 C44 30 46 6 50 6Z" fill="${c}" stroke="#c4472a" stroke-width="3"/><g fill="#fff" opacity=".7"><circle cx="50" cy="30" r="3"/><circle cx="50" cy="50" r="4"/><circle cx="30" cy="48" r="3"/><circle cx="70" cy="48" r="3"/><circle cx="38" cy="70" r="3"/><circle cx="62" cy="70" r="3"/></g></svg>`;
 
 const OY=[
-// 1 Ocak – balık yakala
-(st,api)=>{const n=R(2,4);api.soru(n+' balık yakala! Yüzen balıklara dokun.');ZEMIN(st,'linear-gradient(#f6dfa6,#e8c47e)',16);
+// 1 Ocak – renkli balık yakala
+(st,api)=>{const RK=[['mavi','balik_mavi'],['kırmızı','balik_kirmizi'],['yeşil','balik_yesil'],['sarı','balik_sari']];const H=K(RK);const hedef=H[0];const n=R(2,3);
+ api.soru(`${n} ${hedef[0]} balık yakala!`);
+ IMG('denizanasi','suslu jel',st);IMG('yengec','suslu yengec',st);IMG('denizyildizi','suslu yildizS',st);
  const kk=E('div','kova-kutu',st);const ic=E('div','kova-ic',kk);const kova=IMG('hr_bucket','kova',kk);const sy=E('div','rozet',st,'0 / '+n);let c=0;
- const renk=[0,50,130,200,280,320];
- for(let i=0;i<6;i++){const f=IMG(i%2?'hr_tropical_fish':'hr_fish','balik',st,{top:(8+i*9)+'%',filter:`hue-rotate(${renk[i]}deg) saturate(1.3)`,animationDuration:(8+Math.random()*4)+'s',animationDelay:(-Math.random()*10)+'s'});
-  f.onpointerdown=()=>{if(api.bitti||f.dataset.k)return;f.dataset.k=1;c++;sy.textContent=c+' / '+n;f.getAnimations().forEach(a=>a.pause());
-   ucur(f,kova,650,()=>{f.remove();zipla(kova);damla(st,kova);IMG(i%2?'hr_tropical_fish':'hr_fish','mini',ic,{filter:`hue-rotate(${renk[i]}deg) saturate(1.3)`,left:(8+(c-1)*24)+'%'});if(c==n)setTimeout(api.kazan,300)})}}},
+ const liste=K([...Array(n).fill(hedef),H[1],H[2],H[3],H[1+R(0,2)]]);
+ liste.forEach((h,i)=>{const f=IMG(h[1],'balik',st,{top:(6+i*9)+'%',animationDuration:(9+Math.random()*4)+'s',animationDelay:(-Math.random()*11)+'s'});
+  f.onpointerdown=()=>{if(api.bitti||f.dataset.k)return;if(h!==hedef){salla(f);api.yanlis(`Bu balık ${h[0]}! ${hedef[0][0].toUpperCase()+hedef[0].slice(1)} balıkları yakala.`);return}
+   f.dataset.k=1;c++;sy.textContent=c+' / '+n;api.mesaj('');f.getAnimations().forEach(a=>a.pause());
+   ucur(f,kova,650,()=>{f.remove();zipla(kova);damla(st,kova);IMG(h[1],'mini',ic,{left:(6+(c-1)*28)+'%'});if(c==n)setTimeout(api.kazan,300)})}})},
 // 2 Şubat – yuva ve yumurtalar
-(st,api)=>{const n=R(3,5);api.soru('Anne dinozorun yuvasındaki yumurtalara dokun, çatlasınlar!');ZEMIN(st,'linear-gradient(#9fd36b,#74b84a)',30);
+(st,api)=>{const n=R(3,5);api.soru('Anne dinozorun yuvasındaki yumurtalara dokun, çatlasınlar!');
  const anne=IMG('dino_g','anne',st);E('div','golge',st).style.cssText='left:5%;bottom:12%;width:34%';
  const yv=E('div','yuva',st);E('div','yuva-arka',yv);const ic=E('div','yuva-ic',yv);
  E('div','yuva-on',yv,'<svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M2,8 Q100,44 198,8 L190,40 Q100,82 10,40Z" fill="#9a6631"/><g stroke="#6b4219" stroke-width="3" fill="none" stroke-linecap="round"><path d="M12,22 Q60,40 110,36"/><path d="M40,46 Q100,58 170,34"/><path d="M90,30 Q150,34 192,14"/><path d="M8,12 Q40,30 70,30"/><path d="M130,52 Q160,46 186,30"/></g><g stroke="#c58f4d" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M20,30 Q70,48 120,44"/><path d="M80,52 Q130,52 176,26"/></g></svg>');
@@ -30,12 +33,12 @@ const OY=[
  for(let i=0;i<n;i++){const e=IMG('hr_egg','yum',ic,{left:(50+(i-(n-1)/2)*(80/n))+'%'});
   e.onpointerdown=()=>{if(e.dataset.k)return;e.dataset.k=1;e.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-14deg)'},{transform:'translateX(-50%) rotate(14deg)'},{transform:'translateX(-50%) rotate(0)'}],{duration:420}).onfinish=()=>{e.src='sp/'+D[i]+'.png';e.classList.add('yavru');zipla(e);c++;if(c==n)setTimeout(()=>sec(api,[n-1,n,n+1],n,'Yuvadan kaç yavru çıktı?').classList.add('yukari'),700)}}}},
 // 3 Mart – örüntü
-(st,api)=>{const P=K([['hr_ewe','hr_rooster'],['hr_cow','hr_ewe'],['hr_rooster','hr_cow']])[0];api.soru('Sırada hangi hayvan gelir?');ZEMIN(st,'linear-gradient(#a8dc78,#7cc052)',34);
+(st,api)=>{const P=K([['hr_ewe','hr_rooster'],['hr_cow','hr_ewe'],['hr_rooster','hr_cow']])[0];api.soru('Sırada hangi hayvan gelir?');
  const r=E('div','oruntu',st);for(let i=0;i<4;i++){const h=E('div','hucre',r);IMG(P[i%2],'',h)}const bos=E('div','hucre bos',r,'?');
  const s2=E('div','secenekler',st);
  K(['hr_ewe','hr_rooster','hr_cow']).forEach(k=>{const b=E('button','sbtn resim',s2);IMG(k,'',b);b.onclick=()=>{if(api.bitti)return;if(k==P[0]){bos.textContent='';bos.classList.remove('bos');IMG(k,'',bos);zipla(bos);b.classList.add('ok');api.kazan()}else{salla(b);api.yanlis()}}})},
 // 4 Nisan – balonlar
-(st,api)=>{const n=R(3,6);api.soru('Balonlara iyi bak! Birazdan uçup gidecekler.');ZEMIN(st,'linear-gradient(#a8dc78,#7cc052)',22);
+(st,api)=>{const n=R(3,6);api.soru('Balonlara iyi bak! Birazdan uçup gidecekler.');
  const H=[0,40,95,150,200,260,310];const B=[];const svg=E('div','iplar',st);let ip='';
  for(let i=0;i<n;i++){const x=50+(i-(n-1)/2)*(78/n);const b=IMG('hr_balloon','balon',st,{left:x+'%',filter:`hue-rotate(${H[i]}deg)`});B.push(b);ip+=`<line x1="${x}" y1="${36+(i%2)*6}" x2="${x}" y2="88" stroke="#fff" stroke-width=".5"/>`;
   b.style.top=(18+(i%2)*6)+'%';const k=E('div','kazik',st);k.style.left=x+'%';
@@ -44,7 +47,7 @@ const OY=[
  setTimeout(()=>{svg.remove();st.querySelectorAll('.kazik').forEach(k=>k.style.opacity=.5);B.forEach((b,i)=>b.animate([{transform:'translate(-50%,0)'},{transform:`translate(calc(-50% + ${R(-30,30)}px),-${st.clientHeight*.9}px)`}],{duration:1400+i*90,easing:'ease-in',fill:'forwards'}));
   setTimeout(()=>sec(api,[n-1,n,n+1],n,'Kaç balon vardı?'),900)},3200)},
 // 5 Mayıs – kule
-(st,api)=>{const n=R(3,6);api.soru(n+' katlı bir kule yap! Kat ekle ya da çıkar, sonra Tamam.');ZEMIN(st,'linear-gradient(#b9c0c9,#98a1ad)',10);
+(st,api)=>{const n=R(3,6);api.soru(n+' katlı bir kule yap! Kat ekle ya da çıkar, sonra Tamam.');
  E('div','tabela',st,n+' katlı kule');const ku=E('div','kule',st);E('div','temel',ku);const cati=E('div','cati',ku);
  const C=['#ff7a59','#ffc928','#4fc3f7','#7cd36b','#b48cff','#ff9a3c','#5ad1c8','#f78fd0','#ff5a7a'];let h=0;
  const ek=()=>{if(api.bitti)return;if(h>=9){salla(ku);return}const k=E('div','kat');k.style.background=C[h];ku.insertBefore(k,cati);k.animate([{transform:'translateY(-200%)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.3,.5,1)'});h++};
@@ -52,7 +55,7 @@ const OY=[
  const tus=E('div','kuletus',st);E('button','sbtn kucuk',tus,'＋ Kat ekle').onclick=ek;E('button','sbtn kucuk',tus,'－ Kat çıkar').onclick=cik;
  const t=E('button','sbtn tamam',st,'Tamam ✓');t.onclick=()=>{if(api.bitti)return;if(h==n){zipla(ku);api.kazan()}else{salla(ku);api.yanlis(h<n?'Kule daha kısa, kat ekle!':'Kule çok yüksek, kat çıkar!')}}},
 // 6 Haziran – deniz yıldızı topla
-(st,api)=>{const a=R(1,4),b=R(1,4);api.soru(`Deniz yıldızlarını kovaya topla: ${a} + ${b}`);ZEMIN(st,'linear-gradient(#f6dfa6,#e8c47e)',46);
+(st,api)=>{const a=R(1,4),b=R(1,4);api.soru(`Deniz yıldızlarını kovaya topla: ${a} + ${b}`);
  const kova=IMG('hr_bucket','kova2',st);E('div','golge',st).style.cssText='left:38%;bottom:5%;width:24%';let c=0;
  const grup=(adet,sol)=>{const g=E('div','grup '+(sol?'sol':'sag'),st);for(let i=0;i<adet;i++){const y=E('div','yildiz',g,YILDIZ(sol?'#ff9a52':'#ff7aa2'));
   y.onpointerdown=()=>{if(y.dataset.k)return;y.dataset.k=1;c++;ucur(y,kova,550,()=>{y.style.visibility='hidden';zipla(kova)});if(c==a+b)setTimeout(()=>sec(api,[a+b-1,a+b,a+b+1],a+b,`${a} + ${b} kaç eder?`),700)}}};
@@ -71,7 +74,7 @@ const OY=[
   top.animate(kf,{duration:isM?900:550,easing:'ease-out'}).onfinish=()=>{ck[at].textContent=isM?'✗':'⚽';ck[at].className=isM?'kacti':'gol';at++;if(!isM)gol++;api.mesaj(isM?'Direkten döndü!':'GOL!');if(isM)salla(k);delete top.dataset.u;
    if(at==N)setTimeout(()=>{api.mesaj('');top.style.display='none';sec(api,[gol-1,gol,gol+1].filter(v=>v>=0),gol,`5 atıştan ${kac} tanesi direkten döndü. Kaç gol oldu?`)},600)}}},
 // 8 Ağustos – kürsü
-(st,api)=>{api.soru('Kupaları küçükten büyüğe kürsüye diz! Önce en küçüğüne dokun.');ZEMIN(st,'linear-gradient(#a8dc78,#7cc052)',14);
+(st,api)=>{api.soru('Kupaları küçükten büyüğe kürsüye diz! Önce en küçüğüne dokun.');
  const raf=E('div','raf',st);const masa=E('div','rafust',raf);const ks=E('div','kursu',st);const B=[0,1,2].map(i=>E('div','bas b'+i,ks,'<i>'+(i+1)+'</i>'));let sira=0;
  K([0,1,2]).forEach(i=>{const t=IMG('hr_trophy','kupa',masa,{width:(18+i*9)+'%'});t.onpointerdown=()=>{if(api.bitti)return;if(i==sira){t.style.visibility='hidden';const y=IMG('hr_trophy','kupa yer',B[sira],{width:(46+i*14)+'%'});zipla(y);sira++;if(sira==3)api.kazan()}else{salla(t);api.yanlis('Önce en küçük kupa!')}}})},
 // 9 Eylül – şekil yapbozu
@@ -87,7 +90,7 @@ const OY=[
    if(hit==k){p.dataset.ok=1;p.style.transform='';Y[k].innerHTML=p.innerHTML;Y[k].classList.add('dolu');p.style.visibility='hidden';zipla(Y[k]);ok++;if(ok==3)api.kazan()}
    else{p.animate([{transform:p.style.transform||'none'},{transform:'none'}],{duration:250});p.style.transform='';if(hit)api.yanlis('Bu şekil oraya olmaz!')}}})},
 // 10 Ekim – sepetle yaprak yakala
-(st,api)=>{const n=R(3,5);api.soru(`Sepeti sağa sola kaydır, düşen ${n} yaprağı yakala!`);ZEMIN(st,'linear-gradient(#e3b45f,#c98f3e)',14);
+(st,api)=>{const n=R(3,5);api.soru(`Sepeti sağa sola kaydır, düşen ${n} yaprağı yakala!`);
  const sep=E('div','sepet',st);IMG('hr_basket','',sep);E('span','ok-ip',sep,'◀ ▶');const sy=E('div','rozet',st,'0 / '+n);let c=0,dur=false,sx=50;
  const tasi=e=>{if(api.bitti)return;const r=st.getBoundingClientRect();sx=Math.max(12,Math.min(72,(e.clientX-r.left)/r.width*100));sep.style.left=sx+'%';sep.classList.add('oynadi')};
  st.onpointerdown=e=>{tasi(e);st.setPointerCapture&&st.setPointerCapture(e.pointerId)};st.onpointermove=e=>{if(e.buttons||e.pointerType=='touch')tasi(e)};
@@ -105,7 +108,7 @@ const OY=[
  sec(api,[seq[mi]-10,seq[mi],seq[mi]+10].filter(v=>v>0),seq[mi],'Roket onar onar sayıyor! Soru işaretinin yerine hangi sayı gelir?');
  api.kazanEk=()=>{const d=ys.querySelectorAll('.durak')[mi];d.textContent=seq[mi];d.classList.add('dolu');rk.animate([{transform:'rotate(-45deg)'},{transform:'translateY(-90vh) rotate(-45deg)'}],{duration:1500,easing:'ease-in',fill:'forwards'})}},
 // 12 Aralık – ikişer ikişer
-(st,api)=>{const n=R(3,4);api.soru('Kardan adam çiftlerine soldan başlayarak dokun, ikişer ikişer say!');ZEMIN(st,'linear-gradient(#ffffff,#e4eefa)',52);
+(st,api)=>{const n=R(3,4);api.soru('Kardan adam çiftlerine soldan başlayarak dokun, ikişer ikişer say!');
  const r=E('div','ciftler',st);let c=0;
  for(let i=0;i<n;i++){const g=E('div','cift',r);E('div','tepe',g);IMG('hr_snowman','',g);IMG('hr_snowman','',g);const e=E('span','etk',g);
   g.onpointerdown=()=>{if(api.bitti||g.dataset.k)return;if(i!=c){salla(r.children[c]);api.mesaj('Soldan başla!');return}g.dataset.k=1;g.classList.add('sayildi');c++;api.mesaj('');
