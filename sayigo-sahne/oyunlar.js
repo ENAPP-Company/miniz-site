@@ -18,7 +18,7 @@ const OY=[
  for(let i=0;i<n;i++){const e=IMG('hr_egg','yum',y,{left:(50+(i-(n-1)/2)*15)+'%'});e.onpointerdown=()=>{if(e.dataset.k)return;e.dataset.k=1;e.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-12deg)'},{transform:'translateX(-50%) rotate(12deg)'},{transform:'translateX(-50%) rotate(0)'}],{duration:400}).onfinish=()=>{e.src='sp/'+D[i%4]+'.png';e.classList.add('dino');zipla(e);c++;if(c==n)setTimeout(()=>sec(api,[n-1,n,n+1],n,'Kaç dinozor çıktı?'),700)}}}},
 // 3 Mart – örüntü
 (st,api)=>{const P=K([['hr_ewe','hr_rooster'],['hr_cow','hr_ewe'],['hr_rooster','hr_cow']])[0];api.soru('Sırada hangi hayvan gelir? Doğru hayvana dokun.');const r=E('div','oruntu',st);
- for(let i=0;i<5;i++)IMG(P[i%2],'hay',r);const bos=E('div','bos hay',r,'?');const sec2=E('div','secenekler',st);
+ for(let i=0;i<4;i++)IMG(P[i%2],"hay",r);const bos=E('div','bos hay',r,'?');const sec2=E('div','secenekler',st);
  K(['hr_ewe','hr_rooster','hr_cow']).forEach(k=>{const b=E('button','sbtn resim',sec2);IMG(k,'',b);b.onclick=()=>{if(api.bitti)return;if(k==P[1]){bos.textContent='';IMG(k,'hay',bos);zipla(bos);api.kazan()}else{salla(b);api.yanlis()}}})},
 // 4 Nisan – göz kararı
 (st,api)=>{const n=R(3,6);api.soru('Laleleri iyi bak! Birazdan saklanacaklar.');const L=[];const xs=K([8,22,36,50,64,78,15,43,71]).slice(0,n);
