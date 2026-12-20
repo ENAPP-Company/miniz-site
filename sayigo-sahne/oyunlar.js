@@ -28,7 +28,7 @@ const OY=[
 (st,api)=>{const n=R(3,4);api.soru('Anne dinozorun yuvasındaki yumurtalara dokun, çatlasınlar!');
  IMG('dino_anne','anne',st);const yv=E('div','yuva',st);IMG('yuva','yv-arka',yv);const ic=E('div','yuva-ic',yv);IMG('yuva_on','yv-on',yv);
  let c=0;
- for(let i=0;i<n;i++){const e=IMG('dino_yumurta','yum',ic,{left:(51+(i-(n-1)/2)*15)+'%'});
+ for(let i=0;i<n;i++){const e=IMG('dino_yumurta','yum',ic,{left:(51+(i-(n-1)/2)*17)+'%'});
   e.onpointerdown=()=>{if(e.dataset.k)return;e.dataset.k=1;e.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-14deg)'},{transform:'translateX(-50%) rotate(14deg)'},{transform:'translateX(-50%) rotate(0)'}],{duration:420}).onfinish=()=>{e.src='sp/dino_yavru.webp';e.classList.add('yavru');zipla(e);c++;if(c==n)setTimeout(()=>sec(api,[n-1,n,n+1],n,'Yuvadan kaç yavru çıktı?').classList.add('yukari'),700)}}}},
 // 3 Mart – örüntü
 (st,api)=>{const P=K([['koyun','horoz'],['inek','koyun'],['horoz','inek']])[0];api.soru('Sırada hangi hayvan gelir?');
@@ -57,7 +57,7 @@ const OY=[
 (st,api)=>{const a=R(1,4),b=R(1,4);api.soru(`Deniz yıldızlarını kovaya topla: ${a} + ${b}`);
  const kova=IMG('kova','kova2',st);E('div','golge',st).style.cssText='left:38%;bottom:5%;width:24%';let c=0;
  const grup=(adet,sol)=>{const g=E('div','grup '+(sol?'sol':'sag'),st);for(let i=0;i<adet;i++){const y=IMG(sol?'denizyildizi':'denizyildizi_pembe','yildiz',g);
-  y.onpointerdown=()=>{if(y.dataset.k)return;y.dataset.k=1;c++;ucur(y,kova,550,()=>{y.style.visibility='hidden';zipla(kova)});if(c==a+b)setTimeout(()=>sec(api,[a+b-1,a+b,a+b+1],a+b,`${a} + ${b} kaç eder?`),700)}}};
+  y.onpointerdown=()=>{if(y.dataset.k)return;y.dataset.k=1;c++;ucur(y,kova,550,()=>{y.style.visibility='hidden';zipla(kova)});if(c==a+b)setTimeout(()=>sec(api,[a+b-1,a+b,a+b+1],a+b,`${a} + ${b} kaç eder?`).classList.add('yukari'),700)}}};
  grup(a,1);grup(b,0)},
 // 7 Temmuz – penaltı
 (st,api)=>{const N=5,kac=R(1,2);const miss=K([0,1,2,3,4]).slice(0,kac);let at=0,gol=0;api.soru('Kaleye dokun, Okti penaltı atsın! 5 atış var.');
