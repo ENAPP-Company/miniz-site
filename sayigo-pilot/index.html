@@ -59757,4 +59757,42 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
   }catch(e){console.error("TARAMA HATA sade",e)}
   return out}}
 })();
+</script><script id="rota-adim">// =====================================================================================
+// AYAK İZİ ROTASI · ADIM ADIM (21 Aralık 2026, kullanıcı isteği): çocuk kartları sırayla izleyip ara durağa dokunuyor,
+// eski oyun bunu "yanlış" sayıyordu. Artık her kart için dinonun gideceği yere dokunur; dino oraya geçer, kart ✓ olur.
+// Son durağa doğrudan dokunmak da kabul. 1., 2. ve 3. sınıf (arota1, arota2, arota3). 4. sınıf tarama_subat4.js içinde.
+// =====================================================================================
+;(function(){
+const IDS=["tsub1rota","arota1","arota2","arota3"];
+function durak(f){if(Array.isArray(f.start)){const N=f.N,S=[];let [c,r]=f.start;const D={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};
+    for(let l=0;l<(f.loop||1);l++)f.moves.forEach(m=>{c+=D[m.d][0]*m.k;r+=D[m.d][1]*m.k;S.push(r*N+c)});return{stops:S,end:f.end[1]*N+f.end[0],idx:v=>[v%N,Math.floor(v/N)]}}
+  const S=[];let v=f.start;f.moves.forEach(m=>{v+=m;S.push(v)});return{stops:S,end:f.end,idx:v=>v}}
+function yaz(S,m){S.msg={m,t:S.t};try{if(typeof msg==="function")msg(S,m)}catch(e){}}
+function kart(f,A,i,izgara){const W=A.W,n=f.moves.length;if(izgara){const cw=Math.min(62,(W-24-(f.loop?70:0))/n-6),tw=n*(cw+6)-6+(f.loop?70:0),cx0=(W-tw)/2;return{x:cx0+i*(cw+6),y:50,w:cw,h:50}}
+  const cw=Math.min(104,(W-30)/n-10),gx=(W-n*(cw+10)+10)/2;return{x:gx+i*(cw+10),y:44,w:cw,h:40}}
+function yama(sp){if(sp._adim)return;sp._adim=1;const od=sp.down,dr=sp.draw;
+  sp.down=function(p,S,A){const f=S.f;if(S.locked)return od.apply(this,arguments);const D=durak(f);S.ad=S.ad||0;if(S.ad>=D.stops.length)return;
+    const once=S.sel;S.sel=null;const at=S._at;const f0=f.start;if(at!=null)f.start=Array.isArray(f0)?D.idx(at):at;try{od.apply(this,arguments)}finally{f.start=f0}
+    const v=S.sel;if(v==null){S.sel=once;if(at!=null&&S.msg&&/başlıyor/.test(String(S.msg.m||S.msg)))yaz(S,"Dino şu an burada. Parlayan karta bak.");return}
+    if(v===D.stops[S.ad]){S.ad++;S._at=v;S.sel=S.ad>=D.stops.length?D.end:null;S.msg=null;return}
+    if(v===D.end){S.ad=D.stops.length;S._at=v;S.sel=D.end;S.msg=null;return}
+    S.sel=null;const n=f.moves.length,i=S.ad%n,m=f.moves[i];
+    yaz(S,Array.isArray(f.start)?`${i+1}. karta bak: okun gösterdiği yöne${m.k>1?" "+m.k+" kare":" 1 kare"} git.`:`${i+1}. kart: ${Math.abs(m)} ${m>0?"ileri":"geri"}. Dinonun durduğu taştan say.`)};
+  sp.draw=function(x,S,A){const f=S.f;if(!f)return dr.apply(this,arguments);const D=durak(f),izg=Array.isArray(f.start),n=f.moves.length;S.ad=S.ad||0;
+    if(S.locked&&S._at!=null&&!S._lt0){S._lt0=1;S.lt=S.t-1e6}const f0=f.start;if(!S.locked&&S._at!=null)f.start=izg?D.idx(S._at):S._at;let r;try{r=dr.apply(this,arguments)}finally{f.start=f0}
+    if(S.locked)return r;
+    // kartlar: yapılanlar ✓, sıradaki parlar
+    const tur=Math.floor(S.ad/n),bit=S.ad>=D.stops.length;for(let i=0;i<n;i++){const b=kart(f,A,i,izg),ok=bit||i<S.ad%n||(f.loop&&tur>=f.loop);
+      if(ok){x.save();x.fillStyle="#22a861";x.beginPath();x.arc(b.x+b.w-4,b.y+4,10,0,7);x.fill();x.restore();label(x,"✓",b.x+b.w-4,b.y+5,13,"#fff")}
+      else if(i===S.ad%n){const a=.55+.45*Math.sin(S.t/6);x.save();x.strokeStyle=`rgba(245,158,11,${a})`;x.lineWidth=4;x.beginPath();x.roundRect(b.x-3,b.y-3,b.w+6,b.h+6,12);x.stroke();x.restore()}}
+    if(f.loop&&!bit){const b=kart(f,A,0,izg);x.save();x.fillStyle="#fff";x.beginPath();x.roundRect(b.x-62,b.y+b.h/2-13,52,26,13);x.fill();x.strokeStyle="#ff9f43";x.lineWidth=2;x.stroke();x.restore();label(x,`${tur+1}. tur`,b.x-36,b.y+b.h/2+1,13,"#c2410c")}
+    return r};
+}
+IDS.forEach(id=>{const o=ENGINES&&ENGINES[id];if(!o||o._adimW)return;const w=function(area){const r=o.apply(this,arguments);try{const sp=window._kSpec;if(sp&&sp.down&&sp.draw)yama(sp)}catch(e){console.error("TARAMA HATA rota",e)}return r};w._adimW=1;ENGINES[id]=w});
+// soru metni
+if(typeof dailyFacts2==="function"&&!window._rotaQ){window._rotaQ=1;const _d=dailyFacts2;dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);
+  try{if(IDS.includes(id))out.forEach(f=>{if(!f||!f.moves||f._fsb)return;const iz=Array.isArray(f.start);
+    f.q=iz?(f.loop?`Dino kartları ${f.loop} kez sırayla izliyor. Her kart için dinonun gideceği kareye dokun.`:"Dino kartları sırayla izliyor. Her kart için dinonun gideceği kareye dokun.")
+          :"Dino kartları sırayla izliyor. Her kart için dinonun gideceği taşa dokun."})}catch(e){}return out}}
+})();
 </script></body></html>
