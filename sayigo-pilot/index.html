@@ -54794,32 +54794,39 @@ tsub4Yeni("kaya4",TSUB4_KAYA,{gf:g=>[r=>tsub4KayaF(r,0),r=>tsub4KayaF(r,1),r=>ts
 // Şubat'a uyarlandı: dino toprak yolda kesir kartlarını sırayla izler; her kart yolun kesri kadar ileri ya da geri. Paydaları eşit kesirlerle
 // toplama ve çıkarma (s. 138–142). Doğru cevapta dino yürüyerek gider, gittiği yöne bakar, arkasında ayak izleri kalır ----------
 const TSUB4_ROTA={H:400,bg:(x,W,H)=>tsub4Vadi(x,W,H,40),Y:206,
-  init(f,S,A){A.c.noTheme=true;S.sel=null;S.msg=null;tsub4OkBtn(f,S,A,()=>S.sel==null?"Dinonun duracağı çizgiye dokun.":S.sel===f.end?true:(S.sel=null,"Orada durmaz. Kartları sırayla topla: ileri ekle, geri çıkar."))},
+  // 21 Aralık: ADIM ADIM. Çocuk her kart için dinonun gideceği çizgiye dokunur; dino oraya yürür, kart ✓ olur. Son durağa doğrudan dokunmak da kabul.
+  init(f,S,A){A.c.noTheme=true;S.sel=null;S.msg=null;S.ad=0;S.at=0;S.an=null;tsub4OkBtn(f,S,A,()=>S.ad>=f.moves.length?true:S.ad===0?"Dino 0'dan başlıyor. 1. kartın götürdüğü çizgiye dokun.":`Kartlar bitmedi. ${S.ad+1}. kartın götürdüğü çizgiye dokun.`)},
   X(f,A,k){return 72+k/(f.M*f.d)*(A.W-102)},
-  down(p,S,A){const f=S.f;if(S.locked||Math.abs(p.y-this.Y)>60)return;let best=0,bd=1e9;for(let k=0;k<=f.M*f.d;k++){const d=Math.abs(p.x-this.X(f,A,k));if(d<bd){bd=d;best=k}}if(best===0){tsub4Msg(S,"Dino 0'dan başlıyor. Duracağı çizgiye dokun.");return}S.sel=best;sfx.pop()},
+  down(p,S,A){const f=S.f;if(S.locked||S.ad>=f.moves.length||Math.abs(p.y-this.Y)>60)return;let best=0,bd=1e9;for(let k=0;k<=f.M*f.d;k++){const d=Math.abs(p.x-this.X(f,A,k));if(d<bd){bd=d;best=k}}
+    const hedef=S.at+f.moves[S.ad];const git=(to,n)=>{S.an={from:S.at,to,t0:S.t};S.at=to;S.ad=n;S.sel=null;S.msg=null;sfx.pop()};
+    if(best===hedef){git(hedef,S.ad+1);return}if(best===f.end&&S.ad<f.moves.length-1){git(f.end,f.moves.length);return}
+    const m=f.moves[S.ad];tsub4Msg(S,`${S.ad+1}. kart: ${tsub4K(Math.abs(m),f.d)} ${m>0?"ileri":"geri"}. Dinonun olduğu yerden say.`)},
   path(f){const P=[0];let c=0;f.moves.forEach(m=>{for(let k=0;k<m;k++)P.push(++c);for(let k=0;k>m;k--)P.push(--c)});return P},
   draw(x,S,A){const f=S.f,W=A.W,Y=this.Y;const tt=S.locked?S.t-(S.lt==null?(S.lt=S.t):S.lt):(S.lt=null,0);
     // kartlar
-    const n=f.moves.length,cw=Math.min(86,(W-30)/n-10),gx=(W-n*(cw+10)+10)/2;f.moves.forEach((m,i)=>{const b={x:gx+i*(cw+10),y:22,w:cw,h:66};if(f.kolay&&i===0&&!S.locked&&S.sel==null)tsub4Parla(x,b,S.t);tsub4TasKart(x,b,null,null);label(x,m>0?"→":"←",b.x+22,b.y+b.h/2,26,m>0?"#1e7a45":"#b45309");tsub4Fr(x,tsub4K(Math.abs(m),f.d),b.x+b.w-28,b.y+b.h/2+1,24,"#3b2a14");if(i<n-1)label(x,"›",b.x+cw+5,b.y+b.h/2,20,"#8c7b63")});
-    tsub4Pill(x,"İleri: →  Geri: ←",W/2,106,{size:13});
+    const n=f.moves.length,cw=Math.min(86,(W-30)/n-10),gx=(W-n*(cw+10)+10)/2;f.moves.forEach((m,i)=>{const b={x:gx+i*(cw+10),y:22,w:cw,h:66};if(!S.locked&&i===S.ad)tsub4Parla(x,b,S.t);tsub4TasKart(x,b,null,null);if(i<S.ad||S.locked){x.save();x.fillStyle="#22a861";x.beginPath();x.arc(b.x+b.w-6,b.y+6,11,0,7);x.fill();x.restore();label(x,"✓",b.x+b.w-6,b.y+7,14,"#fff")}label(x,m>0?"→":"←",b.x+22,b.y+b.h/2,26,m>0?"#1e7a45":"#b45309");tsub4Fr(x,tsub4K(Math.abs(m),f.d),b.x+b.w-28,b.y+b.h/2+1,24,"#3b2a14");if(i<n-1)label(x,"›",b.x+cw+5,b.y+b.h/2,20,"#8c7b63")});
+    tsub4Pill(x,"İleri: →   Geri: ←",W/2,Y+100,{size:13});
     // toprak yol
     x.save();x.fillStyle="#d9b98a";x.beginPath();x.roundRect(14,Y-10,W-28,20,10);x.fill();x.strokeStyle="#a07b4a";x.lineWidth=2;x.stroke();x.restore();
     const N=f.M*f.d;for(let k=0;k<=N;k++){const px=this.X(f,A,k),big=k%f.d===0;x.fillStyle="#5a3a14";x.fillRect(px-(big?2:1.3),Y-(big?18:12),big?4:2.6,big?36:24);if(big)tsub4Pill(x,String(k/f.d),px,Y+36,{size:17,minW:34})}
     // kolay: ilk kartın gittiği yer yolda gölgeli (ilk adım ipucu)
-    if(f.kolay&&!S.locked){x.save();x.fillStyle="rgba(245,158,11,.35)";x.beginPath();x.roundRect(this.X(f,A,0),Y-10,this.X(f,A,f.moves[0])-this.X(f,A,0),20,8);x.fill();x.restore()}
+    if(f.kolay&&!S.locked&&S.ad===0){x.save();x.fillStyle="rgba(245,158,11,.35)";x.beginPath();x.roundRect(this.X(f,A,0),Y-10,this.X(f,A,f.moves[0])-this.X(f,A,0),20,8);x.fill();x.restore()}
     // yürüyüş ve ayak izleri
-    const P=this.path(f);let pos=0,dir=f.moves[0]>0?1:-1,step=0;if(S.locked){const u=tt/12;step=Math.min(P.length-1,Math.floor(u));const fr=step<P.length-1?u-step:0;const a=P[step],b=P[Math.min(P.length-1,step+1)];pos=a+(b-a)*fr;if(b!==a)dir=b>a?1:-1;else if(step>0)dir=P[step]>P[step-1]?1:-1}
+    const P=this.path(f);let pos=S.at||0,dir=f.moves[Math.max(0,(S.ad||0)-1)]>0?1:-1,step=0;
+    if(S.an&&!S.locked){const u=Math.min(1,(S.t-S.an.t0)/(Math.abs(S.an.to-S.an.from)*10+1));pos=S.an.from+(S.an.to-S.an.from)*u;if(S.an.to!==S.an.from)dir=S.an.to>S.an.from?1:-1;if(u>=1)S.an=null}
+    if(!S.locked){let c=0;for(let i=0;i<(S.ad||0);i++){const m=f.moves[i],dd=m>0?1:-1;for(let k=0;k!==m;k+=dd){c+=dd;const px=this.X(f,A,c);x.save();x.translate(px-dd*6,Y+(c%2?5:-5));x.scale(dd,1);x.fillStyle="rgba(90,58,20,.55)";x.beginPath();x.ellipse(0,0,4,3,0,0,7);x.fill();x.restore()}}}
+    if(S.locked){const u=1e9;step=Math.min(P.length-1,Math.floor(u));const fr=step<P.length-1?u-step:0;const a=P[step],b=P[Math.min(P.length-1,step+1)];pos=a+(b-a)*fr;if(b!==a)dir=b>a?1:-1;else if(step>0)dir=P[step]>P[step-1]?1:-1}
     for(let i=1;i<=step;i++){const px=this.X(f,A,P[i]),d=P[i]>P[i-1]?1:-1;x.save();x.translate(px-d*6,Y+(i%2?5:-5));x.scale(d,1);x.fillStyle="rgba(90,58,20,.55)";x.beginPath();x.ellipse(0,0,4,3,0,0,7);x.fill();[-3,0,3].forEach(o=>{x.beginPath();x.ellipse(5,o*1.3,2.4,1.4,o*.25,0,7);x.fill()});x.restore()}
     if(S.sel!=null&&!S.locked){x.save();x.strokeStyle=TSUB4_SEL;x.lineWidth=4;x.beginPath();x.arc(this.X(f,A,S.sel),Y,11,0,7);x.stroke();x.restore()}
     const hop=S.locked&&step<P.length-1?Math.abs(Math.sin(tt/4))*4:0;tsub4Dino(x,Math.max(44,Math.min(A.W-44,this.X(f,A,pos)-dir*30)),Y-8-hop,76,f.pi,dir>0);
     if(S.locked&&step>=P.length-1)tsub4Pill(x,tsub4K(f.end,f.d),this.X(f,A,f.end),Y+66,{size:16,line:"#22a861"});
-    tsub4OktiAlt(x,S,A,f.kolay?`Bir bütün ${f.d} parça. İlk kart seni turuncu yere götürür.`:"İleri giderken ekle, geri giderken çıkar.",{ok:f.ansTxt,w:50})}};
+    tsub4OktiAlt(x,S,A,S.ad>=f.moves.length?"Kartlar bitti. Tamam'a bas.":f.kolay&&S.ad===0?`Bir bütün ${f.d} parça. 1. kart turuncu yere götürür.`:`Parlayan kart: ${S.ad+1}. kart. Dinonun yerinden say.`,{ok:f.ansTxt,w:50})}};
 function tsub4RotaF(r,lv){for(let g=0;g<300;g++){const M=lv===2?2:1,d=lv===0?tsub4Pk(r,[4,5,6]):lv===1?tsub4Pk(r,[6,8]):tsub4Pk(r,[3,4]),N=M*d;let moves;
     if(lv===0)moves=[tsub4Ri(r,1,d-2),tsub4Ri(r,1,d-2)];else if(lv===1)moves=[tsub4Ri(r,2,d-2),tsub4Ri(r,1,d-2),-tsub4Ri(r,1,3)];else moves=[tsub4Ri(r,2,d),tsub4Ri(r,2,d),-tsub4Ri(r,1,d-1)];
     let c=0,ok=true;moves.forEach(m=>{c+=m;if(c<0||c>N)ok=false});if(!ok||c<=0||c%d===0)continue;
     const txt=moves.map((m,i)=>(i?(m>0?" + ":" − "):"")+tsub4K(Math.abs(m),d)).join("")+" = "+tsub4K(c,d);
     return{t:"Paydaları eşit kesirlerle toplama ve çıkarma",M,d,moves,end:c,pi:tsub4Ri(r,0,5),say:lv>0,kolay:lv===0,a:"rota-"+c+"/"+d,
-      q:"Dino 0'dan başlıyor ve kartları sırayla izliyor. Kart yolun ne kadarını ileri ya da geri gideceğini söylüyor. Dino nerede durur? O çizgiye dokun.",
+      q:"Dino 0'dan başlıyor ve kartları sırayla izliyor. Her kart için dinonun gideceği çizgiye dokun.",
       hint:"Paydalar eşit: ileri kartların paylarını topla, geri kartın payını çıkar.",ansTxt:txt}}}
 tsub4Yeni("arota4",TSUB4_ROTA,{gf:g=>[r=>tsub4RotaF(r,0),r=>tsub4RotaF(r,1),r=>tsub4RotaF(r,2)],
   home:{t:"Koridor Rotası",konu:"Paydaları eşit kesirlerle toplama ve çıkarma",mat:"Yere yapıştırılmış 8 eşit adımlık kâğıt bant",s:["Bandı 8 eşit parçaya bölün; her parça 1/8.","\"3/8 ileri, 2/8 ileri, 1/8 geri\" deyin; çocuğunuz adım adım yürüsün.","Nerede durduğunu kesirle söylesin: 4/8."],q:"Geri gidince neden çıkarma yaptın?"}});
@@ -55475,7 +55482,7 @@ TSC4_Q.birimhata=f=>{f.q=String(f.q||"").replace(/ Dedektif sen ol: yanlış sat
 TSC4_Q.kaya4=f=>{const m=/^Sürüde (\d+) dino var\. Sürünün (\d+)\/(\d+)/.exec(f.q||"");if(!m)return;const p=+m[2],d=+m[3];
   f.hint=p>1?`Önce sürüyü ${d} eşit gruba ayır: bir grup 1/${d}. Sonra ${p} grubu birlikte say.`:`Sürüyü ${d} eşit gruba ayır. Bir grupta kaç dino olur?`};
 // 13. AYAK İZİ ROTASI (ARALIK KALIBI, 26 Aralık kızak: başlangıç ve ilk adım): "Kart yolun ne kadarını…" okunması zor; ipucu ilk karttan başlatır
-TSC4_Q.arota4=f=>{if(/^Dino 0'dan başlıyor/.test(f.q||""))f.q="Dino 0'dan başlıyor ve kartları sırayla izliyor. Her kart dinonun ne kadar ileri ya da geri gideceğini söylüyor. Dino nerede durur? O çizgiye dokun. Sonra Tamam'a bas.";
+TSC4_Q.arota4=f=>{if(/^Dino 0'dan başlıyor/.test(f.q||""))f.q="Dino 0'dan başlıyor ve kartları sırayla izliyor. Her kart için dinonun gideceği çizgiye dokun. Sonra Tamam'a bas.";
   const m=f.moves&&f.moves[0];if(m&&f.d)f.hint=`0'dan başla. İlk kart ${Math.abs(m)}/${f.d} ${m>0?"ileri":"geri"}: ${Math.abs(m)} parça git. Sonra sıradaki karta geç.`};
 // 14. FOSİL PARÇALA: tek cümlede iki iş
 TSC4_Q.fpar4=f=>{f.q=String(f.q||"").replace(/ olsun ve her parçada 1 fosil kemik olsun\.$/," olsun. Her parçada 1 fosil kemik olsun.")};
