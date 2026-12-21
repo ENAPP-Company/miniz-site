@@ -32602,7 +32602,7 @@ function tac2_Cumle(q){if(typeof q!=="string"||!q)return q;let s=q.trim();
   s=s.replace(/Ekrana dokun, hızlıca bak: /,"Ekrana dokun ve küplere hızlıca bak. ").replace(/Ekrana dokun, küpleri hızlıca gör: /,"Ekrana dokun ve küplere hızlıca bak. ");
   s=s.replace(/(İki eksik [^.]*?) bul, yerine sürükle/,"$1 bul. Onları yerine sürükle").replace(/ bul, yerine sürükle/," bul. Onu yerine sürükle").replace(/, kızak (bayrağa )?ilerlesin/,(m,b)=>`. Kızak ${b||""}ilerlesin`).replace(/küpler hepsi kaç eder/,"küplerin hepsi kaç eder");
   s=s.replace(/: (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr"));
-  s=s.split(/(?<=[.?!]) /).map(c=>/[Öö]nce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
+  s=s.replace(/([.?!]) /g,"$1\u0001").split("\u0001").map(c=>/[Öö]nce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
   if(!/[.?!]$/.test(s)&&!/=\s*[\d?]+$/.test(s))s+=".";return s}
 function tac2_Ipucu(h){if(typeof h!=="string"||!h)return h;return h.replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/;\s*/g,". ")}
 // iki pencereli komut iki cümle (ARALIK'TAN, 9 Aralık Kar Evi Işıkları)
@@ -32674,7 +32674,7 @@ function tac3_Cumle(q){if(typeof q!=="string"||!q)return q;let s=q.trim();
   s=s.replace(/Ekrana dokun, hızlıca bak: /,"Ekrana dokun ve küplere hızlıca bak. ").replace(/Ekrana dokun, küpleri hızlıca gör: /,"Ekrana dokun ve küplere hızlıca bak. ");
   s=s.replace(/(İki eksik [^.]*?) bul, yerine sürükle/,"$1 bul. Onları yerine sürükle").replace(/ bul, yerine sürükle/," bul. Onu yerine sürükle").replace(/, kızak (bayrağa )?ilerlesin/,(m,b)=>`. Kızak ${b||""}ilerlesin`).replace(/küpler hepsi kaç eder/,"küplerin hepsi kaç eder");
   s=s.replace(/: (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr"));
-  s=s.split(/(?<=[.?!]) /).map(c=>/[Öö]nce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
+  s=s.replace(/([.?!]) /g,"$1\u0001").split("\u0001").map(c=>/[Öö]nce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
   if(!/[.?!]$/.test(s)&&!/=\s*[\d?]+$/.test(s))s+=".";return s}
 function tac3_Ipucu(h){if(typeof h!=="string"||!h)return h;return h.replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/;\s*/g,". ")}
 // iki pencereli komut iki cümle (ARALIK'TAN, 9 Aralık Kar Evi Işıkları)
@@ -32745,7 +32745,7 @@ function tac4_Cumle(q){if(typeof q!=="string"||!q)return q;let s=q.trim();
   s=s.replace(/Ekrana dokun, hızlıca bak: /,"Ekrana dokun ve küplere hızlıca bak. ").replace(/Ekrana dokun, küpleri hızlıca gör: /,"Ekrana dokun ve küplere hızlıca bak. ");
   s=s.replace(/(İki eksik [^.]*?) bul, yerine sürükle/,"$1 bul. Onları yerine sürükle").replace(/ bul, yerine sürükle/," bul. Onu yerine sürükle").replace(/, kızak (bayrağa )?ilerlesin/,(m,b)=>`. Kızak ${b||""}ilerlesin`).replace(/küpler hepsi kaç eder/,"küplerin hepsi kaç eder");
   s=s.replace(/: (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr"));
-  s=s.split(/(?<=[.?!]) /).map(c=>/[Öö]nce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
+  s=s.replace(/([.?!]) /g,"$1\u0001").split("\u0001").map(c=>/[Öö]nce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
   if(!/[.?!]$/.test(s)&&!/=\s*[\d?]+$/.test(s))s+=".";return s}
 function tac4_Ipucu(h){if(typeof h!=="string"||!h)return h;return h.replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/;\s*/g,". ")}
 // iki pencereli komut iki cümle (ARALIK'TAN, 9 Aralık Kar Evi Işıkları)
@@ -41365,8 +41365,8 @@ K.rng=seed=>{let a=seed>>>0||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.im
 K.pos=(ds,id,i,n)=>{if(n<2)return 0;const h=K.hash(ds+"|"+id);let p=h%n;for(let k=1;k<=i;k++)p=(p+1+((h>>>((k*5)%27))%(n-1)))%n;return p};
 // METİN (madde 1, 10): iki işi tek cümlede isteyen komut ikiye bölünür; "x: küçük harf" ve noktalı virgül yeni cümle; sonda nokta
 K.cumle=q=>{if(typeof q!=="string"||!q)return q;let s=q.trim();
-  s=s.replace(/(?<!Dikkat): (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/; (?=\p{Lu})/gu,". "); // KONTROL: "…tasarla; Okti kuralını bulsun" (2. sınıf Yıldız Kolyesi finali)
-  s=s.split(/(?<=[.?!]) /).map(c=>/^Önce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
+  s=s.replace(/(Dikkat)?: (\p{Ll})/gu,(m,d,c)=>d?m:". "+c.toLocaleUpperCase("tr")).replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/; (?=\p{Lu})/gu,". "); // KONTROL: "…tasarla; Okti kuralını bulsun" (2. sınıf Yıldız Kolyesi finali)
+  s=s.replace(/([.?!]) /g,"$1\u0001").split("\u0001").map(c=>/^Önce /.test(c)?c:c.replace(/, sonra (\p{L})/u,(m,x)=>". Sonra "+x)).join(" ");
   if(/[\p{L}]$/u.test(s))s+=".";return s};
 K.ipucu=h=>{if(typeof h!=="string"||!h)return h;return h.replace(/; (\p{Ll})/gu,(m,c)=>". "+c.toLocaleUpperCase("tr")).replace(/;\s*/g,". ")};
 // TUR ÇEŞİTLİLİĞİ (madde 7): aynı gün iki tur birebir aynıysa önce oyuna özel çeşit (V), yoksa aynı düzeyden yeniden üretim
@@ -52911,7 +52911,7 @@ const TSUB2_GF={},TSUB2_FIX={},TSUB2_KT={};
   try{if(TSUB2_GF[gameId])GFACT[gameId]=TSUB2_GF[gameId](g0||[]).map(g=>function(){const f=g.apply(this,arguments);if(f&&typeof f==="object")f.keepOrder=1;return f});if(TSUB2_KT[gameId])KTIER[gameId]=TSUB2_KT[gameId];out=_df.apply(this,arguments)}
   finally{if(g0===undefined)delete GFACT[gameId];else GFACT[gameId]=g0;if(TSUB2_KT[gameId]){if(k0===undefined)delete KTIER[gameId];else KTIER[gameId]=k0}}
   if(Array.isArray(out))out.forEach(f=>[f,f&&f.alt].forEach(z=>{if(!z||typeof z!=="object")return;z._tsub2=1;z.keepOrder=1;try{if(TSUB2_FIX[gameId])TSUB2_FIX[gameId](z);["hint","ansTxt","after","ask"].forEach(k=>{if(typeof z[k]==="string")z[k]=tsub2Temiz(z[k])});
-    if(typeof z.q==="string"){z.q=z.q.replace(/\s*\(([^)]*)\)/g,"").replace(/\s+·\s+/g,", ").replace(/İKİ/g,"iki").replace(/TÜM/g,"bütün").replace(/AYNI/g,"aynı").trim().replace(/(?<!\d)([.!?]) (\p{Ll})/gu,(m,p,c)=>p+" "+c.toLocaleUpperCase("tr"));if(!/[.?!]$/.test(z.q))z.q+="."}}catch(e){tsub2Err("soru "+gameId,e)}}));
+    if(typeof z.q==="string"){z.q=z.q.replace(/\s*\(([^)]*)\)/g,"").replace(/\s+·\s+/g,", ").replace(/İKİ/g,"iki").replace(/TÜM/g,"bütün").replace(/AYNI/g,"aynı").trim().replace(/(\d?)([.!?]) (\p{Ll})/gu,(m,dg,p,c)=>dg?m:p+" "+c.toLocaleUpperCase("tr"));if(!/[.?!]$/.test(z.q))z.q+="."}}catch(e){tsub2Err("soru "+gameId,e)}}));
   return out}}
 
 // =====================================================================================
@@ -54367,7 +54367,7 @@ const TSUB4_GF={},TSUB4_FIX={},TSUB4_KT={};
   try{if(TSUB4_GF[gameId])GFACT[gameId]=TSUB4_GF[gameId](g0||[]).map(g=>function(){const f=g.apply(this,arguments);if(f&&typeof f==="object")f.keepOrder=1;return f});if(TSUB4_KT[gameId])KTIER[gameId]=TSUB4_KT[gameId];out=_df.apply(this,arguments)}
   finally{if(g0===undefined)delete GFACT[gameId];else GFACT[gameId]=g0;if(TSUB4_KT[gameId]){if(k0===undefined)delete KTIER[gameId];else KTIER[gameId]=k0}}
   if(Array.isArray(out))out.forEach(f=>[f,f&&f.alt].forEach(z=>{if(!z||typeof z!=="object")return;z._tsub4=1;z.keepOrder=1;try{if(TSUB4_FIX[gameId])TSUB4_FIX[gameId](z);["hint","ansTxt","after","ask"].forEach(k=>{if(typeof z[k]==="string")z[k]=tsub4Temiz(z[k])});
-    if(typeof z.q==="string"){z.q=z.q.replace(/\s*\(([^)]*)\)/g,"").replace(/\s+·\s+/g,", ").replace(/İKİ/g,"iki").replace(/TÜM/g,"bütün").replace(/AYNI/g,"aynı").trim().replace(/(?<!\d)([.!?]) (\p{Ll})/gu,(m,p,c)=>p+" "+c.toLocaleUpperCase("tr"));if(!/[.?!]$/.test(z.q))z.q+="."}}catch(e){tsub4Err("soru "+gameId,e)}}));
+    if(typeof z.q==="string"){z.q=z.q.replace(/\s*\(([^)]*)\)/g,"").replace(/\s+·\s+/g,", ").replace(/İKİ/g,"iki").replace(/TÜM/g,"bütün").replace(/AYNI/g,"aynı").trim().replace(/(\d?)([.!?]) (\p{Ll})/gu,(m,dg,p,c)=>dg?m:p+" "+c.toLocaleUpperCase("tr"));if(!/[.?!]$/.test(z.q))z.q+="."}}catch(e){tsub4Err("soru "+gameId,e)}}));
   return out}}
 
 // =====================================================================================
