@@ -21191,26 +21191,27 @@ const SPEC_Y6KIT={H:440,
     for(let r=0;r<1;r++){const ry=180+r*30;x.fillStyle="#8a5a32";x.fillRect(30,ry,W-60,4);for(let i=0;i<Math.floor((W-64)/9);i++){const hh=16+((i*7+r*3)%3)*3;x.fillStyle=["#e8574a","#2f8fd8","#3dbb8a","#f6c445","#9775fa","#ff8c2a"][(i+r*2)%6];x.fillRect(32+i*9,ry-hh,7.5,hh)}}
     x.fillStyle="#2f8fd8";x.beginPath();x.roundRect(W/2-70,140,140,22,6);x.fill();label(x,"📚 KİTAP FUARI".replace("📚 ",""),W/2,151,12,"#fff");
     // masa + üç bölüm
-    const Z=[[30,(W-60)*.36,"#fde2c4","Koliler"],[30+(W-60)*.37,(W-60)*.33,"#e3f3e5","Desteler"],[30+(W-60)*.71,(W-60)*.29,"#e7eefc","Tek kitap"]];
+    const Z=f.y?[[30,(W-60)*.36,"#fde2c4","Koliler"],[30+(W-60)*.37,(W-60)*.33,"#e3f3e5","Desteler"],[30+(W-60)*.71,(W-60)*.29,"#e7eefc","Tek kitap"]]:[[30,0,"#fde2c4",""],[30,(W-60)*.56,"#e3f3e5","Paketler"],[30+(W-60)*.58,(W-60)*.42,"#e7eefc","Tek kitap"]];
     y5Tezgah(x,24,W-48,ty,gy,"#d9b07a","#a87a48");
-    Z.forEach(([zx,zw,zc,zt])=>{x.fillStyle=zc;x.beginPath();x.roundRect(zx,ty-100,zw,100,6);x.fill()});
+    Z.forEach(([zx,zw,zc,zt])=>{if(!zw)return;x.fillStyle=zc;x.beginPath();x.roundRect(zx,ty-100,zw,100,6);x.fill()});
     // koliler
     {const zx=Z[0][0],zw=Z[0][1],per=Math.min(3,f.y),bw=Math.min(30,(zw-8)/per-4);let k=0;for(let r=0;k<f.y;r++){const nr=Math.min(per-r>0?per-r:1,f.y-k);for(let c=0;c<nr;c++,k++)this.koli(x,zx+zw/2-(nr-1)*(bw+4)/2+c*(bw+4),ty-2-r*(bw*.78+6),bw)}}
     // desteler
-    {const zx=Z[1][0],zw=Z[1][1],per=3,dw=Math.min(24,(zw-12)/per-6);for(let i=0;i<f.o;i++){const c=i%per,r=Math.floor(i/per);this.deste(x,zx+zw/2-(per-1)*(dw+8)/2+c*(dw+8),ty-2-r*31,dw,[["#e8574a","#c94c3a"],["#2f8fd8","#1f6db0"],["#3dbb8a","#23866a"]][i%3])}}
+    {const zx=Z[1][0],zw=Z[1][1],per=f.y?3:5,dw=Math.min(24,(zw-12)/per-6);if(!f.y&&f.o>per){const py=ty-2-44+1;x.fillStyle="rgba(0,0,0,.12)";x.fillRect(zx+8,py+5,zw-16,3);x.fillStyle="#a87a48";x.fillRect(zx+6,py,zw-12,6);x.fillStyle="#8a5a32";x.fillRect(zx+10,py+6,4,38);x.fillRect(zx+zw-14,py+6,4,38)}for(let i=0;i<f.o;i++){const c=i%per,r=Math.floor(i/per);this.deste(x,zx+zw/2-(per-1)*(dw+8)/2+c*(dw+8),ty-2-r*(f.y?31:44),dw,[["#e8574a","#c94c3a"],["#2f8fd8","#1f6db0"],["#3dbb8a","#23866a"]][i%3])}}
     // tek kitaplar
     {const zx=Z[2][0],zw=Z[2][1],per=5,bw=Math.min(9,(zw-10)/per-2);for(let i=0;i<f.b;i++){const c=i%per,r=Math.floor(i/per),bx=zx+zw/2-(per-1)*(bw+3)/2+c*(bw+3)-bw/2,by=ty-2-r*26;x.fillStyle=["#9775fa","#ff8c2a","#e8574a","#2f8fd8","#3dbb8a"][i%5];x.beginPath();x.roundRect(bx,by-22,bw,22,2);x.fill();x.fillStyle="rgba(255,255,255,.55)";x.fillRect(bx+1.5,by-18,bw-3,2)}}
     // bölüm etiketleri + sonuçlar
-    [[Z[0],f.y,100],[Z[1],f.o,10],[Z[2],f.b,1]].forEach(([[zx,zw,,zt],v,c])=>{label(x,zt,zx+zw/2,ty+12,11,"#fff");if(ac)m6Pill(x,`${v} × ${c} = ${v*c}`,zx+zw/2,ty+32,11,"#4b2bb8","#f1ecff")});
+    (f.y?[[Z[0],f.y,100],[Z[1],f.o,10],[Z[2],f.b,1]]:[[Z[1],f.o,10],[Z[2],f.b,1]]).forEach(([[zx,zw,,zt],v,c])=>{label(x,zt,zx+zw/2,ty+12,11,"#fff");if(ac)m6Pill(x,f.y?`${v} × ${c} = ${v*c}`:(c===10?`${v} onluk = ${v*c}`:`${v} birlik = ${v}`),zx+zw/2,ty+32,11,"#4b2bb8","#f1ecff")});
     yOkti(x,S,A,W-30,gy+10,38,null,"right",0);
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     m6Pill(x,"Masaya dokun: her bölümde kaç kitap var?",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
-const mkY6Kit=(r,lv,mode)=>{let y,o_,b,ans,o,sign,q,anst;do{y=ri(r,1,6);o_=ri(r,0,9);b=ri(r,0,9)}while(o_===b||(mode!=="F"&&(o_===0||b===0)));const N=y*100+o_*10+b;
-  if(mode==="E"){ans=N;sign="Standda kaç kitap var?";q=`Standda ${y} koli, ${o_} paket ve ${b} tek kitap var. Kolide 100, pakette 10 kitap var. Kaç kitap var?`;anst=`${y*100} + ${o_*10} + ${b} = ${N}`;o=m1Opts(r,ans,[y*100+b*10+o_,Number(`${b}${o_}${y}`),y+o_+b,N+10])}
-  else if(mode==="N"){ans=o_;sign=`${N} sayısının onlar basamağında kaç var?`;q=`Standda ${N} kitap var. ${N} sayısının onlar basamağındaki rakam kaç?`;anst=`${N} = ${y} yüzlük ${o_} onluk ${b} birlik`;o=m1Opts(r,ans,[y,b,o_*10,o_+1])}
-  else{ans=N;sign="Standda kaç kitap var?";q=`Standda ${y} koli, ${o_} paket ve ${b} tek kitap var. Kolide 100, pakette 10 kitap var. Kaç kitap var?`;anst=`${y} yüzlük ${o_} onluk ${b} birlik = ${N}`;o=m1Opts(r,ans,yAlts(N,[y*100+b*10+o_,Number(`${y}${b}`),N+100,N-10,y*100+b,y*10+o_]).slice(0,3))}
-  return{t:"Basamak değeri",y,o:o_,b,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"1 koli 100 kitap, 1 paket 10 kitap. Önce kolileri, sonra paketleri, en son tekleri say.",failMsg:"Kolileri, paketleri, tekleri ayrı say",ansTxt:anst,oktiOk:"Fuar açıldı!",lvl:lv}};
+// 23 Aralık: 2. sınıf MEB sınırı 100 → yalnız onluk ve birlik (eski sürüm yüzlüklü, 3 basamaklıydı)
+const mkY6Kit=(r,lv,mode)=>{let o_,b,ans,o,sign,q,anst;const y=0;do{o_=ri(r,mode==="E"?1:2,9);b=ri(r,mode==="E"?1:0,9)}while(o_===b);const N=o_*10+b;
+  if(mode==="E"){ans=N;sign="Standda kaç kitap var?";q=`Standda ${o_} paket ve ${b} tek kitap var. Bir pakette 10 kitap var. Kaç kitap var?`;anst=`${o_*10} + ${b} = ${N}`;o=m1Opts(r,ans,[b*10+o_,o_+b,N+10,N-1].filter(v=>v>0&&v<100&&v!==N))}
+  else if(mode==="N"){ans=o_;sign=`${N} sayısının onlar basamağında kaç var?`;q=`Standda ${N} kitap var. ${N} sayısının onlar basamağındaki rakam kaç?`;anst=`${N} = ${o_} onluk ${b} birlik`;o=m1Opts(r,ans,[b,o_*10,o_+1,o_-1].filter(v=>v>=0&&v!==o_))}
+  else{ans=N;sign="Standda kaç kitap var?";q=`Standda ${o_} paket ve ${b} tek kitap var. Kaç kitap var?`;anst=`${o_} onluk ${b} birlik = ${N}`;o=m1Opts(r,ans,yAlts(N,[b*10+o_,o_+b,N+10,N-10]).filter(v=>v>0&&v<100).slice(0,3))}
+  return{t:"Onluk ve birlik",y,o:o_,b,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"1 paket 10 kitap. Önce paketleri onar onar, sonra tek kitapları say.",failMsg:"Paketleri onar onar, tekleri birer birer say",ansTxt:anst,oktiOk:"Fuar açıldı!",lvl:lv}};
 GFACT.y6kit2=[r=>mkY6Kit(r,"E","E"),r=>mkY6Kit(r,"N","N"),r=>mkY6Kit(r,"F","F")];
 
 // ---------------------------------------------------------------- Y45) ANIT KİTABESİ (Romen rakamları) · 3. sınıf
@@ -21326,12 +21327,12 @@ const mkY6Dep=(r,lv,mode)=>{let siseler,bas=0,son,ans,o,sign,q,anst,max=3000;
 GFACT.y6dep4=[r=>mkY6Dep(r,"E","E"),r=>mkY6Dep(r,"N","N"),r=>mkY6Dep(r,"F","F")];
 
 // ---------------------------------------------------------------- KAYIT
-const DEFY6={y6gun:["Haftalık Pazar","📅","Haftanın günleri"],y6kon:["Oyuncakçı Rafı","🧸","Sağında, solunda, üstünde, altında"],y6kal:["Kaldırım Taşları","🔷","Şekil örüntüsü"],y6kit:["Kitap Fuarı","📚","Yüzlük, onluk, birlik"],y6rom:["Anıt Kitabesi","🏛️","Romen rakamları"],y6tah:["Pazar Tahmini","🧺","Yüzlüğe yuvarlayarak tahmin"],y6tar:["Otobüs Tarifesi","🚌","Çizelge okuma"],y6dep:["Su Deposu","💧","Litre ve mililitre"]};
+const DEFY6={y6gun:["Haftalık Pazar","📅","Haftanın günleri"],y6kon:["Oyuncakçı Rafı","🧸","Sağında, solunda, üstünde, altında"],y6kal:["Kaldırım Taşları","🔷","Şekil örüntüsü"],y6kit:["Kitap Fuarı","📚","Onluk ve birlik"],y6rom:["Anıt Kitabesi","🏛️","Romen rakamları"],y6tah:["Pazar Tahmini","🧺","Yüzlüğe yuvarlayarak tahmin"],y6tar:["Otobüs Tarifesi","🚌","Çizelge okuma"],y6dep:["Su Deposu","💧","Litre ve mililitre"]};
 const ENGY6={};Object.entries({y6gun:SPEC_Y6GUN,y6kon:SPEC_Y6KON,y6kal:SPEC_Y6KAL,y6kit:SPEC_Y6KIT,y6rom:SPEC_Y6ROM,y6tah:SPEC_Y6TAH,y6tar:SPEC_Y6TAR,y6dep:SPEC_Y6DEP}).forEach(([k,v])=>ENGY6[k]=sbEngine(Object.assign({},v,{bg:Y1BG})));
 const EVY6={y6gun:HCx("Hafta Takvimi","Günler","Kâğıt, kalem",["Haftanın 7 gününü sırayla yazın.","Bugünü daire içine alın.","Yarın ve dün hangi gün, gösterin."],"Pazar'dan sonra hangi gün gelir?"),
   y6kon:HCx("Raf Oyunu","Konum","Oyuncaklar, raf",["Oyuncakları rafa dizin.","Ayıcığın sağında ne var, sorun.","Yer değiştirip tekrar sorun."],"Karşına geçince sağ ve sol değişir mi?"),
   y6kal:HCx("Boncuk Dizisi","Örüntü","Renkli boncuk ya da düğme",["Kırmızı, mavi, mavi diye dizin.","Birimi 3 kez tekrar edin.","Sıradakini çocuk bulsun."],"Birim kaç boncuktan oluşuyor?"),
-  y6kit:HCx("Kibrit Demetleri","Basamak değeri","Kürdan, lastik",["10 kürdanı bağlayın.","10 demeti büyük lastikle 100 yapın.","234 kürdanı gösterin."],"100 kaç onluk eder?"),
+  y6kit:HCx("Kürdan Demetleri","Onluk ve birlik","Kürdan, lastik",["10 kürdanı lastikle bağlayıp bir demet yapın.","Demetler ve tek kürdanlarla 34 sayısını gösterin.","Çocuk kaç demet, kaç tek kürdan kullandığını söylesin."],"34 kaç onluk, kaç birlik eder?"),
   y6rom:HCx("Saat Avı","Romen rakamları","Romen rakamlı saat ya da resim",["Romen rakamlı bir saat bulun.","IV, IX, XII'yi okuyun.","Kendi yaşınızı Romen rakamıyla yazın."],"IV neden 4 eder?"),
   y6tah:HCx("Market Tahmini","Tahmin","Market fişi",["Fişteki 3 fiyatı yüzlüğe yuvarlayın.","Tahmini toplamı bulun.","Gerçek toplamla karşılaştırın."],"Tahmin neden işe yarar?"),
   y6tar:HCx("Gezi Planı","Çizelge","Otobüs ya da tren tarifesi",["Bir tarife bulun.","Bir sefer seçin.","Yolculuk kaç dakika sürüyor, hesaplayın."],"Geç kalmamak için hangi sefere binmeli?"),
@@ -59722,7 +59723,7 @@ const _sp=startPlay;startPlay=function(dateStr,forced,preview){const r=_sp.apply
 // Eski çok adımlı final (_fsb vb.) bu kapsamda devre dışı kalır.
 // =====================================================================================
 ;(function(){
-const SADE_KAPSAM=window.SADE_KAPSAM||{"09":[1,2,3,4],"10":[1,2,3,4],"11":[1,2,3,4],"12":[1,2,3,4],"01":[1,2,3,4],"02":[1,2,3,4],"03":[1,2,3,4]};
+const SADE_KAPSAM=window.SADE_KAPSAM||{"09":[1,2,3,4],"10":[1,2,3,4],"11":[1,2,3,4],"12":[1,2,3,4],"01":[1,2,3,4],"02":[1,2,3,4],"03":[1,2,3,4],"04":[1,2,3,4],"05":[1,2,3,4]};
 const KEL={1:15,2:15,3:20,4:20};
 function nums(f){const parts=[];const add=v=>{if(v==null)return;if(Array.isArray(v))v.forEach(add);else if(typeof v==="object"){if(v.t!=null)add(v.t);if(v.txt!=null)add(v.txt)}else parts.push(String(v))};
   ["q","ask","ansTxt","a","cands","cards","lines","rows","L","Rt","bins","plate","wrong","opts"].forEach(k=>{try{add(f[k])}catch(e){}});
