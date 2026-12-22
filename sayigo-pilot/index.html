@@ -29814,22 +29814,26 @@ GFACT.h1adal1=[r=>h1aDalF(r,"E",[2,3],0),r=>h1aDalF(r,"N",[4,5],0),r=>h1aDalF(r,
 
 // ---------------------------------------------------------------- 3) CANKURTARAN DÜRBÜNÜ (sıra sayıları, soldan sağa) · m1a s. 97–101
 // Kumsalda yan yana renkli şemsiyeler. Çocuk şemsiyeye dokununca dürbün oraya bakar.
-const H1A_UGY=296,H1A_UH=58;
+const H1A_UGY=240,H1A_UH=58,H1A_CKX=62,H1A_CKY=354,H1A_CKH=84;
+// Dürbün tutan cankurtaran çocuk: eller yüzde, dürbün gözlerin önünde
+const h1aCankurtaran=(x,S)=>{const s=H1A_CKH/36,cx=H1A_CKX,gy=H1A_CKY;n1Golge(x,cx,gy,H1A_CKH*.6);y4Kid(x,cx,gy,H1A_CKH,{head:"girl",ust:["#e5443a","#b52e25"],alt:"#f2b51c",sort:true,kisa:true,ayakkabi:"#2b2a33",kolL:168,kolR:168});
+  const yy=gy-25.6*s,bw=5*s,bh=7*s;[-1,1].forEach(k=>{const bx=cx+k*3.3*s;x.fillStyle="#30343d";x.beginPath();x.roundRect(bx-bw/2,yy-bh/2,bw,bh,3);x.fill();x.fillStyle="#5a6170";x.fillRect(bx-bw/2+2,yy-bh/2+2,bw-4,3);x.fillStyle="#1d2027";x.fillRect(bx-bw/2,yy+bh/2-3,bw,3)});x.fillStyle="#30343d";x.fillRect(cx-2.2,yy-3,4.4,5);return[cx,yy-bh/2]};
 const H1A_DM={};
 const h1aDim=(x,W,lx,cy,R,d)=>{let c=H1A_DM.c;if(!c){c=H1A_DM.c=document.createElement("canvas");c.width=W*2;c.height=372*2}const g=c.getContext("2d");g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,W,372);g.globalCompositeOperation="source-over";g.fillStyle="rgba(18,40,62,.34)";g.fillRect(22,78,W-44,280);g.globalCompositeOperation="destination-out";g.fillStyle="#000";[-d,d].forEach(o=>{g.beginPath();g.arc(lx+o,cy,R,0,Math.PI*2);g.fill()});g.globalCompositeOperation="source-over";x.drawImage(c,0,0,W,372)};
 const h1aDurX=(f,i)=>{const sp=56;return 190-sp*(f.n-1)/2+sp*i};
 const H1A_UR=[0,205,115,48,270,330];
 const SPEC_H1A_DUR={H:372,
   init(f,S,A){A.c.noTheme=true;h1aSifir(S);S.lx=null;h1aTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir şemsiyeye dokun":null)},
-  down(p,S,A){const f=S.f;if(S.locked||p.y<170||p.y>300)return;let en=-1,eu=28;for(let i=0;i<f.n;i++){const u=Math.abs(p.x-h1aDurX(f,i));if(u<eu){eu=u;en=i}}if(en<0)return;S.sel=en;sfx.pop()},
+  down(p,S,A){const f=S.f;if(S.locked||p.y<170||p.y>262)return;let en=-1,eu=28;for(let i=0;i<f.n;i++){const u=Math.abs(p.x-h1aDurX(f,i));if(u<eu){eu=u;en=i}}if(en<0)return;S.sel=en;sfx.pop()},
   draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S);
     h1aPanel(x,W,"Kumsaldaki şemsiyeler");
     if(S.sel!=null){const hx=h1aDurX(f,S.sel);S.lx=S.lx==null?hx:S.lx+(hx-S.lx)*.25}
     h1aKes(x,W,()=>{h1aPlaj(x,W,106,168,S.t);
       for(let i=0;i<f.n;i++){const cx=h1aDurX(f,i),sc=S.locked?f.ai:S.sel,zp=S.locked&&i===f.ai?Math.abs(Math.sin(dt*.16))*6:0;if(sc===i)h1aHalka(x,cx,H1A_UGY+2,30,S.locked);else n1Golge(x,cx,H1A_UGY,H1A_UH);h1aCiz(x,"hr_umbrella_on_ground",H1A_UR[f.rk[i]],cx,H1A_UGY-zp,H1A_UH)}
       if(S.lx!=null){const cy=H1A_UGY-H1A_UH*.56,R=24,d=14;h1aDim(x,W,S.lx,cy,R,d);
-        x.strokeStyle=S.locked?"#1f9e63":"#2b2a33";x.lineWidth=5;[-d,d].forEach(o=>{x.beginPath();x.arc(S.lx+o,cy,R,0,Math.PI*2);x.stroke()});x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=1.5;[-d,d].forEach(o=>{x.beginPath();x.arc(S.lx+o,cy,R-4,Math.PI*1.1,Math.PI*1.5);x.stroke()})}});
-    yOkti(x,S,A,52,354,48,null,"left",0);
+        x.fillStyle=S.locked?"#1f9e63":"#2b2a33";x.beginPath();x.roundRect(S.lx-9,cy-R-3,18,10,3);x.fill();x.strokeStyle=S.locked?"#1f9e63":"#2b2a33";x.lineWidth=5;[-d,d].forEach(o=>{x.beginPath();x.arc(S.lx+o,cy,R,0,Math.PI*2);x.stroke()});x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=1.5;[-d,d].forEach(o=>{x.beginPath();x.arc(S.lx+o,cy,R-4,Math.PI*1.1,Math.PI*1.5);x.stroke()})}
+      const bk=h1aCankurtaran(x,S);if(S.lx!=null){const cy=H1A_UGY-H1A_UH*.56;x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=2;x.setLineDash([5,6]);x.beginPath();x.moveTo(bk[0]-6,bk[1]);x.lineTo(S.lx-14,cy+24);x.moveTo(bk[0]+6,bk[1]);x.lineTo(S.lx+14,cy+24);x.stroke();x.setLineDash([])}});
+    yOkti(x,S,A,W-46,354,44,null,"right",0);
     h1aUst(x,W,S,"Şemsiyeye dokun: dürbün oraya baksın")}};
 const h1aDurF=(r,lv,n,k0,k1)=>{const k=ri(r,k0,k1),rk=shuffle(r,[0,1,2,3,4,5]).slice(0,n);
   return{t:"Sıra sayıları",n,rk,a:`${k}.`,ai:k-1,q:`Dürbünü soldan ${H1A_SS[k-1]} şemsiyeye getir.`,hint:"En soldaki şemsiyeden başla: birinci, ikinci.",failMsg:"En soldan başla, sesli say",ansTxt:`Soldan ${k}. şemsiye`,oktiOk:"Dürbün buldu!",lvl:lv}};
@@ -29892,14 +29896,185 @@ const h1aKovF=(r,lv,hafif,soru,hazir)=>{const ag=ri(r,0,1),agir=soru==="agir",ci
   return{t:"Kütle karşılaştırma",ag,hafif,hazir,kf,a:`${yer[ci]} kova`,ai:ci,q:agir?"Hangi kova daha ağır?":"Hangi kova daha hafif?",hint:"Ağır kova kolu aşağı çeker.",failMsg:hazir?"Kollara bak: hangisi aşağıda?":"Çocuğa dokun, kollarına bak",ansTxt:agir?`${yer[ci]} kova ağır: kolu aşağıda`:`${yer[ci]} kova hafif: kolu yukarıda`,oktiOk:agir?"Ağır kovayı buldun!":"Hafif kovayı buldun!",lvl:lv}};
 GFACT.h1akov1=[r=>h1aKovF(r,"E","bos","agir",0),r=>h1aKovF(r,"N","top","hafif",0),r=>h1aKovF(r,"F","kabuk","agir",1)];
 
+// ---------------------------------------------------------------- ORTAK (6–11)
+const h1aSecN=(r,ans,alts,en0,en1)=>{const o=[ans];for(const v of alts)if(o.length<3&&v!==ans&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);let k=1;while(o.length<3&&k<30){for(const v of [ans+k,ans-k])if(o.length<3&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);k++}const sh=shuffle(r,o);return{opts:sh,ai:sh.indexOf(ans)}};
+// y4Kid elinin yeri (yan 0 sol, 1 sağ; aci derece)
+const h1aElK=(cx,gy,h,yan,aci)=>{const s=h/36,r=aci*Math.PI/180,sd=yan?1:-1;return[cx+(sd*5.6+Math.sin(r)*8.6*sd)*s,gy+(-17.4+Math.cos(r)*8.6+.3)*s]};
+// elle masa/tezgâh: üst tabla ve iki ayak (zemine basar)
+const h1aMasa=(x,X0,X1,ty,gy,renk)=>{x.fillStyle="rgba(0,0,0,.14)";x.beginPath();x.ellipse((X0+X1)/2,gy,(X1-X0)/2+6,5,0,0,Math.PI*2);x.fill();x.fillStyle="#9a6a3c";[X0+10,X1-16].forEach(lx=>x.fillRect(lx,ty+8,6,gy-ty-8));x.fillStyle=renk||"#c98f52";x.beginPath();x.roundRect(X0,ty,X1-X0,10,4);x.fill();x.fillStyle="rgba(255,255,255,.3)";x.fillRect(X0+4,ty+2,X1-X0-8,2)};
+const h1aUcus=(S,k,hd,sure)=>{const bs=S.mf[k],p=bs?h1aYum((S.t-S.mt[k])/(sure||14)):1;return bs&&p<1?[bs[0]+(hd[0]-bs[0])*p,bs[1]+(hd[1]-bs[1])*p-Math.sin(p*Math.PI)*26,1]:[hd[0],hd[1],0]};
+
+// ---------------------------------------------------------------- 6) PALMİYE BOYLARI (uzunlukları karşılaştırma ve sıralama: kısadan uzuna) · m1a s. 142–150
+// Çocuk palmiyelere kısadan uzuna dokunur; her palmiyenin altına sıra numarası (1., 2., 3.) gelir. Numaralı palmiyeye dokununca numara geri alınır.
+const H1A_PGY=330;
+const h1aPalX=(f,i)=>{const sp=f.n>3?72:90;return 168-sp*(f.n-1)/2+sp*i};
+const h1aPalmiye=(x,cx,gy,h,w)=>{if(window._OR)window._OR.push(["hr_palm_tree",Math.round(h)]);const im=h1aIm("hr_palm_tree");if(!im)return;const N=im.naturalWidth,kh=w*.4;x.drawImage(im,0,N*.46,N,N*.4775,cx-w/2,gy-(h-kh),w,h-kh);x.drawImage(im,0,N*.06,N,N*.4,cx-w/2,gy-h,w,kh)};
+const SPEC_H1A_PAL={H:372,
+  init(f,S,A){A.c.noTheme=true;h1aSifir(S);S.ord=[];
+    if(f.uc)h1aTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir palmiyeye dokun":null);
+    else h1aTamam(f,S,A,()=>S.ord.length===f.n&&S.ord.every((v,k)=>!k||f.hs[v]>f.hs[S.ord[k-1]]),()=>S.ord.length<f.n?"Her palmiyeye bir numara koy":null)},
+  down(p,S,A){const f=S.f;if(S.locked||p.y<110||p.y>352)return;let en=-1,eu=34;for(let i=0;i<f.n;i++){const u=Math.abs(p.x-h1aPalX(f,i));if(u<eu){eu=u;en=i}}if(en<0)return;
+    if(f.uc){S.sel=S.sel===en?null:en;sfx.pop();return}
+    const k=S.ord.indexOf(en);if(k>=0)S.ord=S.ord.slice(0,k);else S.ord.push(en);sfx.pop()},
+  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S);
+    if(S.locked&&!f.uc&&!S.cz){S.cz=1;S.ord=f.hs.map((h,i)=>i).sort((u,v)=>f.hs[u]-f.hs[v])}
+    h1aPanel(x,W,"Kumsaldaki palmiyeler");
+    h1aKes(x,W,()=>{h1aPlaj(x,W,92,142,S.t);
+      for(let i=0;i<f.n;i++){const cx=h1aPalX(f,i),sc=f.uc&&(S.locked?f.ai:S.sel)===i,sw=S.locked?Math.sin(dt*.12+i)*2:0;if(sc)h1aHalka(x,cx,H1A_PGY+1,30,S.locked);else n1Golge(x,cx,H1A_PGY,60);h1aPalmiye(x,cx+sw,H1A_PGY,f.hs[i],70)}
+      if(!f.uc)S.ord.forEach((i,k)=>m6Pill(x,`${k+1}.`,h1aPalX(f,i),H1A_PGY+16,15,S.locked?"#1f7a4f":"#7a4a12",S.locked?"#dcfce7":"#fff4c9"))});
+    yOkti(x,S,A,W-40,354,46,null,"right",0);
+    h1aUst(x,W,S,f.uc?"Palmiyeye dokun: seç":"Palmiyeye dokun: sıra numarası koy")}};
+const h1aPalF=(r,lv,n,uc)=>{const hs=shuffle(r,[108,134,160,186,212]).slice(0,n),en=hs.indexOf(uc==="kisa"?Math.min(...hs):Math.max(...hs));
+  if(uc)return{t:"Uzunlukları karşılaştırma",n,hs,uc,a:uc==="kisa"?"En kısa palmiye":"En uzun palmiye",ai:en,q:uc==="kisa"?"En kısa palmiyeye dokun.":"En uzun palmiyeye dokun.",hint:"Palmiyelerin tepelerine bak.",failMsg:"Tepelere bak: hangisi daha alçakta?",ansTxt:uc==="kisa"?"En kısa palmiyeyi buldun":"En uzun palmiyeyi buldun",oktiOk:"Doğru palmiye!",lvl:lv};
+  return{t:"Uzunluk sıralama",n,hs,a:"Kısadan uzuna",q:"Palmiyeleri kısadan uzuna sırala.",hint:"Önce en kısa palmiyeyi bul, ona 1 numara koy.",failMsg:"En kısadan başla: 1, 2, 3",ansTxt:"Palmiyeler kısadan uzuna sıralandı",oktiOk:"Sıra tamam!",lvl:lv}};
+GFACT.h1apal1=[r=>h1aPalF(r,"E",3,0),r=>h1aPalF(r,"N",4,0),r=>h1aPalF(r,"F",4,"kisa")];
+
+// ---------------------------------------------------------------- 7) AYAK AYAK TAHTA YOL (standart olmayan birimle ölçme: ayak) · m1a s. 152–160
+// Çocuk tahta yola dokunur; yolun başından başlayarak boşluksuz ayak izleri dizilir. Sonra yolun kaç ayak uzunluğunda olduğunu seçer.
+const H1A_YX=44,H1A_YU=27,H1A_YY=286;
+const h1aIz=(x,X,Y,u,sol)=>{const cy=Y+(sol?-9:9);x.fillStyle="#7a4a1c";x.beginPath();x.ellipse(X+u*.36,cy,u*.3,6.4,0,0,Math.PI*2);x.fill();x.beginPath();x.ellipse(X+u*.74,cy,u*.17,5.4,0,0,Math.PI*2);x.fill();[[-4.2,1.9],[-1.4,2.1],[1.4,2],[4,1.7]].forEach(q=>{x.beginPath();x.arc(X+u-2.2,cy+q[0],q[1],0,Math.PI*2);x.fill()})};
+const SPEC_H1A_AYK={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;h1aSifir(S);S.k=f.oto?f.L:0;
+    if(!f.oto)A.btn("Geri al",()=>{if(S.locked||!S.k)return;S.k--;sfx.pop()},"ghost");s2Pick.init(f,S,A)},
+  down(p,S,A){const f=S.f;if(S.locked)return;if(p.y>360){s2Pick.down(p,S,A);return}if(f.oto)return;
+    const x1=H1A_YX+f.L*H1A_YU;if(p.y<H1A_YY-60||p.y>H1A_YY+30||p.x<H1A_YX-10||p.x>x1+40)return;
+    if(S.k&&Math.abs(p.x-(H1A_YX+(S.k-.5)*H1A_YU))<H1A_YU*.6){S.k--;sfx.pop();return}
+    if(S.k>=f.L){h1aUyar(S,"Yolun sonuna geldin");return}S.k++;sfx.pop()},
+  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S),x1=H1A_YX+f.L*H1A_YU;
+    h1aPanel(x,W,"Kumsalda tahta yol");
+    h1aKes(x,W,()=>{h1aPlaj(x,W,92,150,S.t);
+      x.fillStyle="rgba(90,60,20,.2)";x.beginPath();x.roundRect(H1A_YX-2,H1A_YY-18,x1-H1A_YX+4,42,4);x.fill();
+      x.fillStyle=sGrad(x,0,H1A_YY-22,0,H1A_YY+20,[[0,"#ecc58f"],[1,"#d6a66b"]]);x.beginPath();x.roundRect(H1A_YX,H1A_YY-22,x1-H1A_YX,40,3);x.fill();
+      x.strokeStyle="rgba(110,70,30,.3)";x.lineWidth=1.2;[-12,-2,8].forEach(dy=>{x.beginPath();x.moveTo(H1A_YX+3,H1A_YY+dy);x.lineTo(x1-3,H1A_YY+dy);x.stroke()})
+      x.strokeStyle="#8a5a2a";x.lineWidth=3;x.strokeRect(H1A_YX,H1A_YY-22,x1-H1A_YX,40);
+      for(let i=0;i<S.k;i++)h1aIz(x,H1A_YX+i*H1A_YU,H1A_YY-2,H1A_YU,i%2===0);
+      if(!f.oto&&!S.locked&&S.k<f.L){x.strokeStyle="rgba(120,78,30,.55)";x.lineWidth=1.5;x.setLineDash([4,4]);x.strokeRect(H1A_YX+S.k*H1A_YU+1,H1A_YY-19,H1A_YU-2,34);x.setLineDash([])}
+      const kx=S.k>=f.L?x1+16:H1A_YX+S.k*H1A_YU+H1A_YU*.5,zp=S.locked?Math.abs(Math.sin(dt*.16))*6:0;n1Golge(x,kx,H1A_YY+6,44);y4Kid(x,kx,H1A_YY+6-zp,92,{head:"boy",ust:["#3dbb8a","#23866a"],alt:"#2c4a7a",sort:true,kisa:true,ayakkabi:"#e8574a"})});
+    yOkti(x,S,A,W-44,354,48,null,"right",0);
+    h1aUst(x,W,S,f.oto?"Ayak izlerini say":"Yola dokun: ayak izi bırak");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const h1aAykF=(r,lv,L0,L1,oto)=>{const L=ri(r,L0,L1),o=h1aSecN(r,L,shuffle(r,[L-1,L+1,L+2]),2,12);
+  return{t:"Standart olmayan birimle ölçme",L,oto,a:L,opts:o.opts,ai:o.ai,q:"Tahta yol kaç ayak uzunluğunda?",hint:"Yolun başından başla. İzler arasında boşluk kalmasın.",failMsg:"Ayak izlerini baştan say",ansTxt:`Tahta yol ${L} ayak uzunluğunda`,oktiOk:"Doğru ölçtün!",lvl:lv}};
+GFACT.h1aayk1=[r=>h1aAykF(r,"E",4,5,0),r=>h1aAykF(r,"N",7,9,0),r=>h1aAykF(r,"F",5,6,1)];
+
+// ---------------------------------------------------------------- 8) DONDURMA TEZGÂHI (toplama: birleştirme) · m1b s. 12–33
+// İki masada iki tepsi dondurma var. Tepsiye dokununca dondurmalar büfe tezgâhındaki onluk yerlere geçer. Toplam seçilir.
+const H1A_DTX=[88,250];
+// tepsiler arkada küçük; tezgâhta iki onluk çerçeve (5'li iki sıra) alt alta, kâseler büyük
+const h1aDtYer=(t,j)=>[H1A_DTX[t]-44+(j%5)*22,j<5?160:172];
+const h1aDzYer=k=>{const c=k%5,rw=Math.floor(k/5);return[78+c*42,240+rw*30+(rw>=2?16:0)]};
+const SPEC_H1A_DON={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;h1aSifir(S);S.dk=[];S.yr=[0,0];S.mf={};S.mt={};S.ot=S.t;S.bt=[-99,-99];
+    if(!f.oto)A.btn("Geri al",()=>{if(S.locked||!S.dk.length)return;const t=S.dk.pop();S.yr[t]=0;S.bt[t]=-99;sfx.pop()},"ghost");s2Pick.init(f,S,A)},
+  bosalt(S,t){if(S.yr[t])return;const f=S.f;S.yr[t]=1;S.bt[t]=S.t;S.dk.push(t);for(let j=0;j<f.sy[t];j++){const id=t*20+j;S.mf[id]=h1aDtYer(t,j);S.mt[id]=S.t+j*2}},
+  down(p,S,A){const f=S.f;if(S.locked)return;if(p.y>360){s2Pick.down(p,S,A);return}if(f.oto)return;
+    for(let t=0;t<2;t++)if(Math.abs(p.x-H1A_DTX[t])<66&&p.y>120&&p.y<200){if(S.yr[t]){h1aUyar(S,"Bu tepsi boşaldı");return}this.bosalt(S,t);sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S);
+    if(f.oto){if(!S.yr[0]&&S.t-S.ot>20)this.bosalt(S,0);if(!S.yr[1]&&S.t-S.ot>60)this.bosalt(S,1)}
+    h1aPanel(x,W,"Plaj büfesinde dondurmalar");
+    h1aKes(x,W,()=>{h1aPlaj(x,W,84,118,S.t);
+      // arkadaki iki küçük tepsi masası (boşalınca kaybolur)
+      H1A_DTX.forEach((cx,t)=>{const g=S.yr[t]?Math.min(1,(S.t-S.bt[t]-14)/14):0;if(g>=1)return;x.save();x.globalAlpha=1-Math.max(0,g);h1aMasa(x,cx-58,cx+58,176,198,"#c98f52");x.fillStyle=t?"#cfe0f5":"#f3dcc0";x.beginPath();x.roundRect(cx-56,168,112,8,4);x.fill();x.strokeStyle=t?"#8fa6c8":"#c9a77a";x.lineWidth=1.5;x.stroke();x.restore()});
+      [0,1].forEach(t=>{if(S.yr[t])return;for(let j=0;j<f.sy[t];j++){const q=h1aDtYer(t,j);h1aCiz(x,"hr_ice_cream",t?110:0,q[0],q[1],24)}});
+      // büfe tezgâhı: üstünde iki onluk çerçeve
+      x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.ellipse(170,354,150,6,0,0,Math.PI*2);x.fill();
+      x.fillStyle=sGrad(x,0,196,0,356,[[0,"#f4f7fa"],[1,"#d5dee8"]]);x.beginPath();x.roundRect(36,196,268,162,10);x.fill();x.strokeStyle="#9fb0c2";x.lineWidth=2;x.stroke();
+      [0,1].forEach(fr=>{const y0=fr?280:204;x.strokeStyle="rgba(91,155,213,.6)";x.lineWidth=2;x.beginPath();x.roundRect(50,y0,240,70,10);x.stroke()});
+      for(let k=0;k<20;k++){const q=h1aDzYer(k);x.fillStyle="rgba(120,140,160,.25)";x.beginPath();x.ellipse(q[0],q[1]-2,14,4,0,0,Math.PI*2);x.fill()}
+      let k0=0;S.dk.forEach(t=>{for(let j=0;j<f.sy[t];j++){const id=t*20+j,q=h1aUcus(S,id,h1aDzYer(k0+j),16),zp=S.locked?Math.max(0,Math.sin(dt*.18-(k0+j)*.3))*4:0;h1aCiz(x,"hr_ice_cream",t?110:0,q[0],q[1]-zp,36)}k0+=f.sy[t]})});
+    yOkti(x,S,A,W-42,354,50,null,"right",0);
+    h1aUst(x,W,S,f.oto?"Tezgâhtaki dondurmaları say":"Tepsiye dokun: dondurmalar tezgâha gelsin");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const h1aDonF=(r,lv,a0,a1,b0,b1,oto)=>{const a=ri(r,a0,a1),b=ri(r,b0,b1),ust=ri(r,0,1),sy=ust?[a,b]:[b,a],top=a+b,o=h1aSecN(r,top,shuffle(r,[top-1,top+1,top+2]),2,20);
+  return{t:"Toplama",sy,oto,a:top,opts:o.opts,ai:o.ai,q:"Tezgâhta toplam kaç dondurma olur?",hint:"Tezgâhta 5'erli yerler var. Dolu sırayı 10 say, sonra devam et.",failMsg:"Tezgâhtaki dondurmaları baştan say",ansTxt:`${sy[0]} ile ${sy[1]}, toplam ${top} dondurma`,oktiOk:"Tezgâh doldu!",lvl:lv}};
+GFACT.h1adon1=[r=>h1aDonF(r,"E",2,4,2,4,0),r=>h1aDonF(r,"N",6,8,4,6,0),r=>h1aDonF(r,"F",5,6,3,4,1)];
+
+// ---------------------------------------------------------------- 9) KARPUZ DİLİMLERİ (çıkarma: ayırma, azaltma) · m1b s. 35–38
+// Okti'nin karpuz tezgâhı. Çocuğa dokununca bir dilim tezgâhtan çocuğun eline geçer; tekrar dokununca geri döner. Tezgâhta kalan seçilir.
+const H1A_KTY=240;
+const h1aKdYer=j=>{const rw=Math.floor(j/5);return[44+(j%5)*28+(rw%2?13:0),H1A_KTY-24+rw*18]};
+const h1aKcX=(f,i)=>{const sp=f.k>3?46:54;return 256-sp*(f.k-1)/2+sp*i};
+const SPEC_H1A_KAR={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;h1aSifir(S);S.ver=Array(f.k).fill(-1);S.mf={};S.mt={};s2Pick.init(f,S,A)},
+  el(f,i){return h1aElK(h1aKcX(f,i),346,78,1,150)},
+  down(p,S,A){const f=S.f;if(S.locked)return;if(p.y>360){s2Pick.down(p,S,A);return}
+    for(let i=0;i<f.k;i++)if(Math.abs(p.x-h1aKcX(f,i))<18&&p.y>240&&p.y<350){if(S.ver[i]>=0){const j=S.ver[i];S.mf[j]=this.el(f,i);S.mt[j]=S.t;S.ver[i]=-1}else{let j=-1;for(let m=f.n-1;m>=0;m--)if(!S.ver.includes(m)){j=m;break}if(j<0)return;S.ver[i]=j;S.mf[j]=h1aKdYer(j);S.mt[j]=S.t}sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S);
+    h1aPanel(x,W,"Okti'nin karpuz tezgâhı");
+    h1aKes(x,W,()=>{h1aPlaj(x,W,88,140,S.t);
+      yOkti(x,S,A,98,H1A_KTY-36,52,null,"left",0);
+      h1aMasa(x,24,180,H1A_KTY+16,300,"#c98f52");x.fillStyle=sGrad(x,0,H1A_KTY-42,0,H1A_KTY+18,[[0,"#e0b27a"],[1,"#c98f52"]]);x.beginPath();x.moveTo(36,H1A_KTY-42);x.lineTo(168,H1A_KTY-42);x.lineTo(180,H1A_KTY+18);x.lineTo(24,H1A_KTY+18);x.closePath();x.fill();x.strokeStyle="#9a6a3c";x.lineWidth=2;x.stroke();
+      for(let j=0;j<f.n;j++){if(S.ver.includes(j))continue;const q=h1aUcus(S,j,h1aKdYer(j));h1aCiz(x,"hr_watermelon",0,q[0],q[1],28)}
+      for(let i=0;i<f.k;i++){const cx=h1aKcX(f,i),al=S.ver[i]>=0,zp=S.locked&&al?Math.abs(Math.sin(dt*.16+i))*5:0;n1Golge(x,cx,346,44);
+        y4Kid(x,cx,346-zp,78,{head:["girl","boy","child","girl"][i%4],ust:[["#e8574a","#b8392f"],["#3f8fe0","#2a6bb5"],["#9b6be0","#7448b8"],["#f59a3c","#d6741a"]][(i+f.rk)%4],alt:"#2c4a7a",sort:true,kisa:true,kolR:al?150:12});
+        if(al){const e=this.el(f,i),q=h1aUcus(S,S.ver[i],[e[0],e[1]+6]);h1aCiz(x,"hr_watermelon",0,q[0],q[1]-zp,26)}}
+      for(let j=0;j<f.n;j++){if(!S.ver.includes(j)&&S.mf[j]&&S.t-S.mt[j]<14){}}});
+    h1aUst(x,W,S,"Çocuğa dokun: bir dilim versin");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const h1aKarF=(r,lv,n0,n1,k)=>{const n=ri(r,n0,n1),kal=n-k,o=h1aSecN(r,kal,shuffle(r,[kal+1,kal-1,n]),0,20);
+  return{t:"Çıkarma",n,k,rk:ri(r,0,3),a:kal,opts:o.opts,ai:o.ai,q:`${k} çocuk birer dilim alınca tezgâhta kaç dilim kalır?`,hint:"Her çocuğa birer dilim ver. Tezgâhta kalanları say.",failMsg:"Çocuklara birer dilim ver, kalanı say",ansTxt:`${n} dilimden ${k} dilim çıktı, ${kal} dilim kaldı`,oktiOk:"Afiyet olsun!",lvl:lv}};
+GFACT.h1akar1=[r=>h1aKarF(r,"E",5,7,2),r=>h1aKarF(r,"N",10,13,4),r=>h1aKarF(r,"F",6,8,2)];
+
+// ---------------------------------------------------------------- 10) İSKELEDEKİ YENGEÇLER (toplama ve çıkarmada eşitlik: 3 + 4 = 5 + ?) · m1b s. 70–75
+// İki iskelede kırmızı ve mavi yengeçler. Alt iskelede mavi yengeçlerin yeri boş. İki iskelede eşit yengeç olması için kaç mavi yengeç gelmeli?
+const H1A_IY=[200,296],H1A_IX=c=>100+c*27;
+const SPEC_H1A_ESI={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;h1aSifir(S);s2Pick.init(f,S,A)},
+  down(p,S,A){if(p.y>360)s2Pick.down(p,S,A)},
+  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S),bz=26;
+    h1aPanel(x,W,"İskelelerdeki yengeçler");
+    h1aKes(x,W,()=>{h1aPlaj(x,W,84,326,S.t);
+      H1A_IY.forEach((gy,j)=>{x.fillStyle="#7a5230";for(let px=40;px<W-30;px+=58)x.fillRect(px,gy+6,7,34);x.fillStyle="rgba(255,255,255,.35)";for(let px=40;px<W-30;px+=58){x.beginPath();x.ellipse(px+3.5,gy+40,8,2.5,0,0,Math.PI*2);x.fill()}
+        x.fillStyle=sGrad(x,0,gy,0,gy+10,[[0,"#d9a66a"],[1,"#a8743e"]]);x.fillRect(22,gy,W-44,10);x.strokeStyle="rgba(100,60,25,.4)";x.lineWidth=1;for(let px=34;px<W-22;px+=18){x.beginPath();x.moveTo(px,gy);x.lineTo(px,gy+10);x.stroke()}
+        const sy=f.sy[j];let c=0;const yeng=(n,dh)=>{for(let k=0;k<n;k++){const cx=H1A_IX(c)+(dh?12:0),zp=S.locked?Math.max(0,Math.sin(dt*.2-c*.5))*4:0;n1Golge(x,cx,gy,bz);h1aCiz(x,"hr_crab",dh,cx,gy-zp,bz);c++}};
+        yeng(sy[0],0);if(j===1&&!S.locked){const bx=H1A_IX(c)+4;x.strokeStyle="#3f8fe0";x.lineWidth=2.5;x.setLineDash([6,5]);x.beginPath();x.roundRect(bx-4,gy-34,64,32,8);x.stroke();x.setLineDash([]);label(x,"?",bx+28,gy-18,22,"#2a6bb5")}else yeng(sy[1],220);
+        x.fillStyle="#8a5a2a";x.fillRect(51,gy-30,4,30);x.fillStyle="#fff8ea";x.strokeStyle="#8a5a2a";x.lineWidth=2;x.beginPath();x.roundRect(26,gy-56,56,28,6);x.fill();x.stroke();
+        label(x,j===1&&!S.locked?`${sy[0]} + ?`:`${sy[0]} + ${sy[1]}`,54,gy-41,15,"#4a3420")})});
+    yOkti(x,S,A,W-44,356,44,null,"right",0);
+    h1aUst(x,W,S,"Kartlardan birini seç");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const h1aEsiF=(r,lv,t0,t1)=>{const top=ri(r,t0,t1);let a,b,c,g=0;do{a=ri(r,2,top-2);c=ri(r,1,top-2);b=top-a}while((c===a||c===b)&&g++<50);const d=top-c,o=h1aSecN(r,d,shuffle(r,[d+1,d-1,b]),1,9);
+  return{t:"Eşitlik",sy:[[a,b],[c,d]],a:d,opts:o.opts,ai:o.ai,q:"İki iskelede eşit sayıda yengeç olsun. Soru işaretine kaç yengeç gelmeli?",hint:"Üst iskeledeki yengeçleri say. Alttakiler de o kadar olmalı.",failMsg:"Üstteki yengeçleri say, alttakileri say",ansTxt:`${a} + ${b} = ${c} + ${d}`,oktiOk:"İskeleler eşit!",lvl:lv}};
+GFACT.h1aesi1=[r=>h1aEsiF(r,"E",5,6),r=>h1aEsiF(r,"N",7,8),r=>h1aEsiF(r,"F",5,6)];
+
+// ---------------------------------------------------------------- 11) YUNUSLA ONA TAMAMLA (zihinden toplama: 10'a tamamlayarak) · m1b s. 60–64
+// Kulvar ipinde numaralı şamandıralar. Yunus toplananın üstünde başlar; önce 10'a, sonra kalan kadar yüzer. Her sıçrayışın üstünde +n yazar.
+const H1A_RY=258,H1A_RX=(f,v)=>40+(v-f.s0)*30;
+const SPEC_H1A_YUN={H:372,
+  init(f,S,A){A.c.noTheme=true;h1aSifir(S);S.yol=[f.a1];S.yt=-99;
+    A.btn("Geri al",()=>{if(S.locked||S.yol.length<2)return;S.yol.pop();S.yt=S.t;sfx.pop()},"ghost");
+    h1aTamam(f,S,A,()=>S.yol[S.yol.length-1]===f.a,()=>S.yol.length<2?"Önce bir şamandıraya dokun":null)},
+  down(p,S,A){const f=S.f;if(S.locked||p.y<200||p.y>300)return;let v=Math.round((p.x-40)/30)+f.s0;if(v<f.s0||v>f.s0+10)return;const son=S.yol[S.yol.length-1];
+    if(v<=son){const k=S.yol.indexOf(v);if(k>=0&&k<S.yol.length-1){S.yol=S.yol.slice(0,k+1);S.yt=S.t;sfx.pop()}return}
+    if(son<10&&v>10){h1aUyar(S,"Önce 10'da dur");return}S.yol.push(v);S.yt=S.t;sfx.pop()},
+  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S),son=S.yol[S.yol.length-1],onc=S.yol.length>1?S.yol[S.yol.length-2]:son,p=h1aYum((S.t-S.yt)/16);
+    h1aPanel(x,W,"Denizde kulvar ipi");
+    h1aKes(x,W,()=>{h1aPlaj(x,W,84,330,S.t);
+      x.strokeStyle="#f5f5f5";x.lineWidth=3;x.beginPath();x.moveTo(22,H1A_RY);x.lineTo(W-22,H1A_RY);x.stroke();
+      for(let k=1;k<S.yol.length;k++){const u0=H1A_RX(f,S.yol[k-1]),u1=H1A_RX(f,S.yol[k]),tp=H1A_RY-34-(u1-u0)*.22;x.strokeStyle="#7c5cff";x.lineWidth=3;x.setLineDash([6,5]);x.beginPath();x.moveTo(u0,H1A_RY-16);x.quadraticCurveTo((u0+u1)/2,tp-12,u1,H1A_RY-16);x.stroke();x.setLineDash([]);m6Pill(x,`+${S.yol[k]-S.yol[k-1]}`,(u0+u1)/2,H1A_RY+34,14,"#4b2fb8","#efe9ff");x.strokeStyle="rgba(124,92,255,.5)";x.lineWidth=2;x.beginPath();x.moveTo(u0+3,H1A_RY+18);x.lineTo(u1-3,H1A_RY+18);x.stroke()}
+      for(let v=f.s0;v<=f.s0+10;v++){const cx=H1A_RX(f,v),on=v===10,r=on?15:12;x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.ellipse(cx,H1A_RY+r-2,r,3,0,0,Math.PI*2);x.fill();x.fillStyle=on?"#f59a3c":v===f.a1?"#ffe07a":"#fff";x.strokeStyle=on?"#c26a12":"#e05a4a";x.lineWidth=3;x.beginPath();x.arc(cx,H1A_RY,r,0,Math.PI*2);x.fill();x.stroke();label(x,String(v),cx,H1A_RY+1,on?15:14,"#2b2a33")}
+      const hx=S.yol.length>1&&p<1?H1A_RX(f,onc)+(H1A_RX(f,son)-H1A_RX(f,onc))*p:H1A_RX(f,son),hy=H1A_RY-22-(p<1?Math.sin(p*Math.PI)*30:0)-(S.locked?Math.abs(Math.sin(dt*.16))*8:0);
+      x.fillStyle="rgba(255,255,255,.6)";x.beginPath();x.ellipse(hx,H1A_RY-14,24,4,0,0,Math.PI*2);x.fill();y5Img(x,"hr_dolphin",hx,hy,58)});
+    yOkti(x,S,A,W-44,356,44,null,"right",0);
+    h1aUst(x,W,S,"Şamandıraya dokun: yunus oraya yüzsün")}};
+const h1aYunF=(r,lv,a0,u1,b0,b1)=>{const a1=ri(r,a0,u1),b=ri(r,b0,b1),top=a1+b,s0=Math.max(0,a1-2);
+  return{t:"Zihinden toplama",a1,b,s0,a:top,q:`${a1} + ${b} kaç eder? Yunus önce 10'a yüzsün.`,hint:`Önce 10'a kadar yüz. Sonra kalanını yüz.`,failMsg:"Önce 10'da dur, sonra kalanını yüz",ansTxt:`${a1} + ${10-a1} = 10, 10 + ${top-10} = ${top}`,oktiOk:"10'a tamamladın!",lvl:lv}};
+GFACT.h1ayun1=[r=>h1aYunF(r,"E",8,9,3,4),r=>h1aYunF(r,"N",6,8,5,7),r=>h1aYunF(r,"F",9,9,3,4)];
+
 // ---------------------------------------------------------------- KAYIT
-const H1A_DEF={h1akal:["Kumdan Kale Bayrakları","🚩","İkişer ritmik sayma"],h1adal:["Dalga Kabukları","🌊","Beşer ritmik sayma"],h1adur:["Cankurtaran Dürbünü","🔭","Sıra sayıları"],h1acak:["Çakıl Taşları Eşit","🪨","Büyüklükleri karşılaştırma"],h1akov:["Kova Taşıyan Çocuk","🪣","Kütle karşılaştırma"]};
-const H1A_ENG={};Object.entries({h1akal:SPEC_H1A_KAL,h1adal:SPEC_H1A_DAL,h1adur:SPEC_H1A_DUR,h1acak:SPEC_H1A_CAK,h1akov:SPEC_H1A_KOV}).forEach(([k,v])=>H1A_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
+const H1A_DEF={h1akal:["Kumdan Kale Bayrakları","🚩","İkişer ritmik sayma"],h1adal:["Dalga Kabukları","🌊","Beşer ritmik sayma"],h1adur:["Cankurtaran Dürbünü","🔭","Sıra sayıları"],h1acak:["Çakıl Taşları Eşit","🪨","Büyüklükleri karşılaştırma"],h1akov:["Kova Taşıyan Çocuk","🪣","Kütle karşılaştırma"],h1apal:["Palmiye Boyları","🌴","Uzunluk sıralama"],h1aayk:["Ayak Ayak Tahta Yol","👣","Standart olmayan birimle ölçme"],h1adon:["Dondurma Tezgâhı","🍨","Toplama"],h1akar:["Karpuz Dilimleri","🍉","Çıkarma"],h1aesi:["İskeledeki Yengeçler","🦀","Eşitlik"],h1ayun:["Yunusla Ona Tamamla","🐬","Zihinden toplama"]};
+const H1A_ENG={};Object.entries({h1akal:SPEC_H1A_KAL,h1adal:SPEC_H1A_DAL,h1adur:SPEC_H1A_DUR,h1acak:SPEC_H1A_CAK,h1akov:SPEC_H1A_KOV,h1apal:SPEC_H1A_PAL,h1aayk:SPEC_H1A_AYK,h1adon:SPEC_H1A_DON,h1akar:SPEC_H1A_KAR,h1aesi:SPEC_H1A_ESI,h1ayun:SPEC_H1A_YUN}).forEach(([k,v])=>H1A_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
 const H1A_EV={h1akal:HCx("Çorap Çiftleri","İkişer ritmik sayma","Çorap çiftleri",["Çorapları çift çift yan yana dizin.","Çocuk her çifte dokunarak ikişer saysın: iki, dört.","Kaç çorap var, söylesin."],"İkişer saymak neden hızlı?"),
   h1adal:HCx("Beşli Avuç","Beşer ritmik sayma","Düğme, nohut ya da fasulye",["Masaya beşer beşer küçük öbekler yapın.","Çocuk her öbeğe dokunarak beşer saysın: beş, on.","Bir öbek daha ekleyin, yeniden saysın."],"Bir öbek eklenince sayı kaç arttı?"),
   h1adur:HCx("Soldan Kaçıncı","Sıra sayıları","Beş altı oyuncak",["Oyuncakları soldan sağa tek sıra dizin.","Soldan üçüncü oyuncağı göstermesini isteyin.","Sonra o sorsun, siz gösterin."],"Saymaya hangi uçtan başladın?"),
   h1acak:HCx("Eşit Yap","Büyüklükleri karşılaştırma","Düğmeler ya da taşlar",["Bir sıraya 5, altına 3 düğme dizin.","Çocuk her düğmenin altına bir eş koysun.","İki sıra eşit olunca dursun."],"Kaç düğme ekledin?"),
-  h1akov:HCx("Kollarımız Terazi","Ağır, hafif","İki poşet, biri dolu biri boşa yakın",["Çocuk iki elinde birer poşet tutsun.","Kollarını yana açsın, hangisi aşağı iniyor baksın.","Ağır olanı ve hafif olanı söylesin."],"Ağır olanı nasıl anladın?")};
+  h1akov:HCx("Kollarımız Terazi","Ağır, hafif","İki poşet, biri dolu biri boşa yakın",["Çocuk iki elinde birer poşet tutsun.","Kollarını yana açsın, hangisi aşağı iniyor baksın.","Ağır olanı ve hafif olanı söylesin."],"Ağır olanı nasıl anladın?"),
+  h1apal:HCx("Kalem Sırası","Uzunluk sıralama","Boyları farklı üç dört kalem",["Kalemleri karışık koyun.","Çocuk en kısasına 1 numaralı kâğıt koysun.","Sonra kısadan uzuna 2, 3, 4 diye devam etsin."],"En kısayı nasıl buldun?"),
+  h1aayk:HCx("Ayak Ayak","Standart olmayan birimle ölçme","Bir halı ya da koridor",["Çocuk halının bir ucuna topuğunu koysun.","Topuk parmak ucuna değecek biçimde yürüsün.","Her adımı saysın: halı kaç ayak?"],"Neden boşluk bırakmadan yürüdün?"),
+  h1adon:HCx("İki Tabak","Toplama","İki tabak, fındık ya da üzüm",["Bir tabağa 7, öbürüne 5 tane koyun.","Çocuk ikisini bir kâseye boşaltsın.","Önce 10 tane ayırsın, kalanı üstüne saysın."],"10 ayırmak saymayı nasıl kolaylaştırdı?"),
+  h1akar:HCx("Meyve Paylaş","Çıkarma","Tabakta 8 dilim meyve",["Tabakta kaç dilim var, birlikte sayın.","Aileden 3 kişi birer dilim alsın.","Tabakta kaç dilim kaldı, saysın."],"Kaç dilim azaldı?"),
+  h1aesi:HCx("Eşit Kuleler","Eşitlik","İki renk lego ya da düğme",["Bir yana 3 kırmızı ve 4 mavi koyun.","Öbür yana 5 kırmızı koyun.","Kaç mavi koyarsa iki yan eşit olur, bulsun."],"İki yanı nasıl karşılaştırdın?"),
+  h1ayun:HCx("Ona Zıpla","Zihinden toplama","Yere 1’den 20’ye sayı kâğıtları",["Çocuk 8 yazan kâğıda bassın.","5 ileri gidecek: önce 10’a zıplasın.","Kalanı kadar daha zıplasın, nerede durdu?"],"10’a kaç adımda vardın?")};
 Object.keys(H1A_DEF).forEach(b=>{const id=b+"1";if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:H1A_DEF[b][0],ico:H1A_DEF[b][1],task:H1A_DEF[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=H1A_ENG[b];if(typeof HOME!=="undefined")HOME[id]=H1A_EV[b];if(SETS[6]&&SETS[6][1]&&!SETS[6][1].includes(id))SETS[6][1].push(id)});
 
 }catch(e){console.error("YAZ HATA haziran1a",e)}}
@@ -59968,6 +60143,66 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
    out.forEach(KIS);
   }catch(e){console.error("TARAMA HATA sade",e)}
   return out}}
+})();
+</script><script id="kisa">// ===== 23 Aralık: YÖNERGE KISALTMA (kural: 1–2. sınıf en çok 15, 3–4. sınıf en çok 20 kelime; soru verisi korunur).
+// Yalnız soru metni (f.q) değişir; sahne ve cevap aynı. Kimliğe göre düzenli ifade tablosu.
+;(function(){
+const K=[
+ [/, sonra Tamam'a bas\./g,". Sonra Tamam'a bas."],
+ [/İzleri boya: önce ilk sırayı doldur, sonra ikinci sıraya geç\./,"İzleri sırayla boya."],
+ [/^Her dinonun boyu bir işlemle yazılmış\. Önce işlemleri yap\. Sonra dinoları en kısadan en uzuna diz\./,"Dinoların boyu işlemle yazılı. İşlemleri yap, dinoları kısadan uzuna diz."],
+ [/^(Yeşil|Mavi|Turuncu|Mor|Sarı|Kırmızı) dino (\d+ \S+'(?:t|d)a) /,"Dino $2 "],
+ [/Küpleri yerden başlayarak üst üste koy\. Şapkanın tepesine gelince dur ve küpleri say\./,"Küpleri yerden başlayıp üst üste koy."],
+ [/^Aynı canlı hep aynı sayıyı saklar\. /,"Aynı canlı aynı sayıyı saklar. "],[/ hangi sayıyı saklıyor\?/," kaçı saklıyor?"],
+ [/^İki çayırda eşit sayıda kuzu var\. Birinci çayırda (.+?) kuzu, ikincide (.+?) kuzu\./,"Çayırlardaki kuzular eşit: $1 ile $2."],
+ [/^Kuzular su içmek için sıraya girdi\. /,"Kuzular sıraya girdi. "],
+ [/^Bir tavuk (\d+), öbür tavuk (\d+) yumurta yumurtladı\./,"Tavuklar $1 ve $2 yumurta yumurtladı."],
+ [/^1\. sepette (\d+), 2\. sepette (\d+) elma var\. İki sepette eşit sayıda elma olsun diye 1\. sepetten 2\. sepete kaç elma taşınmalı\?/,"Sepetlerde $1 ve $2 elma var. Eşit olsun diye birinciden ikinciye kaç elma taşınmalı?"],
+ [/ Soru işaretli kavanozun numarası kaçtır\?/," Soru işareti kaç?"],
+ [/^Okti her kürenin altına saydığı sayıyı yazdı\. Kar tanelerini sırayla say\. /,"Okti her küreyi sayıp altına yazdı. Sen de say. "],
+ [/Yan yana dolu karelere dokun: sayı nasıl değişiyor\? Sonra eksik sayıyı seç\./,"Sayılar nasıl artıyor, bak. Eksik sayıyı seç."],
+ [/^Çerçeveye bak\. Her boş kareye/,"Her boş kareye"],
+ [/ Önce boşluğa, sonra işarete dokun\./,""],
+ [/ En büyük sayı en önde olsun\./,""],
+ [/^Gölde nilüfer yaprakları var\. /,""],
+ [/Terazi dengede olsun diye /,"Dengelemek için "],
+ [/ Her T-Rex'e dokunarak büyük tarafa çevir\. İki taraf eşitse T-Rex'i eşit yap\./," Her T-Rex'i büyük tarafa çevir. Eşitse eşit yap."],
+ [/^Taşta (\d+) fosil var\. Taşı iki parçaya kır: /,"$1 fosilli taşı ikiye kır: "],
+ [/^Kovada (\d+) demet var, her demette 10 çiçek\./,"Kovada $1 onluk demet var."],
+ [/^Tahtada onlar ve birler için iki yer var\. Masadaki iki rakam kartıyla/,"İki rakam kartıyla"],
+ [/^Her satırda ve her sütunda (.+?) birer kez olsun\. \d+ boş kutuyu doldur\./,"Her satır ve sütunda $1 bir kez olsun. Boş kutuları doldur."],
+ [/ bulmak için hangi işlem yapılır\?/," hangi işlem bulur?"],
+ [/ Tahmini bu sayıya en yakın olan hayvana dokun\./," En yakın tahmin kimin?"],
+ [/Sincap önce (\d+) kestaneyi kirpiye, sonra (\d+) kestaneyi tavşana verdi\. Sincabın kaç kestanesi kaldı\?/,"Sincap kirpiye $1, tavşana $2 kestane verdi. Kaç kestane kaldı?"],
+ [/ Terazinin dengede durması için sağ kefeye hangi sepet konmalı\?/," Denge için hangi sepet eklenmeli?"],
+ [/Tavşan havuçların bir kısmını yedi ve (\d+) havucu kaldı\./,"Bir kısmını yedi, $1 havucu kaldı."],
+ [/^Kirpi sepetinden (\d+) armut alıp tavşana verdi\./,"Kirpi tavşana $1 armut verdi."],[/ Başlangıçta kirpinin sepetinde kaç armut vardı\?/," Başta sepette kaç armut vardı?"],
+ [/Sincap da mantar koyunca sepette (\d+) mantar oldu\. Sincap sepete kaç mantar koydu\?/,"Sincap da koyunca $1 mantar oldu. Sincap kaç koydu?"],
+ [/Tır bir miktar hediye (getirdi|götürdü), şimdi (\d+) hediye var\. Tır kaç hediye (getirdi|götürdü)\?/,"Tır biraz hediye $1, şimdi $2 hediye var. Kaç hediye $3?"],
+ [/ (?:Onu|Onları) yerine sürükle\./,""],
+ [/ O kuyuya ya da hazineye dokun\./,""],
+ [/^Kasaya \d+ demet sığıyor, her demette 10 çiçek var\. (\d+) demet kondu\. /,"Kasada $1 onluk demet var. "],
+ [/^Bahçede üç sıra çiçek demeti var\. /,"Üç sıra çiçek demeti var. "],
+ [/Kafesteki sıra sayısı soldaki yazıya, bir sıradaki yumurta sayısı üstteki yazıya uysun\./,"Sıra sayısı soldaki, sıradaki yumurta sayısı üstteki yazıya uysun."],
+ [/^Maç bitti\. /,""],
+ [/ koy, işlem doğru olsun\./," koy."],
+ [/ Nallar için toplam kaç TL ödenir\?/," Nallar kaç TL tutar?"],
+ [/^Çiftçi her gün kümesten topladığı yumurtanın üstüne tarihi yazıyor\./,"Çiftçi her yumurtanın üstüne tarihi yazıyor."],[/ sonraki yumurtaya hangi tarih yazılır\?/," sonra hangi tarih gelir?"],
+ [/ Hafta bitince çetelede kaç çizgi olur\?/," Çetelede kaç çizgi olur?"],
+ [/^Civcivler sırayla saati söylüyor\. Her civciv bir öncekine (.+?) ekliyor\. Saat (\S+) sözünü hangi civciv söyler\?/,"Civcivler sırayla saat söylüyor, her biri $1 ekliyor. Saat $2 hangi civcivde?"],
+ [/^Ece defterine üç saat çizdi ve altlarına saati yazdı\./,"Ece üç saatin altına saati yazdı."],
+ [/ Kasaya dokun\. Paralar eşitse Eşit'e dokun\./," Eşitse Eşit'e dokun."],
+ [/ Tahmin et ve doğru süreye dokun\./," Tahmin et."],
+ [/ Şeritte o saate dokun\./,""],[/^Tavşan saat (\S+) yola çıktı\./,"Tavşan $1 yola çıktı."],
+ [/^T-Rex hep büyük olan tarafa döner\./,"T-Rex büyük tarafa döner."],[/ Her T-Rex'e dokun, doğru yöne çevir\./," Her T-Rex'i doğru yöne çevir."],
+ [/^Sınıf, en sevdiği meyveyi seçti\. /,"Sınıf meyve seçti. "],
+ [/ Her kolide 10 kitap var\./," Kolilerde 10'ar kitap var."],
+ [/ Bir pakette 10 kitap var\./," Paketlerde 10'ar kitap var."],
+ [/ Alt rafa da aynı sayıda kruvasan dizilecek\./," Alt rafa da o kadar dizilecek."]
+];
+window.SAYIGO_KISA=q=>{if(typeof q!=="string")return q;let s=q;K.forEach(([a,b])=>{s=s.replace(a,b)});return s.replace(/\s{2,}/g," ").trim()};
+if(typeof dailyFacts2==="function"&&!window._kisaDF){window._kisaDF=1;const _d=dailyFacts2;
+ dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);try{(out||[]).forEach(f=>{if(f&&typeof f.q==="string")f.q=window.SAYIGO_KISA(f.q)})}catch(e){console.error("TARAMA HATA kisa",e)}return out}}
 })();
 </script><script id="rota-adim">// =====================================================================================
 // AYAK İZİ ROTASI · ADIM ADIM (21 Aralık 2026, kullanıcı isteği): çocuk kartları sırayla izleyip ara durağa dokunuyor,
