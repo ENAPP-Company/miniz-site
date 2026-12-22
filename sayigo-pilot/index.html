@@ -60564,7 +60564,7 @@ const K=[
 ];
 window.SAYIGO_KISA=q=>{if(typeof q!=="string")return q;let s=q;K.forEach(([a,b])=>{s=s.replace(a,b)});return s.replace(/\s{2,}/g," ").trim()};
 if(typeof dailyFacts2==="function"&&!window._kisaDF){window._kisaDF=1;const _d=dailyFacts2;
- dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);try{(out||[]).forEach(f=>{if(f&&typeof f.q==="string")f.q=window.SAYIGO_KISA(f.q)})}catch(e){console.error("TARAMA HATA kisa",e)}return out}}
+ dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);try{const ay=+String(ds).slice(5,7),erken=+g===1&&[9,10,11,12,1].includes(ay);(out||[]).forEach(f=>{if(f&&typeof f.q==="string")f.q=window.SAYIGO_KISA(f.q);if(erken&&f){/* MEB: 1. sınıfta Şubat'tan önce + işareti yok */["ansTxt","q"].forEach(k=>{if(typeof f[k]==="string")f[k]=f[k].replace(/(\d+) \+ (\d+) = (\d+)/g,"$1 ile $2 birlikte $3 eder")})}})}catch(e){console.error("TARAMA HATA kisa",e)}return out}}
 })();
 </script><script id="rota-adim">// =====================================================================================
 // AYAK İZİ ROTASI · ADIM ADIM (21 Aralık 2026, kullanıcı isteği): çocuk kartları sırayla izleyip ara durağa dokunuyor,
