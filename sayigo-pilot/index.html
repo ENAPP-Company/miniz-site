@@ -59722,7 +59722,7 @@ const _sp=startPlay;startPlay=function(dateStr,forced,preview){const r=_sp.apply
 // Eski çok adımlı final (_fsb vb.) bu kapsamda devre dışı kalır.
 // =====================================================================================
 ;(function(){
-const SADE_KAPSAM=window.SADE_KAPSAM||{"09":[3,4],"10":[3,4],"11":[3,4],"12":[3,4],"01":[3,4],"02":[3,4],"03":[3,4]};
+const SADE_KAPSAM=window.SADE_KAPSAM||{"09":[1,2,3,4],"10":[1,2,3,4],"11":[1,2,3,4],"12":[1,2,3,4],"01":[1,2,3,4],"02":[1,2,3,4],"03":[1,2,3,4]};
 const KEL={1:15,2:15,3:20,4:20};
 function nums(f){const parts=[];const add=v=>{if(v==null)return;if(Array.isArray(v))v.forEach(add);else if(typeof v==="object"){if(v.t!=null)add(v.t);if(v.txt!=null)add(v.txt)}else parts.push(String(v))};
   ["q","ask","ansTxt","a","cands","cards","lines","rows","L","Rt","bins","plate","wrong","opts"].forEach(k=>{try{add(f[k])}catch(e){}});
@@ -59748,7 +59748,9 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
    const ok=aday.filter(f=>!seen.has(key(f))&&mx(f)<=cap);
    const iyi=ok.filter(f=>kel(f)<=KL&&adim(f)<=AD);
    let sec=null;
-   if(iyi.length){iyi.sort((a,b)=>mx(b)-mx(a));sec=iyi[0]}
+   const sik=iyi.filter(f=>kel(f)<=KEL[gg]&&adim(f)===0);
+   if(sik.length){sik.sort((a,b)=>mx(b)-mx(a));sec=sik[0]}
+   else if(iyi.length){iyi.sort((a,b)=>kel(a)-kel(b)||mx(b)-mx(a));sec=iyi[0]}
    else if(ok.length){ok.sort((a,b)=>(kel(a)+adim(a)*15)-(kel(b)+adim(b)*15));sec=ok[0]}
    else if(aday.length){const sc=f=>(mx(f)>cap?(mx(f)-cap)/cap*20:0)+adim(f)*15+kel(f)/5+(seen.has(key(f))?8:0);aday.sort((a,b)=>sc(a)-sc(b));sec=aday[0]}
    if(sec){const eski=out[4];sec.fin=true;sec.lvl="F";sec._sade=1;if(eski&&eski.celebMs&&!sec.celebMs)sec.celebMs=eski.celebMs;out[4]=sec;
