@@ -29757,34 +29757,34 @@ const H1A_SS=["birinci","ikinci","üçüncü","dördüncü","beşinci","altınc�
 
 // ---------------------------------------------------------------- 1) KUMDAN KALE BAYRAKLARI (ileriye doğru ikişer ritmik sayma) · m1a s. 115–117
 // Çocuk kum tepelerine dokunup kule yükseltir; her kulede 2 bayrak. Hedef bayrak sayısına gelince Tamam.
-const H1A_KGY=292;
-const h1aKalX=(f,i)=>{const sp=Math.min(46,250/f.n);return 158-sp*(f.n-1)/2+sp*i};
+const H1A_KGY=278,H1A_KDH=62,H1A_KTH=124;
+const h1aKalX=(f,i)=>{const sp=Math.min(56,272/f.n);return 168-sp*(f.n-1)/2+sp*i};
 const SPEC_H1A_KAL={H:372,
   init(f,S,A){A.c.noTheme=true;h1aSifir(S);S.up=Array(f.n).fill(0);S.ut=Array(f.n).fill(-99);
     h1aTamam(f,S,A,()=>S.up.reduce((u,v)=>u+v,0)*2===f.a,()=>S.up.some(v=>v)?null:"Önce bir kum tepesine dokun")},
-  down(p,S,A){const f=S.f;if(S.locked||p.y<190||p.y>350)return;const sp=Math.min(46,250/f.n);let en=-1,eu=sp/2+2;for(let i=0;i<f.n;i++){const u=Math.abs(p.x-h1aKalX(f,i));if(u<eu){eu=u;en=i}}if(en<0)return;
+  down(p,S,A){const f=S.f;if(S.locked||p.y<140||p.y>350)return;const sp=Math.min(56,272/f.n);let en=-1,eu=sp/2+2;for(let i=0;i<f.n;i++){const u=Math.abs(p.x-h1aKalX(f,i));if(u<eu){eu=u;en=i}}if(en<0)return;
     S.up[en]=S.up[en]?0:1;S.ut[en]=S.t;sfx.pop()},
-  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S),sp=Math.min(46,250/f.n),tw=Math.min(34,sp-6),x0=h1aKalX(f,0)-sp/2-8,x1=h1aKalX(f,f.n-1)+sp/2+8;
+  draw(x,S,A){const f=S.f,W=A.W,dt=h1aSure(S),sp=Math.min(56,272/f.n),tw=Math.min(42,sp-13),x0=h1aKalX(f,0)-sp/2-3,x1=h1aKalX(f,f.n-1)+sp/2+3;
     if(S.locked&&!S.cz){S.cz=1;let k=f.a/2;for(let i=0;i<f.n;i++){const ol=i<k?1:0;if(S.up[i]!==ol){S.up[i]=ol;S.ut[i]=S.t}}}
     h1aPanel(x,W,"Kumsaldaki kumdan kale");
-    h1aKes(x,W,()=>{h1aPlaj(x,W,112,164,S.t);
+    h1aKes(x,W,()=>{h1aPlaj(x,W,92,132,S.t);
       // kale duvarı (ıslak kum)
-      x.fillStyle="rgba(120,80,30,.18)";x.beginPath();x.ellipse((x0+x1)/2,H1A_KGY+50,(x1-x0)/2+10,9,0,0,Math.PI*2);x.fill();
-      x.fillStyle=sGrad(x,0,H1A_KGY,0,H1A_KGY+50,[[0,"#e2b96f"],[1,"#c99a52"]]);x.beginPath();x.roundRect(x0,H1A_KGY,x1-x0,50,[6,6,3,3]);x.fill();
-      x.fillStyle="rgba(255,255,255,.25)";x.fillRect(x0+4,H1A_KGY+3,x1-x0-8,3);x.strokeStyle="rgba(130,90,40,.3)";x.lineWidth=1.2;for(let px=x0+14;px<x1-6;px+=22){x.beginPath();x.moveTo(px,H1A_KGY+14);x.lineTo(px,H1A_KGY+40);x.stroke()}
-      for(let i=0;i<f.n;i++){const cx=h1aKalX(f,i),p0=h1aYum((S.t-S.ut[i])/14),hk=(S.up[i]?p0:1-p0)*92,zp=S.locked&&S.up[i]?Math.abs(Math.sin(dt*.16+i*.6))*4:0;
+      x.fillStyle="rgba(120,80,30,.18)";x.beginPath();x.ellipse((x0+x1)/2,H1A_KGY+H1A_KDH,(x1-x0)/2+10,9,0,0,Math.PI*2);x.fill();
+      x.fillStyle=sGrad(x,0,H1A_KGY,0,H1A_KGY+H1A_KDH,[[0,"#e2b96f"],[1,"#c99a52"]]);x.beginPath();x.roundRect(x0,H1A_KGY,x1-x0,H1A_KDH,[6,6,3,3]);x.fill();
+      x.fillStyle="rgba(255,255,255,.25)";x.fillRect(x0+4,H1A_KGY+3,x1-x0-8,3);x.strokeStyle="rgba(130,90,40,.3)";x.lineWidth=1.2;for(let px=x0+14;px<x1-6;px+=22){x.beginPath();x.moveTo(px,H1A_KGY+16);x.lineTo(px,H1A_KGY+H1A_KDH-10);x.stroke()}
+      for(let i=0;i<f.n;i++){const cx=h1aKalX(f,i),p0=h1aYum((S.t-S.ut[i])/14),hk=(S.up[i]?p0:1-p0)*H1A_KTH,zp=S.locked&&S.up[i]?Math.abs(Math.sin(dt*.16+i*.6))*4:0;
         // tepe: yükselmemiş kum öbeği
         x.fillStyle="#d8ad62";x.beginPath();x.ellipse(cx,H1A_KGY+1,tw/2+2,9,0,Math.PI,0);x.fill();
         if(!S.up[i]&&p0>=1){x.strokeStyle="rgba(140,95,40,.55)";x.lineWidth=1.6;x.setLineDash([4,4]);x.beginPath();x.ellipse(cx,H1A_KGY+1,tw/2+5,13,0,Math.PI,0);x.stroke();x.setLineDash([])}
         if(hk>2){const ty=H1A_KGY-hk-zp;x.fillStyle=sGrad(x,cx-tw/2,0,cx+tw/2,0,[[0,"#dcae63"],[.45,"#efcd8a"],[1,"#c99a52"]]);x.fillRect(cx-tw/2,ty,tw,hk+zp+2);
-          x.fillStyle="#e6bf78";for(let k=0;k<3;k++)x.fillRect(cx-tw/2+k*(tw/3)+1,ty-6,tw/3-3,7);
+          x.fillStyle="#e6bf78";for(let k=0;k<3;k++)x.fillRect(cx-tw/2+k*(tw/3)+1,ty-8,tw/3-3,9);
           x.strokeStyle="rgba(130,90,40,.28)";x.lineWidth=1;for(let yy=ty+12;yy<H1A_KGY;yy+=13){x.beginPath();x.moveTo(cx-tw/2+3,yy);x.lineTo(cx+tw/2-3,yy);x.stroke()}
-          if(hk>60){const fs=24,sl=S.locked?Math.sin(dt*.3+i)*1.5:0;y5Img(x,"hr_triangular_flag",cx-tw*.22,ty-5+sl,fs);y5Img(x,"hr_triangular_flag",cx+tw*.3,ty-5-sl,fs)}}}});
-    yOkti(x,S,A,W-46,354,56,null,"right",0);
+          if(hk>80){const fs=26,sl=S.locked?Math.sin(dt*.3+i)*1.5:0;y5Img(x,"hr_triangular_flag",cx-tw*.2,ty-7+sl,fs);y5Img(x,"hr_triangular_flag",cx+tw*.32,ty-7-sl,fs)}}}});
+    yOkti(x,S,A,W-40,354,54,null,"right",0);
     h1aUst(x,W,S,"Kum tepesine dokun: kule yükselsin")}};
 const h1aKalF=(r,lv,Ts,ek)=>{const T=pick(r,Ts),k=T/2,n=k+ek;
   return{t:"İkişer ritmik sayma",n,a:T,q:`Kalede ${T} bayrak olsun.`,hint:"Her kulede 2 bayrak var. İkişer say: iki, dört, altı.",failMsg:"Bayrakları ikişer say: iki, dört",ansTxt:`${Array.from({length:k},(_,i)=>2*(i+1)).join(", ")} → ${k} kule, ${T} bayrak`,oktiOk:"Kale bayraklarla doldu!",lvl:lv}};
-GFACT.h1akal1=[r=>h1aKalF(r,"E",[4,6],2),r=>h1aKalF(r,"N",[8,10],2),r=>h1aKalF(r,"F",[6,8],1)];
+GFACT.h1akal1=[r=>h1aKalF(r,"E",[4,6],2),r=>h1aKalF(r,"N",[8,10],1),r=>h1aKalF(r,"F",[6,8],1)];
 
 // ---------------------------------------------------------------- 2) DALGA KABUKLARI (ileriye doğru beşer ritmik sayma) · m1a s. 110–111
 // Her dalga kıyıya 5 kabukluk bir sıra bırakır. Çocuk dalgaları denize dokunarak getirir, sonra kabukları beşer sayar.
@@ -59961,6 +59961,11 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
    if(sec){const eski=out[4];sec.fin=true;sec.lvl="F";sec._sade=1;if(eski&&eski.celebMs&&!sec.celebMs)sec.celebMs=eski.celebMs;out[4]=sec;
      window._sadeLog.push([ds,gg,id,kel(sec)<=KL&&adim(sec)<=AD?"ok":"uzun",kel(sec),mx(sec),cap])}
    else window._sadeLog.push([ds,gg,id,"bulunamadı",kel(out[4]),mx(out[4]),cap]);
+   // 23 Aralık: yönerge uzunsa, sahnedeki dokunma hapında zaten yazan son "...dokun." cümlesi atılır (soru verisi korunur)
+   const KIS=f=>{if(!f||typeof f.q!=="string")return;const lim=KEL[gg]||20;const say=q=>q.replace(/Sonra Tamam'a bas\.?/g,"").trim().split(/\s+/).length;
+     let q=f.q;const son=/\s*(?:Takvimde o güne dokun|O (?:\S+ ){0,2}\S*(?:e|a|ye|ya) dokun|Bunu bulan işleme dokun|Kasaya dokun|Civcive dokun|Tahtaya dokunarak çizgileri çek|Kolilere dokunarak satın al|Sayıyı oklarla kur)\.(?=(?:\s*Sonra Tamam'a bas\.)?\s*$)/;
+     if(say(q)>lim&&son.test(q)){q=q.replace(son,"").replace(/\?\s*Sonra Tamam'a bas\.\s*$/,"?");f.q=q}};
+   out.forEach(KIS);
   }catch(e){console.error("TARAMA HATA sade",e)}
   return out}}
 })();
