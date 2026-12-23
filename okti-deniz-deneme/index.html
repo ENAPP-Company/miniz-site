@@ -436,7 +436,7 @@ function menu(){dugmeler=[];const t=performance.now()/1000;
     [200,318,436,553].forEach((cx,k)=>{const [bx,by]=P(cx,1005),r=50*s;dugmeler.push({x:bx-r,y:by-r,w:2*r,h:2*r,f:()=>{sinif=k+1}});
       if(sinif===k+1){x.save();x.strokeStyle='#fff';x.lineWidth=5;x.shadowColor='#fff';x.shadowBlur=14;x.beginPath();x.roundRect(bx-r-4,by-r-4+Math.sin(t*5)*2,2*r+8,2*r+8,18*s);x.stroke();x.restore()}});
     // başlat düğmesi (resimdeki yazının üstüne)
-    const [b0x,b0y]=P(168,1093),bw=418*s,bh=94*s,nab=1+Math.sin(t*4)*.02;
+    const [b0x,b0y]=P(156,1084),bw=442*s,bh=118*s,nab=1+Math.sin(t*4)*.02;
     x.save();x.translate(b0x+bw/2,b0y+bh/2);x.scale(nab,nab);const g=x.createLinearGradient(0,-bh/2,0,bh/2);g.addColorStop(0,'#ffb23d');g.addColorStop(1,'#ff7a1a');x.fillStyle=g;x.strokeStyle='#ffe3a8';x.lineWidth=4*s;x.beginPath();x.roundRect(-bw/2,-bh/2,bw,bh,bh/2);x.fill();x.stroke();
     x.fillStyle='#fff';x.font='900 '+Math.round(44*s)+'px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('Yüz! ▶',0,2);x.textBaseline='alphabetic';x.restore();
     dugmeler.push({x:b0x,y:b0y,w:bw,h:bh,f:()=>basla(0)});
