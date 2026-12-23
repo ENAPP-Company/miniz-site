@@ -29160,8 +29160,8 @@ const SPEC_K3C_ROM={H:384,
     k3cUst(x,W,S,"Kitaba dokun: seç ya da bırak")}};
 const k3cRomF=(r,lv,tur)=>{let ns;
   if(tur===0)ns=shuffle(r,[1,2,3,4,5,6,7,8,9,10]).slice(0,6);
-  else if(tur===1)ns=shuffle(r,Array.from({length:14},(_,i)=>i+11)).slice(0,6);
-  else{const g=pick(r,[[4,6,14,16,9,11],[9,11,19,21,4,6],[14,16,24,9,11,19],[17,23,13,7,18,22]]);ns=shuffle(r,g)}
+  else if(tur===1)ns=shuffle(r,Array.from({length:10},(_,i)=>i+11)).slice(0,6);
+  else{const g=pick(r,[[4,6,14,16,9,11],[9,11,19,20,4,6],[14,16,18,9,11,19],[17,13,7,18,12,8]]);ns=shuffle(r,g)}
   const hd=tur===2?ns[ri(r,0,3)]:ns[ri(r,0,5)],kk=ns.map((_,i)=>K3C_KT[(i+ri(r,0,3))%4]);
   return{t:"Romen rakamları",ns,kk,hd,ai:ns.indexOf(hd),a:k3cRom(hd),q:`Ansiklopedinin ${hd}. cildine dokun.`,hint:"I bir, V beş, X ondur. Küçük rakam büyüğün solundaysa çıkarılır: IV dört, IX dokuz.",failMsg:"Romen rakamını yeniden oku",ansTxt:`${hd} sayısı Romen rakamıyla ${k3cRom(hd)} yazılır`,oktiOk:`${k3cRom(hd)}. cilt bulundu!`,lvl:lv}};
 GFACT.k3cromen3=[r=>k3cRomF(r,"E",0),r=>k3cRomF(r,"N",1),r=>k3cRomF(r,"F",2)];
@@ -29338,10 +29338,10 @@ const SPEC_K3C_GRAM={H:440,
     k3cUst(x,W,S,"Sepete dokun: ipucu görünür");
     k3cPk.ciz(x,S,A)}};
 const k3cGramF=(r,lv,tur)=>{let n,etk,soru,ans,ad;
-  if(tur<2){n=tur===0?ri(r,2,3):ri(r,4,9);etk=`${n} kg`;soru=`Sepetteki ${n} kilogram kestane kaç gramdır?`;ans=`${n*1000} g`;ad=[`${n*100} g`,`${n*10} g`,`${n+1000} g`]}
-  else{n=ri(r,2,9);etk=`${n*1000} g`;soru=`Sepetteki ${n*1000} gram kestane kaç kilogramdır?`;ans=`${n} kg`;ad=[`${n*10} kg`,`${n*100} kg`,`${n*1000} kg`]}
+  n=tur===0?pick(r,[500,200,800]):ri(r,1,9)*100;etk=`${n} g`;soru=tur<2?`Sepette ${n} gram kestane var. 1 kilogram olması için kaç gram daha gerekir?`:`İki sepette 1 kilogram kestane var. Birinde ${n} gram var. Diğerinde kaç gram var?`;ans=`${1000-n} g`;
+  ad=[...new Set([n,1000-n+100,1000-n-100,100,900].filter(v=>v>0&&v<1000&&v!==1000-n))].map(v=>`${v} g`)
   const sec=[ans].concat(tur===0?ad.slice(0,2):shuffle(r,ad).slice(0,2)),opts=shuffle(r,sec);
-  return{t:"Kütle ölçme",n,etk,opts,ai:opts.indexOf(ans),a:ans,q:soru,hint:"1 kilogram 1000 gramdır. Her kilogram için 1000 gram say.",failMsg:"1 kilogram 1000 gram eder",ansTxt:tur<2?`${n} kg → ${n} tane 1000 g → ${n*1000} g`:`${n*1000} g → ${n} tane 1000 g → ${n} kg`,oktiOk:`${ans}!`,lvl:lv}};
+  return{t:"Kütle ölçme",n,etk,opts,ai:opts.indexOf(ans),a:ans,q:soru,hint:"1 kilogram 1000 gramdır. 1000 gramdan sepettekini çıkar.",failMsg:"1 kilogram 1000 gram eder",ansTxt:`1 kg = 1000 g → 1000 − ${n} = ${1000-n} g`,oktiOk:`${ans}!`,lvl:lv}};
 GFACT.k3cgram3=[r=>k3cGramF(r,"E",0),r=>k3cGramF(r,"N",1),r=>k3cGramF(r,"F",2)];
 
 // ---------------------------------------------------------------- 10) EN AZ PARA (ödemeyi en az sayıda kâğıt parayla yapma) · s. 148
@@ -29383,7 +29383,7 @@ const K3C_EV={k3cdog:HCx("İpte Kesir","Kesirler","İp, mandallar, kâğıt",["�
   k3colc:HCx("Kalemle Ölç","Uzunluk ölçme","Aynı boyda birkaç kalem, masa",["Kalemleri masanın kenarına uç uca dizin.","Bir kez aralarında boşluk bırakarak, bir kez üst üste bindirerek dizin.","Çocuk hangi dizilişin doğru ölçüm olduğunu söylesin."],"Boşluk bırakınca ölçüm neden yanlış olur?"),
   k3cip:HCx("İpi Katla","Uzunluk ölçme","İp, cetvel, makas",["40 cm uzunluğunda bir ip kesin.","Çocuk ipi ikiye katlayıp yarısının uzunluğunu tahmin etsin, sonra cetvelle ölçsün.","İpi bir kez daha katlayıp çeyreğini ölçün."],"İpin çeyreği 10 cm ise tamamı kaç santimetredir?"),
   k3ccet:HCx("Hangi Cetvel","Uzunluk ölçme","Kısa cetvel, mezura",["Evden beş nesne seçin: silgi, kitap, masa, kapı, kalem.","Çocuk her biri için kısa cetvel mi, uzun mezura mı gerektiğini söylesin.","Birlikte ölçüp tahmini kontrol edin."],"Masanın boyunu kısa cetvelle ölçmek neden zor?"),
-  k3cgram:HCx("Mutfakta Kütle","Kütle ölçme","Un, şeker ya da pirinç paketleri",["Mutfaktaki paketlerin üstündeki kütle yazılarını okuyun.","Kilogram yazanları grama, 1000 gram yazanları kilograma çevirin.","Çocuk sonucu söylesin, siz kontrol edin."],"2 kilogram un kaç gramdır?"),
+  k3cgram:HCx("Mutfakta Kütle","Kütle ölçme","Un, şeker ya da pirinç paketleri",["Mutfaktaki paketlerin üstündeki kütle yazılarını okuyun.","Kilogram yazanları grama, 1000 gram yazanları kilograma çevirin.","Çocuk sonucu söylesin, siz kontrol edin."],"1 kilogram un kaç gramdır?"),
   k3cenaz:HCx("En Az Parayla","Paralar","Oyuncak paralar ya da kâğıda çizilmiş paralar",["Evdeki birkaç eşyaya fiyat etiketi yapıştırın: 35 TL, 80 TL, 175 TL.","Çocuk her fiyatı en az sayıda kâğıt parayla ödesin.","Paraları sayıp tutarı birlikte kontrol edin."],"80 TL'yi en az kaç kâğıt parayla ödersin?")};
 Object.keys(K3C_DEF).forEach(b=>{const id=b+"3",D=K3C_DEF[b];if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:D[1],ico:D[2],task:D[3]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=K3C_ENG[b];if(typeof HOME!=="undefined")HOME[id]=K3C_EV[b];
   if(SETS[10]&&SETS[10][3]){if(SETS[10][3].includes(D[0]))SETS[10][3]=SETS[10][3].map(k=>k===D[0]?id:k);else if(!SETS[10][3].includes(id))SETS[10][3].push(id)}});
@@ -69172,6 +69172,8 @@ const K=[
  [/ Tahmini bu sayıya en yakın olan hayvana dokun\./," En yakın tahmin kimin?"],
  [/Sincap önce (\d+) kestaneyi kirpiye, sonra (\d+) kestaneyi tavşana verdi\. Sincabın kaç kestanesi kaldı\?/,"Sincap kirpiye $1, tavşana $2 kestane verdi. Kaç kestane kaldı?"],
  [/ Terazinin dengede durması için sağ kefeye hangi sepet konmalı\?/," Denge için hangi sepet eklenmeli?"],
+ [/^Sol kefede (.+?), sağ kefede /,"Sol kefede $1, sağda "],
+ [/Kirpi sincaptan (\d+) (eksik|fazla) kestane topladı\. Kirpinin kaç kestane topladığını/,"Kirpi $1 $2 topladı. Kirpinin kestanesini"],
  [/Tavşan havuçların bir kısmını yedi ve (\d+) havucu kaldı\./,"Bir kısmını yedi, $1 havucu kaldı."],
  [/^Kirpi sepetinden (\d+) armut alıp tavşana verdi\./,"Kirpi tavşana $1 armut verdi."],[/ Başlangıçta kirpinin sepetinde kaç armut vardı\?/," Başta sepette kaç armut vardı?"],
  [/Sincap da mantar koyunca sepette (\d+) mantar oldu\. Sincap sepete kaç mantar koydu\?/,"Sincap da koyunca $1 mantar oldu. Sincap kaç koydu?"],
@@ -69288,4 +69290,4 @@ if(typeof startPlay==="function"){const eskiP=startPlay;startPlay=function(){kap
 window.okitDeniz={ac,kapat};
 try{if(document.getElementById("screen-home")&&!document.getElementById("screen-home").hidden)kart()}catch(e){}
 })();
-</script><script id="pilot-acik">/* PİLOT: test sayfasında bütün aylar ve günler açık (demoda kilit aynen kalır) */try{if(!store.full){store.full=true;save()}if(typeof renderHome==="function")renderHome()}catch(e){console.error("pilot acik",e)}</script></body></html>
+</script><script id="pilot-acik">/* PİLOT: test sayfasında bütün aylar ve günler açık (demoda kilit aynen kalır) */try{if(!store.full){store.full=true;save()}if(store.grade&&typeof renderHome==="function")renderHome()}catch(e){console.error("pilot acik",e)}</script></body></html>
