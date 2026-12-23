@@ -30241,7 +30241,13 @@ const TF_ease=v=>v<0?0:v>1?1:1-Math.pow(1-v,3);
 // tek renk fener: 3D fener gri tona çekilip tek renge boyanır (kural kartında da zincirde de aynı görünüm)
 const TF_LANF=["grayscale(1) sepia(1) saturate(7) hue-rotate(8deg) brightness(1.25)","grayscale(1) sepia(1) saturate(5) hue-rotate(170deg) brightness(1.05)","grayscale(1) sepia(1) saturate(5) hue-rotate(225deg) brightness(1.05)"];
 const TF_LANN=["sarı","mavi","mor"],TF_LANC=["#ffd85c","#5aa0f0","#b07cff"];
-function TF_lan(x,cx,cy,w,v){x.save();x.filter=TF_LANF[v]||"none";TARA1_SP(x,"e_1f3ee",cx,cy,w);x.restore()}
+// Safari'de canvas filter yok: fener rengi bir kez piksel piksel boyanmış ayrı tuvalden çizilir (her tarayıcıda aynı)
+const TF_LANRGB=[[255,200,40],[60,140,245],[165,100,255]],TF_LANC2={};
+function TF_lanTuval(v){if(TF_LANC2[v])return TF_LANC2[v];const N=160,oc=document.createElement("canvas");oc.width=oc.height=N;const o=oc.getContext("2d");if(!TARA1_SP(o,"e_1f3ee",N/2,N/2,N))return null;
+  let d;try{d=o.getImageData(0,0,N,N)}catch(e){return null}const p=d.data,[R,G,B]=TF_LANRGB[v]||TF_LANRGB[0];let dolu=0;
+  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;dolu++;const l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255,k=.28+l*1.05;p[i]=Math.min(255,R*k);p[i+1]=Math.min(255,G*k);p[i+2]=Math.min(255,B*k)}
+  if(!dolu)return null;o.putImageData(d,0,0);TF_LANC2[v]=oc;return oc}
+function TF_lan(x,cx,cy,w,v){const c=TF_lanTuval(v);if(c){x.drawImage(c,cx-w/2,cy-w/2,w,w);return}x.save();x.filter=TF_LANF[v]||"none";TARA1_SP(x,"e_1f3ee",cx,cy,w);x.restore()}
 TF.fener={
   make(f){Object.assign(f,{_tf:"fener",n:9,k:2,rule:[0,0,1],okti:[0,0,1,0,0,1,0,1,1],a:"ok",ask:"",celebMs:3000,
     q:"Okti bir feneri yanlış renkte asmış. Yanlış feneri bul ve düzelt.",hint:"Fenerleri üçer üçer karşılaştır.",stepTxt:"son gruptaki ortadaki mavi fener sarı olmalı",ansTxt:"Üç grup da sarı, sarı, mavi."})},
