@@ -69144,189 +69144,28 @@ if(typeof dailyFacts2==="function"&&!window._rotaQ){window._rotaQ=1;const _d=dai
     f.q=iz?(f.loop?`Dino kartları ${f.loop} kez sırayla izliyor. Her kart için dinonun gideceği kareye dokun.`:"Dino kartları sırayla izliyor. Her kart için dinonun gideceği kareye dokun.")
           :"Dino kartları sırayla izliyor. Her kart için dinonun gideceği taşa dokun."})}catch(e){}return out}}
 })();
-</script><script id="yaz-macera">// =====================================================================================
-// OKTİ'NİN YAZ MACERASI (takvim dışı yaz oyunu)
-// 10 ada × 3 bölüm = 30 labirent. Takvimde bitirilen her yaz günü 1 anahtar = 1 bölüm.
-// Var olan motora dokunmaz: renderHome ve startPlay sarılır, ekran kendi katmanında açılır.
-// İlerleme: store.yaz = {bitti:[...], yildiz:n, elmas:n, en:{bölüm:[yıldız,elmas]}, ek:n (yalnız test)}
-// Eski Safari için regex lookbehind yok.
-// =====================================================================================
-;(function(){
-"use strict";
-const YAZ_BAS="2027-06-18",YAZ_SON="2027-08-31",ADA=10,BOL=3,TOPLAM=ADA*BOL;
-
-// ---------- görsel yardımcıları (Fluent) ----------
-const IMK={kaya:"hr_rock",yildiz:"hr_star",elmas:"hr_gem_stone",anahtar:"e_1f511",dalga:"hr_water_wave",kapi:"hr_door",palmiye:"hr_palm_tree",tekne:"hr_sailboat"};
-function src(k){try{const im=window.SPR&&SPR.IM&&SPR.IM[IMK[k]||k];return im?im.src:""}catch(e){return""}}
-function img(k,cls){const s=src(k);return s?`<img class="${cls||""}" src="${s}" alt="" draggable="false">`:""}
-function okti(){try{return typeof mascot==="function"?mascot("happy"):""}catch(e){return""}}
-
-// ---------- tohumlu rastgele ----------
-function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
-
-// ---------- bölüm üretimi ----------
-// Hücreler: "." boş, "#" kaya, "*" yıldız, "g" elmas, "k" anahtar, "G" anahtarlı kapı, "D" çıkış kapısı, "S" başlangıç, "R","L","U","V" akıntı (sağ, sol, yukarı, aşağı)
-const YON={R:[1,0],L:[-1,0],U:[0,-1],V:[0,1]};
-function ayar(L){const ada=Math.floor(L/BOL),b=L%BOL;
-  return{N:[5,5,6,6,7,7,8,8,8,8][ada],yildiz:Math.min(5,3+Math.floor(ada/3)),elmas:ada<1?0:ada<5?1:2,kaya:[.14,.18,.2,.22,.24,.24,.26,.26,.28,.3][ada]+b*.01,akinti:ada<3?0:ada<6?2:3,kapi:ada>=6,ada,b}}
-function uret(L){const A=ayar(L),N=A.N;
-  for(let dn=0;dn<4000;dn++){const r=rng(9157+L*7919+dn*104729);const g=[];for(let y=0;y<N;y++){g.push([]);for(let x=0;x<N;x++)g[y].push(".")}
-    const bos=()=>{for(let t=0;t<200;t++){const x=Math.floor(r()*N),y=Math.floor(r()*N);if(g[y][x]===".")return[x,y]}return null};
-    // başlangıç sol üst köşe bölgesi, kapı sağ alt bölgesi
-    const S=[Math.floor(r()*2),Math.floor(r()*2)],D=[N-1-Math.floor(r()*2),N-1-Math.floor(r()*2)];g[S[1]][S[0]]="S";g[D[1]][D[0]]="D";
-    if(A.kapi){const kom=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[D[0]+dx,D[1]+dy]).filter(([x,y])=>x>=0&&y>=0&&x<N&&y<N&&g[y][x]===".");if(!kom.length)continue;const gi=Math.floor(r()*kom.length);kom.forEach(([x,y],i)=>g[y][x]=i===gi?"G":"#")}
-    const nk=Math.round(N*N*A.kaya);for(let i=0;i<nk;i++){const p=bos();if(p)g[p[1]][p[0]]="#"}
-    for(let i=0;i<A.akinti;i++){const p=bos();if(p)g[p[1]][p[0]]="RLUV"[Math.floor(r()*4)]}
-    let ok=true;const put=c=>{const p=bos();if(!p){ok=false;return}g[p[1]][p[0]]=c};
-    for(let i=0;i<A.yildiz;i++)put("*");for(let i=0;i<A.elmas;i++)put("g");if(A.kapi)put("k");if(!ok)continue;
-    const lv={L,N,g:g.map(s=>s.join("")),S};const c=coz(lv);if(!c)continue;
-    if(c.adim<N+3)continue;lv.adim=c.adim;return lv}
-  return null}
-
-// ---------- hareket kuralı (oyun ve BFS aynı fonksiyonu kullanır) ----------
-function hucre(lv,x,y){return lv.g[y][x]}
-function gecilir(lv,x,y,anahtar){if(x<0||y<0||x>=lv.N||y>=lv.N)return false;const c=hucre(lv,x,y);if(c==="#")return false;if(c==="G"&&!anahtar)return false;return true}
-// tek adım: [x,y] ve toplanan hücre listesi döner; geçilemezse null
-function adim(lv,x,y,dx,dy,anahtar){let nx=x+dx,ny=y+dy;if(!gecilir(lv,nx,ny,anahtar))return null;const yol=[[nx,ny]];
-  for(let t=0;t<12;t++){const c=hucre(lv,nx,ny);if(!YON[c])break;const [ax,ay]=YON[c],tx=nx+ax,ty=ny+ay;if(!gecilir(lv,tx,ty,anahtar||yol.some(([px,py])=>hucre(lv,px,py)==="k")))break;nx=tx;ny=ty;yol.push([nx,ny])}
-  return{x:nx,y:ny,yol}}
-
-// ---------- BFS: tüm yıldızlar, elmaslar ve kapı ----------
-function coz(lv){const N=lv.N,esya=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=hucre(lv,x,y);if(c==="*"||c==="g"||c==="k")esya.push(y*N+x)}
-  const bit=p=>esya.indexOf(p),tam=(1<<esya.length)-1,kbit=esya.findIndex(p=>hucre(lv,p%N,Math.floor(p/N))==="k");
-  const bas=[lv.S[0],lv.S[1],0],gor=new Set([bas.join(",")]);let q=[bas],d=0;
-  while(q.length){const nq=[];for(const [x,y,m] of q){const c=hucre(lv,x,y);if(c==="D"&&m===tam)return{adim:d};
-      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const anah=kbit>=0&&(m>>kbit)&1;const s=adim(lv,x,y,dx,dy,anah);if(!s)continue;let m2=m;s.yol.forEach(([px,py])=>{const i=bit(py*N+px);if(i>=0)m2|=1<<i});
-        const k=s.x+","+s.y+","+m2;if(!gor.has(k)){gor.add(k);nq.push([s.x,s.y,m2])}}}q=nq;d++}
-  return null}
-
-const BOLUMLER=[];function bolum(L){if(!BOLUMLER[L])BOLUMLER[L]=uret(L);return BOLUMLER[L]}
-window._yazBolum=bolum;window._yazCoz=coz;window._yazAdim=adim;window._yazTOPLAM=TOPLAM;
-
-// ---------- ilerleme ----------
-function yz(){if(!store.yaz||typeof store.yaz!=="object")store.yaz={bitti:[],yildiz:0,elmas:0,en:{}};const s=store.yaz;s.bitti=s.bitti||[];s.en=s.en||{};s.yildiz=s.yildiz||0;s.elmas=s.elmas||0;return s}
-function anahtar(){let n=0;try{const G=store.daysG||{},gun=new Set();Object.keys(G).forEach(g=>{const D=G[g]||{};Object.keys(D).forEach(k=>{const v=D[k];const m=+k.slice(5,7);if(v&&!v.preview&&m>=6&&m<=8)gun.add(k)})});n=gun.size}catch(e){}
-  if(store.full)n+=(yz().ek||0);return n}
-function gorunur(){try{return!!store.full||(todayStr>=YAZ_BAS&&todayStr<=YAZ_SON)}catch(e){return false}}
-function siradaki(){const s=yz();let i=0;while(i<TOPLAM&&s.bitti.indexOf(i)>=0)i++;return i}
-function durum(L){const s=yz();if(s.bitti.indexOf(L)>=0)return"bitti";if(L<anahtar()&&L===siradaki())return"sirada";if(L<anahtar())return"bekliyor";return"kilitli"}
-
-// ---------- stil ----------
-const css=`#yaz-ekran{position:fixed;inset:0;z-index:9000;overflow-y:auto;background:linear-gradient(#bfe7ff,#7cc8f0 60%,#5aaee0);font-family:inherit;-webkit-overflow-scrolling:touch}
-#yaz-ekran .yw{max-width:430px;margin:0 auto;padding:10px 12px 28px;box-sizing:border-box}
-#yaz-ekran .yb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-#yaz-ekran .yt{font-weight:800;font-size:1.15rem;color:#123a5a}
-#yaz-ekran button{font:inherit;border:0;border-radius:14px;padding:9px 14px;font-weight:700;cursor:pointer;background:#fff;color:#2b2a33;box-shadow:0 2px 0 rgba(0,0,0,.12)}
-#yaz-ekran button.ana{background:#7c5cff;color:#fff}
-#yaz-ekran .pil{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px 10px;font-weight:800;color:#1d3f6e}
-#yaz-ekran .pil img{width:22px;height:22px}
-#yaz-ekran .not{background:#fff;border-radius:16px;padding:10px 12px;margin:8px 0;color:#2b2a33;font-size:.95rem}
-#yaz-ekran .deniz{position:relative;width:100%;aspect-ratio:360/820;border-radius:22px;background:radial-gradient(circle at 30% 20%,#9ddcff,#4aa3dc);overflow:hidden}
-#yaz-ekran .deniz svg.yol{position:absolute;inset:0;width:100%;height:100%}
-#yaz-ekran .ada{position:absolute;width:30%;transform:translate(-50%,-50%);text-align:center}
-#yaz-ekran .ada .kum{position:relative;width:100%;aspect-ratio:1.6;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffe7a8,#f2c97a 70%,#e6b15e);box-shadow:0 0 0 5px rgba(255,255,255,.35)}
-#yaz-ekran .ada.kilit .kum{filter:grayscale(.85) brightness(.9)}
-#yaz-ekran .ada .kum img.palm{position:absolute;left:50%;bottom:30%;width:46%;transform:translateX(-50%)}
-#yaz-ekran .ada .ad{font-weight:800;font-size:.75rem;color:#123a5a;margin-top:1px}
-#yaz-ekran .bols{display:flex;justify-content:center;gap:3px;margin-top:2px}
-#yaz-ekran .bl{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;border:2px solid #fff;padding:0;box-shadow:none}
-#yaz-ekran .bl.bitti{background:#3dbb8a;color:#fff}
-#yaz-ekran .bl.sirada{background:#7c5cff;color:#fff;animation:yzp 1.2s infinite}
-#yaz-ekran .bl.bekliyor{background:#fff;color:#7c5cff}
-#yaz-ekran .bl.kilitli{background:#c9d3dc;color:#6f7b86}
-#yaz-ekran .bl img{width:18px;height:18px}
-@keyframes yzp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-#yaz-ekran .gemi{position:absolute;width:15%;transform:translate(-50%,-70%);pointer-events:none;transition:left .6s,top .6s}
-#yaz-ekran .gemi img{width:100%}#yaz-ekran .gemi .ok2{position:absolute;left:18%;top:-38%;width:58%}
-#yaz-ekran .ok2 svg,#yaz-ekran .okh svg{width:100%;height:100%;display:block}
-#yaz-ekran .izgara{display:grid;gap:3px;background:#3d8fc6;padding:5px;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none;margin:6px auto}
-#yaz-ekran .hc{position:relative;background:#f6e3b4;border-radius:8px;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
-#yaz-ekran .hc.su{background:#9ad6f5}
-#yaz-ekran .hc img{width:78%;height:78%;object-fit:contain}
-#yaz-ekran .hc .ar{position:absolute;right:2px;bottom:0;font-size:.8rem;font-weight:900;color:#0d4f7a}
-#yaz-ekran .hc .kl{position:absolute;right:1px;top:1px;width:38%!important;height:38%!important}
-#yaz-ekran .hc.kapali img.kp{filter:grayscale(.6) brightness(.7)}
-#yaz-ekran .hc.cikis{background:#c9f1d8}
-#yaz-ekran .okh{position:absolute;inset:4%;z-index:2;transition:transform .12s}
-#yaz-ekran .tus{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:6px}
-#yaz-ekran .tus button{font-size:1.5rem;padding:0;border-radius:16px}
-#yaz-ekran .hedef{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-#yaz-ekran .bitis{background:#fff;border-radius:20px;padding:14px;text-align:center;margin-top:8px}
-#yaz-ekran .bitis .ok3{width:110px;height:110px;margin:0 auto}
-#yaz-ekran .bitis .ok3 svg{width:100%;height:100%}
-.yaz-kart{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:20px;padding:12px 14px;background:linear-gradient(90deg,#4aa3dc,#7cc8f0);color:#fff;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.12);text-align:left}
-.yaz-kart img{width:40px;height:40px}.yaz-kart small{display:block;font-weight:600;font-size:.82rem;opacity:.95}`;
-function stil(){if(document.getElementById("yaz-stil"))return;const s=document.createElement("style");s.id="yaz-stil";s.textContent=css;document.head.appendChild(s)}
-
-// ---------- ekran katmanı ----------
-let EK=null,AKTIF=null;
-function ekran(){stil();if(!EK){EK=document.createElement("div");EK.id="yaz-ekran";document.body.appendChild(EK)}EK.hidden=false;document.body.style.overflow="hidden";return EK}
-function kapat(){if(EK){EK.hidden=true;EK.innerHTML=""}AKTIF=null;document.body.style.overflow="";try{if(typeof renderHome==="function"&&!$("#screen-home").hidden)renderHome()}catch(e){}}
-function bip(f){try{if(typeof beep==="function")beep(f||600,.06,"triangle",.06)}catch(e){}}
-
-// ada konumları (yüzde)
-const ADAP=[[24,7],[72,15],[30,25],[74,34],[26,44],[72,53],[28,63],[74,72],[30,82],[70,92]];
-function harita(){const e=ekran(),s=yz(),n=anahtar(),sr=siradaki();AKTIF=null;
-  const ip=Math.min(ADA-1,Math.floor(Math.min(sr,TOPLAM-1)/BOL)),gp=ADAP[ip];
-  let yol="";ADAP.forEach(([x,y],i)=>{yol+=(i?" L ":"M ")+(x*3.6)+" "+(y*8.2)});
-  const adalar=ADAP.map(([x,y],i)=>{const kil=i*BOL>=n&&s.bitti.indexOf(i*BOL)<0;
-    const b=[0,1,2].map(j=>{const L=i*BOL+j,d=durum(L);const ic=d==="bitti"?"✓":d==="kilitli"?img("anahtar"):String(j+1);return`<button class="bl ${d}" data-l="${L}" aria-label="Ada ${i+1} Bölüm ${j+1}">${ic}</button>`}).join("");
-    return`<div class="ada${kil?" kilit":""}" style="left:${x}%;top:${y}%"><div class="kum">${img("palmiye","palm")}</div><div class="ad">Ada ${i+1}</div><div class="bols">${b}</div></div>`}).join("");
-  const bos=n===0?`<div class="not"><b>Haritada her bölüm bir anahtarla açılır.</b><br>Takvimde bir günü bitir, 1 anahtar kazan.</div>`:sr>=TOPLAM?`<div class="not"><b>Bütün adaları gezdin!</b> Harika bir yaz oldu.</div>`:sr>=n?`<div class="not">Sıradaki bölüm için yeni bir anahtar gerekiyor. Takvimde bir gün bitir.</div>`:`<div class="not">Mor bölüme dokun ve maceraya başla.</div>`;
-  e.innerHTML=`<div class="yw"><div class="yb"><button id="yz-geri">← Ana sayfa</button><span class="pil">${img("anahtar")} ${n}</span></div>
-  <div class="yb"><span class="yt">Okti'nin Yaz Macerası</span><span><span class="pil">${img("yildiz")} ${s.yildiz}</span> <span class="pil">${img("elmas")} ${s.elmas}</span></span></div>${bos}
-  ${store.full?`<div class="yb" style="justify-content:flex-start;gap:6px"><button id="yz-ek">+5 anahtar</button><button id="yz-sil">Haritayı sıfırla</button><span style="font-size:.75rem;color:#123a5a">Yalnız test</span></div>`:""}
-  <div class="deniz"><svg class="yol" viewBox="0 0 360 820" preserveAspectRatio="none"><path d="${yol}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" opacity=".8"/></svg>${adalar}
-  <div class="gemi" style="left:${gp[0]+(gp[0]<50?17:-17)}%;top:${gp[1]+1}%">${img("tekne")}<div class="ok2">${okti()}</div></div></div></div>`;
-  $("#yz-geri").onclick=kapat;
-  const ek=document.getElementById("yz-ek");if(ek)ek.onclick=()=>{yz().ek=(yz().ek||0)+5;save();harita()};
-  const sl=document.getElementById("yz-sil");if(sl)sl.onclick=()=>{store.yaz={bitti:[],yildiz:0,elmas:0,en:{},ek:0};save();harita()};
-  e.querySelectorAll(".bl").forEach(b=>b.onclick=()=>{const L=+b.dataset.l,d=durum(L);if(d==="sirada"||d==="bitti"){bip(660);oyna(L)}else{const nt=e.querySelector(".not");if(nt)nt.innerHTML=d==="kilitli"?"Bu bölüm için anahtar gerekiyor. Takvimde bir gün bitir.":"Önce sıradaki mor bölümü bitir.";bip(300)}});
-  e.scrollTop=0}
-
-// ---------- bölüm oyunu ----------
-function oyna(L){const lv=bolum(L);if(!lv){harita();return}const e=ekran();
-  const st={x:lv.S[0],y:lv.S[1],al:new Set(),anahtar:false,bitti:false,adim:0};AKTIF={L,lv,st};
-  const N=lv.N,yT=lv.g.join("").split("*").length-1,eT=lv.g.join("").split("g").length-1;
-  const ada=Math.floor(L/BOL)+1,bo=L%BOL+1;
-  e.innerHTML=`<div class="yw"><div class="yb"><button id="yz-har">← Harita</button><span class="yt">Ada ${ada}, Bölüm ${bo}</span><button id="yz-bas">Baştan</button></div>
-  <div class="not" id="yz-hedef" style="text-align:center"></div><div class="izgara" id="yz-iz"></div>
-  <div class="tus"><span></span><button data-d="U" aria-label="Yukarı">⬆️</button><span></span><button data-d="L" aria-label="Sola">⬅️</button><button data-d="V" aria-label="Aşağı">⬇️</button><button data-d="R" aria-label="Sağa">➡️</button></div><div id="yz-son"></div></div>`;
-  const iz=document.getElementById("yz-iz"),W=Math.min(window.innerWidth-28,402,Math.max(260,window.innerHeight-330));iz.style.width=W+"px";iz.style.gridTemplateColumns=`repeat(${N},1fr)`;
-  function ciz(){const yS=[...st.al].filter(k=>{const [x,y]=k.split(",").map(Number);return hucre(lv,x,y)==="*"}).length,eS=[...st.al].filter(k=>{const [x,y]=k.split(",").map(Number);return hucre(lv,x,y)==="g"}).length;st.yS=yS;st.eS=eS;
-    document.getElementById("yz-hedef").innerHTML=`<div class="hedef"><span class="pil">${img("yildiz")} ${yS} / ${yT}</span>${eT?`<span class="pil">${img("elmas")} ${eS} / ${eT}</span>`:""}${lv.g.join("").indexOf("k")>=0?`<span class="pil">${img("anahtar")} ${st.anahtar?"var":"yok"}</span>`:""}</div><div style="margin-top:4px">${yS<yT?"Bütün yıldızları topla, kapıya git.":"Şimdi kapıya git!"}</div>`;
-    let h="";for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=hucre(lv,x,y),al=st.al.has(x+","+y);let ic="",cl="hc";
-      if(c==="#")ic=img("kaya");else if(c==="*"&&!al)ic=img("yildiz");else if(c==="g"&&!al)ic=img("elmas");else if(c==="k"&&!al)ic=img("anahtar");
-      else if(c==="G"){cl+=st.anahtar?"":" kapali";ic=img("kapi","kp")+(st.anahtar?"":img("anahtar","kl"))}else if(c==="D"){cl+=" cikis";ic=img("kapi")}else if(YON[c]){cl+=" su";ic=img("dalga")+`<span class="ar">${{R:"→",L:"←",U:"↑",V:"↓"}[c]}</span>`}
-      if(x===st.x&&y===st.y)ic+=`<div class="okh">${okti()}</div>`;h+=`<div class="${cl}">${ic}</div>`}
-    iz.innerHTML=h}
-  function git(d){if(st.bitti)return;const [dx,dy]=YON[d];const s=adim(lv,st.x,st.y,dx,dy,st.anahtar);if(!s){bip(220);return}
-    s.yol.forEach(([px,py])=>{const c=hucre(lv,px,py),k=px+","+py;if((c==="*"||c==="g"||c==="k")&&!st.al.has(k)){st.al.add(k);if(c==="k")st.anahtar=true;bip(c==="g"?880:760)}});
-    st.x=s.x;st.y=s.y;st.adim++;if(s.yol.length>1)bip(500);ciz();
-    if(hucre(lv,st.x,st.y)==="D"){if(st.yS<yT){const h=document.getElementById("yz-hedef");if(h)h.lastChild.textContent="Kapı açılmadı. Önce bütün yıldızları topla.";bip(260)}else bitir()}}
-  function bitir(){st.bitti=true;const s=yz();if(s.bitti.indexOf(L)<0)s.bitti.push(L);const e0=s.en[L]||[0,0];s.en[L]=[Math.max(e0[0],st.yS),Math.max(e0[1],st.eS)];
-    s.yildiz=0;s.elmas=0;Object.keys(s.en).forEach(k=>{s.yildiz+=s.en[k][0];s.elmas+=s.en[k][1]});save();bip(990);
-    const son=document.getElementById("yz-son"),sonraki=L+1<TOPLAM&&durum(L+1)==="sirada";
-    son.innerHTML=`<div class="bitis"><div class="ok3">${typeof mascot==="function"?mascot("wow"):""}</div><b style="font-size:1.2rem">Bölüm bitti!</b><div class="hedef" style="margin:8px 0"><span class="pil">${img("yildiz")} ${st.yS}</span>${eT?`<span class="pil">${img("elmas")} ${st.eS} / ${eT}</span>`:""}</div>
-      <div class="yb" style="justify-content:center"><button id="yz-h2">Haritaya dön</button>${sonraki?`<button class="ana" id="yz-snr">Sonraki bölüm</button>`:""}</div></div>`;
-    document.getElementById("yz-h2").onclick=()=>{bip();harita()};const sn=document.getElementById("yz-snr");if(sn)sn.onclick=()=>{bip();oyna(L+1)};son.scrollIntoView({behavior:"smooth",block:"end"})}
-  AKTIF.git=git;AKTIF.bitir=bitir;
-  e.querySelectorAll(".tus button").forEach(b=>b.onclick=()=>git(b.dataset.d));
-  document.getElementById("yz-har").onclick=()=>{bip();harita()};document.getElementById("yz-bas").onclick=()=>{bip();oyna(L)};
-  let t0=null;iz.addEventListener("touchstart",ev=>{const t=ev.touches[0];t0=[t.clientX,t.clientY]},{passive:true});
-  iz.addEventListener("touchend",ev=>{if(!t0)return;const t=ev.changedTouches[0],dx=t.clientX-t0[0],dy=t.clientY-t0[1];t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;git(Math.abs(dx)>Math.abs(dy)?(dx>0?"R":"L"):(dy>0?"V":"U"))});
-  let p0=null;iz.addEventListener("pointerdown",ev=>{if(ev.pointerType==="touch")return;p0=[ev.clientX,ev.clientY]});
-  iz.addEventListener("pointerup",ev=>{if(!p0)return;const dx=ev.clientX-p0[0],dy=ev.clientY-p0[1];p0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;git(Math.abs(dx)>Math.abs(dy)?(dx>0?"R":"L"):(dy>0?"V":"U"))});
-  ciz();e.scrollTop=0}
-document.addEventListener("keydown",ev=>{if(!AKTIF||!AKTIF.git||!EK||EK.hidden)return;const m={ArrowUp:"U",ArrowDown:"V",ArrowLeft:"L",ArrowRight:"R"}[ev.key];if(m){ev.preventDefault();AKTIF.git(m)}});
-
-// ---------- ana sayfa kartı ----------
-function kart(){try{const tab=document.getElementById("tab-bugun");if(!tab)return;let k=document.getElementById("yaz-kart");if(!gorunur()){if(k)k.remove();return}stil();
-    const n=anahtar(),s=yz();if(!k){k=document.createElement("button");k.id="yaz-kart";k.className="yaz-kart";const hero=tab.querySelector(".hero");if(hero&&hero.nextSibling)tab.insertBefore(k,hero.nextSibling);else tab.prepend(k);k.onclick=()=>{bip(700);harita()}}
-    k.innerHTML=`${img("palmiye")}<span style="flex:1">🏝 Okti'nin Yaz Macerası<small>${n?`${n} anahtar, ${s.bitti.length} / ${TOPLAM} bölüm bitti`:"Takvimde günü bitir, anahtar kazan"}</small></span>${img("anahtar")}<b>${n}</b>`}catch(e){console.error("yaz kart",e)}}
+</script><script id="deniz-oyun">/* PİLOT: ana sayfada "Okti ve İnci Prenses" deniz oyunu kartı (eski labirent Yaz Macerası yerine). Oyun tam ekran açılır, sol alttaki Çık ile dönülür. */
+(function(){
+const URL_OYUN="/okti-deniz-deneme/";
+function gorunur(){try{return!!store.full||(todayStr>="2027-06-18"&&todayStr<="2027-08-31")}catch(e){return false}}
+function stil(){if(document.getElementById("deniz-stil"))return;const s=document.createElement("style");s.id="deniz-stil";s.textContent=`
+.deniz-kart{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 4px;padding:12px 14px;border:0;border-radius:20px;cursor:pointer;text-align:left;color:#fff;font:800 17px/1.2 inherit;
+ background:linear-gradient(135deg,#1aa3d9,#1b5fb3 60%,#3b2a9a);box-shadow:0 6px 18px rgba(27,95,179,.35)}
+.deniz-kart small{display:block;font-weight:600;font-size:13px;opacity:.92;margin-top:3px}
+.deniz-kart .dk-ic{font-size:34px;line-height:1}
+#deniz-ekran{position:fixed;inset:0;z-index:9999;background:#0b3d6b}
+#deniz-ekran iframe{width:100%;height:100%;border:0;display:block}
+#deniz-cik{position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:9px 14px;border:0;border-radius:999px;background:rgba(20,20,60,.75);color:#fff;font:800 15px system-ui;cursor:pointer}`;document.head.appendChild(s)}
+function ac(){stil();let e=document.getElementById("deniz-ekran");if(e)return;e=document.createElement("div");e.id="deniz-ekran";
+  let sn=2;try{sn=store.grade||2}catch(_){}e.innerHTML='<iframe src="'+URL_OYUN+'?sinif='+sn+'" allow="autoplay; fullscreen" title="Okti ve İnci Prenses"></iframe><button id="deniz-cik">✕ Çık</button>';document.body.appendChild(e);document.body.style.overflow="hidden";
+  document.getElementById("deniz-cik").onclick=kapat}
+function kapat(){const e=document.getElementById("deniz-ekran");if(e)e.remove();document.body.style.overflow=""}
+function kart(){try{const tab=document.getElementById("tab-bugun");if(!tab)return;let k=document.getElementById("deniz-kart");if(!gorunur()){if(k)k.remove();return}stil();
+  if(!k){k=document.createElement("button");k.id="deniz-kart";k.className="deniz-kart";const hero=tab.querySelector(".hero");if(hero&&hero.nextSibling)tab.insertBefore(k,hero.nextSibling);else tab.prepend(k);k.onclick=ac}
+  k.innerHTML='<span class="dk-ic">🐙</span><span style="flex:1">Okti ve İnci Prenses<small>Denizde inci topla, matematik kapılarını aç, prensesi kurtar</small></span><span class="dk-ic">🌊</span>'}catch(e){console.error("deniz kart",e)}}
 if(typeof renderHome==="function"){const eski=renderHome;renderHome=function(){const r=eski.apply(this,arguments);kart();return r}}
-if(typeof startPlay==="function"){const eskiP=startPlay;startPlay=function(){if(EK&&!EK.hidden){EK.hidden=true;EK.innerHTML="";AKTIF=null;document.body.style.overflow=""}return eskiP.apply(this,arguments)}}
-window.yazMacera={harita,oyna,kapat,anahtar,durum,siradaki,gorunur,get aktif(){return AKTIF}};
+if(typeof startPlay==="function"){const eskiP=startPlay;startPlay=function(){kapat();return eskiP.apply(this,arguments)}}
+window.okitDeniz={ac,kapat};
 try{if(document.getElementById("screen-home")&&!document.getElementById("screen-home").hidden)kart()}catch(e){}
 })();
 </script><script id="pilot-acik">/* PİLOT: test sayfasında bütün aylar ve günler açık (demoda kilit aynen kalır) */try{if(!store.full){store.full=true;save()}if(typeof renderHome==="function")renderHome()}catch(e){console.error("pilot acik",e)}</script></body></html>
