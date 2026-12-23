@@ -33487,6 +33487,245 @@ Object.keys(T1A_DEF).forEach(b=>{const id=b+"1";if(!GFACT[id])return;GFACT[id]=G
 }catch(e){console.error("YAZ HATA temmuz1a",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eaf7e8";x.fillRect(0,0,W,H)};
+// TEMMUZ · temmuz2a · 2. sınıf · Yaz Ligi
+// ALAN ADI TUZAĞI: üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, alt, wrong, S, mode kendi verin için kullanılmaz.
+
+// ---------------------------------------------------------------- ORTAK KİT
+const t2aUyar=(S,m)=>{if(!window._otoDry)S.uy={t:S.t,m}};
+const t2aUst=(x,W,S,yon)=>{const uy=!S.locked&&S.uy&&S.t-S.uy.t<150;m6Pill(x,S.locked?S.f.oktiOk:uy?S.uy.m:yon,W/2,26,13,uy?"#8a3b12":"#24506e",uy?"#fff0e0":"rgba(255,255,255,.94)")};
+const t2aPanel=(x,W,ad)=>uiPanel(x,14,60,W-28,298,ad);
+const t2aKes=(x,W,fn)=>{x.save();x.beginPath();x.roundRect(22,78,W-44,280,10);x.clip();fn();x.restore()};
+const t2aSure=S=>{if(!S.locked)return 0;if(S.lt==null)S.lt=S.t;return S.t-S.lt};
+const t2aYum=p=>p<0?0:p>1?1:p*p*(3-2*p);
+const t2aSifir=S=>{S.sel=null;S.msg=null;S.uy=null;S.lt=null;S.cz=0;S.mf={};S.mt={}};
+const t2aTamam=(f,S,A,dogru,bos,yanlis)=>{A.btn("Tamam",()=>{if(S.locked)return;const bm=bos&&bos();if(bm){t2aUyar(S,bm);return}if(dogru())A.done();else{A.fail();t2aUyar(S,yanlis?yanlis():f.failMsg)}},"")};
+const t2aSecN=(r,ans,alts,en0,en1)=>{const o=[ans];for(const v of alts)if(o.length<3&&v!==ans&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);let k=1;while(o.length<3&&k<40){for(const v of [ans+k,ans-k])if(o.length<3&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);k++}const sh=shuffle(r,o);return{opts:sh,ai:sh.indexOf(ans)}};
+const t2aHalka=(x,cx,gy,w,ok)=>{x.fillStyle=ok?"rgba(61,187,138,.5)":"rgba(255,212,59,.65)";x.strokeStyle=ok?"#1f9e63":"#f2a20c";x.lineWidth=3;x.beginPath();x.ellipse(cx,gy,w,Math.max(5,w*.26),0,0,Math.PI*2);x.fill();x.stroke()};
+const t2aUcus=(S,k,hd,sure)=>{const bs=S.mf[k],p=bs?t2aYum((S.t-S.mt[k])/(sure||14)):1;return bs&&p<1?[bs[0]+(hd[0]-bs[0])*p,bs[1]+(hd[1]-bs[1])*p-Math.sin(p*Math.PI)*26,1]:[hd[0],hd[1],0]};
+const T2A_KU=[["girl","#e8574a","#b8392f"],["boy","#3f8fe0","#2a6bb5"],["child","#9b6be0","#7448b8"],["girl","#f59a3c","#d6741a"],["boy","#3dbb8a","#23866a"],["child","#f5c842","#d6a51e"]];
+const t2aKid=(x,cx,gy,h,k,o)=>{const K=T2A_KU[k%6];y4Kid(x,cx,gy,h,Object.assign({head:K[0],ust:[K[1],K[2]],alt:"#2c4a7a",sort:true,kisa:true},o||{}))};
+const W_T2A=380;
+
+const t2aIm=k=>{const im=window.SPR&&SPR.IM[k];return im&&im.complete&&im.naturalWidth?im:null};
+const T2A_RC={};
+const t2aBoya=(k,dh)=>{const key=k+"|"+dh;if(T2A_RC[key])return T2A_RC[key];const im=t2aIm(k);if(!im)return null;if(!dh)return im;const N=256,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d");g.drawImage(im,0,0,N,N);
+  try{const d=g.getImageData(0,0,N,N),p=d.data;for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r0=p[i]/255,g0=p[i+1]/255,b0=p[i+2]/255,mx=Math.max(r0,g0,b0),mn=Math.min(r0,g0,b0),l=(mx+mn)/2,dl=mx-mn;if(dl<.15)continue;const s=dl/(1-Math.abs(2*l-1));let h=mx===r0?((g0-b0)/dl)%6:mx===g0?(b0-r0)/dl+2:(r0-g0)/dl+4;h=(h*60+360)%360;
+      const h2=((h+dh)%360+360)%360,C=(1-Math.abs(2*l-1))*s,X=C*(1-Math.abs((h2/60)%2-1)),m=l-C/2,q=h2<60?[C,X,0]:h2<120?[X,C,0]:h2<180?[0,C,X]:h2<240?[0,X,C]:h2<300?[X,0,C]:[C,0,X];p[i]=Math.round((q[0]+m)*255);p[i+1]=Math.round((q[1]+m)*255);p[i+2]=Math.round((q[2]+m)*255)}g.putImageData(d,0,0)}catch(e){return im}
+  return T2A_RC[key]=c};
+const t2aCiz=(x,k,dh,cx,gy,h)=>{if(window._OR)window._OR.push([k,Math.round(h)]);const c=t2aBoya(k,dh);if(c)x.drawImage(c,cx-h/2,gy-h,h,h)};
+// cisim: 0 küre, 1 silindir, 2 küp, 3 dikdörtgen prizma, 4 kare prizma, 5 üçgen prizma, 6 koni
+const t2aCisim=(x,k,cx,cy,s,renk)=>{x.save();x.lineJoin="round";x.strokeStyle="#7a5a2a";x.lineWidth=2;const R=renk||["#f0c98a","#e3b16a","#c98f52"];
+  if(k===0){const g=x.createRadialGradient(cx-s*.3,cy-s*.3,2,cx,cy,s);g.addColorStop(0,R[0]);g.addColorStop(1,R[2]);x.fillStyle=g;x.beginPath();x.arc(cx,cy,s,0,Math.PI*2);x.fill();x.stroke()}
+  else if(k===1){x.fillStyle=R[1];x.beginPath();x.moveTo(cx-s*.7,cy-s*.7);x.lineTo(cx-s*.7,cy+s*.7);x.ellipse(cx,cy+s*.7,s*.7,s*.25,0,Math.PI,0,true);x.lineTo(cx+s*.7,cy-s*.7);x.closePath();x.fill();x.stroke();x.fillStyle=R[0];x.beginPath();x.ellipse(cx,cy-s*.7,s*.7,s*.25,0,0,Math.PI*2);x.fill();x.stroke()}
+  else if(k===6){x.fillStyle=R[1];x.beginPath();x.moveTo(cx,cy-s);x.lineTo(cx-s*.8,cy+s*.7);x.ellipse(cx,cy+s*.7,s*.8,s*.27,0,Math.PI,0,true);x.closePath();x.fill();x.stroke()}
+  else if(k===5){const w=s*1.6,h=s*1.3,d=s*.55,X=cx-w/2-d/2,Y=cy+h/2+d/2-d;const A=[X,Y+d],B=[X+w,Y+d],C=[X+w/2,Y+d-h];
+    x.fillStyle=R[2];x.beginPath();x.moveTo(B[0],B[1]);x.lineTo(B[0]+d,B[1]-d);x.lineTo(C[0]+d,C[1]-d);x.lineTo(C[0],C[1]);x.closePath();x.fill();x.stroke();
+    x.fillStyle=R[1];x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.lineTo(C[0],C[1]);x.closePath();x.fill();x.stroke()}
+  else{const w=k===2?s*1.3:k===4?s*1.05:s*2,h=k===2?s*1.3:k===4?s*2:s*1.1,d=s*.4,X=cx-w/2-d/2,Y=cy-h/2+d/2;x.fillStyle=R[1];x.beginPath();x.rect(X,Y,w,h);x.fill();x.stroke();x.fillStyle=R[0];x.beginPath();x.moveTo(X,Y);x.lineTo(X+d,Y-d);x.lineTo(X+w+d,Y-d);x.lineTo(X+w,Y);x.closePath();x.fill();x.stroke();x.fillStyle=R[2];x.beginPath();x.moveTo(X+w,Y);x.lineTo(X+w+d,Y-d);x.lineTo(X+w+d,Y+h-d);x.lineTo(X+w,Y+h);x.closePath();x.fill();x.stroke()}
+  x.restore()};
+const T2A_CAD=["küre","silindir","küp","dikdörtgen prizma","kare prizma","üçgen prizma","koni"];
+// sayaç: − değer +
+const t2aAdim=(x,cx,cy,val,ad,w)=>{w=w||64;if(ad)label(x,ad,cx,cy-34,13,"#4a3420");x.fillStyle="#fff";x.strokeStyle="#b58a4e";x.lineWidth=2.5;x.beginPath();x.roundRect(cx-w/2,cy-22,w,44,10);x.fill();x.stroke();label(x,String(val),cx,cy+1,24,"#2b2a33");
+  [[-1,"−"],[1,"+"]].forEach(([s,t])=>{const bx=cx+s*(w/2+24);x.fillStyle=s<0?"#ffe2d6":"#d9f5e6";x.strokeStyle=s<0?"#e0866a":"#3dbb8a";x.beginPath();x.arc(bx,cy,19,0,Math.PI*2);x.fill();x.stroke();label(x,t,bx,cy+1,24,s<0?"#a8442a":"#1f7a50")})};
+const t2aAdimHit=(p,cx,cy,w)=>{w=w||64;for(const s of [-1,1]){if(Math.hypot(p.x-(cx+s*(w/2+24)),p.y-cy)<24)return s}return 0};
+const t2aKesir=(x,n,d,cx,cy,sz,col)=>{col=col||"#2b2a33";label(x,String(n),cx,cy-sz*.62,sz,col);x.strokeStyle=col;x.lineWidth=Math.max(2,sz*.1);x.beginPath();x.moveTo(cx-sz*.5,cy);x.lineTo(cx+sz*.5,cy);x.stroke();label(x,String(d),cx,cy+sz*.66,sz,col)};
+const T2A_B1=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],T2A_O1=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];
+const t2aSoz=n=>{const y=Math.floor(n/100),o=Math.floor(n/10)%10,b=n%10,p=[];if(y)p.push((y>1?T2A_B1[y]+" ":"")+"yüz");if(o)p.push(T2A_O1[o]);if(b)p.push(T2A_B1[b]);return p.join(" ")||"sıfır"};
+const T2A_PR={1:["#f2c94c","#b8891e"],5:["#c7a3e8","#7c4fb0"],10:["#f2a3a3","#b84242"],20:["#a8dcb0","#2f8a46"],50:["#f6c08a","#c06a1e"],100:["#a9cff2","#2f6fb8"],200:["#f2b3d6","#b03f80"]};
+const t2aPara=(x,v,cx,cy,s)=>{s=s||40;const C=T2A_PR[v]||T2A_PR[1];x.save();if(v<5){const R=s*.42;x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.arc(cx+1,cy+2,R,0,7);x.fill();const g=x.createRadialGradient(cx-5,cy-6,2,cx,cy,R);g.addColorStop(0,"#fbe7a1");g.addColorStop(1,"#d4a933");x.fillStyle=g;x.strokeStyle="#a8811f";x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.stroke();label(x,v+" TL",cx,cy+1,Math.round(s*.27),"#5a4210")}
+  else{const w=s*1.5,h=s*.78;x.fillStyle="rgba(0,0,0,.14)";x.beginPath();x.roundRect(cx-w/2+2,cy-h/2+3,w,h,5);x.fill();x.fillStyle=C[0];x.strokeStyle=C[1];x.lineWidth=2;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,5);x.fill();x.stroke();x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=1.5;x.beginPath();x.roundRect(cx-w/2+4,cy-h/2+4,w-8,h-8,3);x.stroke();label(x,v+" TL",cx,cy+1,Math.round(s*.32),C[1])}x.restore()};
+const t2aDugme=(x,cx,cy,w,h,t,on,ren)=>{x.fillStyle=on?"#fff4c9":"#fff";x.strokeStyle=on?"#f2a20c":(ren||"#b58a4e");x.lineWidth=on?3.5:2.5;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,10);x.fill();x.stroke();label(x,t,cx,cy+1,Math.min(18,h*.45),"#2b2a33")};
+const t2aIc=(p,cx,cy,w,h)=>Math.abs(p.x-cx)<w/2&&Math.abs(p.y-cy)<h/2;
+const t2aCard=f=>{f.cardH=62;return f};
+const t2aSecK=(r,ans,alts,n)=>{n=n||3;const o=[ans];for(const v of alts)if(o.length<n&&v!=null&&String(v)!==String(ans)&&!o.some(z=>String(z)===String(v)))o.push(v);const sh=shuffle(r,o);return{opts:sh,ai:sh.findIndex(z=>String(z)===String(ans))}};
+const t2aNum=n=>n>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "):String(n);
+const t2aSoz6=n=>{const b=Math.floor(n/1000),k=n%1000,p=[];if(b)p.push((b>1?t2aSoz(b)+" ":"")+"bin");if(k)p.push(t2aSoz(k));return p.join(" ")||"sıfır"};
+// Yaz Ligi sahası: gökyüzü, uzak çit, çim ve beyaz saha çizgileri
+const t2aSaha=(x,W,yU,cizgi)=>{x.fillStyle=sGrad(x,0,78,0,yU,[[0,"#bfe3fb"],[1,"#eaf6fd"]]);x.fillRect(22,78,W-44,yU-78);
+  x.fillStyle="#7a8a96";x.fillRect(22,yU-14,W-44,14);x.fillStyle="#5f6f7a";for(let px=30;px<W-22;px+=18)x.fillRect(px,yU-14,3,14);
+  for(let k=0;k*30<358-yU;k++){x.fillStyle=k%2?"#6cc06a":"#79c977";x.fillRect(22,yU+k*30,W-44,30)}
+  if(cizgi!==false){x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=3;x.beginPath();x.moveTo(22,yU+8);x.lineTo(W-22,yU+8);x.stroke()}};
+const t2aPist=(x,W,yU)=>{x.fillStyle=sGrad(x,0,78,0,yU,[[0,"#bfe3fb"],[1,"#eaf6fd"]]);x.fillRect(22,78,W-44,yU-78);x.fillStyle="#79c977";x.fillRect(22,yU,W-44,358-yU)};
+const t2aTabela=(x,cx,cy,w,h,yazi,renk)=>{x.fillStyle="#24323f";x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,10);x.fill();x.fillStyle="#7a4f24";label(x,yazi,cx,cy+1,Math.min(30,h*.6),renk||"#ffd84d")};
+const t2aCoz=(x,n,X,Y,sp,k,boy)=>{for(let j=0;j<n;j++)y5Img(x,k,X+(j%10)*sp,Y+Math.floor(j/10)*(boy+4),boy)};
+const t2aKartSahne=(fn)=>({H:440,init(f,S,A){A.c.noTheme=true;f.cardH=62;t2aSifir(S);s2Pick.init(f,S,A)},down(p,S,A){if(p.y>360)s2Pick.down(p,S,A)},draw(x,S,A){fn(x,S,A);s2Pick.cards(x,S,A,m1Opt)}});
+const t2aCokSec=(n,dogru,bos,yanlis,yer,cizim)=>({H:372,
+  init(f,S,A){A.c.noTheme=true;t2aSifir(S);S.ac=[...Array(f.n||n)].map(()=>0);t2aTamam(f,S,A,()=>S.ac.every((v,i)=>!!v===dogru(f,i)),()=>S.ac.some(v=>v)?null:bos,()=>yanlis)},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<S.ac.length;i++){const q=yer(f,i);if(t2aIc(p,q[0],q[1]-q[2]/2,q[2]+12,q[2]+16)){S.ac[i]=S.ac[i]?0:1;sfx.pop();return}}},
+  draw:cizim});
+
+// ---------------------------------------------------------------- 1) KÖŞELİ Mİ YUVARLAK MI (yuvarlak ve köşeli cisimler) · m2a s. 12–21
+const T2A_MZ=[["hr_soccer_ball",0,40],["hr_basketball",0,40],["hr_volleyball",0,40],["hr_flying_disc",0,40],["hr_package",1,46],["hr_closed_book",1,40],["hr_clipboard",1,42],["hr_game_die",1,26]];
+const t2aMzP=i=>[70+(i%4)*80,i<4?200:300];
+const SPEC_T2A_CIS=t2aCokSec(6,(f,i)=>T2A_MZ[f.es[i]][1]===f.kos,"Önce bir malzemeye dokun","Köşeleri olan ve olmayanları karşılaştır",(f,i)=>{const q=t2aMzP(i);return[q[0],q[1],56]},function(x,S,A){const f=S.f,W=A.W,dt=t2aSure(S);
+  t2aPanel(x,W,"Spor malzemesi deposu");
+  t2aKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);[200,300].forEach(y=>{x.fillStyle="#b78550";x.fillRect(30,y,W-60,10);x.fillStyle="#9a6a38";x.fillRect(30,y+10,W-60,5)});
+    f.es.forEach((e,i)=>{const q=t2aMzP(i),E=T2A_MZ[e];if(S.ac[i]){x.fillStyle=S.locked?"rgba(61,187,138,.4)":"rgba(255,212,59,.55)";x.beginPath();x.roundRect(q[0]-34,q[1]-66,68,68,10);x.fill()}y5Img(x,E[0],q[0],q[1]-(S.locked&&S.ac[i]?Math.abs(Math.sin(dt*.2+i))*3:0),E[2])})});
+  yOkti(x,S,A,W-40,350,40,null,"right",0);t2aUst(x,W,S,"Malzemeye dokun: seç. Yeniden dokun: bırak")});
+const t2aCisF=(r,lv,kos,n)=>{const ev=shuffle(r,[0,1,2,3,4,5,6,7].filter(i=>T2A_MZ[i][1]===kos)).slice(0,n),ot=shuffle(r,[0,1,2,3,4,5,6,7].filter(i=>T2A_MZ[i][1]!==kos)).slice(0,6-n);const es=shuffle(r,ev.concat(ot));
+  return{t:"Köşeli ve yuvarlak",es,n:es.length,kos,hd:es.map(e=>T2A_MZ[e][1]===kos?1:0),a:n,q:kos?"Köşeli olan bütün malzemelere dokun.":"Köşesi olmayan, yuvarlak bütün malzemelere dokun.",hint:"Köşe, iki kenarın birleştiği sivri yerdir.",failMsg:"Köşelere bak",ansTxt:kos?"Kutu, kitap, pano ve zar köşelidir.":"Toplar ve frizbi yuvarlaktır.",oktiOk:"Depo düzenli!",lvl:lv}};
+GFACT.t2acis2=[r=>t2aCisF(r,"E",0,4),r=>t2aCisF(r,"N",1,4),r=>t2aCisF(r,"F",1,3)];
+
+// ---------------------------------------------------------------- 2) SAHA ŞEKİLLERİ (geometrik şekil modelleri: sayma) · m2a s. 27–34
+const SPEC_T2A_SEK=t2aKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t2aSure(S);t2aPanel(x,W,"Basketbol sahası");
+  t2aKes(x,W,()=>{x.fillStyle="#e2b47a";x.fillRect(22,78,W-44,280);x.strokeStyle="#fff";x.lineWidth=3;x.strokeRect(40,104,W-80,236);x.beginPath();x.moveTo(W/2,104);x.lineTo(W/2,340);x.stroke();
+    const vurgu=k=>S.locked&&k===f.tip?"#1f9e63":"#fff";
+    x.strokeStyle=vurgu(0);x.beginPath();x.arc(W/2,222,34,0,7);x.stroke();
+    if(f.ek.includes("c2")){x.beginPath();x.arc(94,222,22,0,7);x.stroke();x.beginPath();x.arc(W-94,222,22,0,7);x.stroke()}
+    x.strokeStyle=vurgu(1);x.strokeRect(40,180,48,84);x.strokeRect(W-88,180,48,84);if(f.ek.includes("r2")){x.strokeRect(120,280,60,40);x.strokeRect(W-180,280,60,40)}
+    x.strokeStyle=vurgu(2);if(f.ek.includes("k")){x.strokeRect(120,124,40,40);x.strokeRect(W-160,124,40,40)}if(f.ek.includes("k2")){x.strokeRect(W/2-20,292,40,40)}
+    x.strokeStyle="#5a3a1a";x.lineWidth=3;});
+  yOkti(x,S,A,W-34,108,36,null,"right",0);t2aUst(x,W,S,"Sahayı incele, karta dokun")});
+const T2A_SA=["çember","dikdörtgen","kare"];
+const t2aSekF=(r,lv,tip,ek)=>{const say=[1+(ek.includes("c2")?2:0),2+(ek.includes("r2")?2:0),(ek.includes("k")?2:0)+(ek.includes("k2")?1:0)][tip];const o=t2aSecN(r,say,[say+1,say-1,say+2],1,9);
+  return{t:"Şekil modelleri",tip,ek,a:say,opts:o.opts,ai:o.ai,q:`Sahanın çizgilerinde kaç ${T2A_SA[tip]} var?`,hint:"Şekilleri tek tek parmağınla göster ve say.",failMsg:"Şekilleri yeniden say",ansTxt:`${say} ${T2A_SA[tip]}`,oktiOk:"Hepsini buldun!",lvl:lv}};
+GFACT.t2asek2=[r=>t2aSekF(r,"E",0,pick(r,[["c2"],["k"]])),r=>t2aSekF(r,"N",1,["r2","k"]),r=>t2aSekF(r,"F",2,["k","k2","c2"])];
+
+// ---------------------------------------------------------------- 3) FORMA ONLUKLARI (sayıları çözümleme: onluk koli ve tek forma) · m2a s. 72–89
+// Koli yığınına dokun: kamyona 10'luk koli; forma yığınına dokun: tek forma. Kamyondakine dokun: geri al.
+const SPEC_T2A_ONL={H:372,
+  init(f,S,A){A.c.noTheme=true;t2aSifir(S);S.k=0;S.t1=0;t2aTamam(f,S,A,()=>S.k===f.o&&S.t1===f.bb,()=>S.k||S.t1?null:"Koli ya da formaya dokun: kamyona yükle",()=>`Kamyonda ${S.k*10+S.t1} forma var`)},
+  down(p,S,A){const f=S.f;if(S.locked)return;
+    if(t2aIc(p,80,318,90,70)){if(S.k>=9){t2aUyar(S,"Kamyon doldu");return}S.k++;sfx.pop();return}
+    if(t2aIc(p,300,318,90,70)){if(S.t1>=9){t2aUyar(S,"9'dan fazla tek forma olmaz: koli yap");return}S.t1++;sfx.pop();return}
+    if(t2aIc(p,200,186,300,90)){if(p.x<220&&S.k){S.k--;sfx.pop()}else if(S.t1){S.t1--;sfx.pop()}else if(S.k){S.k--;sfx.pop()}}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2aSure(S);
+    t2aPanel(x,W,"Takım kamyonu");
+    t2aKes(x,W,()=>{t2aSaha(x,W,110);x.fillStyle="#fff";x.strokeStyle="#5f7080";x.lineWidth=3;x.beginPath();x.roundRect(50,140,250,92,8);x.fill();x.stroke();x.fillStyle="#3f8fe0";x.beginPath();x.roundRect(300,166,52,66,8);x.fill();x.fillStyle="#cfe8ff";x.fillRect(310,174,32,22);
+      [[80,248],[260,248],[330,248]].forEach(([cx,cy])=>{x.fillStyle="#2b2a33";x.beginPath();x.arc(cx,cy,13,0,7);x.fill();x.fillStyle="#9aa3ab";x.beginPath();x.arc(cx,cy,5,0,7);x.fill()});
+      for(let j=0;j<S.k;j++)y5Img(x,"hr_package",76+(j%5)*30,190+(j>4?-30:0)+36-(S.locked?Math.abs(Math.sin(dt*.2+j))*3:0),30);
+      for(let j=0;j<S.t1;j++)y5Img(x,"hr_running_shirt",238+(j%3)*20,226-Math.floor(j/3)*22,22);
+      n1Golge(x,80,330,70);for(let j=0;j<3;j++)y5Img(x,"hr_package",64+(j%2)*30,334-Math.floor(j/2)*28,34);m6Pill(x,"10'luk koli",80,346,11,"#4a3420","#fff");
+      n1Golge(x,300,330,60);for(let j=0;j<3;j++)y5Img(x,"hr_running_shirt",286+j*14,336-j*6,30);m6Pill(x,"1 forma",300,346,11,"#4a3420","#fff")});
+    m6Pill(x,`Koli: ${S.k}   Forma: ${S.t1}`,W/2,124,13,"#1d5d80","#e6f6fd");
+    yOkti(x,S,A,W/2,352,40,null,"right",0);
+    t2aUst(x,W,S,"Koliye ya da formaya dokun: yükle")}};
+const t2aOnlF=(r,lv,o0,o1,b0,b1)=>{const o=ri(r,o0,o1),bb=ri(r,b0,b1);return{t:"Onluk ve birlik",o,bb,a:10*o+bb,q:`Kamyona ${10*o+bb} forma yükle. Her kolide 10 forma var.`,hint:"Onlukları koliyle, birlikleri tek formayla yükle.",failMsg:"Onluk ve birlikleri say",ansTxt:`${10*o+bb} = ${o} onluk ${bb} birlik`,oktiOk:"Kamyon yola çıktı!",lvl:lv}};
+GFACT.t2aonl2=[r=>t2aOnlF(r,"E",2,3,1,4),r=>t2aOnlF(r,"N",6,9,5,9),r=>t2aOnlF(r,"F",4,5,2,4)];
+
+// ---------------------------------------------------------------- 4) TRİBÜN KOLTUKLARI (sayıların sırası: yüzlük tablo) · m2a s. 90–102
+const t2aKoP=(f,n)=>{const i=n-f.bas;return[52+(i%10)*31,150+Math.floor(i/10)*38]};
+const SPEC_T2A_TRI={H:372,
+  init(f,S,A){A.c.noTheme=true;t2aSifir(S);t2aTamam(f,S,A,()=>S.sel===f.hd,()=>S.sel==null?"Önce bir koltuğa dokun":null,()=>"Satırlar onar artıyor, sütunlar birer")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let n=f.bas;n<f.bas+50;n++){const q=t2aKoP(f,n);if(t2aIc(p,q[0],q[1],30,34)){S.sel=S.sel===n?null:n;sfx.pop();return}}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2aSure(S);
+    t2aPanel(x,W,"Stadyum tribünü");
+    t2aKes(x,W,()=>{x.fillStyle="#bfe3fb";x.fillRect(22,78,W-44,280);
+      for(let rw=0;rw<5;rw++){x.fillStyle=rw%2?"#9aa7b3":"#b4c0ca";x.fillRect(30,131+rw*38,W-60,38)}
+      for(let n=f.bas;n<f.bas+50;n++){const q=t2aKoP(f,n),on=S.sel===n,goster=f.gor.includes(n)||(S.locked&&n===f.hd);x.fillStyle=on?(S.locked?"#3dbb8a":"#f2a20c"):"#e8574a";x.beginPath();x.roundRect(q[0]-13,q[1]-12,26,22,5);x.fill();x.fillStyle="rgba(0,0,0,.2)";x.fillRect(q[0]-13,q[1]+8,26,4);if(goster)label(x,String(n),q[0],q[1]-1,11,"#fff")}});
+    yOkti(x,S,A,W-34,108,36,null,"right",0);
+    t2aUst(x,W,S,"Koltuğa dokun: seç")}};
+const t2aTriF=(r,lv,bs,mod)=>{const bas=pick(r,bs);const gor=[];for(let n=bas;n<bas+50;n++){if(mod==="ilk"?(n-bas)%10===0:((n-bas)%10===0||(n-bas)<10))gor.push(n)}let hd;do{hd=bas+ri(r,11,48)}while(gor.includes(hd));
+  return{t:"Sayıların sırası",bas,hd,gor,a:hd,q:`${hd} numaralı koltuğa dokun.`,hint:"Satır başlarındaki numaralara bak. Her satırda 10 koltuk var.",failMsg:"Satırı ve sütunu bul",ansTxt:`${hd} numaralı koltuk`,oktiOk:"Yerine oturdu!",lvl:lv}};
+GFACT.t2atri2=[r=>t2aTriF(r,"E",[1],"iki"),r=>t2aTriF(r,"N",[41,51],"ilk"),r=>t2aTriF(r,"F",[1,11],"ilk")];
+
+// ---------------------------------------------------------------- 5) BAYRAK KOŞUSU (ritmik sayma: eksik sayılar) · m2a s. 103–115
+// Kartı seç, sonra boş bayrağa dokun. Bayraktaki karta dokununca geri gelir.
+const t2aBkX=i=>48+i*57,t2aKkX=i=>70+i*80;
+const SPEC_T2A_BAY={H:372,
+  init(f,S,A){A.c.noTheme=true;t2aSifir(S);S.y={};t2aTamam(f,S,A,()=>f.bos.every(i=>S.y[i]!=null&&f.kr[S.y[i]]===f.ns[i]),()=>f.bos.some(i=>S.y[i]==null)?"Boş bayraklara kart koy":null,()=>"Bayraklar arasında kaç artıyor?")},
+  down(p,S,A){const f=S.f;if(S.locked)return;
+    for(const i of f.bos)if(t2aIc(p,t2aBkX(i),192,46,44)){if(S.y[i]!=null){delete S.y[i];sfx.pop();return}if(S.sel!=null){S.y[i]=S.sel;S.sel=null;sfx.pop()}else t2aUyar(S,"Önce aşağıdan bir kart seç");return}
+    for(let j=0;j<f.kr.length;j++)if(t2aIc(p,t2aKkX(j),318,62,46)){if(Object.values(S.y).includes(j))return;S.sel=S.sel===j?null:j;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2aSure(S);
+    t2aPanel(x,W,"Bayrak koşusu");
+    t2aKes(x,W,()=>{t2aPist(x,W,130);x.fillStyle="#d9744a";x.fillRect(22,228,W-44,40);
+      f.ns.forEach((v,i)=>{const cx=t2aBkX(i);x.fillStyle="#7a5a3a";x.fillRect(cx-2,170,4,64);x.fillStyle=f.bos.includes(i)?"#fff":"#f2a20c";x.strokeStyle="#b58a4e";x.lineWidth=2;x.beginPath();x.roundRect(cx-22,172,44,40,6);x.fill();x.stroke();
+        const k=f.bos.includes(i)?S.y[i]:null;if(!f.bos.includes(i))label(x,String(v),cx,192,16,"#fff");else if(k!=null)label(x,String(f.kr[k]),cx,192,16,S.locked?"#1f7a50":"#2b2a33");else label(x,"?",cx,192,16,"#b58a4e")});
+      t2aKid(x,40,266,50,2);
+      f.kr.forEach((v,j)=>{if(Object.values(S.y).includes(j))return;t2aDugme(x,t2aKkX(j),318-(S.sel===j?6:0),60,44,String(v),S.sel===j)})});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);
+    t2aUst(x,W,S,"Kartı seç, sonra boş bayrağa dokun")}};
+const t2aBayF=(r,lv,ads,bs)=>{const ad=pick(r,ads),s0=ad*ri(r,1,3),ns=[0,1,2,3,4,5].map(i=>s0+ad*i),bos=bs;const dog=bos.map(i=>ns[i]);const yan=[];for(const v of [dog[0]+1,dog[0]-1,dog[dog.length-1]+ad,ns[5]+ad])if(!dog.includes(v)&&!yan.includes(v)&&v>0)yan.push(v);const kr=shuffle(r,dog.concat(yan).slice(0,4));
+  return{t:"Ritmik sayma",ns,bos,kr,a:dog.join(","),q:`Bayraklar ${TRs(ad,"er")} artıyor. Boş bayraklara doğru sayıları koy.`,hint:`Her bayrakta ${ad} ekle.`,failMsg:"Ritmik say",ansTxt:ns.join(", "),oktiOk:"Bayrak teslim!",lvl:lv}};
+GFACT.t2abay2=[r=>t2aBayF(r,"E",[2,5],[2]),r=>t2aBayF(r,"N",[3,4],[2,4]),r=>t2aBayF(r,"F",[3,4],[3])];
+
+// ---------------------------------------------------------------- 6) KUPA ÖRÜNTÜSÜ (şekil örüntüsü: örüntüyü bozan) · m2a s. 116–120
+const T2A_OD=["hr_trophy","hr_1st_place_medal","hr_soccer_ball"],t2aOdX=(f,i)=>40+i*(300/(f.ns.length-1));
+const SPEC_T2A_KUP={H:372,
+  init(f,S,A){A.c.noTheme=true;t2aSifir(S);t2aTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir ödüle dokun":null,()=>"Tekrar eden kısmı bul")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.ns.length;i++)if(t2aIc(p,t2aOdX(f,i),230,30,70)){S.sel=S.sel===i?null:i;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2aSure(S);
+    t2aPanel(x,W,"Ödül rafı");
+    t2aKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);x.fillStyle="#b78550";x.fillRect(26,262,W-52,12);
+      f.ns.forEach((k,i)=>{const kk=S.locked&&i===f.ai?f.dz:k,cx=t2aOdX(f,i);if(S.sel===i)t2aHalka(x,cx,262,16,S.locked);y5Img(x,T2A_OD[kk],cx,262-(S.locked&&i===f.ai?Math.abs(Math.sin(dt*.2))*5:0),kk===0?32:kk===1?24:26)})});
+    yOkti(x,S,A,W-40,350,40,null,"right",0);
+    t2aUst(x,W,S,"Kurala uymayan ödüle dokun")}};
+const t2aKupF=(r,lv,birim,n)=>{const dz=[...Array(n)].map((_,i)=>birim[i%birim.length]);const ai=ri(r,birim.length,n-1),ns=dz.slice();ns[ai]=pick(r,[0,1,2].filter(v=>v!==dz[ai]));return{t:"Örüntü",ns,ai,dz:dz[ai],a:ai,q:"Ödüller bir kurala göre dizildi. Kurala uymayan ödüle dokun.",hint:"Tekrar eden kısmı bul.",failMsg:"Tekrar eden kısmı bul",ansTxt:"Tekrar eden: "+birim.map(v=>["kupa","madalya","top"][v]).join(", "),oktiOk:"Raf düzeldi!",lvl:lv}};
+GFACT.t2akup2=[r=>t2aKupF(r,"E",pick(r,[[0,1],[1,2]]),8),r=>t2aKupF(r,"N",pick(r,[[0,1,2],[0,0,1,2]]),10),r=>t2aKupF(r,"F",pick(r,[[0,0,1],[2,1,1]]),9)];
+
+// ---------------------------------------------------------------- 7) SEYİRCİ TAHMİNİ (nesne sayısını tahmin) · m2a s. 121–127
+// Tribün 5 eş bloğa ayrılmış, yalnız bir blok açık. Diğer bloklar da benzer dolulukta.
+const SPEC_T2A_TAH=t2aKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t2aSure(S);t2aPanel(x,W,"Dolu tribün");
+  t2aKes(x,W,()=>{x.fillStyle="#bfe3fb";x.fillRect(22,78,W-44,280);
+    for(let b=0;b<5;b++){const X=30+b*64;x.fillStyle="#9aa7b3";x.fillRect(X,118,60,200);for(let k=0;k<5;k++){x.fillStyle="#7d8a96";x.fillRect(X,150+k*36,60,5)}
+      if(b===f.ac||S.locked){for(let j=0;j<f.c;j++)t2aKid(x,X+12+(j%3)*18,146+Math.floor(j/3)*36,26,j+b)}else{x.fillStyle="#3f8fe0";x.fillRect(X,118,60,200);label(x,"?",X+30,218,22,"#fff")}}
+    m6Pill(x,`Açık blokta ${f.c} seyirci`,W/2,338,12,"#1d5d80","#fff")});
+  yOkti(x,S,A,W-34,104,36,null,"right",0);t2aUst(x,W,S,"Bir bloğu say, 5 bloğu düşün")});
+const t2aTahF=(r,lv,cs)=>{const c=pick(r,cs),t=c*5,o=t2aSecK(r,`yaklaşık ${t}`,[`yaklaşık ${c}`,`yaklaşık ${t+20}`,`yaklaşık ${Math.max(10,t-20)}`].filter(v=>v!==`yaklaşık ${t}`));
+  return{t:"Tahmin",c,ac:ri(r,0,4),a:t,opts:o.opts,ai:o.ai,q:"Tribünde yaklaşık kaç seyirci var? Bir bloğa bakarak tahmin et.",hint:"5 blok var. Bir bloktakini 5 kez düşün.",failMsg:"Bloğu say, 5 bloğu düşün",ansTxt:`Bir blokta ${c}: yaklaşık ${c} + ${c} + ${c} + ${c} + ${c} = ${t}`,oktiOk:"İyi tahmin!",lvl:lv}};
+GFACT.t2atah2=[r=>t2aTahF(r,"E",[4,6]),r=>t2aTahF(r,"N",[8,10,12]),r=>t2aTahF(r,"F",[5,7])];
+
+// ---------------------------------------------------------------- 8) GOL PROBLEMİ (toplama ve çıkarma problemi) · m2a s. 134–145
+const SPEC_T2A_GOL=t2aKartSahne((x,S,A)=>{const f=S.f,W=A.W;t2aPanel(x,W,"Ligin gol tablosu");
+  t2aKes(x,W,()=>{t2aSaha(x,W,300,false);x.fillStyle="#fff";x.strokeStyle="#7a5230";x.lineWidth=2;x.beginPath();x.roundRect(60,110,W-120,150,8);x.fill();x.stroke();
+    label(x,"Sezon",120,128,12,"#4a3420");label(x,"Gol",250,128,12,"#4a3420");[["1. sezon",f.x1],["2. sezon",f.x2]].forEach(([t,v],i)=>{const y=172+i*48;x.strokeStyle="#e3d2b4";x.beginPath();x.moveTo(62,y-24);x.lineTo(W-62,y-24);x.stroke();y5Img(x,"hr_soccer_ball",92,y+12,24);label(x,t,140,y,13,"#2b2a33");label(x,String(v),250,y,18,"#2b2a33")})});
+  yOkti(x,S,A,W-40,350,40,null,"right",0);t2aUst(x,W,S,"Tabloyu oku, karta dokun")});
+const t2aGolF=(r,lv,tip,a0,a1,b0,b1)=>{let x1,x2;do{x1=ri(r,a0,a1);x2=ri(r,b0,b1)}while(x1===x2||x1+x2>100||(tip&&x1<=x2));const ans=tip?x1-x2:x1+x2,o=t2aSecN(r,ans,[ans+10,ans-10,tip?x1+x2:Math.abs(x1-x2)],1,100);
+  return{t:"Problem",x1,x2,a:ans,opts:o.opts,ai:o.ai,q:tip?`Takım 1. sezonda 2. sezondan kaç gol fazla attı?`:`Takım iki sezonda toplam kaç gol attı?`,hint:tip?"Fark için büyükten küçüğü çıkar.":"Toplam için iki sayıyı topla.",failMsg:"Tablodaki sayılara bak",ansTxt:tip?`${x1} − ${x2} = ${ans}`:`${x1} + ${x2} = ${ans}`,oktiOk:"Gol kralı!",lvl:lv}};
+GFACT.t2agol2=[r=>t2aGolF(r,"E",0,11,24,12,25),r=>t2aGolF(r,"N",1,52,78,17,39),r=>t2aGolF(r,"F",1,35,49,12,24)];
+
+// ---------------------------------------------------------------- 9) ZİHİNDEN SKOR (zihinden toplama ve çıkarma: onluklarla) · m2a s. 146–153
+const SPEC_T2A_ZIH=t2aKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t2aSure(S);t2aPanel(x,W,"Basketbol maçı");
+  t2aKes(x,W,()=>{x.fillStyle="#e2b47a";x.fillRect(22,78,W-44,280);x.strokeStyle="#fff";x.lineWidth=3;x.beginPath();x.arc(W/2,358,100,Math.PI,0);x.stroke();
+    t2aTabela(x,W/2,140,170,64,S.locked?String(f.son):String(f.s0),S.locked?"#7cf0b0":"#ffd84d");
+    m6Pill(x,`${f.yon>0?"+":"−"} ${f.d} sayı`,W/2,206,16,f.yon>0?"#1f7a50":"#a8442a",f.yon>0?"#dcfce7":"#ffe2d6");
+    y5Img(x,"hr_basketball",W/2,300,40);t2aKid(x,80,350,70,1);t2aKid(x,300,350,70,4)});
+  yOkti(x,S,A,W-34,112,36,null,"right",0);t2aUst(x,W,S,"Zihinden hesapla, karta dokun")});
+const t2aZihF=(r,lv,yon,s0s,ds)=>{const s0=pick(r,s0s),d=pick(r,ds),son=s0+yon*d,o=t2aSecN(r,son,[son+10,son-10,son+1],1,100);
+  return{t:"Zihinden işlem",s0,d,yon,son,a:son,opts:o.opts,ai:o.ai,q:yon>0?`Skor ${s0}. Takım ${d} sayı daha attı. Skor kaç oldu?`:`Skor ${s0}. Hakem ${d} sayıyı sildi. Skor kaç oldu?`,hint:"Onlukları onar sayarak ekle ya da çıkar.",failMsg:"Onar say",ansTxt:`${s0} ${yon>0?"+":"−"} ${d} = ${son}`,oktiOk:"Skor doğru!",lvl:lv}};
+GFACT.t2azih2=[r=>t2aZihF(r,"E",1,[23,34,41,52],[10,20]),r=>t2aZihF(r,"N",-1,[86,75,97,68],[30,40,50]),r=>t2aZihF(r,"F",-1,[45,57,63],[20,30])];
+
+// ---------------------------------------------------------------- 10) SAĞLAMA TABELASI (toplama ve çıkarmanın ilişkisi: kontrol) · m2a s. 154–159
+const SPEC_T2A_SAG={H:372,
+  init(f,S,A){A.c.noTheme=true;t2aSifir(S);t2aTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Doğru ya da Yanlış tabelasına dokun":null,()=>"Toplamdan bir toplananı çıkar, öbürünü bul")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<2;i++)if(t2aIc(p,110+i*160,306,128,50)){S.sel=S.sel===i?null:i;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W;t2aPanel(x,W,"Hakem masası");
+    t2aKes(x,W,()=>{t2aSaha(x,W,120);x.fillStyle="#c79a5e";x.fillRect(40,248,W-80,10);t2aTabela(x,W/2,170,260,70,`${f.x1} + ${f.x2} = ${f.c}`,"#ffd84d");
+      if(S.locked)m6Pill(x,`Sağlama: ${f.c} − ${f.x2} = ${f.c-f.x2}`,W/2,230,13,"#1d5d80","#e6f6fd");
+      t2aDugme(x,110,306,126,46,"Doğru",S.sel===0,S.locked&&S.sel===0?"#3dbb8a":null);t2aDugme(x,270,306,126,46,"Yanlış",S.sel===1,S.locked&&S.sel===1?"#3dbb8a":null);if(S.locked){x.strokeStyle="#1f9e63";x.lineWidth=4;x.beginPath();x.roundRect(S.sel?207:47,283,126,46,10);x.stroke()}});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);t2aUst(x,W,S,"Çıkarmayla kontrol et, tabelaya dokun")}};
+const t2aSagF=(r,lv,a0,a1,b0,b1,dg)=>{const dog=dg==null?r()<.5:dg;let x1,x2;do{x1=ri(r,a0,a1);x2=ri(r,b0,b1)}while(x1+x2>99);const c=dog?x1+x2:x1+x2+pick(r,[10,-10,1]);
+  return{t:"Sağlama",x1,x2,c,ai:dog?0:1,a:dog?"doğru":"yanlış",q:`Hakem ${x1} + ${x2} = ${c} yazdı. Bu işlem doğru mu? Çıkarmayla kontrol et.`,hint:`${c} − ${x2} işlemi ${x1} ederse toplama doğrudur.`,failMsg:"Çıkarmayla kontrol et",ansTxt:`${x1} + ${x2} = ${x1+x2}`,oktiOk:"Sağlama tamam!",lvl:lv}};
+GFACT.t2asag2=[r=>t2aSagF(r,"E",11,24,11,14,1),r=>t2aSagF(r,"N",35,58,18,39,null),r=>t2aSagF(r,"F",21,34,12,25,0)];
+
+// ---------------------------------------------------------------- 11) TAKIM SIRALARI (çarpma: tekrarlı toplamayı çarpmayla yazma) · m2b s. 12–31
+const SPEC_T2A_SIR=t2aKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t2aSure(S);t2aPanel(x,W,"Takım fotoğrafı");
+  t2aKes(x,W,()=>{t2aSaha(x,W,110);const sp=Math.min(46,280/f.c);for(let rw=0;rw<f.R;rw++){for(let c=0;c<f.c;c++)t2aKid(x,W/2+(c-(f.c-1)/2)*sp,170+rw*60-(S.locked?Math.abs(Math.sin(dt*.2+c+rw))*3:0),46,rw)}});
+  yOkti(x,S,A,W-34,350,36,null,"right",0);t2aUst(x,W,S,"Sıraları incele, karta dokun")});
+const t2aSirF=(r,lv,R0,R1,c0,c1)=>{const R=ri(r,R0,R1),c=ri(r,c0,c1),dog=`${R} × ${c}`,o=t2aSecK(r,dog,[`${R} + ${c}`,`${R} × ${c+1}`,`${R+1} × ${c}`]);
+  return{t:"Çarpma",R,c,a:R*c,opts:o.opts,ai:o.ai,q:`Takım ${R} sıra oldu. Her sırada ${c} oyuncu var. Hangi işlem toplamı gösterir?`,hint:"Sıra sayısı × bir sıradaki oyuncu.",failMsg:"Sıraları ve bir sırayı say",ansTxt:`${R} × ${c} = ${R*c}`,oktiOk:"Gülümse!",lvl:lv}};
+GFACT.t2asir2=[r=>t2aSirF(r,"E",2,2,3,4),r=>t2aSirF(r,"N",3,4,5,6),r=>t2aSirF(r,"F",3,3,3,4)];
+
+// ---------------------------------------------------------------- KAYIT
+const T2A_DEF={t2acis:["Köşeli mi Yuvarlak mı", "⚽", "Yuvarlak ve köşeli cisimler"],t2asek:["Saha Şekilleri", "🏀", "Geometrik şekil modelleri"],t2aonl:["Forma Onlukları", "📦", "Onluk ve birlik"],t2atri:["Tribün Koltukları", "💺", "Sayıların sırası"],t2abay:["Bayrak Koşusu", "🚩", "Ritmik sayma"],t2akup:["Kupa Örüntüsü", "🏆", "Şekil örüntüsü"],t2atah:["Seyirci Tahmini", "🏟", "Nesne sayısını tahmin"],t2agol:["Gol Problemi", "🥅", "Toplama ve çıkarma problemi"],t2azih:["Zihinden Skor", "🧠", "Zihinden işlem"],t2asag:["Sağlama Tabelası", "✅", "Toplama ve çıkarmanın ilişkisi"],t2asir:["Takım Sıraları", "🤝", "Çarpma"]};
+const T2A_ENG={};Object.entries({t2acis:SPEC_T2A_CIS,t2asek:SPEC_T2A_SEK,t2aonl:SPEC_T2A_ONL,t2atri:SPEC_T2A_TRI,t2abay:SPEC_T2A_BAY,t2akup:SPEC_T2A_KUP,t2atah:SPEC_T2A_TAH,t2agol:SPEC_T2A_GOL,t2azih:SPEC_T2A_ZIH,t2asag:SPEC_T2A_SAG,t2asir:SPEC_T2A_SIR}).forEach(([k,v])=>T2A_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
+const T2A_EV={t2acis:HCx("Köşe Avı","Yuvarlak ve köşeli cisimler","Evdeki eşyalar",["Evde köşeli ve yuvarlak eşyalar bulun.", "İki gruba ayırsın."],"Köşe nedir?"),
+  t2asek:HCx("Şekil Say","Geometrik şekil modelleri","Kâğıt, kalem",["Bir saha resmi çizin.", "İçindeki çember ve dikdörtgenleri saysın."],"Nasıl saydın?"),
+  t2aonl:HCx("Onluk Paket","Onluk ve birlik","Çubuklar, lastik",["10'luk demetler yapın.", "47 çubuğu demet ve tek çubukla göstersin."],"Kaç onluk kullandın?"),
+  t2atri:HCx("Yüzlük Tablo","Sayıların sırası","Kâğıt",["1'den 50'ye tablo çizin, bazı sayıları silin.", "Silinen sayıların yerini bulsun."],"Sütunlarda kaç artıyor?"),
+  t2abay:HCx("Ritim Kartları","Ritmik sayma","Kartlar",["3, 6, 9 diye kartlar dizin, ikisini boş bırakın.", "Boşlukları doldursun."],"Kaçar arttı?"),
+  t2akup:HCx("Bozuk Örüntü","Şekil örüntüsü","Kaşık, çatal",["Kaşık, çatal diye dizin, birini yanlış koyun.", "Yanlışı bulsun."],"Ne tekrar ediyordu?"),
+  t2atah:HCx("Kavanoz Tahmini","Nesne sayısını tahmin","Kavanoz, fasulye",["Kavanozu 5 eş bölüme ayırın.", "Bir bölümü saysın, tümünü tahmin etsin."],"Tahmin neden yakın?"),
+  t2agol:HCx("Maç Tablosu","Toplama ve çıkarma problemi","Kâğıt",["İki maçın gollerini yazın.", "Toplamı ve farkı bulsun."],"Hangi işlemi seçtin?"),
+  t2azih:HCx("Onar Say","Zihinden işlem","Sayı kartları",["46'ya 20 ekleyin.", "Zihinden onar saysın."],"Hangi basamak değişti?"),
+  t2asag:HCx("Kontrol Et","Toplama ve çıkarmanın ilişkisi","Kâğıt",["Bir toplama yazın, bazen yanlış yazın.", "Çıkarmayla kontrol etsin."],"Nasıl kontrol ettin?"),
+  t2asir:HCx("Sıra Sıra","Çarpma","Oyuncaklar",["3 sıra, her sırada 4 oyuncak dizin.", "Çarpmayla yazsın."],"Hangi sayı sıra sayısı?")};
+Object.keys(T2A_DEF).forEach(b=>{const id=b+"2";if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:T2A_DEF[b][0],ico:T2A_DEF[b][1],task:T2A_DEF[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=T2A_ENG[b];if(typeof HOME!=="undefined")HOME[id]=T2A_EV[b];if(SETS[7]&&SETS[7][2]&&!SETS[7][2].includes(id))SETS[7][2].push(id)});
+
+}catch(e){console.error("YAZ HATA temmuz2a",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eaf7e8";x.fillRect(0,0,W,H)};
 // TEMMUZ · temmuz1b · 1. sınıf · Yaz Ligi
 // ALAN ADI TUZAĞI: üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, alt, wrong, S, mode kendi verin için kullanılmaz.
 
@@ -33643,20 +33882,25 @@ const SPEC_T1B_TOP={H:372,
 const t1bTopF=(r,lv,hd)=>({t:"Uzamsal ilişkiler",hd,a:T1B_YA[hd],q:`${T1B_YA[hd][0].toUpperCase()+T1B_YA[hd].slice(1)} topa dokun.`,hint:"Altında, üstünde, arasında, içinde sözcüklerine dikkat et.",failMsg:"Topun yerine bak",ansTxt:T1B_YA[hd],oktiOk:"Topu buldun!",lvl:lv});
 GFACT.t1btop1=[r=>t1bTopF(r,"E",pick(r,[0,1])),r=>t1bTopF(r,"N",2),r=>t1bTopF(r,"F",3)];
 
-// ---------------------------------------------------------------- 18) EŞ FORMALAR (eş nesneler) · m1a s. 28–37
-const t1bEfP=(f,i)=>[70+(i%3)*120,180+Math.floor(i/3)*116];
+// ---------------------------------------------------------------- 18) EŞ FORMALAR → AMBLEM DOLAPLARI (geometrik şekilleri sınıflandırma) · m1b s. 118–125
+// Formaya dokun: sol dolaba gider; yeniden dokun: sağ dolaba; bir daha: banka döner.
+const T1B_AS=["çember","üçgen","kare","dikdörtgen"];
+const t1bAmblem=(x,k,cx,cy,s)=>{x.fillStyle="#fff";x.strokeStyle="#2b2a33";x.lineWidth=2;x.beginPath();if(k===0)x.arc(cx,cy,s*.5,0,7);else if(k===1){x.moveTo(cx,cy-s*.55);x.lineTo(cx-s*.55,cy+s*.45);x.lineTo(cx+s*.55,cy+s*.45);x.closePath()}else if(k===2)x.rect(cx-s*.45,cy-s*.45,s*.9,s*.9);else x.rect(cx-s*.65,cy-s*.32,s*1.3,s*.64);x.fill();x.stroke()};
+const t1bEsBk=(f,i)=>[W_T1B/2+(i-(f.fm.length-1)/2)*(f.fm.length>4?54:66),338],t1bEsDl=(d,j)=>[(d?268:112)-34+(j%3)*34,196+Math.floor(j/3)*70];
 const SPEC_T1B_ES={H:372,
-  init(f,S,A){A.c.noTheme=true;t1bSifir(S);S.ac=[];t1bTamam(f,S,A,()=>S.ac.length===2&&S.ac.every(i=>f.es.includes(i)),()=>S.ac.length<2?"İki formaya dokun":null,()=>"Renklerine ve numaralarına bak")},
-  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.fm.length;i++){const q=t1bEfP(f,i);if(t1bIc(p,q[0],q[1]-30,90,96)){const k=S.ac.indexOf(i);if(k>=0)S.ac.splice(k,1);else{if(S.ac.length>=2){t1bUyar(S,"İki forma seçtin. Birini bırak");return}S.ac.push(i)}sfx.pop();return}}},
+  init(f,S,A){A.c.noTheme=true;t1bSifir(S);S.y=f.fm.map(()=>-1);t1bTamam(f,S,A,()=>S.y.every((v,i)=>v===(f.fm[i]===f.sk[0]?0:1)),()=>S.y.some(v=>v<0)?"Bütün formaları dolaplara koy":null,()=>"Formalardaki şekillere bak")},
+  down(p,S,A){const f=S.f;if(S.locked)return;
+    for(let i=0;i<f.fm.length;i++){const q=S.y[i]<0?t1bEsBk(f,i):t1bEsDl(S.y[i],S.y.slice(0,i).filter(v=>v===S.y[i]).length);if(t1bIc(p,q[0],q[1]-22,32,48)){S.y[i]=S.y[i]===-1?0:S.y[i]===0?1:-1;sfx.pop();return}}},
   draw(x,S,A){const f=S.f,W=A.W,dt=t1bSure(S);
-    t1bPanel(x,W,"Forma dolabı");
-    t1bKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);[118,234].forEach(y=>{x.fillStyle="#8a8f96";x.fillRect(32,y,W-64,5)});
-      f.fm.forEach((F,i)=>{const q=t1bEfP(f,i),on=S.ac.includes(i);if(on){x.fillStyle=S.locked?"rgba(61,187,138,.4)":"rgba(255,212,59,.55)";x.beginPath();x.roundRect(q[0]-44,q[1]-78,88,96,8);x.fill()}x.strokeStyle="#6a6f76";x.lineWidth=2;x.beginPath();x.moveTo(q[0],q[1]-62);x.lineTo(q[0],q[1]-54);x.stroke();t1bCiz(x,"hr_running_shirt",F[0],q[0],q[1],64);m6Pill(x,String(F[1]),q[0],q[1]-26,13,"#1d3f6e","#fff")})});
-    yOkti(x,S,A,W-40,356,40,null,"right",0);
-    t1bUst(x,W,S,"Birbirinin eşi olan iki formaya dokun")}};
-const t1bEsF=(r,lv,n,renkler,nums)=>{for(let g=0;g<300;g++){const fm=[];while(fm.length<n-1){const F=[pick(r,renkler),pick(r,nums)];if(!fm.some(G=>G[0]===F[0]&&G[1]===F[1]))fm.push(F)}const e=pick(r,fm);const all=fm.concat([[e[0],e[1]]]);const sh=shuffle(r,all.map((F,i)=>i));const fm2=sh.map(i=>all[i]);const es=fm2.map((F,i)=>i).filter(i=>fm2[i][0]===e[0]&&fm2[i][1]===e[1]);if(es.length!==2)continue;
-    return{t:"Eş nesneler",fm:fm2,es,a:`${e[1]}`,q:"Birbirinin eşi olan iki formayı bul. İkisine de dokun.",hint:"Eş formaların rengi de numarası da aynıdır.",failMsg:"Rengi ve numarayı karşılaştır",ansTxt:`Eş formalar: ${e[1]} numara`,oktiOk:"Eşleri buldun!",lvl:lv}}};
-GFACT.t1bes1=[r=>t1bEsF(r,"E",4,[0,130,230,300],[7]),r=>t1bEsF(r,"N",6,[0,230],[3,8,6]),r=>t1bEsF(r,"F",6,[0,130,230],[5,9])];
+    t1bPanel(x,W,"Forma dolapları");
+    t1bKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);x.fillStyle="#b78550";x.fillRect(22,300,W-44,58);
+      [0,1].forEach(d=>{const cx=d?268:112;x.fillStyle="#c9a06a";x.strokeStyle="#8a5a2a";x.lineWidth=3;x.beginPath();x.roundRect(cx-64,96,128,196,8);x.fill();x.stroke();x.fillStyle="#f3e7d3";x.fillRect(cx-56,124,112,160);t1bAmblem(x,f.sk[d],cx,110,18)});
+      f.fm.forEach((k,i)=>{const d=S.y[i],q=d<0?t1bEsBk(f,i):t1bEsDl(d,S.y.slice(0,i).filter(v=>v===d).length),zp=S.locked?Math.abs(Math.sin(dt*.2+i))*3:0;t1bCiz(x,"hr_running_shirt",f.rk[i],q[0],q[1]-zp,46);t1bAmblem(x,k,q[0],q[1]-20-zp,13)})});
+    yOkti(x,S,A,W-40,350,40,null,"right",0);
+    t1bUst(x,W,S,"Formaya dokun: dolaba gönder")}};
+const t1bEsF=(r,lv,sk,n)=>{const fm=shuffle(r,[...Array(n)].map((_,i)=>sk[i%2])),rk=fm.map(()=>pick(r,[0,130,230,300]));
+  return{t:"Şekil sınıflama",sk,fm,rk,a:sk.join("-"),q:`Formaları amblemlerine göre dolaplara ayır: ${T1B_AS[sk[0]]} ve ${T1B_AS[sk[1]]}.`,hint:"Dolabın üstündeki şekle bak.",failMsg:"Amblemlere bak",ansTxt:`${T1B_AS[sk[0]]} ve ${T1B_AS[sk[1]]} amblemleri ayrıldı`,oktiOk:"Dolaplar düzenli!",lvl:lv}};
+GFACT.t1bes1=[r=>t1bEsF(r,"E",[0,2],4),r=>t1bEsF(r,"N",[2,3],6),r=>t1bEsF(r,"F",[1,0],4)];
 
 // ---------------------------------------------------------------- 19) POTA TABELASI (zihinden toplama: üstüne sayma) · m1b s. 60–65
 const SPEC_T1B_SMA={H:372,
@@ -33707,7 +33951,7 @@ const t1bKurF=(r,lv,hs,tek)=>{const h=shuffle(r,hs.slice()),sr=[0,1,2].sort((a,b
 GFACT.t1bkur1=[r=>t1bKurF(r,"E",[78,62,46],0),r=>t1bKurF(r,"N",[74,68,62],0),r=>t1bKurF(r,"F",[72,62,52],1)];
 
 // ---------------------------------------------------------------- KAYIT
-const T1B_DEF={t1bbay:["Bayrak Ritmi","🚩","Beşer sayma"],t1bkos:["Koşu Turu","🏁","Onar sayma"],t1bger:["Skor Geri Sayımı","⏱","Geriye birer sayma"],t1bbil:["Bilet Parası","🎫","Paralarımız"],t1bank:["Taraftar Anketi","📋","Tablo okuma"],t1btop:["Top Nerede","📍","Uzamsal ilişkiler"],t1bes:["Eş Formalar","🎽","Eş nesneler"],t1bsma:["Pota Tabelası","🏀","Üstüne sayma"],t1btak:["Takım Kurma","🚌","Sayıları çözümleme"],t1bkur:["Madalya Kürsüsü","🥇","Uzun ve kısa"]};
+const T1B_DEF={t1bbay:["Bayrak Ritmi","🚩","Beşer sayma"],t1bkos:["Koşu Turu","🏁","Onar sayma"],t1bger:["Skor Geri Sayımı","⏱","Geriye birer sayma"],t1bbil:["Bilet Parası","🎫","Paralarımız"],t1bank:["Taraftar Anketi","📋","Tablo okuma"],t1btop:["Top Nerede","📍","Uzamsal ilişkiler"],t1bes:["Eş Formalar","🎽","Geometrik şekilleri sınıflama"],t1bsma:["Pota Tabelası","🏀","Üstüne sayma"],t1btak:["Takım Kurma","🚌","Sayıları çözümleme"],t1bkur:["Madalya Kürsüsü","🥇","Uzun ve kısa"]};
 const T1B_ENG={};Object.entries({t1bbay:SPEC_T1B_BAY,t1bkos:SPEC_T1B_KOS,t1bger:SPEC_T1B_GER,t1bbil:SPEC_T1B_BIL,t1bank:SPEC_T1B_ANK,t1btop:SPEC_T1B_TOP,t1bes:SPEC_T1B_ES,t1bsma:SPEC_T1B_SMA,t1btak:SPEC_T1B_TAK,t1bkur:SPEC_T1B_KUR}).forEach(([k,v])=>T1B_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
 const T1B_EV={t1bbay:HCx("Beşli Gruplar","Beşer sayma","Makarna",["Makarnaları beşli gruplara ayırın.","Beşer saysın."],"5'ten sonra ne gelir?"),
   t1bkos:HCx("Onar Adım","Onar sayma","Koridor",["Her 10 adımda bir durun.","10, 20, 30 diye saysın."],"Kaçta durduk?"),
@@ -33715,13 +33959,247 @@ const T1B_EV={t1bbay:HCx("Beşli Gruplar","Beşer sayma","Makarna",["Makarnalar�
   t1bbil:HCx("Bilet Al","Paralarımız","Oyuncak para",["Bilet 12 TL olsun.","Hangi paralarla öder, göstersin."],"Hangi paraları kullandın?"),
   t1bank:HCx("Aile Anketi","Tablo okuma","Kâğıt",["Evdekilere en sevdikleri sporu sorun.","Tabloya yazsın, en çok seçileni söylesin."],"Nasıl karar verdin?"),
   t1btop:HCx("Saklı Top","Uzamsal ilişkiler","Top",["Topu masanın altına saklayın.","Nerede olduğunu söylesin."],"Altında mı üstünde mi?"),
-  t1bes:HCx("Çorap Eşi","Eş nesneler","Çoraplar",["Çorapları karıştırın.","Eşlerini bulsun."],"Nasıl anladın?"),
+  t1bes:HCx("Şekil Kutusu","Şekilleri sınıflama","Kâğıttan şekiller",["Kare ve üçgenleri karıştırın.","İki kutuya ayırsın."],"Nasıl ayırdın?"),
   t1bsma:HCx("Üstüne Say","Zihinden toplama","Kâğıt top, sepet",["Sepette 12 top var deyin.","3 top atsın, 13, 14, 15 diye saysın."],"Neden 12'den başladın?"),
   t1btak:HCx("Gizli Oyuncak","Sayıları çözümleme","8 oyuncak",["Bir kısmını örtünün altına saklayın.","Kaç tane saklandığını bulsun."],"Nasıl buldun?"),
   t1bkur:HCx("Boy Sırası","Uzun ve kısa","Aile",["Aile bireylerini boy sırasına dizsin."],"En uzun kim?")};
 Object.keys(T1B_DEF).forEach(b=>{const id=b+"1";if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:T1B_DEF[b][0],ico:T1B_DEF[b][1],task:T1B_DEF[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=T1B_ENG[b];if(typeof HOME!=="undefined")HOME[id]=T1B_EV[b];if(SETS[7]&&SETS[7][1]&&!SETS[7][1].includes(id))SETS[7][1].push(id)});
 
 }catch(e){console.error("YAZ HATA temmuz1b",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eaf7e8";x.fillRect(0,0,W,H)};
+// TEMMUZ · temmuz2b · 2. sınıf · Yaz Ligi
+// ALAN ADI TUZAĞI: üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, alt, wrong, S, mode kendi verin için kullanılmaz.
+
+// ---------------------------------------------------------------- ORTAK KİT
+const t2bUyar=(S,m)=>{if(!window._otoDry)S.uy={t:S.t,m}};
+const t2bUst=(x,W,S,yon)=>{const uy=!S.locked&&S.uy&&S.t-S.uy.t<150;m6Pill(x,S.locked?S.f.oktiOk:uy?S.uy.m:yon,W/2,26,13,uy?"#8a3b12":"#24506e",uy?"#fff0e0":"rgba(255,255,255,.94)")};
+const t2bPanel=(x,W,ad)=>uiPanel(x,14,60,W-28,298,ad);
+const t2bKes=(x,W,fn)=>{x.save();x.beginPath();x.roundRect(22,78,W-44,280,10);x.clip();fn();x.restore()};
+const t2bSure=S=>{if(!S.locked)return 0;if(S.lt==null)S.lt=S.t;return S.t-S.lt};
+const t2bYum=p=>p<0?0:p>1?1:p*p*(3-2*p);
+const t2bSifir=S=>{S.sel=null;S.msg=null;S.uy=null;S.lt=null;S.cz=0;S.mf={};S.mt={}};
+const t2bTamam=(f,S,A,dogru,bos,yanlis)=>{A.btn("Tamam",()=>{if(S.locked)return;const bm=bos&&bos();if(bm){t2bUyar(S,bm);return}if(dogru())A.done();else{A.fail();t2bUyar(S,yanlis?yanlis():f.failMsg)}},"")};
+const t2bSecN=(r,ans,alts,en0,en1)=>{const o=[ans];for(const v of alts)if(o.length<3&&v!==ans&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);let k=1;while(o.length<3&&k<40){for(const v of [ans+k,ans-k])if(o.length<3&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);k++}const sh=shuffle(r,o);return{opts:sh,ai:sh.indexOf(ans)}};
+const t2bHalka=(x,cx,gy,w,ok)=>{x.fillStyle=ok?"rgba(61,187,138,.5)":"rgba(255,212,59,.65)";x.strokeStyle=ok?"#1f9e63":"#f2a20c";x.lineWidth=3;x.beginPath();x.ellipse(cx,gy,w,Math.max(5,w*.26),0,0,Math.PI*2);x.fill();x.stroke()};
+const t2bUcus=(S,k,hd,sure)=>{const bs=S.mf[k],p=bs?t2bYum((S.t-S.mt[k])/(sure||14)):1;return bs&&p<1?[bs[0]+(hd[0]-bs[0])*p,bs[1]+(hd[1]-bs[1])*p-Math.sin(p*Math.PI)*26,1]:[hd[0],hd[1],0]};
+const T2B_KU=[["girl","#e8574a","#b8392f"],["boy","#3f8fe0","#2a6bb5"],["child","#9b6be0","#7448b8"],["girl","#f59a3c","#d6741a"],["boy","#3dbb8a","#23866a"],["child","#f5c842","#d6a51e"]];
+const t2bKid=(x,cx,gy,h,k,o)=>{const K=T2B_KU[k%6];y4Kid(x,cx,gy,h,Object.assign({head:K[0],ust:[K[1],K[2]],alt:"#2c4a7a",sort:true,kisa:true},o||{}))};
+const W_T2B=380;
+
+const t2bIm=k=>{const im=window.SPR&&SPR.IM[k];return im&&im.complete&&im.naturalWidth?im:null};
+const T2B_RC={};
+const t2bBoya=(k,dh)=>{const key=k+"|"+dh;if(T2B_RC[key])return T2B_RC[key];const im=t2bIm(k);if(!im)return null;if(!dh)return im;const N=256,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d");g.drawImage(im,0,0,N,N);
+  try{const d=g.getImageData(0,0,N,N),p=d.data;for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r0=p[i]/255,g0=p[i+1]/255,b0=p[i+2]/255,mx=Math.max(r0,g0,b0),mn=Math.min(r0,g0,b0),l=(mx+mn)/2,dl=mx-mn;if(dl<.15)continue;const s=dl/(1-Math.abs(2*l-1));let h=mx===r0?((g0-b0)/dl)%6:mx===g0?(b0-r0)/dl+2:(r0-g0)/dl+4;h=(h*60+360)%360;
+      const h2=((h+dh)%360+360)%360,C=(1-Math.abs(2*l-1))*s,X=C*(1-Math.abs((h2/60)%2-1)),m=l-C/2,q=h2<60?[C,X,0]:h2<120?[X,C,0]:h2<180?[0,C,X]:h2<240?[0,X,C]:h2<300?[X,0,C]:[C,0,X];p[i]=Math.round((q[0]+m)*255);p[i+1]=Math.round((q[1]+m)*255);p[i+2]=Math.round((q[2]+m)*255)}g.putImageData(d,0,0)}catch(e){return im}
+  return T2B_RC[key]=c};
+const t2bCiz=(x,k,dh,cx,gy,h)=>{if(window._OR)window._OR.push([k,Math.round(h)]);const c=t2bBoya(k,dh);if(c)x.drawImage(c,cx-h/2,gy-h,h,h)};
+// cisim: 0 küre, 1 silindir, 2 küp, 3 dikdörtgen prizma, 4 kare prizma, 5 üçgen prizma, 6 koni
+const t2bCisim=(x,k,cx,cy,s,renk)=>{x.save();x.lineJoin="round";x.strokeStyle="#7a5a2a";x.lineWidth=2;const R=renk||["#f0c98a","#e3b16a","#c98f52"];
+  if(k===0){const g=x.createRadialGradient(cx-s*.3,cy-s*.3,2,cx,cy,s);g.addColorStop(0,R[0]);g.addColorStop(1,R[2]);x.fillStyle=g;x.beginPath();x.arc(cx,cy,s,0,Math.PI*2);x.fill();x.stroke()}
+  else if(k===1){x.fillStyle=R[1];x.beginPath();x.moveTo(cx-s*.7,cy-s*.7);x.lineTo(cx-s*.7,cy+s*.7);x.ellipse(cx,cy+s*.7,s*.7,s*.25,0,Math.PI,0,true);x.lineTo(cx+s*.7,cy-s*.7);x.closePath();x.fill();x.stroke();x.fillStyle=R[0];x.beginPath();x.ellipse(cx,cy-s*.7,s*.7,s*.25,0,0,Math.PI*2);x.fill();x.stroke()}
+  else if(k===6){x.fillStyle=R[1];x.beginPath();x.moveTo(cx,cy-s);x.lineTo(cx-s*.8,cy+s*.7);x.ellipse(cx,cy+s*.7,s*.8,s*.27,0,Math.PI,0,true);x.closePath();x.fill();x.stroke()}
+  else if(k===5){const w=s*1.6,h=s*1.3,d=s*.55,X=cx-w/2-d/2,Y=cy+h/2+d/2-d;const A=[X,Y+d],B=[X+w,Y+d],C=[X+w/2,Y+d-h];
+    x.fillStyle=R[2];x.beginPath();x.moveTo(B[0],B[1]);x.lineTo(B[0]+d,B[1]-d);x.lineTo(C[0]+d,C[1]-d);x.lineTo(C[0],C[1]);x.closePath();x.fill();x.stroke();
+    x.fillStyle=R[1];x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.lineTo(C[0],C[1]);x.closePath();x.fill();x.stroke()}
+  else{const w=k===2?s*1.3:k===4?s*1.05:s*2,h=k===2?s*1.3:k===4?s*2:s*1.1,d=s*.4,X=cx-w/2-d/2,Y=cy-h/2+d/2;x.fillStyle=R[1];x.beginPath();x.rect(X,Y,w,h);x.fill();x.stroke();x.fillStyle=R[0];x.beginPath();x.moveTo(X,Y);x.lineTo(X+d,Y-d);x.lineTo(X+w+d,Y-d);x.lineTo(X+w,Y);x.closePath();x.fill();x.stroke();x.fillStyle=R[2];x.beginPath();x.moveTo(X+w,Y);x.lineTo(X+w+d,Y-d);x.lineTo(X+w+d,Y+h-d);x.lineTo(X+w,Y+h);x.closePath();x.fill();x.stroke()}
+  x.restore()};
+const T2B_CAD=["küre","silindir","küp","dikdörtgen prizma","kare prizma","üçgen prizma","koni"];
+// sayaç: − değer +
+const t2bAdim=(x,cx,cy,val,ad,w)=>{w=w||64;if(ad)label(x,ad,cx,cy-34,13,"#4a3420");x.fillStyle="#fff";x.strokeStyle="#b58a4e";x.lineWidth=2.5;x.beginPath();x.roundRect(cx-w/2,cy-22,w,44,10);x.fill();x.stroke();label(x,String(val),cx,cy+1,24,"#2b2a33");
+  [[-1,"−"],[1,"+"]].forEach(([s,t])=>{const bx=cx+s*(w/2+24);x.fillStyle=s<0?"#ffe2d6":"#d9f5e6";x.strokeStyle=s<0?"#e0866a":"#3dbb8a";x.beginPath();x.arc(bx,cy,19,0,Math.PI*2);x.fill();x.stroke();label(x,t,bx,cy+1,24,s<0?"#a8442a":"#1f7a50")})};
+const t2bAdimHit=(p,cx,cy,w)=>{w=w||64;for(const s of [-1,1]){if(Math.hypot(p.x-(cx+s*(w/2+24)),p.y-cy)<24)return s}return 0};
+const t2bKesir=(x,n,d,cx,cy,sz,col)=>{col=col||"#2b2a33";label(x,String(n),cx,cy-sz*.62,sz,col);x.strokeStyle=col;x.lineWidth=Math.max(2,sz*.1);x.beginPath();x.moveTo(cx-sz*.5,cy);x.lineTo(cx+sz*.5,cy);x.stroke();label(x,String(d),cx,cy+sz*.66,sz,col)};
+const T2B_B1=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],T2B_O1=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];
+const t2bSoz=n=>{const y=Math.floor(n/100),o=Math.floor(n/10)%10,b=n%10,p=[];if(y)p.push((y>1?T2B_B1[y]+" ":"")+"yüz");if(o)p.push(T2B_O1[o]);if(b)p.push(T2B_B1[b]);return p.join(" ")||"sıfır"};
+const T2B_PR={1:["#f2c94c","#b8891e"],5:["#c7a3e8","#7c4fb0"],10:["#f2a3a3","#b84242"],20:["#a8dcb0","#2f8a46"],50:["#f6c08a","#c06a1e"],100:["#a9cff2","#2f6fb8"],200:["#f2b3d6","#b03f80"]};
+const t2bPara=(x,v,cx,cy,s)=>{s=s||40;const C=T2B_PR[v]||T2B_PR[1];x.save();if(v<5){const R=s*.42;x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.arc(cx+1,cy+2,R,0,7);x.fill();const g=x.createRadialGradient(cx-5,cy-6,2,cx,cy,R);g.addColorStop(0,"#fbe7a1");g.addColorStop(1,"#d4a933");x.fillStyle=g;x.strokeStyle="#a8811f";x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.stroke();label(x,v+" TL",cx,cy+1,Math.round(s*.27),"#5a4210")}
+  else{const w=s*1.5,h=s*.78;x.fillStyle="rgba(0,0,0,.14)";x.beginPath();x.roundRect(cx-w/2+2,cy-h/2+3,w,h,5);x.fill();x.fillStyle=C[0];x.strokeStyle=C[1];x.lineWidth=2;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,5);x.fill();x.stroke();x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=1.5;x.beginPath();x.roundRect(cx-w/2+4,cy-h/2+4,w-8,h-8,3);x.stroke();label(x,v+" TL",cx,cy+1,Math.round(s*.32),C[1])}x.restore()};
+const t2bDugme=(x,cx,cy,w,h,t,on,ren)=>{x.fillStyle=on?"#fff4c9":"#fff";x.strokeStyle=on?"#f2a20c":(ren||"#b58a4e");x.lineWidth=on?3.5:2.5;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,10);x.fill();x.stroke();label(x,t,cx,cy+1,Math.min(18,h*.45),"#2b2a33")};
+const t2bIc=(p,cx,cy,w,h)=>Math.abs(p.x-cx)<w/2&&Math.abs(p.y-cy)<h/2;
+const t2bCard=f=>{f.cardH=62;return f};
+const t2bSecK=(r,ans,alts,n)=>{n=n||3;const o=[ans];for(const v of alts)if(o.length<n&&v!=null&&String(v)!==String(ans)&&!o.some(z=>String(z)===String(v)))o.push(v);const sh=shuffle(r,o);return{opts:sh,ai:sh.findIndex(z=>String(z)===String(ans))}};
+const t2bNum=n=>n>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "):String(n);
+const t2bSoz6=n=>{const b=Math.floor(n/1000),k=n%1000,p=[];if(b)p.push((b>1?t2bSoz(b)+" ":"")+"bin");if(k)p.push(t2bSoz(k));return p.join(" ")||"sıfır"};
+// Yaz Ligi sahası: gökyüzü, uzak çit, çim ve beyaz saha çizgileri
+const t2bSaha=(x,W,yU,cizgi)=>{x.fillStyle=sGrad(x,0,78,0,yU,[[0,"#bfe3fb"],[1,"#eaf6fd"]]);x.fillRect(22,78,W-44,yU-78);
+  x.fillStyle="#7a8a96";x.fillRect(22,yU-14,W-44,14);x.fillStyle="#5f6f7a";for(let px=30;px<W-22;px+=18)x.fillRect(px,yU-14,3,14);
+  for(let k=0;k*30<358-yU;k++){x.fillStyle=k%2?"#6cc06a":"#79c977";x.fillRect(22,yU+k*30,W-44,30)}
+  if(cizgi!==false){x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=3;x.beginPath();x.moveTo(22,yU+8);x.lineTo(W-22,yU+8);x.stroke()}};
+const t2bPist=(x,W,yU)=>{x.fillStyle=sGrad(x,0,78,0,yU,[[0,"#bfe3fb"],[1,"#eaf6fd"]]);x.fillRect(22,78,W-44,yU-78);x.fillStyle="#79c977";x.fillRect(22,yU,W-44,358-yU)};
+const t2bTabela=(x,cx,cy,w,h,yazi,renk)=>{x.fillStyle="#24323f";x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,10);x.fill();x.fillStyle="#7a4f24";label(x,yazi,cx,cy+1,Math.min(30,h*.6),renk||"#ffd84d")};
+const t2bCoz=(x,n,X,Y,sp,k,boy)=>{for(let j=0;j<n;j++)y5Img(x,k,X+(j%10)*sp,Y+Math.floor(j/10)*(boy+4),boy)};
+const t2bKartSahne=(fn)=>({H:440,init(f,S,A){A.c.noTheme=true;f.cardH=62;t2bSifir(S);s2Pick.init(f,S,A)},down(p,S,A){if(p.y>360)s2Pick.down(p,S,A)},draw(x,S,A){fn(x,S,A);s2Pick.cards(x,S,A,m1Opt)}});
+
+// ---------------------------------------------------------------- 12) TOP PAYLAŞIMI (bölme: eşit paylaştırma) · m2b s. 12–31
+// + ve − ile her takıma düşecek top sayısını seç; toplar dağılır, kalanlar sepette görünür.
+const t2bFiX=(f,k)=>W_T2B/2+(k-(f.k-1)/2)*(f.k>3?78:96);
+const SPEC_T2B_TOP={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);S.n=0;t2bTamam(f,S,A,()=>S.n===f.b3,()=>S.n?null:"+ ile her takıma kaç top düştüğünü seç",()=>S.n*f.k>f.N?"Bu kadar top yok":"Sepette top kaldı, paylaştırmaya devam et")},
+  down(p,S,A){if(S.locked)return;const d=t2bAdimHit(p,W_T2B/2,152,50);if(d){S.n=Math.max(0,Math.min(12,S.n+d));sfx.pop()}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2bSure(S),kal=f.N-S.n*f.k;
+    t2bPanel(x,W,"Antrenman topları");
+    t2bKes(x,W,()=>{t2bSaha(x,W,110);x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.roundRect(W/2-110,128,220,48,10);x.fill();label(x,"Her takıma",W/2-92,153,11,"#4a3420");t2bAdim(x,W/2+16,152,S.n,"",50);
+      n1Golge(x,62,256,60);y5Img(x,"hr_basket",62,262,60);m6Pill(x,kal<0?"Yetmez!":`Sepette ${kal}`,62,206,11,kal<0?"#a8442a":"#4a3420","#fff");
+      for(let k=0;k<f.k;k++){const cx=t2bFiX(f,k)+30;if(kal>=0)for(let j=0;j<S.n;j++)y5Img(x,"hr_soccer_ball",cx-26+(j%4)*17,300-Math.floor(j/4)*16-(S.locked?Math.abs(Math.sin(dt*.2+k))*3:0),18);t2bKid(x,cx,352,44,k)}});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);
+    t2bUst(x,W,S,"+ ve − ile her takıma düşen topu seç")}};
+const t2bTopF=(r,lv,ks,b0,b1)=>{const k=pick(r,ks),b3=ri(r,b0,b1);return{t:"Bölme",k,b3,N:k*b3,a:b3,q:`${k*b3} topu ${k} takıma eşit paylaştır. Her takıma kaç top düşer?`,hint:"Toplar bitene kadar her takıma aynı sayıda ver.",failMsg:"Sepete bak",ansTxt:`${k*b3} ÷ ${k} = ${b3}`,oktiOk:"Herkese eşit!",lvl:lv}};
+GFACT.t2btop2=[r=>t2bTopF(r,"E",[2],3,5),r=>t2bTopF(r,"N",[3,4],6,8),r=>t2bTopF(r,"F",[3],4,5)];
+
+// ---------------------------------------------------------------- 13) EŞİT SKOR (dört işlemde eşitlik: eksik sayı) · m2b s. 42–47
+const SPEC_T2B_ESI={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);S.v=0;t2bTamam(f,S,A,()=>S.v===f.eks,()=>S.v?null:"+ ile eksik sayıyı kur",()=>"İki tabelanın sonucu eşit mi?")},
+  down(p,S,A){if(S.locked)return;let d=t2bAdimHit(p,110,320,50);if(d){S.v=Math.max(0,Math.min(99,S.v+d*10));sfx.pop();return}d=t2bAdimHit(p,270,320,50);if(d){S.v=Math.max(0,Math.min(99,S.v+d));sfx.pop()}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2bSure(S);
+    t2bPanel(x,W,"Skor tabelaları");
+    t2bKes(x,W,()=>{t2bSaha(x,W,250,false);
+      t2bTabela(x,104,170,140,60,f.sol,"#ff8a7a");t2bTabela(x,276,170,140,60,f.sag.replace("?",S.v?String(S.v):"?"),S.locked?"#7cf0b0":"#7fd3ff");label(x,"=",W/2,170,30,"#4a3420");label(x,"Kırmızı takım",104,124,11,"#a8442a");label(x,"Mavi takım",276,124,11,"#1d5d80");
+      x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.roundRect(30,292,W-60,56,10);x.fill();t2bAdim(x,110,320,"",null,50);label(x,"10'ar",110,321,13,"#4a3420");t2bAdim(x,270,320,"",null,50);label(x,"1'er",270,321,13,"#4a3420")});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);
+    t2bUst(x,W,S,"+ ve − ile soru işaretini kur")}};
+const t2bEsiF=(r,lv,tip)=>{let sol,sag,eks;
+  if(tip===0){const a=ri(r,4,9),b=ri(r,3,8),c=ri(r,2,a+b-2);eks=a+b-c;sol=`${a} + ${b}`;sag=`${c} + ?`}
+  else if(tip===1){const a=ri(r,25,48),b=ri(r,12,30),c=ri(r,11,a+b-11);eks=a+b-c;sol=`${a} + ${b}`;sag=`${c} + ?`}
+  else{const a=ri(r,2,5),b=ri(r,2,5),c=a*b,d=ri(r,2,c-2);eks=c-d;sol=`${a} × ${b}`;sag=`${d} + ?`}
+  return{t:"Eşitlik",sol,sag,eks,a:eks,q:"İki takımın puanı eşit olsun. Soru işaretinin yerine hangi sayı gelmeli?",hint:"Önce kırmızı tabelanın sonucunu bul.",failMsg:"İki tarafı karşılaştır",ansTxt:`${sol} = ${sag.replace("?",eks)}`,oktiOk:"Puanlar eşit!",lvl:lv}};
+GFACT.t2besi2=[r=>t2bEsiF(r,"E",0),r=>t2bEsiF(r,"N",1),r=>t2bEsiF(r,"F",2)];
+
+// ---------------------------------------------------------------- 14) PİZZA MOLASI (kesirler: bütün, yarım, çeyrek) · m2b s. 56–65
+const t2bPzX=i=>[92,288,92,288][i],t2bPzY=i=>[176,176,288,288][i];
+const t2bPizza=(x,cx,cy,R,n,kal)=>{for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n;if(i>=kal){x.strokeStyle="rgba(150,110,60,.5)";x.setLineDash([4,4]);x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.stroke();x.setLineDash([]);continue}
+    x.fillStyle="#e2a64c";x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.fill();x.fillStyle="#f6d06b";x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R-6,a0+.02,a1-.02);x.closePath();x.fill();x.fillStyle="#d4472f";const am=(a0+a1)/2;x.beginPath();x.arc(cx+Math.cos(am)*R*.5,cy+Math.sin(am)*R*.5,R*.09,0,7);x.fill();x.strokeStyle="#a8743c";x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.stroke()}};
+const SPEC_T2B_PIZ={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);t2bTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir tabağa dokun":null,()=>"Eş parçaları ve kalanları say")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<4;i++)if(Math.hypot(p.x-t2bPzX(i),p.y-t2bPzY(i))<54){S.sel=S.sel===i?null:i;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W;t2bPanel(x,W,"Takım pizzaları");
+    t2bKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);x.fillStyle="#c79a5e";x.beginPath();x.roundRect(30,112,W-60,240,12);x.fill();x.fillStyle="#f3e7d3";x.beginPath();x.roundRect(36,118,W-72,228,10);x.fill();
+      f.pz.forEach(([n,kal],i)=>{const cx=t2bPzX(i),cy=t2bPzY(i);if(S.sel===i){x.fillStyle=S.locked?"rgba(61,187,138,.35)":"rgba(255,212,59,.5)";x.beginPath();x.arc(cx,cy,54,0,7);x.fill()}x.fillStyle="#fff";x.strokeStyle="#cfc2ad";x.lineWidth=2;x.beginPath();x.arc(cx,cy,50,0,7);x.fill();x.stroke();t2bPizza(x,cx,cy,42,n,kal)})});
+    yOkti(x,S,A,W/2,262,40,null,"right",0);t2bUst(x,W,S,"Tabağa dokun: seç")}};
+const T2B_PZA={"2-1":"yarımı","4-1":"çeyreği","4-2":"yarımı","4-3":"çeyreği"};
+const t2bPizF=(r,lv,hdl,yanl,soru)=>{const hd=pick(r,hdl);const yan=shuffle(r,yanl.filter(v=>v.join()!==hd.join())).slice(0,3);const pz=shuffle(r,[hd].concat(yan));
+  return{t:"Kesirler",pz,ai:pz.findIndex(v=>v.join()===hd.join()),a:hd.join("/"),q:soru,hint:"Bütün 4 eş parçaya bölünürse her parça çeyrektir. 2 eş parçadan biri yarımdır.",failMsg:"Eş parçaları say",ansTxt:soru.includes("yarım")?"Yarım kaldı":soru.includes("çeyreği kal")?"Çeyrek kaldı":"Doğru tabak",oktiOk:"Afiyet olsun!",lvl:lv}};
+GFACT.t2bpiz2=[r=>t2bPizF(r,"E",[[2,1]],[[2,2],[4,4],[4,3]],"Yarımı kalan pizzaya dokun."),r=>t2bPizF(r,"N",[[4,1]],[[4,2],[4,3],[2,1],[4,4]],"Çeyreği kalan pizzaya dokun."),r=>t2bPizF(r,"F",[[4,2]],[[4,1],[4,4],[4,3]],"4 eş parçaya bölünmüş, yarımı kalan pizzaya dokun.")];
+
+// ---------------------------------------------------------------- 15) KANTİN PARASI (paralarımız: ödeme) · m2b s. 66–79
+const T2B_PD=[50,20,10,5,1],t2bPdX=i=>52+i*68;
+const SPEC_T2B_KAN={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);S.st=[];t2bTamam(f,S,A,()=>S.st.reduce((u,v)=>u+v,0)===f.T,()=>S.st.length?null:"Paraya dokun: tepsiye koy",()=>S.st.reduce((u,v)=>u+v,0)>f.T?"Fazla para koydun":"Para eksik")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<5;i++)if(t2bIc(p,t2bPdX(i),324,60,44)){if(S.st.length>=10){t2bUyar(S,"Tepsi doldu");return}S.st.push(T2B_PD[i]);sfx.pop();return}if(p.y>196&&p.y<290&&S.st.length){S.st.pop();sfx.pop()}},
+  draw(x,S,A){const f=S.f,W=A.W;t2bPanel(x,W,"Stadyum kantini");
+    t2bKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);x.fillStyle="#c79a5e";x.fillRect(30,176,W-60,12);y5Img(x,f.ur[0],110,176,32);m6Pill(x,`${f.ur[1]} ${f.T} TL`,200,150,14,"#a8442a","#fff7d6");t2bKid(x,320,176,60,2);
+      x.fillStyle="#e3c08a";x.beginPath();x.roundRect(40,200,W-80,86,10);x.fill();label(x,"Ödeme tepsisi",W/2,212,11,"#7a5230");S.st.forEach((v,j)=>t2bPara(x,v,74+(j%5)*58,240+Math.floor(j/5)*30,v<5?26:28));
+      for(let i=0;i<5;i++)t2bPara(x,T2B_PD[i],t2bPdX(i),324,30)});
+    m6Pill(x,`Tepside: ${S.st.reduce((u,v)=>u+v,0)} TL`,W-90,292,12,"#1d5d80","#e6f6fd");
+    yOkti(x,S,A,W-40,116,48,null,"right",0);t2bUst(x,W,S,"Paraya dokun: koy. Tepsiye dokun: geri al")}};
+const T2B_UR=[["hr_cup_with_straw","Limonata"],["hr_sandwich","Sandviç"],["hr_popcorn","Mısır"],["hr_ice_cream","Dondurma"]];
+const t2bKanF=(r,lv,Ts)=>{const T=pick(r,Ts),ur=pick(r,T2B_UR);return{t:"Paralar",T,ur,a:T,q:`${ur[1]} ${T} TL. Tam ${T} TL ödemek için tepsiye para koy.`,hint:"Büyük paralardan başla.",failMsg:"Tepsideki parayı say",ansTxt:`${T} TL`,oktiOk:"Afiyet olsun!",lvl:lv}};
+GFACT.t2bkan2=[r=>t2bKanF(r,"E",[15,25,30]),r=>t2bKanF(r,"N",[65,75,85,90]),r=>t2bKanF(r,"F",[35,40,45])];
+
+// ---------------------------------------------------------------- 16) MAÇ SAATİ (zaman: saati okuma) · m2b s. 80–99
+const T2B_SS=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz","on","on bir","on iki"],T2B_SY=["","biri","ikiyi","üçü","dördü","beşi","altıyı","yediyi","sekizi","dokuzu","onu","on biri","on ikiyi"],T2B_SA=["","bire","ikiye","üçe","dörde","beşe","altıya","yediye","sekize","dokuza","ona","on bire","on ikiye"];
+const t2bSaatYaz=(h,m)=>m===0?`saat ${T2B_SS[h]}`:m===30?`${T2B_SS[h]} buçuk`:m===15?`${T2B_SY[h]} çeyrek geçiyor`:`${T2B_SA[h%12+1]} çeyrek var`;
+const SPEC_T2B_SAA=t2bKartSahne((x,S,A)=>{const f=S.f,W=A.W;t2bPanel(x,W,"Stadyum saati");
+  t2bKes(x,W,()=>{t2bSaha(x,W,300,false);x.fillStyle="#7a8a96";x.fillRect(W/2-6,280,12,40);ySaat(x,W/2,190,86,f.h,f.m,0)});
+  yOkti(x,S,A,W-40,340,40,null,"right",0);t2bUst(x,W,S,"Saati oku, karta dokun")});
+const t2bSaaF=(r,lv,ms)=>{const h=ri(r,1,12),m=pick(r,ms),dog=t2bSaatYaz(h,m),yan=[t2bSaatYaz(h%12+1,m),t2bSaatYaz(h,m===30?0:30),t2bSaatYaz(h,m===15?45:15)].filter(v=>v!==dog);const o=t2bSecK(r,dog,yan,4);
+  return{t:"Saat",h,m,grid2:true,a:dog,opts:o.opts,ai:o.ai,q:"Maç saat kaçta başlıyor? Stadyum saatini oku.",hint:"Kısa çubuk akrep saati, uzun çubuk yelkovan dakikayı gösterir.",failMsg:"Akrebe ve yelkovana bak",ansTxt:dog,oktiOk:"Maç başladı!",lvl:lv,cardH:42}};
+GFACT.t2bsaa2=[r=>t2bSaaF(r,"E",[0]),r=>t2bSaaF(r,"N",[15,45]),r=>t2bSaaF(r,"F",[30])];
+
+// ---------------------------------------------------------------- 17) KULVAR ÖLÇÜSÜ (uzunluk: metre okuma) · m2b s. 100–121
+const T2B_K0=40,T2B_Kt2b=2.9;
+const SPEC_T2B_KUL=t2bKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t2bSure(S);t2bPanel(x,W,"Koşu kulvarı");
+  t2bKes(x,W,()=>{t2bPist(x,W,130);x.fillStyle="#d9744a";x.fillRect(22,200,W-44,60);x.strokeStyle="#fff";x.lineWidth=2;x.strokeRect(22,200,W-44,60);
+    for(let m=0;m<=100;m+=10){const px=T2B_K0+m*T2B_Kt2b;x.fillStyle="#fff";x.fillRect(px-1,262,2,m%50?10:16);if(m%f.et===0)label(x,String(m),px,284,11,"#2b2a33")}
+    label(x,"metre",W/2,304,11,"#2f5a2e");t2bKid(x,T2B_K0+f.m*T2B_Kt2b,256,52,3);x.fillStyle="#e8574a";x.beginPath();x.moveTo(T2B_K0+f.m*T2B_Kt2b,264);x.lineTo(T2B_K0+f.m*T2B_Kt2b-6,276);x.lineTo(T2B_K0+f.m*T2B_Kt2b+6,276);x.closePath();x.fill()});
+  yOkti(x,S,A,W-34,112,36,null,"right",0);t2bUst(x,W,S,"Çizgileri say, karta dokun")});
+const t2bKulF=(r,lv,ms,et)=>{const m=pick(r,ms),o=t2bSecN(r,m,[m+10,m-10,m+5],10,100);return{t:"Metre",m,et,a:m,opts:o.opts,ai:o.ai,q:"Koşucu başlangıçtan kaç metre koştu?",hint:"Her çizgi 10 metre.",failMsg:"Çizgileri onar say",ansTxt:`${m} metre`,oktiOk:"Harika koşu!",lvl:lv}};
+GFACT.t2bkul2=[r=>t2bKulF(r,"E",[20,30,50],10),r=>t2bKulF(r,"N",[70,80,90],50),r=>t2bKulF(r,"F",[40,60],50)];
+
+// ---------------------------------------------------------------- 18) HALTER AĞIRLIĞI (kütle: kilogram) · m2b s. 100–121
+const T2B_HA=[10,5,2,1],t2bHaX=i=>70+i*80;
+const SPEC_T2B_HAL={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);S.st=[];A.btn("Geri al",()=>{if(S.locked||!S.st.length)return;S.st.pop();sfx.pop()},"ghost");t2bTamam(f,S,A,()=>f.bar+2*S.st.reduce((u,v)=>u+v,0)===f.T,()=>S.st.length?null:"Ağırlığa dokun: bara tak",()=>f.bar+2*S.st.reduce((u,v)=>u+v,0)>f.T?"Halter ağır oldu":"Halter hafif kaldı")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<4;i++)if(t2bIc(p,t2bHaX(i),318,70,60)){if(S.st.length>=8){t2bUyar(S,"Bar doldu");return}S.st.push(T2B_HA[i]);sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2bSure(S),top=f.bar+2*S.st.reduce((u,v)=>u+v,0),zp=S.locked?Math.abs(Math.sin(dt*.15))*20:0;
+    t2bPanel(x,W,"Halter salonu");
+    t2bKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);x.fillStyle="#7a6a5a";x.fillRect(22,262,W-44,96);
+      x.fillStyle="#6a6f76";x.fillRect(50,196-zp,W-100,8);
+      const pl=(v,cx,s)=>{const h=[0,40,56,0,0,70,0,0,0,0,84][v]*s,w=[0,10,12,0,0,14,0,0,0,0,16][v]*s;x.fillStyle={1:"#3dbb8a",2:"#f2a20c",5:"#3f8fe0",10:"#e8574a"}[v];x.beginPath();x.roundRect(cx-w/2,200-zp-h/2,w,h,3);x.fill();x.strokeStyle="rgba(0,0,0,.3)";x.stroke()};
+      const yar=S.st.slice();let ox=0;yar.forEach((v,j)=>{const w=[0,10,12,0,0,14,0,0,0,0,16][v]+2;pl(v,W/2-70-ox-w/2,1);pl(v,W/2+70+ox+w/2,1);ox+=w});
+      [90,W-90].forEach(sx=>{x.fillStyle="#5f6f7a";x.fillRect(sx-4,204-zp*0,8,58);x.fillRect(sx-16,256,32,6)});m6Pill(x,`Bar ${f.bar} kg`,W/2,234,11,"#2b2a33","#fff");
+      for(let i=0;i<4;i++){const cx=t2bHaX(i);x.fillStyle={1:"#3dbb8a",2:"#f2a20c",5:"#3f8fe0",10:"#e8574a"}[T2B_HA[i]];x.beginPath();x.arc(cx,312,22,0,7);x.fill();x.fillStyle="#2b2a33";x.beginPath();x.arc(cx,312,5,0,7);x.fill();m6Pill(x,`${T2B_HA[i]} kg`,cx,344,11,"#2b2a33","#fff")}});
+    m6Pill(x,`Halter: ${top} kg`,W/2,108,13,"#1d5d80","#e6f6fd");
+    yOkti(x,S,A,W-34,140,36,null,"right",0);t2bUst(x,W,S,"Ağırlığa dokun: iki yana birer tane takılır")}};
+const t2bHalF=(r,lv,Ts)=>{const T=pick(r,Ts);return{t:"Kilogram",T,bar:10,a:T,q:`Halter ${T} kilogram olsun. Bar 10 kilogram. Bara ağırlık tak.`,hint:"Her dokunuşta barın iki yanına birer ağırlık takılır. 5 kg dokunuşu 10 kg ekler.",failMsg:"Kilogramları topla",ansTxt:`${T} kg`,oktiOk:"Kaldırdı!",lvl:lv}};
+GFACT.t2bhal2=[r=>t2bHalF(r,"E",[20,30]),r=>t2bHalF(r,"N",[44,56,62]),r=>t2bHalF(r,"F",[24,34,38])];
+
+// ---------------------------------------------------------------- 19) STADYUM YOLU (yer ve yön: oklarla ilerleme) · m2b s. 138–147
+const T2B_GX=60,T2B_GY=118,T2B_GC=36,T2B_GN=[8,5];
+const SPEC_T2B_YOL={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);S.p=f.bs.slice();S.iz=[f.bs.slice()];A.btn("Geri al",()=>{if(S.locked||S.iz.length<2)return;S.iz.pop();S.p=S.iz[S.iz.length-1].slice();sfx.pop()},"ghost");t2bTamam(f,S,A,()=>S.p[0]===f.hd[0]&&S.p[1]===f.hd[1],()=>S.iz.length<2?"Oklara dokun: kareler arası ilerle":null,()=>"Yönergeyi sırayla uygula")},
+  down(p,S,A){if(S.locked)return;const Y=[[0,-1,W_T2B/2-26,326],[0,1,W_T2B/2+26,326],[-1,0,W_T2B/2-80,326],[1,0,W_T2B/2+80,326]];for(const [dx,dy,bx,by] of Y)if(t2bIc(p,bx,by,36,34)){const n=[S.p[0]+dx,S.p[1]+dy];if(n[0]<0||n[1]<0||n[0]>=T2B_GN[0]||n[1]>=T2B_GN[1]){t2bUyar(S,"Stadyumun dışına çıkılmaz");return}S.p=n;S.iz.push(n.slice());sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2bSure(S);t2bPanel(x,W,"Stadyum planı");
+    t2bKes(x,W,()=>{x.fillStyle="#79c977";x.fillRect(22,78,W-44,280);x.fillStyle="#fff";x.fillRect(T2B_GX,T2B_GY,T2B_GN[0]*T2B_GC,T2B_GN[1]*T2B_GC);x.strokeStyle="rgba(60,80,60,.35)";x.lineWidth=1;
+      for(let i=0;i<=T2B_GN[0];i++){x.beginPath();x.moveTo(T2B_GX+i*T2B_GC,T2B_GY);x.lineTo(T2B_GX+i*T2B_GC,T2B_GY+T2B_GN[1]*T2B_GC);x.stroke()}for(let i=0;i<=T2B_GN[1];i++){x.beginPath();x.moveTo(T2B_GX,T2B_GY+i*T2B_GC);x.lineTo(T2B_GX+T2B_GN[0]*T2B_GC,T2B_GY+i*T2B_GC);x.stroke()}
+      const c=(q)=>[T2B_GX+q[0]*T2B_GC+T2B_GC/2,T2B_GY+q[1]*T2B_GC+T2B_GC/2];
+      x.strokeStyle="rgba(242,162,12,.6)";x.lineWidth=4;x.beginPath();S.iz.forEach((q,i)=>{const p=c(q);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke();
+      const g=c(f.hd);y5Img(x,"hr_triangular_flag",g[0],g[1]+16,30);const p=c(S.p);t2bKid(x,p[0],p[1]+16-(S.locked?Math.abs(Math.sin(dt*.2))*4:0),34,1);
+      [["↑",W/2-26,326],["↓",W/2+26,326],["←",W/2-80,326],["→",W/2+80,326]].forEach(([t,bx,by])=>t2bDugme(x,bx,by,40,34,t,false))});
+    yOkti(x,S,A,44,352,40,null,"left",0);t2bUst(x,W,S,"Ok tuşlarına dokun: bir kare ilerle")}};
+const T2B_YN={r:["sağa",1,0],l:["sola",-1,0],u:["yukarı",0,-1],d:["aşağı",0,1]};
+const t2bYolF=(r,lv,adim)=>{for(let g=0;g<300;g++){const bs=[ri(r,0,7),ri(r,0,4)],yon=shuffle(r,["r","l","u","d"]).slice(0,adim.length);let p=bs.slice(),ok=true;const par=[];yon.forEach((k,i)=>{const Y=T2B_YN[k];p=[p[0]+Y[1]*adim[i],p[1]+Y[2]*adim[i]];par.push(`${adim[i]} kare ${Y[0]}`);if(p[0]<0||p[1]<0||p[0]>7||p[1]>4)ok=false});if(!ok)continue;
+    return{t:"Yer ve yön",bs,hd:p,a:par.join(", "),q:`Oyuncu ${par.join(", sonra ")} giderek bayrağa ulaşsın.`,hint:"Yönergeyi sırayla uygula, kareleri say.",failMsg:"Kareleri yeniden say",ansTxt:par.join(", "),oktiOk:"Bayrağa ulaştı!",lvl:lv}}};
+GFACT.t2byol2=[r=>t2bYolF(r,"E",[3]),r=>t2bYolF(r,"N",[3,2]),r=>t2bYolF(r,"F",[2,2])];
+
+// ---------------------------------------------------------------- 20) SİMETRİK FORMA (simetri: simetrik olanı seçme) · m2b s. 148–157
+const t2bFmX=i=>[80,190,300][i];
+const t2bDesen=(x,cx,cy,D,on)=>{const w=74,h=86;x.fillStyle="#fff";x.strokeStyle="#5a4a3a";x.lineWidth=2;x.beginPath();x.moveTo(cx-w/2,cy-h/2+12);x.lineTo(cx-w/4,cy-h/2);x.lineTo(cx+w/4,cy-h/2);x.lineTo(cx+w/2,cy-h/2+12);x.lineTo(cx+w/2-6,cy-h/2+28);x.lineTo(cx+w/2-12,cy-h/2+24);x.lineTo(cx+w/2-12,cy+h/2);x.lineTo(cx-w/2+12,cy+h/2);x.lineTo(cx-w/2+12,cy-h/2+24);x.lineTo(cx-w/2+6,cy-h/2+28);x.closePath();x.fill();x.stroke();
+  const gx=cx-24,gy=cy-18,s=12;D.forEach(([c,rw,col])=>{x.fillStyle=col;x.fillRect(gx+c*s,gy+rw*s,s,s)});if(on){x.strokeStyle="#1f9e63";x.setLineDash([4,3]);x.beginPath();x.moveTo(cx,cy-h/2-6);x.lineTo(cx,cy+h/2+6);x.stroke();x.setLineDash([])}};
+const SPEC_T2B_SIM={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);t2bTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir formaya dokun":null,()=>"Ortadan katlayınca iki yarı üst üste gelmeli")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<3;i++)if(t2bIc(p,t2bFmX(i),220,96,120)){S.sel=S.sel===i?null:i;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W;t2bPanel(x,W,"Takım formaları");
+    t2bKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);x.fillStyle="#8a8f96";x.fillRect(32,150,W-64,5);
+      f.ds.forEach((D,i)=>{const cx=t2bFmX(i);if(S.sel===i){x.fillStyle=S.locked?"rgba(61,187,138,.35)":"rgba(255,212,59,.5)";x.beginPath();x.roundRect(cx-52,158,104,128,10);x.fill()}x.strokeStyle="#6a6f76";x.lineWidth=2;x.beginPath();x.moveTo(cx,155);x.lineTo(cx,178);x.stroke();t2bDesen(x,cx,222,D,S.locked&&i===f.ai)});
+      x.fillStyle="#b78550";x.fillRect(22,300,W-44,58)});
+    yOkti(x,S,A,W-40,350,40,null,"right",0);t2bUst(x,W,S,"Formaya dokun: seç")}};
+const t2bSimF=(r,lv,n,ren)=>{for(let g=0;g<300;g++){const yar=[];while(yar.length<n){const q=[ri(r,0,1),ri(r,0,3)];if(!yar.some(z=>z[0]===q[0]&&z[1]===q[1]))yar.push(q)}const col=pick(r,ren);const sim=yar.flatMap(([c,rw])=>[[c,rw,col],[3-c,rw,col]]);
+    const boz=()=>{const d=sim.map(z=>z.slice());const k=ri(r,0,d.length-1);d[k]=[d[k][0],(d[k][1]+1+ri(r,0,2))%4,col];return d};const kay=yar.flatMap(([c,rw])=>[[c,rw,col],[c+2,rw,col]]);
+    const ds2=[sim,boz(),kay];const ser=D=>D.map(z=>z[0]+","+z[1]).sort().join("|");if(ser(ds2[1])===ser(sim)||ser(ds2[2])===ser(sim))continue;const ord=shuffle(r,[0,1,2]);
+    return{t:"Simetri",ds:ord.map(i=>ds2[i]),ai:ord.indexOf(0),a:"simetrik",q:"Deseni simetrik olan formaya dokun.",hint:"Ortadan bir çizgi düşün. İki yarı birbirinin aynası olmalı.",failMsg:"İki yarıyı karşılaştır",ansTxt:"Ortadaki çizginin iki yanı aynı",oktiOk:"Simetrik forma!",lvl:lv}}};
+GFACT.t2bsim2=[r=>t2bSimF(r,"E",2,["#e8574a"]),r=>t2bSimF(r,"N",4,["#3f8fe0","#9b6be0"]),r=>t2bSimF(r,"F",3,["#3dbb8a"])];
+
+// ---------------------------------------------------------------- 21) SPOR GRAFİĞİ (veri: sütun grafiği okuma) · m2b s. 162–183
+const T2B_SP=[["hr_soccer_ball","futbol"],["hr_basketball","basketbol"],["hr_volleyball","voleybol"],["hr_tennis","tenis"]],T2B_GH=200,T2B_GB=300;
+const SPEC_T2B_GRA={H:372,
+  init(f,S,A){A.c.noTheme=true;t2bSifir(S);t2bTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir sütuna dokun":null,()=>"Sütunların boylarını karşılaştır")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.c.length;i++){const cx=110+i*64;if(Math.abs(p.x-cx)<26&&p.y>T2B_GB-T2B_GH-10&&p.y<T2B_GB+40){S.sel=S.sel===i?null:i;sfx.pop();return}}},
+  draw(x,S,A){const f=S.f,W=A.W;t2bPanel(x,W,"En sevilen spor");
+    t2bKes(x,W,()=>{x.fillStyle="#fffdf6";x.fillRect(22,78,W-44,280);for(let k=0;k<=10;k++){const y=T2B_GB-k*T2B_GH/10;x.strokeStyle="rgba(120,100,70,.2)";x.lineWidth=1;x.beginPath();x.moveTo(80,y);x.lineTo(W-40,y);x.stroke();if(k%2===0)label(x,String(k*2),66,y,11,"#5a4a3a")}
+      x.strokeStyle="#4a3420";x.lineWidth=2.5;x.beginPath();x.moveTo(80,T2B_GB-T2B_GH-8);x.lineTo(80,T2B_GB);x.lineTo(W-40,T2B_GB);x.stroke();label(x,"Çocuk sayısı",W/2+20,96,11,"#4a3420");
+      const R=["#f6c08a","#a9cff2","#a8dcb0","#f2b3d6"];f.c.forEach((v,i)=>{const cx=110+i*64,h=v/20*T2B_GH,on=S.sel===i;x.fillStyle=on?(S.locked?"#7fd8a8":"#ffd84d"):R[i];x.fillRect(cx-18,T2B_GB-h,36,h);x.strokeStyle="#7a6a5a";x.lineWidth=1.5;x.strokeRect(cx-18,T2B_GB-h,36,h);y5Img(x,T2B_SP[f.k[i]][0],cx,T2B_GB+30,26)})});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);t2bUst(x,W,S,"Sütuna dokun: seç")}};
+const t2bGraF=(r,lv,n,tip)=>{for(let g=0;g<200;g++){const k=shuffle(r,[0,1,2,3]).slice(0,n),c=k.map(()=>2*ri(r,2,10));if(new Set(c).size<n)continue;let i;if(tip==="cok")i=c.indexOf(Math.max(...c));else if(tip==="az")i=c.indexOf(Math.min(...c));else i=ri(r,0,n-1);
+    return{t:"Sütun grafiği",k,c,ai:i,a:T2B_SP[k[i]][1],q:tip==="cok"?"Grafiğe göre en çok seçilen sporun sütununa dokun.":tip==="az"?"Grafiğe göre en az seçilen sporun sütununa dokun.":`Grafiğe göre ${c[i]} çocuğun seçtiği sporun sütununa dokun.`,hint:"Sütunun ucunu soldaki sayılarla karşılaştır.",failMsg:"Sütunlara bak",ansTxt:`${T2B_SP[k[i]][1]}: ${c[i]} çocuk`,oktiOk:"Grafik okundu!",lvl:lv}}};
+GFACT.t2bgra2=[r=>t2bGraF(r,"E",3,"cok"),r=>t2bGraF(r,"N",4,"say"),r=>t2bGraF(r,"F",4,"az")];
+
+// ---------------------------------------------------------------- KAYIT
+const T2B_DEF={t2btop:["Top Paylaşımı", "🧺", "Bölme"],t2besi:["Eşit Skor", "🟰", "Dört işlemde eşitlik"],t2bpiz:["Pizza Molası", "🍕", "Kesirler"],t2bkan:["Kantin Parası", "💵", "Paralarımız"],t2bsaa:["Maç Saati", "🕒", "Zaman ölçme"],t2bkul:["Kulvar Ölçüsü", "🏃", "Uzunluk ölçme"],t2bhal:["Halter Ağırlığı", "💪", "Kütle ölçme"],t2byol:["Stadyum Yolu", "🧭", "Yer ve yön"],t2bsim:["Simetrik Forma", "🦋", "Simetri"],t2bgra:["Spor Grafiği", "📊", "Sütun grafiği"]};
+const T2B_ENG={};Object.entries({t2btop:SPEC_T2B_TOP,t2besi:SPEC_T2B_ESI,t2bpiz:SPEC_T2B_PIZ,t2bkan:SPEC_T2B_KAN,t2bsaa:SPEC_T2B_SAA,t2bkul:SPEC_T2B_KUL,t2bhal:SPEC_T2B_HAL,t2byol:SPEC_T2B_YOL,t2bsim:SPEC_T2B_SIM,t2bgra:SPEC_T2B_GRA}).forEach(([k,v])=>T2B_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
+const T2B_EV={t2btop:HCx("Eşit Paylaş","Bölme","Fasulye, tabaklar",["18 fasulyeyi 3 tabağa eşit paylaştırsın."],"Her tabakta kaç var?"),
+  t2besi:HCx("Denge Kur","Dört işlemde eşitlik","Kâğıt",["8 + 6 = 10 + ? yazın.", "Soru işaretini bulsun."],"Eşittir işareti ne demek?"),
+  t2bpiz:HCx("Kâğıt Pizza","Kesirler","Kâğıt daire, makas",["Daireyi 4 eş parçaya kesin.", "Çeyreğini ve yarımını göstersin."],"Yarım kaç çeyrektir?"),
+  t2bkan:HCx("Market Oyunu","Paralarımız","Oyuncak para",["Bir ürüne 35 TL fiyat yazın.", "Tam parayı versin."],"Hangi paraları kullandın?"),
+  t2bsaa:HCx("Saat Oku","Zaman ölçme","Duvar saati",["Gün içinde saate birlikte bakın.", "Saati söylesin: buçuk, çeyrek."],"Yelkovan neredeydi?"),
+  t2bkul:HCx("Adım Metresi","Uzunluk ölçme","Mezura",["Koridoru metreyle ölçün.", "Kaç metre olduğunu söylesin."],"1 metre ne kadar?"),
+  t2bhal:HCx("Kaç Kilo","Kütle ölçme","Banyo tartısı",["Bir çantayı tartın.", "İki çantanın toplamını bulsun."],"Kilogram ne ölçer?"),
+  t2byol:HCx("Yön Oyunu","Yer ve yön","Kareli kâğıt",["Bir başlangıç ve bir hedef çizin.", "Yönergeyle oraya gitsin: 2 sağa, 3 yukarı."],"Hangi yöne gittin?"),
+  t2bsim:HCx("Ayna Deseni","Simetri","Kâğıt, boya",["Kâğıdı katlayın, bir yarıya desen çizsin.", "Öbür yarıya aynısını çizsin."],"Katlama çizgisi neresi?"),
+  t2bgra:HCx("Aile Grafiği","Sütun grafiği","Kareli kâğıt",["Ailenin sevdiği sporları sorun.", "Sütun grafiği çizsin."],"En uzun sütun neyi gösterir?")};
+Object.keys(T2B_DEF).forEach(b=>{const id=b+"2";if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:T2B_DEF[b][0],ico:T2B_DEF[b][1],task:T2B_DEF[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=T2B_ENG[b];if(typeof HOME!=="undefined")HOME[id]=T2B_EV[b];if(SETS[7]&&SETS[7][2]&&!SETS[7][2].includes(id))SETS[7][2].push(id)});
+
+}catch(e){console.error("YAZ HATA temmuz2b",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eaf7e8";x.fillRect(0,0,W,H)};
 // TEMMUZ · temmuz1c · 1. sınıf · Yaz Ligi
@@ -33835,24 +34313,28 @@ const t1cNumF=(r,lv,n0,n1)=>{for(let g=0;g<100;g++){const n=ri(r,n0,n1);const ya
 GFACT.t1cnum1=[r=>t1cNumF(r,"E",2,9),r=>t1cNumF(r,"N",13,19),r=>t1cNumF(r,"F",10,12)];
 
 // ---------------------------------------------------------------- 5) ÇIKARMA TAHMİNİ (çıkarma işleminin sonucunu tahmin etme) · m1b s. 66–67 · eski: cikar1
-const SPEC_T1C_TAH={H:372,
-  init(f,S,A){A.c.noTheme=true;t1cSifir(S);t1cTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir tabelaya dokun":null,()=>"Kalan topları düşün")},
-  down(p,S,A){if(S.locked)return;for(let i=0;i<2;i++)if(t1cIc(p,110+i*160,318,130,50)){S.sel=S.sel===i?null:i;sfx.pop();return}},
-  draw(x,S,A){const f=S.f,W=A.W,dt=t1cSure(S);t1cPanel(x,W,"Antrenman topları");
-    t1cKes(x,W,()=>{t1cSaha(x,W,110);x.fillStyle="#c79a5e";x.beginPath();x.roundRect(40,140,W-80,134,10);x.fill();x.fillStyle="#e3c08a";x.beginPath();x.roundRect(46,146,W-92,122,8);x.fill();
-      for(let j=0;j<f.x1;j++){const gid=j>=f.x1-f.x2;const px=72+(j%10)*26,py=186+Math.floor(j/10)*40;y5Img(x,"hr_soccer_ball",px,py,24);if(gid){x.strokeStyle="#e8574a";x.lineWidth=2.5;x.beginPath();x.moveTo(px-10,py-20);x.lineTo(px+10,py);x.stroke()}}
-      ["10'dan çok","10'dan az"].forEach((t,i)=>t1cDugme(x,110+i*160,318,128,46,t,S.sel===i))});
-    yOkti(x,S,A,W-40,112,40,null,"right",0);t1cUst(x,W,S,"Tabelaya dokun: seç")}};
-const t1cTahF=(r,lv,a0,a1,b0,b1)=>{let a,b;do{a=ri(r,a0,a1);b=ri(r,b0,b1)}while(a-b===10||b>=a);return{t:"Çıkarma tahmini",x1:a,x2:b,ai:a-b>10?0:1,a:a-b>10?"çok":"az",q:`${a} − ${b} işleminin sonucu 10'dan çok mu, az mı? Tahmin et.`,hint:"Çıkan top az ise kalan 10'dan çok olur.",failMsg:"Kalan topları düşün",ansTxt:`${a} − ${b} = ${a-b}`,oktiOk:"İyi tahmin!",lvl:lv}};
-GFACT.t1ctah1=[r=>t1cTahF(r,"E",16,19,1,3),r=>t1cTahF(r,"N",13,18,4,8),r=>t1cTahF(r,"F",14,16,8,11)];
+const SPEC_T1C_TAH=t1cKartSahne((x,S,A)=>{const f=S.f,W=A.W;t1cPanel(x,W,"Antrenman topları");
+  t1cKes(x,W,()=>{t1cSaha(x,W,110);x.fillStyle="#c79a5e";x.beginPath();x.roundRect(40,140,W-80,134,10);x.fill();x.fillStyle="#e3c08a";x.beginPath();x.roundRect(46,146,W-92,122,8);x.fill();
+    for(let j=0;j<f.x1;j++){const gid=j>=f.x1-f.x2;const px=72+(j%10)*26,py=186+Math.floor(j/10)*40;y5Img(x,"hr_soccer_ball",px,py,24);if(gid){x.strokeStyle="#e8574a";x.lineWidth=2.5;x.beginPath();x.moveTo(px-10,py-20);x.lineTo(px+10,py);x.stroke()}}});
+  yOkti(x,S,A,W-40,112,40,null,"right",0);t1cUst(x,W,S,"Tahmin et, karta dokun")});
+const t1cTahF=(r,lv,a0,a1,b0,b1)=>{let a,b,d;do{a=ri(r,a0,a1);b=ri(r,b0,b1);d=a-b}while(b>=a||![4,5,6,9,10,11,14,15,16].includes(d));const yk=d<=7?5:d<=12?10:15;const o=t1cSecK(r,`${yk}'e yakın`.replace("10'e","10'a").replace("5'e","5'e"),["5'e yakın","10'a yakın","15'e yakın"]);
+  return{t:"Çıkarma tahmini",x1:a,x2:b,ai:o.ai,opts:o.opts,a:yk,q:`${a} − ${b} işleminin sonucu hangi sayıya daha yakın? Tahmin et.`,hint:"Çıkan topları aklından at, kalanlara bak.",failMsg:"Kalan topları düşün",ansTxt:`${a} − ${b} = ${d}`,oktiOk:"İyi tahmin!",lvl:lv,cardH:62}};
+GFACT.t1ctah1=[r=>t1cTahF(r,"E",17,19,1,3),r=>t1cTahF(r,"N",12,16,5,9),r=>t1cTahF(r,"F",11,15,4,8)];
 
-// ---------------------------------------------------------------- 6) KALEDEKİ TOPLAR (içinde, dışında ve sayma) · m1a s. 12–27, 42 · eski: penalti
-const SPEC_T1C_KAL=t1cKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t1cSure(S);t1cPanel(x,W,"Penaltı antrenmanı");
-  t1cKes(x,W,()=>{t1cSaha(x,W,120);y5Img(x,"hr_goal_net",W/2,282,230);f.ic.forEach((q,j)=>y5Img(x,"hr_soccer_ball",q[0],q[1]-(S.locked?Math.abs(Math.sin(dt*.2+j))*3:0),24));f.dis.forEach(q=>{n1Golge(x,q[0],q[1],18);y5Img(x,"hr_soccer_ball",q[0],q[1],24)})});
-  yOkti(x,S,A,W-40,140,40,null,"right",0);t1cUst(x,W,S,"Say, karta dokun")});
-const t1cKalF=(r,lv,i0,i1,d0,d1)=>{const n=ri(r,i0,i1),m=ri(r,d0,d1),ic=[],dis=[];const sl=shuffle(r,[...Array(12).keys()]).slice(0,n);sl.forEach(k=>ic.push([136+(k%6)*22,206+Math.floor(k/6)*36]));const ds=shuffle(r,[[48,320],[72,350],[322,322],[346,350],[48,250],[340,250]]).slice(0,m);ds.forEach(q=>dis.push(q));const o=t1cSecN(r,n,[n+m,m,n+1],0,20);
-  return{t:"İçinde dışında",ic,dis,a:n,opts:o.opts,ai:o.ai,q:"Kalenin içinde kaç top var?",hint:"Yalnız kalenin içindeki topları say.",failMsg:"İçindekileri say",ansTxt:`İçinde ${n}, dışında ${m} top`,oktiOk:"Gol!",lvl:lv}};
-GFACT.t1ckal1=[r=>t1cKalF(r,"E",2,4,2,2),r=>t1cKalF(r,"N",7,9,3,4),r=>t1cKalF(r,"F",5,6,3,3)];
+// ---------------------------------------------------------------- 6) YER DEĞİŞTİREN KALELER (toplananların yer değiştirmesi) · m1b s. 27–28 · eski: penalti
+const SPEC_T1C_KAL={H:440,
+  init(f,S,A){A.c.noTheme=true;f.cardH=62;t1cSifir(S);S.ters=0;S.dt=-99;s2Pick.init(f,S,A)},
+  down(p,S,A){if(S.locked)return;if(p.y>360){s2Pick.down(p,S,A);return}if(p.y>150&&p.y<300){S.ters=S.ters?0:1;S.dt=S.t;sfx.pop()}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t1cSure(S),k=Math.min(1,(S.t-S.dt)/14),pp=S.ters?k:1-k;
+    t1cPanel(x,W,"İki kale");
+    t1cKes(x,W,()=>{t1cSaha(x,W,140);const L=[[f.x1,"#e8574a"],[f.x2,"#3f8fe0"]];
+      L.forEach(([n,c],i)=>{const cx=(i?270:110)+(i?-160:160)*pp;y5Img(x,"hr_goal_net",cx,272,140);for(let j=0;j<n;j++)y5Img(x,"hr_soccer_ball",cx-40+(j%4)*27,214+Math.floor(j/4)*22,22);x.fillStyle=c;x.fillRect(cx-30,282,60,8)});
+      const yz=S.ters?`${f.x2} + ${f.x1}`:`${f.x1} + ${f.x2}`;t1cTabela(x,W/2,112,150,40,yz,"#ffd84d")});
+    yOkti(x,S,A,W-40,340,40,null,"right",0);t1cUst(x,W,S,"Kalelere dokun: yer değiştirsin");
+    s2Pick.cards(x,S,A,m1Opt)}};
+const t1cKalF=(r,lv,a0,a1,b0,b1,mx)=>{let a,b;do{a=ri(r,a0,a1);b=ri(r,b0,b1)}while(a===b||a+b>mx);const o=t1cSecN(r,a+b,[a+b+1,a+b-1,b],1,20);
+  return{t:"Yer değiştirme",x1:a,x2:b,a:a+b,opts:o.opts,ai:o.ai,q:`${a} + ${b} = ${a+b}. ${b} + ${a} kaç eder?`,hint:"Toplananların yeri değişince toplam değişmez.",failMsg:"Kaleler yer değiştirdi, toplar aynı",ansTxt:`${b} + ${a} = ${a+b}`,oktiOk:"Toplam değişmedi!",lvl:lv}};
+GFACT.t1ckal1=[r=>t1cKalF(r,"E",1,3,4,6,9),r=>t1cKalF(r,"N",7,9,6,8,17),r=>t1cKalF(r,"F",3,5,6,8,13)];
 
 // ---------------------------------------------------------------- 7) KUPA BOYLARI (büyüklükleri karşılaştırma: büyük, küçük) · m1a s. 104–107 · eski: madalyaterazi
 const SPEC_T1C_KUP={H:372,
@@ -33902,14 +34384,14 @@ const t1cGikF=(r,lv,s0s,n)=>{const s0=pick(r,s0s),ns=[...Array(n)].map((_,i)=>s0
 GFACT.t1cgik1=[r=>t1cGikF(r,"E",[10],5),r=>t1cGikF(r,"N",[20,19],5),r=>t1cGikF(r,"F",[14,13],5)];
 
 // ---------------------------------------------------------------- KAYIT: eski kimlik yalnız SETS[7][1] içinde değişir
-const T1C_DEF={t1ciki:["gol1","İkişer İşaretler","👟","İkişer sayma"],t1csif:["skor1","Sıfır Gol","⭕","Sıfırın etkisi"],t1cter:["forma1","Ters İşlem","🔄","Toplama ve çıkarmanın ilişkisi"],t1cnum:["onluk","Forma Numarası","🔢","Sayı okuma"],t1ctah:["cikar1","Çıkarma Tahmini","🤔","Çıkarma sonucunu tahmin"],t1ckal:["penalti","Kaledeki Toplar","🥅","İçinde, dışında"],t1ckup:["madalyaterazi","Kupa Boyları","🏆","Büyük ve küçük"],t1ccet:["formatf","Gol Çetelesi","✏","Çetele okuma"],t1cgra:["kosuhaf","Seyirci Grafiği","📊","Grafik okuma"],t1cgik:["kupaayir","Geriye İkişer Kupalar","🔁","Geriye ikişer sayma"]};
+const T1C_DEF={t1ciki:["gol1","İkişer İşaretler","👟","İkişer sayma"],t1csif:["skor1","Sıfır Gol","⭕","Sıfırın etkisi"],t1cter:["forma1","Ters İşlem","🔄","Toplama ve çıkarmanın ilişkisi"],t1cnum:["onluk","Forma Numarası","🔢","Sayı okuma"],t1ctah:["cikar1","Çıkarma Tahmini","🤔","Çıkarma sonucunu tahmin"],t1ckal:["penalti","Yer Değiştiren Kaleler","🥅","Toplananların yer değiştirmesi"],t1ckup:["madalyaterazi","Kupa Boyları","🏆","Büyük ve küçük"],t1ccet:["formatf","Gol Çetelesi","✏","Çetele okuma"],t1cgra:["kosuhaf","Seyirci Grafiği","📊","Grafik okuma"],t1cgik:["kupaayir","Geriye İkişer Kupalar","🔁","Geriye ikişer sayma"]};
 const T1C_ENG={};Object.entries({t1ciki:SPEC_T1C_IKI,t1csif:SPEC_T1C_SIF,t1cter:SPEC_T1C_TER,t1cnum:SPEC_T1C_NUM,t1ctah:SPEC_T1C_TAH,t1ckal:SPEC_T1C_KAL,t1ckup:SPEC_T1C_KUP,t1ccet:SPEC_T1C_CET,t1cgra:SPEC_T1C_GRA,t1cgik:SPEC_T1C_GIK}).forEach(([k,v])=>T1C_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
 const T1C_EV={t1ciki:HCx("İkişer Zıpla","İkişer sayma","Merdiven",["Basamakları ikişer çıkın.","2, 4, 6 diye saysın."],"Hangi sayıları atladın?"),
   t1csif:HCx("Sıfır Ekle","Sıfırın etkisi","Düğmeler",["5 düğmeye hiç düğme eklemeyin.","Kaç düğme var, söylesin."],"0 eklersek ne olur?"),
   t1cter:HCx("Ters İşlem","İşlem ilişkisi","Kalemler",["6 + 3 kalem dizin.","3'ünü geri alın, kaç kaldı sorun."],"Toplama ile çıkarma nasıl bağlı?"),
   t1cnum:HCx("Sayı Avı","Sayı okuma","Takvim",["Takvimde on yedi sayısını bulsun."],"Önce hangi rakama baktın?"),
   t1ctah:HCx("Çok mu Az mı","Çıkarma tahmini","Fasulye",["15 fasulyeden 3'ünü alın.","Kalan 10'dan çok mu, tahmin etsin."],"Nasıl tahmin ettin?"),
-  t1ckal:HCx("Kutunun İçi","İçinde, dışında","Kutu, oyuncaklar",["Bazı oyuncakları kutuya koyun.","İçindekileri saysın."],"Dışarıda kaç tane var?"),
+  t1ckal:HCx("Yer Değiştir","Toplama","İki tabak, fasulye",["Bir tabağa 3, öbürüne 5 fasulye koyun.","Tabakların yerini değiştirin.","Toplam değişti mi, sorsun."],"Neden değişmedi?"),
   t1ckup:HCx("Büyük Küçük","Büyüklük karşılaştırma","Bardaklar",["Farklı büyüklükte bardakları dizin.","En büyüğü ve en küçüğü göstersin."],"Nasıl karar verdin?"),
   t1ccet:HCx("Çetele Tut","Çetele","Kâğıt",["Bir oyunda attığı golleri çeteleyle tutsun.","Sonunda saysın."],"Beşli grup nasıl çizilir?"),
   t1cgra:HCx("Resimli Grafik","Grafik okuma","Kâğıt",["Ailedeki meyve seçimlerini resimle çizin.","3 kişinin seçtiği meyveyi bulsun."],"Nasıl saydın?"),
@@ -33919,6 +34401,205 @@ Object.keys(T1C_DEF).forEach(b=>{const id=b+"1",D=T1C_DEF[b];if(!GFACT[id])retur
 t1cDegistir();if(typeof setFor==="function"){const t1cSf=setFor;setFor=function(){t1cDegistir();return t1cSf.apply(this,arguments)}}
 
 }catch(e){console.error("YAZ HATA temmuz1c",e)}}
+
+{try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eaf7e8";x.fillRect(0,0,W,H)};
+// TEMMUZ · temmuz2c · 2. sınıf · Yaz Ligi
+// ALAN ADI TUZAĞI: üreteç alanlarında a, b, q, r, t, opts, ai, lvl, lo, hi, alt, wrong, S, mode kendi verin için kullanılmaz.
+
+// ---------------------------------------------------------------- ORTAK KİT
+const t2cUyar=(S,m)=>{if(!window._otoDry)S.uy={t:S.t,m}};
+const t2cUst=(x,W,S,yon)=>{const uy=!S.locked&&S.uy&&S.t-S.uy.t<150;m6Pill(x,S.locked?S.f.oktiOk:uy?S.uy.m:yon,W/2,26,13,uy?"#8a3b12":"#24506e",uy?"#fff0e0":"rgba(255,255,255,.94)")};
+const t2cPanel=(x,W,ad)=>uiPanel(x,14,60,W-28,298,ad);
+const t2cKes=(x,W,fn)=>{x.save();x.beginPath();x.roundRect(22,78,W-44,280,10);x.clip();fn();x.restore()};
+const t2cSure=S=>{if(!S.locked)return 0;if(S.lt==null)S.lt=S.t;return S.t-S.lt};
+const t2cYum=p=>p<0?0:p>1?1:p*p*(3-2*p);
+const t2cSifir=S=>{S.sel=null;S.msg=null;S.uy=null;S.lt=null;S.cz=0;S.mf={};S.mt={}};
+const t2cTamam=(f,S,A,dogru,bos,yanlis)=>{A.btn("Tamam",()=>{if(S.locked)return;const bm=bos&&bos();if(bm){t2cUyar(S,bm);return}if(dogru())A.done();else{A.fail();t2cUyar(S,yanlis?yanlis():f.failMsg)}},"")};
+const t2cSecN=(r,ans,alts,en0,en1)=>{const o=[ans];for(const v of alts)if(o.length<3&&v!==ans&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);let k=1;while(o.length<3&&k<40){for(const v of [ans+k,ans-k])if(o.length<3&&v>=en0&&v<=en1&&!o.includes(v))o.push(v);k++}const sh=shuffle(r,o);return{opts:sh,ai:sh.indexOf(ans)}};
+const t2cHalka=(x,cx,gy,w,ok)=>{x.fillStyle=ok?"rgba(61,187,138,.5)":"rgba(255,212,59,.65)";x.strokeStyle=ok?"#1f9e63":"#f2a20c";x.lineWidth=3;x.beginPath();x.ellipse(cx,gy,w,Math.max(5,w*.26),0,0,Math.PI*2);x.fill();x.stroke()};
+const t2cUcus=(S,k,hd,sure)=>{const bs=S.mf[k],p=bs?t2cYum((S.t-S.mt[k])/(sure||14)):1;return bs&&p<1?[bs[0]+(hd[0]-bs[0])*p,bs[1]+(hd[1]-bs[1])*p-Math.sin(p*Math.PI)*26,1]:[hd[0],hd[1],0]};
+const T2C_KU=[["girl","#e8574a","#b8392f"],["boy","#3f8fe0","#2a6bb5"],["child","#9b6be0","#7448b8"],["girl","#f59a3c","#d6741a"],["boy","#3dbb8a","#23866a"],["child","#f5c842","#d6a51e"]];
+const t2cKid=(x,cx,gy,h,k,o)=>{const K=T2C_KU[k%6];y4Kid(x,cx,gy,h,Object.assign({head:K[0],ust:[K[1],K[2]],alt:"#2c4a7a",sort:true,kisa:true},o||{}))};
+const W_T2C=380;
+
+const t2cIm=k=>{const im=window.SPR&&SPR.IM[k];return im&&im.complete&&im.naturalWidth?im:null};
+const T2C_RC={};
+const t2cBoya=(k,dh)=>{const key=k+"|"+dh;if(T2C_RC[key])return T2C_RC[key];const im=t2cIm(k);if(!im)return null;if(!dh)return im;const N=256,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d");g.drawImage(im,0,0,N,N);
+  try{const d=g.getImageData(0,0,N,N),p=d.data;for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r0=p[i]/255,g0=p[i+1]/255,b0=p[i+2]/255,mx=Math.max(r0,g0,b0),mn=Math.min(r0,g0,b0),l=(mx+mn)/2,dl=mx-mn;if(dl<.15)continue;const s=dl/(1-Math.abs(2*l-1));let h=mx===r0?((g0-b0)/dl)%6:mx===g0?(b0-r0)/dl+2:(r0-g0)/dl+4;h=(h*60+360)%360;
+      const h2=((h+dh)%360+360)%360,C=(1-Math.abs(2*l-1))*s,X=C*(1-Math.abs((h2/60)%2-1)),m=l-C/2,q=h2<60?[C,X,0]:h2<120?[X,C,0]:h2<180?[0,C,X]:h2<240?[0,X,C]:h2<300?[X,0,C]:[C,0,X];p[i]=Math.round((q[0]+m)*255);p[i+1]=Math.round((q[1]+m)*255);p[i+2]=Math.round((q[2]+m)*255)}g.putImageData(d,0,0)}catch(e){return im}
+  return T2C_RC[key]=c};
+const t2cCiz=(x,k,dh,cx,gy,h)=>{if(window._OR)window._OR.push([k,Math.round(h)]);const c=t2cBoya(k,dh);if(c)x.drawImage(c,cx-h/2,gy-h,h,h)};
+// cisim: 0 küre, 1 silindir, 2 küp, 3 dikdörtgen prizma, 4 kare prizma, 5 üçgen prizma, 6 koni
+const t2cCisim=(x,k,cx,cy,s,renk)=>{x.save();x.lineJoin="round";x.strokeStyle="#7a5a2a";x.lineWidth=2;const R=renk||["#f0c98a","#e3b16a","#c98f52"];
+  if(k===0){const g=x.createRadialGradient(cx-s*.3,cy-s*.3,2,cx,cy,s);g.addColorStop(0,R[0]);g.addColorStop(1,R[2]);x.fillStyle=g;x.beginPath();x.arc(cx,cy,s,0,Math.PI*2);x.fill();x.stroke()}
+  else if(k===1){x.fillStyle=R[1];x.beginPath();x.moveTo(cx-s*.7,cy-s*.7);x.lineTo(cx-s*.7,cy+s*.7);x.ellipse(cx,cy+s*.7,s*.7,s*.25,0,Math.PI,0,true);x.lineTo(cx+s*.7,cy-s*.7);x.closePath();x.fill();x.stroke();x.fillStyle=R[0];x.beginPath();x.ellipse(cx,cy-s*.7,s*.7,s*.25,0,0,Math.PI*2);x.fill();x.stroke()}
+  else if(k===6){x.fillStyle=R[1];x.beginPath();x.moveTo(cx,cy-s);x.lineTo(cx-s*.8,cy+s*.7);x.ellipse(cx,cy+s*.7,s*.8,s*.27,0,Math.PI,0,true);x.closePath();x.fill();x.stroke()}
+  else if(k===5){const w=s*1.6,h=s*1.3,d=s*.55,X=cx-w/2-d/2,Y=cy+h/2+d/2-d;const A=[X,Y+d],B=[X+w,Y+d],C=[X+w/2,Y+d-h];
+    x.fillStyle=R[2];x.beginPath();x.moveTo(B[0],B[1]);x.lineTo(B[0]+d,B[1]-d);x.lineTo(C[0]+d,C[1]-d);x.lineTo(C[0],C[1]);x.closePath();x.fill();x.stroke();
+    x.fillStyle=R[1];x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.lineTo(C[0],C[1]);x.closePath();x.fill();x.stroke()}
+  else{const w=k===2?s*1.3:k===4?s*1.05:s*2,h=k===2?s*1.3:k===4?s*2:s*1.1,d=s*.4,X=cx-w/2-d/2,Y=cy-h/2+d/2;x.fillStyle=R[1];x.beginPath();x.rect(X,Y,w,h);x.fill();x.stroke();x.fillStyle=R[0];x.beginPath();x.moveTo(X,Y);x.lineTo(X+d,Y-d);x.lineTo(X+w+d,Y-d);x.lineTo(X+w,Y);x.closePath();x.fill();x.stroke();x.fillStyle=R[2];x.beginPath();x.moveTo(X+w,Y);x.lineTo(X+w+d,Y-d);x.lineTo(X+w+d,Y+h-d);x.lineTo(X+w,Y+h);x.closePath();x.fill();x.stroke()}
+  x.restore()};
+const T2C_CAD=["küre","silindir","küp","dikdörtgen prizma","kare prizma","üçgen prizma","koni"];
+// sayaç: − değer +
+const t2cAdim=(x,cx,cy,val,ad,w)=>{w=w||64;if(ad)label(x,ad,cx,cy-34,13,"#4a3420");x.fillStyle="#fff";x.strokeStyle="#b58a4e";x.lineWidth=2.5;x.beginPath();x.roundRect(cx-w/2,cy-22,w,44,10);x.fill();x.stroke();label(x,String(val),cx,cy+1,24,"#2b2a33");
+  [[-1,"−"],[1,"+"]].forEach(([s,t])=>{const bx=cx+s*(w/2+24);x.fillStyle=s<0?"#ffe2d6":"#d9f5e6";x.strokeStyle=s<0?"#e0866a":"#3dbb8a";x.beginPath();x.arc(bx,cy,19,0,Math.PI*2);x.fill();x.stroke();label(x,t,bx,cy+1,24,s<0?"#a8442a":"#1f7a50")})};
+const t2cAdimHit=(p,cx,cy,w)=>{w=w||64;for(const s of [-1,1]){if(Math.hypot(p.x-(cx+s*(w/2+24)),p.y-cy)<24)return s}return 0};
+const t2cKesir=(x,n,d,cx,cy,sz,col)=>{col=col||"#2b2a33";label(x,String(n),cx,cy-sz*.62,sz,col);x.strokeStyle=col;x.lineWidth=Math.max(2,sz*.1);x.beginPath();x.moveTo(cx-sz*.5,cy);x.lineTo(cx+sz*.5,cy);x.stroke();label(x,String(d),cx,cy+sz*.66,sz,col)};
+const T2C_B1=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],T2C_O1=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];
+const t2cSoz=n=>{const y=Math.floor(n/100),o=Math.floor(n/10)%10,b=n%10,p=[];if(y)p.push((y>1?T2C_B1[y]+" ":"")+"yüz");if(o)p.push(T2C_O1[o]);if(b)p.push(T2C_B1[b]);return p.join(" ")||"sıfır"};
+const T2C_PR={1:["#f2c94c","#b8891e"],5:["#c7a3e8","#7c4fb0"],10:["#f2a3a3","#b84242"],20:["#a8dcb0","#2f8a46"],50:["#f6c08a","#c06a1e"],100:["#a9cff2","#2f6fb8"],200:["#f2b3d6","#b03f80"]};
+const t2cPara=(x,v,cx,cy,s)=>{s=s||40;const C=T2C_PR[v]||T2C_PR[1];x.save();if(v<5){const R=s*.42;x.fillStyle="rgba(0,0,0,.15)";x.beginPath();x.arc(cx+1,cy+2,R,0,7);x.fill();const g=x.createRadialGradient(cx-5,cy-6,2,cx,cy,R);g.addColorStop(0,"#fbe7a1");g.addColorStop(1,"#d4a933");x.fillStyle=g;x.strokeStyle="#a8811f";x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.stroke();label(x,v+" TL",cx,cy+1,Math.round(s*.27),"#5a4210")}
+  else{const w=s*1.5,h=s*.78;x.fillStyle="rgba(0,0,0,.14)";x.beginPath();x.roundRect(cx-w/2+2,cy-h/2+3,w,h,5);x.fill();x.fillStyle=C[0];x.strokeStyle=C[1];x.lineWidth=2;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,5);x.fill();x.stroke();x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=1.5;x.beginPath();x.roundRect(cx-w/2+4,cy-h/2+4,w-8,h-8,3);x.stroke();label(x,v+" TL",cx,cy+1,Math.round(s*.32),C[1])}x.restore()};
+const t2cDugme=(x,cx,cy,w,h,t,on,ren)=>{x.fillStyle=on?"#fff4c9":"#fff";x.strokeStyle=on?"#f2a20c":(ren||"#b58a4e");x.lineWidth=on?3.5:2.5;x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,10);x.fill();x.stroke();label(x,t,cx,cy+1,Math.min(18,h*.45),"#2b2a33")};
+const t2cIc=(p,cx,cy,w,h)=>Math.abs(p.x-cx)<w/2&&Math.abs(p.y-cy)<h/2;
+const t2cCard=f=>{f.cardH=62;return f};
+const t2cSecK=(r,ans,alts,n)=>{n=n||3;const o=[ans];for(const v of alts)if(o.length<n&&v!=null&&String(v)!==String(ans)&&!o.some(z=>String(z)===String(v)))o.push(v);const sh=shuffle(r,o);return{opts:sh,ai:sh.findIndex(z=>String(z)===String(ans))}};
+const t2cNum=n=>n>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "):String(n);
+const t2cSoz6=n=>{const b=Math.floor(n/1000),k=n%1000,p=[];if(b)p.push((b>1?t2cSoz(b)+" ":"")+"bin");if(k)p.push(t2cSoz(k));return p.join(" ")||"sıfır"};
+// Yaz Ligi sahası: gökyüzü, uzak çit, çim ve beyaz saha çizgileri
+const t2cSaha=(x,W,yU,cizgi)=>{x.fillStyle=sGrad(x,0,78,0,yU,[[0,"#bfe3fb"],[1,"#eaf6fd"]]);x.fillRect(22,78,W-44,yU-78);
+  x.fillStyle="#7a8a96";x.fillRect(22,yU-14,W-44,14);x.fillStyle="#5f6f7a";for(let px=30;px<W-22;px+=18)x.fillRect(px,yU-14,3,14);
+  for(let k=0;k*30<358-yU;k++){x.fillStyle=k%2?"#6cc06a":"#79c977";x.fillRect(22,yU+k*30,W-44,30)}
+  if(cizgi!==false){x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=3;x.beginPath();x.moveTo(22,yU+8);x.lineTo(W-22,yU+8);x.stroke()}};
+const t2cPist=(x,W,yU)=>{x.fillStyle=sGrad(x,0,78,0,yU,[[0,"#bfe3fb"],[1,"#eaf6fd"]]);x.fillRect(22,78,W-44,yU-78);x.fillStyle="#79c977";x.fillRect(22,yU,W-44,358-yU)};
+const t2cTabela=(x,cx,cy,w,h,yazi,renk)=>{x.fillStyle="#24323f";x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,10);x.fill();x.fillStyle="#7a4f24";label(x,yazi,cx,cy+1,Math.min(30,h*.6),renk||"#ffd84d")};
+const t2cCoz=(x,n,X,Y,sp,k,boy)=>{for(let j=0;j<n;j++)y5Img(x,k,X+(j%10)*sp,Y+Math.floor(j/10)*(boy+4),boy)};
+const t2cKartSahne=(fn)=>({H:440,init(f,S,A){A.c.noTheme=true;f.cardH=62;t2cSifir(S);s2Pick.init(f,S,A)},down(p,S,A){if(p.y>360)s2Pick.down(p,S,A)},draw(x,S,A){fn(x,S,A);s2Pick.cards(x,S,A,m1Opt)}});
+const t2cSecSahne=(n,yer,ad,cizim,yanlis)=>({H:372,init(f,S,A){A.c.noTheme=true;t2cSifir(S);t2cTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?`Önce bir ${ad} dokun`:null,()=>yanlis)},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<(f.n||n);i++){const q=yer(f,i);if(t2cIc(p,q[0],q[1],q[2],q[3])){S.sel=S.sel===i?null:i;sfx.pop();return}}},draw:cizim});
+const t2cDen=n=>n+{10:"'dan",20:"'den",30:"'dan",40:"'tan",50:"'den",60:"'tan",70:"'ten",80:"'den",90:"'dan"}[n];
+const t2cYazi=n=>t2cSoz(n);
+
+// ---------------------------------------------------------------- 1) SKOR YAZIMI (sayıları okuma ve yazma) · m2a s. 56–71 · eski: puan2
+const SPEC_T2C_YAZ={H:372,
+  init(f,S,A){A.c.noTheme=true;t2cSifir(S);S.g=[0,0];t2cTamam(f,S,A,()=>S.g[0]*10+S.g[1]===f.n,()=>S.g[0]||S.g[1]?null:"Rakamın üstüne dokun: artsın",()=>"Önce onlukları, sonra birlikleri yaz")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<2;i++)if(t2cIc(p,150+i*80,236,64,100)){S.g[i]=(S.g[i]+(p.y<236?1:-1)+10)%10;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W;t2cPanel(x,W,"Skor tabelası");
+    t2cKes(x,W,()=>{t2cSaha(x,W,320,false);x.fillStyle="#24323f";x.beginPath();x.roundRect(100,170,180,132,14);x.fill();x.fillStyle="#5f6f7a";x.fillRect(184,302,12,24);
+      for(let i=0;i<2;i++){const cx=150+i*80;x.fillStyle=S.locked?"#dcfce7":"#fff";x.beginPath();x.roundRect(cx-30,188,60,96,8);x.fill();label(x,String(S.g[i]),cx,237,40,"#2b2a33");x.fillStyle="#3dbb8a";x.beginPath();x.moveTo(cx,194);x.lineTo(cx-9,206);x.lineTo(cx+9,206);x.closePath();x.fill();x.fillStyle="#e0866a";x.beginPath();x.moveTo(cx,278);x.lineTo(cx-9,266);x.lineTo(cx+9,266);x.closePath();x.fill();label(x,i?"birler":"onlar",cx,160,11,"#2f5a2e")}
+      t2cKid(x,52,350,60,2)});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"Üstüne dokun: artır. Altına dokun: azalt")}};
+const t2cYazF=(r,lv,n0,n1)=>{let n;do{n=ri(r,n0,n1)}while(n%10===0);return{t:"Sayı yazma",n,a:n,q:`Takımın puanı ${t2cYazi(n)}. Tabelaya rakamlarla yaz.`,hint:"Onlar basamağına onlukların sayısını yaz.",failMsg:"Sayıyı yeniden oku",ansTxt:`${t2cYazi(n)}: ${n}`,oktiOk:"Tabela doğru!",lvl:lv}};
+GFACT.t2cyaz2=[r=>t2cYazF(r,"E",11,39),r=>t2cYazF(r,"N",71,99),r=>t2cYazF(r,"F",41,69)];
+
+// ---------------------------------------------------------------- 2) TOP PAKETLERİ (zihinden 10 ile çarpma) · m2b s. 32–41 · eski: takim2
+const SPEC_T2C_PAK=t2cKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t2cSure(S);t2cPanel(x,W,"Top deposu");
+  t2cKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);[200,300].forEach(y=>{x.fillStyle="#b78550";x.fillRect(30,y,W-60,10)});
+    for(let j=0;j<f.k;j++){const cx=70+(j%5)*62,y=j<5?200:300;y5Img(x,"hr_package",cx,y-(S.locked?Math.abs(Math.sin(dt*.2+j))*3:0),52);m6Pill(x,"10 top",cx,y-14,10,"#4a3420","#fff")}});
+  yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"Paketleri say, karta dokun")});
+const t2cPakF=(r,lv,ks)=>{const k=pick(r,ks),o=t2cSecN(r,10*k,[k,10*k+10,10*k-10],1,100);return{t:"10 ile çarpma",k,a:10*k,opts:o.opts,ai:o.ai,q:`Her pakette 10 top var. ${k} pakette kaç top var?`,hint:"10'ar say ya da sayının sağına 0 koy.",failMsg:"Onar say",ansTxt:`${k} × 10 = ${10*k}`,oktiOk:"Depo sayıldı!",lvl:lv}};
+GFACT.t2cpak2=[r=>t2cPakF(r,"E",[2,3,4]),r=>t2cPakF(r,"N",[7,8,9]),r=>t2cPakF(r,"F",[5,6])];
+
+// ---------------------------------------------------------------- 3) BOY TAHMİNİ (uzunluk ölçmede tahmin: metre) · m2b s. 122–127 · eski: mac2
+const T2C_BT=[["hr_bus","Takım otobüsü",3,"yüksekliği"],["hr_deciduous_tree","Stadyumun yanındaki ağaç",8,"boyu"],["hr_goal_net","Kale",2,"yüksekliği"],["hr_door","Soyunma odasının kapısı",2,"yüksekliği"],["hr_palm_tree","Saha kenarındaki palmiye",8,"boyu"]];
+const SPEC_T2C_BOY=t2cKartSahne((x,S,A)=>{const f=S.f,W=A.W;const B=T2C_BT[f.k],px=Math.min(64,230/B[2]);t2cPanel(x,W,"Saha kenarı");
+  t2cKes(x,W,()=>{t2cSaha(x,W,120,false);n1Golge(x,240,336,120);y5Img(x,B[0],240,336,px*B[2]);t2cKid(x,90,336,px,1);x.strokeStyle="#e8574a";x.lineWidth=2;x.beginPath();x.moveTo(60,336-px);x.lineTo(120,336-px);x.stroke();m6Pill(x,"1 metre",90,336-px-14,11,"#a8442a","#fff")});
+  yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"Çocuğun boyuyla karşılaştır, karta dokun")});
+const t2cBoyF=(r,lv,ks)=>{const k=pick(r,ks),B=T2C_BT[k],o=t2cSecK(r,`${B[2]} metre`,[`${B[2]*10} metre`,`${B[2]+4} metre`,`${Math.max(1,B[2]-1)===B[2]?1:Math.max(1,B[2]-1)} metre`].filter(v=>v!==`${B[2]} metre`));
+  return{t:"Uzunluk tahmini",k,a:B[2],opts:o.opts,ai:o.ai,q:`Çocuğun boyu 1 metre. ${B[1]} ${B[3]} yaklaşık kaç metre?`,hint:"Çocuğun boyunu üst üste koyarak düşün.",failMsg:"Çocuğun boyuyla karşılaştır",ansTxt:`Yaklaşık ${B[2]} metre`,oktiOk:"İyi tahmin!",lvl:lv}};
+GFACT.t2cboy2=[r=>t2cBoyF(r,"E",[0,3]),r=>t2cBoyF(r,"N",[1,4]),r=>t2cBoyF(r,"F",[2])];
+
+// ---------------------------------------------------------------- 4) TOPLAM TAHMİNİ (toplamanın sonucunu tahmin etme) · m2a s. 146–153 · eski: tablet
+const SPEC_T2C_TOP={H:372,
+  init(f,S,A){A.c.noTheme=true;t2cSifir(S);t2cTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir tabelaya dokun":null,()=>"Sayıları en yakın onluğa yuvarla")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<2;i++)if(t2cIc(p,110+i*160,316,128,50)){S.sel=S.sel===i?null:i;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W;t2cPanel(x,W,"İki maçın seyircileri");
+    t2cKes(x,W,()=>{t2cSaha(x,W,120);[["1. maç",f.x1],["2. maç",f.x2]].forEach(([t,v],i)=>{const cx=110+i*160;t2cTabela(x,cx,184,120,56,String(v),"#ffd84d");label(x,t,cx,144,12,"#2f5a2e")});label(x,"+",W/2,184,30,"#fff");
+      if(S.locked)m6Pill(x,`${f.x1} + ${f.x2} = ${f.x1+f.x2}`,W/2,252,13,"#1d5d80","#e6f6fd");
+      t2cDugme(x,110,316,126,46,`${t2cDen(f.sinir)} çok`,S.sel===0);t2cDugme(x,270,316,126,46,`${t2cDen(f.sinir)} az`,S.sel===1);if(S.locked){x.strokeStyle="#1f9e63";x.lineWidth=4;x.beginPath();x.roundRect(S.sel?207:47,293,126,46,10);x.stroke()}});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"Tahmin et, tabelaya dokun")}};
+const t2cTopF=(r,lv,a0,a1,b0,b1,sn)=>{for(let g=0;g<200;g++){const x1=ri(r,a0,a1),x2=ri(r,b0,b1),t=x1+x2;if(Math.abs(t-sn)<4||x1%10===0||x2%10===0||t>99)continue;
+    return{t:"Toplama tahmini",x1,x2,sinir:sn,ai:t>sn?0:1,a:t>sn?"çok":"az",q:`Seyirciler ${x1} ve ${x2}. Toplam ${t2cDen(sn)} çok mu, az mı? Tahmin et.`,hint:"İki sayıyı en yakın onluğa yuvarlayıp topla.",failMsg:"Yuvarlayarak tahmin et",ansTxt:`${x1} + ${x2} = ${t}`,oktiOk:"İyi tahmin!",lvl:lv}}};
+GFACT.t2ctop2=[r=>t2cTopF(r,"E",11,29,11,29,40),r=>t2cTopF(r,"N",31,58,21,39,80),r=>t2cTopF(r,"F",21,38,15,29,50)];
+
+// ---------------------------------------------------------------- 5) SKOR KARŞILAŞTIRMA (sayıları karşılaştırma: <, >, =) · m2a s. 56–71 · eski: basamak2
+const SPEC_T2C_KAR={H:372,
+  init(f,S,A){A.c.noTheme=true;t2cSifir(S);t2cTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir işarete dokun":null,()=>"Önce onlar basamağına bak")},
+  down(p,S,A){if(S.locked)return;for(let i=0;i<3;i++)if(Math.hypot(p.x-(130+i*60),p.y-300)<26){S.sel=S.sel===i?null:i;sfx.pop();return}},
+  draw(x,S,A){const f=S.f,W=A.W;t2cPanel(x,W,"İki takımın puanı");
+    t2cKes(x,W,()=>{t2cSaha(x,W,250,false);t2cTabela(x,100,170,120,70,String(f.x1),"#ff8a7a");t2cTabela(x,280,170,120,70,String(f.x2),"#7fd3ff");label(x,"Kırmızı",100,122,12,"#a8442a");label(x,"Mavi",280,122,12,"#1d5d80");
+      x.fillStyle=S.locked?"#dcfce7":"#fff";x.strokeStyle="#b58a4e";x.lineWidth=2.5;x.beginPath();x.arc(W/2,170,24,0,7);x.fill();x.stroke();label(x,S.sel==null?"?":["<","=",">"][S.sel],W/2,171,26,"#2b2a33");
+      ["<","=",">"].forEach((t,i)=>{const cx=130+i*60,on=S.sel===i;x.fillStyle=on?(S.locked?"#dcfce7":"#fff4c9"):"#fff";x.strokeStyle=on?(S.locked?"#3dbb8a":"#f2a20c"):"#b58a4e";x.lineWidth=on?3.5:2.5;x.beginPath();x.arc(cx,300,24,0,7);x.fill();x.stroke();label(x,t,cx,301,26,"#2b2a33")})});
+    yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"İşarete dokun: seç")}};
+const t2cKarF=(r,lv,tip)=>{let x1,x2;if(tip===0){x1=ri(r,2,9)*10+ri(r,0,9);do{x2=ri(r,1,9)*10+ri(r,0,9)}while(Math.floor(x2/10)===Math.floor(x1/10))}else if(tip===1){const o=ri(r,2,9);x1=o*10+ri(r,0,9);do{x2=o*10+ri(r,0,9)}while(x2===x1)}else{x1=ri(r,3,6)*10+ri(r,1,9);x2=r()<.5?x1:Math.floor(x1/10)*10+((x1%10+ri(r,1,8))%10)}
+  const ai=x1<x2?0:x1===x2?1:2;return{t:"Karşılaştırma",x1,x2,ai,a:["<","=",">"][ai],q:"Kırmızı ve mavi takımın puanlarını karşılaştır. Doğru işarete dokun.",hint:"Önce onlar, eşitse birler basamağına bak.",failMsg:"Basamaklara bak",ansTxt:`${x1} ${["<","=",">"][ai]} ${x2}`,oktiOk:"Doğru karşılaştırdın!",lvl:lv}};
+GFACT.t2ckar2=[r=>t2cKarF(r,"E",0),r=>t2cKarF(r,"N",1),r=>t2cKarF(r,"F",2)];
+
+// ---------------------------------------------------------------- 6) KÖŞE SAYISI (geometrik şekillerin biçimsel özellikleri: köşe, kenar) · m2a s. 35–41 · eski: kulvar
+const T2C_KS=[["üçgen bayrak",3],["kare levha",4],["dikdörtgen tabela",4],["çember işaret",0]];
+const t2cSekil=(x,k,cx,cy,on)=>{x.fillStyle=on?"#ffd84d":["#e8574a","#3f8fe0","#3dbb8a","#f2a20c"][k];x.strokeStyle="#2b2a33";x.lineWidth=3;x.beginPath();if(k===0){x.moveTo(cx-40,cy-40);x.lineTo(cx+44,cy);x.lineTo(cx-40,cy+40);x.closePath()}else if(k===1)x.rect(cx-38,cy-38,76,76);else if(k===2)x.rect(cx-56,cy-32,112,64);else x.arc(cx,cy,40,0,7);x.fill();x.stroke()};
+const SPEC_T2C_KOS=t2cKartSahne((x,S,A)=>{const f=S.f,W=A.W,dt=t2cSure(S);t2cPanel(x,W,"Saha kenarındaki tabela");
+  t2cKes(x,W,()=>{t2cSaha(x,W,300,false);x.fillStyle="#7a5a3a";x.fillRect(W/2-4,240,8,90);t2cSekil(x,f.k,W/2,196,false);
+    if(S.locked&&f.k<3){const P=f.k===0?[[W/2-40,156],[W/2+44,196],[W/2-40,236]]:f.k===1?[[W/2-38,158],[W/2+38,158],[W/2+38,234],[W/2-38,234]]:[[W/2-56,164],[W/2+56,164],[W/2+56,228],[W/2-56,228]];P.forEach(([px,py])=>{x.fillStyle="#1f9e63";x.beginPath();x.arc(px,py,7,0,7);x.fill()})}});
+  yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"Köşeleri say, karta dokun")});
+const t2cKosF=(r,lv,ks,sor)=>{const k=pick(r,ks),P=T2C_KS[k],ans=sor==="kenar"?(k===3?0:P[1]):P[1],o=t2cSecN(r,ans,[ans+1,ans-1,ans+2],0,8);return{t:"Köşe ve kenar",k,a:ans,opts:o.opts,ai:o.ai,q:`Saha kenarındaki ${P[0]} kaç ${sor==="köşe"?"köşeli":"kenarlı"}? Say.`,hint:"Köşe, iki kenarın birleştiği yerdir.",failMsg:"Parmağınla dolaşarak say",ansTxt:`${P[0]}: ${ans} ${sor}`,oktiOk:"Doğru saydın!",lvl:lv}};
+GFACT.t2ckos2=[r=>t2cKosF(r,"E",[1,2],"köşe"),r=>t2cKosF(r,"N",[0,3],"köşe"),r=>t2cKosF(r,"F",[0],"kenar")];
+
+// ---------------------------------------------------------------- 7) CÜZDAN KARŞILAŞTIRMA (paralarımız: en çok, en az) · m2b s. 66–79 · eski: basket
+const t2cCzX=i=>[72,190,308][i];
+const SPEC_T2C_CUZ=t2cSecSahne(3,(f,i)=>[t2cCzX(i),250,110,200],"çocuğa",function(x,S,A){const f=S.f,W=A.W;t2cPanel(x,W,"Kantin kuyruğu");
+  t2cKes(x,W,()=>{t2cSaha(x,W,150,false);for(let i=0;i<3;i++){const cx=t2cCzX(i);if(S.sel===i){x.fillStyle=S.locked?"rgba(61,187,138,.35)":"rgba(255,212,59,.5)";x.beginPath();x.roundRect(cx-54,150,108,204,10);x.fill()}t2cKid(x,cx,250,70,i*2+1);x.fillStyle="rgba(255,255,255,.88)";x.beginPath();x.roundRect(cx-52,262,104,88,8);x.fill();f.pr[i].forEach((v,j)=>t2cPara(x,v,cx-23+(j%2)*46,284+Math.floor(j/2)*32,v<5?26:28))}});
+  yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"Çocuğa dokun: seç")},"Her çocuğun parasını topla");
+const T2C_PK=[[10,5],[20],[10,10],[20,5],[10,5,5],[20,10],[50],[20,20],[10,10,10],[50,5],[20,20,10],[5,5,5],[10,1],[5,5,1,1],[20,1,1]];
+const t2cCuzF=(r,lv,cok,mx)=>{for(let g=0;g<300;g++){const sm=L=>L.reduce((a,b)=>a+b,0);const pr=shuffle(r,T2C_PK.filter(L=>sm(L)<=mx)).slice(0,3);const t=pr.map(sm);if(new Set(t).size<3)continue;const hd=cok?Math.max(...t):Math.min(...t);
+    return{t:"Paralar",pr,ai:t.indexOf(hd),a:hd,q:cok?"Hangi çocuğun parası en çok? O çocuğa dokun.":"Hangi çocuğun parası en az? O çocuğa dokun.",hint:"Her çocuğun paralarını topla, karşılaştır.",failMsg:"Paraları topla",ansTxt:`${t.join(" TL, ")} TL`,oktiOk:"Doğru buldun!",lvl:lv}}};
+GFACT.t2ccuz2=[r=>t2cCuzF(r,"E",1,30),r=>t2cCuzF(r,"N",0,60),r=>t2cCuzF(r,"F",0,30)];
+
+// ---------------------------------------------------------------- 8) GOL GRAFİĞİ KUR (nesne grafiği oluşturma) · m2b s. 162–183 · eski: skortabela
+const T2C_TT=["Kırmızı","Mavi","Yeşil","Turuncu"],T2C_TR=["#e8574a","#3f8fe0","#3dbb8a","#f2a20c"];
+const SPEC_T2C_NES={H:372,
+  init(f,S,A){A.c.noTheme=true;t2cSifir(S);S.d=f.c.map(()=>0);S.st=[];A.btn("Geri al",()=>{if(S.locked||!S.st.length)return;S.d[S.st.pop()]--;sfx.pop()},"ghost");t2cTamam(f,S,A,()=>S.d.every((v,i)=>v===f.c[i]),()=>S.st.length?null:"Grafikte bir satıra dokun: top ekle",()=>"Tablodaki sayılarla karşılaştır")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.c.length;i++){const y=236+i*34;if(Math.abs(p.y-y)<16&&p.x>110&&p.x<W_T2C-30){if(S.d[i]>=9){t2cUyar(S,"Satır doldu");return}S.d[i]++;S.st.push(i);sfx.pop();return}}},
+  draw(x,S,A){const f=S.f,W=A.W,dt=t2cSure(S);t2cPanel(x,W,"Takımların golleri");
+    t2cKes(x,W,()=>{x.fillStyle="#fffdf6";x.fillRect(22,78,W-44,280);
+      x.fillStyle="#fff";x.strokeStyle="#7a5230";x.lineWidth=2;x.beginPath();x.roundRect(40,90,W-80,98,8);x.fill();x.stroke();f.c.forEach((v,i)=>{const cx=70+i*(W-140)/(f.c.length-1);label(x,T2C_TT[i],cx,110,11,T2C_TR[i]);label(x,String(v),cx,150,22,"#2b2a33")});label(x,"Tablo",W/2,174,10,"#7a5230");
+      f.c.forEach((v,i)=>{const y=236+i*34;label(x,T2C_TT[i],70,y,11,T2C_TR[i]);x.strokeStyle="rgba(120,90,50,.3)";x.beginPath();x.moveTo(110,y+16);x.lineTo(W-30,y+16);x.stroke();for(let j=0;j<S.d[i];j++)y5Img(x,"hr_soccer_ball",126+j*26,y+12-(S.locked?Math.abs(Math.sin(dt*.2+j+i))*2:0),24)});
+      x.strokeStyle="#7a5230";x.lineWidth=2;x.beginPath();x.moveTo(110,214);x.lineTo(110,222+f.c.length*34);x.stroke()});
+    yOkti(x,S,A,W-34,350,36,null,"right",0);t2cUst(x,W,S,"Satıra dokun: bir top ekle")}};
+const t2cNesF=(r,lv,n,c0,c1)=>{const c=[...Array(n)].map(()=>ri(r,c0,c1));return{t:"Nesne grafiği",c,a:c.join(","),q:"Tablodaki golleri nesne grafiğine işle. Her top bir golü göstersin.",hint:"Her satıra tablodaki sayı kadar top koy.",failMsg:"Topları say",ansTxt:c.map((v,i)=>`${T2C_TT[i]} ${v}`).join(", "),oktiOk:"Grafik hazır!",lvl:lv}};
+GFACT.t2cnes2=[r=>t2cNesF(r,"E",3,1,4),r=>t2cNesF(r,"N",4,5,8),r=>t2cNesF(r,"F",3,5,7)];
+
+// ---------------------------------------------------------------- 9) HANGİ KAP DAHA ÇOK ALIR (sıvı miktarını tahmin etme) · m2a s. 42–47 · eski: bisiklet
+const T2C_KP=[["hr_glass","bardak",12],["hr_cup_with_straw","matara",15],["hr_teapot","demlik",18],["hr_bucket","kova",25]];
+const t2cKpX=(f,i)=>W_T2C/2+(i-(f.ks.length-1)/2)*96;
+const SPEC_T2C_SIV=t2cSecSahne(3,(f,i)=>[t2cKpX(f,i),250,90,120],"kaba",function(x,S,A){const f=S.f,W=A.W,dt=t2cSure(S);t2cPanel(x,W,"Su molası masası");
+  t2cKes(x,W,()=>{t2cSaha(x,W,150,false);x.fillStyle="#c79a5e";x.fillRect(36,290,W-72,12);x.fillStyle="#a8743c";x.fillRect(48,302,8,50);x.fillRect(W-56,302,8,50);
+    f.ks.forEach((k,i)=>{const cx=t2cKpX(f,i),K=T2C_KP[k];if(S.sel===i)t2cHalka(x,cx,290,40,S.locked);y5Img(x,K[0],cx,290-(S.locked&&i===f.ai?Math.abs(Math.sin(dt*.2))*5:0),K[2]*2.4);label(x,K[1],cx,316,12,"#fff")})});
+  yOkti(x,S,A,W-44,112,64,null,"right",0);t2cUst(x,W,S,"Kaba dokun: seç")},"Kapların büyüklüğünü karşılaştır");
+const t2cSivF=(r,lv,ks,cok)=>{const sh=shuffle(r,ks.slice()),hd=cok?Math.max(...sh):Math.min(...sh);return{t:"Sıvı tahmini",ks:sh,ai:sh.indexOf(hd),a:T2C_KP[hd][1],q:cok?"Hangi kap en çok su alır? O kaba dokun.":"Hangi kap en az su alır? O kaba dokun.",hint:"Büyük kap daha çok su alır.",failMsg:"Kapları karşılaştır",ansTxt:`${T2C_KP[hd][1]} en ${cok?"çok":"az"} su alır`,oktiOk:"Su doldu!",lvl:lv}};
+GFACT.t2csiv2=[r=>t2cSivF(r,"E",[0,3],1),r=>t2cSivF(r,"N",[0,1,2],1),r=>t2cSivF(r,"F",[1,2,3],0)];
+
+// ---------------------------------------------------------------- 10) KUPA MODELİ (geometrik cisim modelleri) · m2a s. 22–26 · eski: sise
+// Üç kürsü modeli: istenen cisimlerden yapılmış olanı seç.
+const T2C_CA=["küre","silindir","küp","dikdörtgen prizma"],T2C_CK=[0,1,2,3];
+const t2cMdX=i=>[80,190,300][i];
+const SPEC_T2C_MOD=t2cSecSahne(3,(f,i)=>[t2cMdX(i),236,100,170],"modele",function(x,S,A){const f=S.f,W=A.W;t2cPanel(x,W,"Kürsü modelleri");
+  t2cKes(x,W,()=>{x.fillStyle="#dfe9f1";x.fillRect(22,78,W-44,280);x.fillStyle="#b78550";x.fillRect(30,318,W-60,12);
+    f.md.forEach((M,i)=>{const cx=t2cMdX(i);if(S.sel===i){x.fillStyle=S.locked?"rgba(61,187,138,.35)":"rgba(255,212,59,.5)";x.beginPath();x.roundRect(cx-50,150,100,168,10);x.fill()}let y=318;M.forEach(k=>{const s=k===0?16:18,h=k===0?32:k===3?26:k===2?30:34;t2cCisim(x,T2C_CK[k],cx,y-h/2-2,s,["#f6dcae","#e6be7e","#c99a5a"]);y-=h+4})})});
+  yOkti(x,S,A,W-34,112,36,null,"right",0);t2cUst(x,W,S,"Modele dokun: seç")},"Modeldeki cisimleri tek tek say");
+const T2C_MDH={E:[[2,2],[1,1],[2,1],[1,2]],N:[[3,1,0],[3,2,1],[1,2,2],[3,3,2],[2,2,1]],F:[[2,1,0],[3,2,0],[1,1,0],[2,2,0]]};
+const t2cModF=(r,lv)=>{for(let g=0;g<100;g++){const hd=pick(r,T2C_MDH[lv]),key=M=>M.slice().sort().join();const yan=shuffle(r,T2C_MDH.E.concat(T2C_MDH.N,T2C_MDH.F).filter(M=>key(M)!==key(hd)&&M.length===hd.length)).slice(0,2);if(yan.length<2)continue;const md=shuffle(r,[hd].concat(yan));const say=k=>hd.filter(v=>v===k).length;const parca=[0,1,2,3].filter(k=>say(k)).map(k=>`${say(k)} ${T2C_CA[k]}`).join(" ve ");
+  return{t:"Cisim modelleri",md,ai:md.indexOf(hd),a:parca,q:`Yapımında ${parca} kullanılan modele dokun.`,hint:"Her modeldeki cisimleri alttan üste say.",failMsg:"Cisimleri tek tek say",ansTxt:parca,oktiOk:"Model tamam!",lvl:lv}}};
+GFACT.t2cmod2=[r=>t2cModF(r,"E"),r=>t2cModF(r,"N"),r=>t2cModF(r,"F")];
+
+// ---------------------------------------------------------------- KAYIT
+const T2C_DEF={t2cyaz:["puan2", "Skor Yazımı", "🔢", "Sayıları okuma ve yazma"],t2cpak:["takim2", "Top Paketleri", "🔟", "10 ile zihinden çarpma"],t2cboy:["mac2", "Boy Tahmini", "📏", "Uzunluk tahmini"],t2ctop:["tablet", "Toplam Tahmini", "🤔", "Toplamanın sonucunu tahmin etme"],t2ckar:["basamak2", "Skor Karşılaştırma", "⚖", "Sayıları karşılaştırma"],t2ckos:["kulvar", "Köşe Sayısı", "🔺", "Şekillerin köşe ve kenarları"],t2ccuz:["basket", "Cüzdan Karşılaştırma", "👛", "Paralarımız"],t2cnes:["skortabela", "Gol Grafiği Kur", "📈", "Nesne grafiği"],t2csiv:["bisiklet", "Hangi Kap", "🪣", "Sıvı miktarını tahmin etme"],t2cmod:["sise", "Kürsü Modeli", "🧊", "Geometrik cisim modelleri"]};
+const T2C_ENG={};Object.entries({t2cyaz:SPEC_T2C_YAZ,t2cpak:SPEC_T2C_PAK,t2cboy:SPEC_T2C_BOY,t2ctop:SPEC_T2C_TOP,t2ckar:SPEC_T2C_KAR,t2ckos:SPEC_T2C_KOS,t2ccuz:SPEC_T2C_CUZ,t2cnes:SPEC_T2C_NES,t2csiv:SPEC_T2C_SIV,t2cmod:SPEC_T2C_MOD}).forEach(([k,v])=>T2C_ENG[k]=sbEngine(Object.assign({},v,{bg:N1BG})));
+const T2C_EV={t2cyaz:HCx("Sayı Yaz","Sayıları okuma ve yazma","Kâğıt, kalem",["Bir sayıyı yazıyla söyleyin: altmış yedi.", "Rakamla yazsın."],"Hangi rakam onlar basamağında?"),
+  t2cpak:HCx("Onluk Paket","10 ile zihinden çarpma","Kalemler",["10'arlı kalem demetleri yapın.", "4 demette kaç kalem var, saysın."],"Neden 0 ekledin?"),
+  t2cboy:HCx("Metre Tahmini","Uzunluk tahmini","Mezura",["Kapının boyunu tahmin etsin.", "Mezurayla ölçün."],"Tahmin yakın mıydı?"),
+  t2ctop:HCx("Çok mu Az mı","Toplamanın sonucunu tahmin etme","Kâğıt",["28 ve 31'i yazın.", "Toplam 50'den çok mu, tahmin etsin."],"Nasıl tahmin ettin?"),
+  t2ckar:HCx("Büyük Küçük","Sayıları karşılaştırma","Kartlar",["İki sayı kartı çekin.", "Arasına <, >, = koysun."],"Hangi basamağa baktın?"),
+  t2ckos:HCx("Köşe Say","Şekillerin köşe ve kenarları","Evdeki eşyalar",["Kitabın kapağının köşelerini saysın.", "Tabağın köşesi var mı, sorun."],"Köşe nedir?"),
+  t2ccuz:HCx("Kumbara","Paralarımız","Oyuncak paralar",["İki kumbaraya farklı paralar koyun.", "Hangisinde daha çok para var, bulsun."],"Nasıl topladın?"),
+  t2cnes:HCx("Grafik Yap","Nesne grafiği","Düğmeler, kâğıt",["Bir tablo yazın: 3, 5, 2.", "Düğmelerle grafik yapsın."],"Her düğme neyi gösterir?"),
+  t2csiv:HCx("Kap Sırası","Sıvı miktarını tahmin etme","Bardak, sürahi, kova",["Kapları dizin.", "En çok su alanı tahmin etsin, deneyin."],"Neden o kap?"),
+  t2cmod:HCx("Kutu Kule","Geometrik cisim modelleri","Kutular, rulolar",["Kutu ve rulolarla kule yapın.", "Kaç küp, kaç silindir kullandığını söylesin."],"Hangi cisimleri kullandın?")};
+const t2cDegistir=()=>{if(typeof SETS==="undefined"||!SETS[7]||!SETS[7][2])return;let L=SETS[7][2];Object.keys(T2C_DEF).forEach(b=>{const id=b+"2",D=T2C_DEF[b];if(L.includes(D[0]))L=L.map(k=>k===D[0]?id:k);else if(!L.includes(id))L.push(id)});SETS[7][2]=L};
+Object.keys(T2C_DEF).forEach(b=>{const id=b+"2",D=T2C_DEF[b];if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:D[1],ico:D[2],task:D[3]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=T2C_ENG[b];if(typeof HOME!=="undefined")HOME[id]=T2C_EV[b]});
+t2cDegistir();if(typeof setFor==="function"){const t2cSf=setFor;setFor=function(){t2cDegistir();return t2cSf.apply(this,arguments)}}
+
+}catch(e){console.error("YAZ HATA temmuz2c",e)}}
 
 {try{const N1BG=(x,W,H,t)=>{x.fillStyle="#eef3fb";x.fillRect(0,0,W,H)};
 // TEKRAR DEĞİŞTİR · tekrar1 · 1. sınıf · başka ayda tekrar eden oyunların yerine aynı konuda, ayın temasında, yeni oynanışlı oyunlar
