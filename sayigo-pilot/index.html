@@ -69062,6 +69062,70 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
   }catch(e){console.error("TARAMA HATA sade",e)}
   return out}}
 })();
+</script><script id="sozel-final">/* =====================================================================================
+   SÖZEL FİNAL (23 Aralık 2026, Barış + kullanıcı kararı)
+   - 5. tur (final) kısa bir sözel problemdir: küçük hikâye + tek koşul + o günün becerisi.
+   - 4 turu ilk denemede doğru yapan (game.score===4) İKİ ADIMLI finali görür; diğerleri TEK ADIM.
+   - İki adım ayrı ayrı gelir: önce 1. soru, cevaplayınca 2. soru. Sayılar 3.–4. turu aşmaz, MEB sınırı korunur.
+   - Yönerge: 1–2. sınıf ≤15, 3–4. sınıf ≤20 kelime (adım başına).
+   - Kapsam SOZEL_KAPSAM; bir oyunun üreteci yoksa eski (sade) final aynen oynanır.
+   ===================================================================================== */
+;(function(){
+const SOZEL_KAPSAM=window.SOZEL_KAPSAM||{"01":[1,2,3,4]};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sec=a=>a[Math.floor(Math.random()*a.length)];
+const karis=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LIM={1:20,2:100,3:1000,4:999999};
+function secenek(a,g,n){if(typeof a!=="number")return null;const s=new Set([a]);const d=a<=20?[1,2,-1,-2,3]:a<=100?[1,2,10,-1,-10]:[10,100,-10,-100,1];let t=0;while(s.size<(n||3)&&t<60){t++;const v=a+sec(d);if(v>=0&&v<=LIM[g])s.add(v)}return karis([...s])}
+// ---------- üreteçler: (g, facts) => {sp, tek:{q,s,a,sec}, iki:[{q,s,a,sec},{q,s,a,sec}]}
+//   q: üstte görünen hikâye (kısa), s: kartta büyük yazan soru, a: cevap, sec: seçenekler (sayı ya da yazı)
+const SZ=window.SOZEL_URET=window.SOZEL_URET||{};
+// 1 Ocak · Kabarcık Ritmi (geriye/ileri sayma)
+SZ.kabarcik=g=>{const lim=g===1?20:100,b=g===1?ri(9,lim):ri(40,95),ad=g===1?1:sec([1,10]);
+  return{sp:"e_1fae7",
+   tek:{q:`Okti'nin ${b} kabarcığı var.`,s:`${ad} kabarcık patladı. Kaç kabarcık kaldı?`,a:b-ad,sec:secenek(b-ad,g)},
+   iki:[{q:`Okti'nin ${b} kabarcığı var.`,s:`${ad} kabarcık patladı. Kaç kabarcık kaldı?`,a:b-ad,sec:secenek(b-ad,g)},
+        {q:`Şimdi ${b-ad} kabarcık var.`,s:`${ad} kabarcık daha patladı. Kaç kabarcık kaldı?`,a:b-2*ad,sec:secenek(b-2*ad,g)}]}};
+// 2 Ocak · Deniz Kabuğu Ayna (simetri)
+SZ.dkatla=g=>{const n=ri(2,g===1?5:8),yon=sec(["solunda","sağında"]),ters=yon==="solunda"?"Sağda":"Solda";
+  return{sp:"e_1f41a",
+   tek:{q:`Aynanın ${yon} bir kırmızı kabuk var.`,s:"Kabuğun aynadaki görüntüsü hangi tarafta?",a:ters,sec:["Solda","Sağda"]},
+   iki:[{q:`Aynanın solunda ${n} kabuk var.`,s:"Aynada kaç kabuk görünür?",a:n,sec:secenek(n,g)},
+        {q:`Aynanın ${yon} bir kırmızı kabuk var.`,s:"Kabuğun aynadaki görüntüsü hangi tarafta?",a:ters,sec:["Solda","Sağda"]}]}};
+// 3 Ocak · Mercan Tepsisi (ipucuyla yerleştirme)
+SZ.mtep1=g=>{const C=["balık","yengeç","yıldız"];const o=karis([1,2,3]);const [b,y,z]=o;
+  return{sp:"e_1f980",
+   tek:{q:`Üç kare var. Balık ${b}. karede.`,s:`Yengeç ${z}. karede değil. Yengeç kaçıncı karede?`,a:y,sec:[1,2,3].filter(k=>k!==b)},
+   iki:[{q:`Üç kare var. Balık ${b}. karede.`,s:`Yıldız ${y}. karede değil. Yıldız kaçıncı karede?`,a:z,sec:[1,2,3].filter(k=>k!==b)},
+        {q:`Balık ${b}., yıldız ${z}. karede.`,s:"Yengeç boş kareye geçti. Yengeç kaçıncı karede?",a:y,sec:[1,2,3]}]}};
+// ---------- arayüz
+function stil(){if(document.getElementById("sozel-stil"))return;const s=document.createElement("style");s.id="sozel-stil";s.textContent=`
+#sozel{padding:14px 12px 6px;text-align:center}
+#sozel .sz-kart{background:linear-gradient(180deg,#f3efff,#fff);border:2px solid #e4dcff;border-radius:22px;padding:14px 12px 16px;box-shadow:0 6px 18px rgba(80,50,160,.08)}
+#sozel .sz-ust{display:flex;align-items:center;justify-content:center;gap:8px;font:800 13px system-ui;color:#7c4dff;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+#sozel .sz-adim{display:inline-flex;gap:5px}#sozel .sz-adim i{width:22px;height:6px;border-radius:9px;background:#ddd3ff}#sozel .sz-adim i.on{background:#7c4dff}
+#sozel canvas{width:88px;height:88px;display:block;margin:2px auto 6px}
+#sozel .sz-s{font:800 21px/1.3 inherit;color:#2a1f5c;margin:4px 6px 14px}
+#sozel .sz-sec{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#sozel .sz-sec button{min-width:84px;min-height:64px;padding:8px 16px;border:0;border-radius:18px;background:#7c4dff;color:#fff;font:900 26px system-ui;cursor:pointer;box-shadow:0 4px 0 #5a32d6}
+#sozel .sz-sec button.yan{background:#cfc8e6;box-shadow:none;color:#fff}
+#sozel .sz-sec button.dog{background:#22b573;box-shadow:0 4px 0 #168a55}`;document.head.appendChild(s)}
+function kur(area,f,adimNo,adimTop,s,sp,bitince){stil();[...area.children].forEach(ch=>{if(ch.id!=="sozel"&&!ch.dataset.szGizli){ch.dataset.szGizli=ch.style.display||"-";ch.style.display="none"}});let e=area.querySelector("#sozel");if(!e){e=document.createElement("div");e.id="sozel";area.appendChild(e)}
+  e.innerHTML=`<div class="sz-kart"><div class="sz-ust">${adimTop>1?`<span>${adimNo}. adım</span><span class="sz-adim">${Array.from({length:adimTop},(_,i)=>`<i class="${i<adimNo?"on":""}"></i>`).join("")}</span>`:"Son soru"}</div><canvas width="176" height="176"></canvas><div class="sz-s"></div><div class="sz-sec"></div></div>`;
+  e._kilit=0;e.querySelector(".sz-s").textContent=s.s;const cv=e.querySelector("canvas");try{const x=cv.getContext("2d");if(window.SPR)SPR.d(x,sp,88,88,150)}catch(_){}
+  const kut=e.querySelector(".sz-sec");(s.sec||[s.a]).forEach(v=>{const b=document.createElement("button");b.textContent=String(v);b.onclick=()=>{if(b.classList.contains("yan")||e._kilit)return;
+    if(v===s.a){b.classList.add("dog");e._kilit=1;bitince()}else{b.classList.add("yan");try{sfx.bad()}catch(_){}game.tries++;setMsg("🔎 Bir daha oku: "+s.s,"hint")}};kut.appendChild(b)})}
+function oyna(){const f=game.facts[4],u=f._sozel;const area=document.getElementById("area");const iki=game.score>=4;f._sozelIki=iki;const P=iki?u.iki:[u.tek];
+  const adim=i=>{const s=P[i];$("#q").textContent=s.q;setMsg("","");kur(area,f,i+1,P.length,s,u.sp,()=>{if(i<P.length-1){setMsg("Doğru! Şimdi 2. adım.","good");setTimeout(()=>{if(game&&game.facts[4]===f)adim(i+1)},1100)}else{f.a=s.a;f.ansTxt=String(s.a);const t=game.tries;game.tries=Math.max(0,t-1);judge(s.a)}})};
+  adim(0)}
+// ---------- kanca: final turunda motor yerine sözel kart
+if(typeof dailyFacts2==="function"&&!window._sozelDF){window._sozelDF=1;const _d=dailyFacts2;
+ dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);try{const ay=String(ds).slice(5,7),gg=+g;if(!(SOZEL_KAPSAM[ay]&&SOZEL_KAPSAM[ay].includes(gg))||!SZ[id]||!Array.isArray(out)||out.length<5)return out;
+   const u=SZ[id](gg,out);if(!u)return out;const f={q:u.tek.q,a:u.tek.a,t:"Sözel problem",lvl:"F",fin:true,hint:"Soruyu yavaşça bir daha oku.",_sozel:u,celebMs:1800};out[4]=f}catch(e){console.error("TARAMA HATA sozel",e)}return out}}
+if(typeof nextRound==="function"&&!window._sozelNR){window._sozelNR=1;const _n=nextRound;
+ nextRound=function(){try{const f=game&&game.facts&&game.facts[game.i];if(f&&f._sozel){game.tries=0;game.r0=Date.now();$("#progress").innerHTML=game.facts.map((_,i)=>`<span class="${i<game.i?'ok':i===game.i?'cur':''}"></span>`).join("");oyna();fitStage&&fitStage(true);return}}catch(e){console.error("TARAMA HATA sozel nr",e)}
+   const a=document.getElementById("sozel");if(a){const ar=a.parentElement;a.remove();if(ar)[...ar.children].forEach(ch=>{if(ch.dataset.szGizli){ch.style.display=ch.dataset.szGizli==="-"?"":ch.dataset.szGizli;delete ch.dataset.szGizli}})}return _n.apply(this,arguments)}}
+window._sozel={SZ,oyna};
+})();
 </script><script id="kisa">// ===== 23 Aralık: YÖNERGE KISALTMA (kural: 1–2. sınıf en çok 15, 3–4. sınıf en çok 20 kelime; soru verisi korunur).
 // Yalnız soru metni (f.q) değişir; sahne ve cevap aynı. Kimliğe göre düzenli ifade tablosu.
 ;(function(){
