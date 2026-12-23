@@ -22715,7 +22715,7 @@ const SPEC_E1A_ON={H:372,
   draw(x,S,A){const f=S.f,W=A.W,h=this.kh(f),gy=318,an=e1aGec(S),yur=Math.min(8,an*.25);uiPanel(x,14,60,W-28,298,"Okul bahçesinde sıra");
     e1aKes(x,W,358,()=>{e1aBahce(x,W,288,358);n1Img(x,"hr_school",112,306,350);
       f.dz.forEach((rk,i)=>{const cx=this.kx(i,f)-yur,sec=(S.locked?f.ai:S.sel)===i,zp=!S.locked&&sec&&S.zp!=null&&S.t-S.zp<18?Math.sin((S.t-S.zp)/18*Math.PI)*14:0,ad=S.locked?Math.abs(Math.sin(an*.3+i))*3:0;
-        if(sec)e1aHalka(x,cx,gy+1,h*.3,S.locked);n1Golge(x,cx,gy,h*.5);const kf=["boy","girl","child"][i%3];y4Kid(x,cx,gy-zp-ad,h,{head:kf,ust:E1A_UST[rk],alt:"#33406b",etek:kf==="girl"})})});
+        if(sec)e1aHalka(x,cx,gy+1,h*.3,S.locked);n1Golge(x,cx,gy,h*.5);const kf=["boy","girl","child"][i%3];y4Kid(x,cx,gy-zp-ad,h,{head:kf,ust:E1A_UST[rk],alt:"#33406b",etek:kf==="girl"})});const ay=gy-h-16,ax0=this.kx(f.dz.length-1,f)+18,ax1=this.kx(0,f)-22;x.strokeStyle="#e8574a";x.fillStyle="#e8574a";x.lineWidth=4;x.lineCap="round";x.beginPath();x.moveTo(ax0,ay);x.lineTo(ax1,ay);x.stroke();x.beginPath();x.moveTo(ax1-10,ay);x.lineTo(ax1+4,ay-8);x.lineTo(ax1+4,ay+8);x.closePath();x.fill();x.lineCap="butt";x.fillStyle="#fff";x.beginPath();x.roundRect((ax0+ax1)/2-56,ay-31,112,20,8);x.fill();x.fillStyle="#a8442a";x.font="bold 12px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("Okula yürüyorlar",(ax0+ax1)/2,ay-21)});
     yOkti(x,S,A,56,356,60,null,"left",0);
     e1aIp(x,W,"Çocuklara dokun: birini seç")}};
 const e1aOnF=(r,lv,n,tur)=>{const dz=shuffle(r,[0,1,2,3,4]).slice(0,n);let ci,q,hint,fm;
@@ -22753,7 +22753,7 @@ GFACT.e1atop1=[r=>e1aTopF(r,"E",3,4,"ic"),r=>e1aTopF(r,"N",5,6,"dis"),r=>e1aTopF
 
 // ---------------------------------------------------------------- E3) YAKIN UZAK (uzamsal ilişkiler) · 1. sınıf
 // Okul yakın planda ve en büyük; ağaç, bisiklet ve top okul kapısından sağa doğru aynı çizgide.
-const E1A_NES=[["hr_deciduous_tree","ağaç",128,90],["hr_bicycle","bisiklet",54,48],["hr_soccer_ball","top",26,26]];
+const E1A_NES=[["hr_deciduous_tree","ağaç",128,90],["hr_bicycle","bisiklet",64,54],["hr_soccer_ball","top",24,22]];
 const e1aNX=dz=>{const bos=(184-dz.reduce((u,d)=>u+E1A_NES[d][3],0))/2;let px=172;return dz.map(d=>{const c=px+E1A_NES[d][3]/2;px+=E1A_NES[d][3]+bos;return c})};
 const SPEC_E1A_YAK={H:372,
   init(f,S,A){A.c.noTheme=true;S.lt=null;e1aTamam(f,S,A,"Önce bir nesneye dokun")},
@@ -22790,7 +22790,7 @@ const SPEC_E1A_ETR={H:440,
     s2Pick.cards(x,S,A,m1Opt)}};
 const e1aEtrF=(r,lv,e0,e1,u0,u1)=>{let ev,uz;do{ev=ri(r,e0,e1);uz=ri(r,u0,u1)}while(ev===uz);const n=ev+uz,o=e1aUc(r,ev,[uz,n,ev+1,ev-1]);
   return{t:"Etrafında",n,ev,a:ev,opts:o.opts,ai:o.ai,q:"Ağacın etrafında kaç top var?",hint:"Etrafındaki toplar ağacın dört bir yanında durur.",failMsg:"Uzakta duran topları sayma",ansTxt:`Ağacın etrafında ${ev} top var`,oktiOk:"Toplar ağacın etrafında!",lvl:lv}};
-GFACT.e1aetr1=[r=>e1aEtrF(r,"E",2,3,1,1),r=>e1aEtrF(r,"N",3,4,2,2),r=>e1aEtrF(r,"F",4,5,2,3)];
+GFACT.e1aetr1=[r=>e1aEtrF(r,"E",2,3,1,1),r=>e1aEtrF(r,"N",3,4,1,3),r=>e1aEtrF(r,"F",4,5,2,3)];
 
 // ---------------------------------------------------------------- E6) TÜMSEKTE ÇUKURDA (uzamsal ilişkiler) · 1. sınıf
 // Kitap: "Sincap, tümsektedir. Rakun, çukurdadır." Zemin elle çizilir; üstündeki nesneler 3D.
@@ -22901,7 +22901,7 @@ const SPEC_E1A_SR={H:440,
 const e1aSrF=(r,lv,n0,n1,dkn)=>{const n=ri(r,n0,n1),hint="Saymaya kantin masasına en yakın çocuktan başla.";
   if(dkn){const k=ri(r,2,5),dz=shuffle(r,[0,1,2,3,4,ri(r,1,4)]),at=`${E1A_SS[k-1]} sıradaki, ${E1A_RNK[dz[k-1]][0]} tişörtlü çocuk`;
     return{t:"Sıra sayıları",dz,dkn:1,kc:k-1,a:at,ai:k-1,q:`${E1A_SS[k-1]} sıradaki çocuğa dokun.`,hint,failMsg:"Baştan say: birinci, ikinci",ansTxt:at,oktiOk:"Sıra ilerliyor!",lvl:lv}}
-  const p=ri(r,1,n),ds=shuffle(r,[1,2,3,4]),dz=[];for(let i=0;i<n;i++)dz.push(i===p-1?0:ds[(i<p-1?i:i-1)%4]);const o=e1aUc(r,p,[p+1,n+1-p,p-1,p+2]),os=o.opts.map(v=>`${v}.`);
+  const p=ri(r,1,n),ds=shuffle(r,[1,2,3,4]),dz=[];for(let i=0;i<n;i++)dz.push(i===p-1?0:ds[(i<p-1?i:i-1)%4]);const o=e1aUc(r,p,[p+1,n+1-p,p-1,p+2].filter(v=>v<=n)),os=o.opts.map(v=>`${v}.`);
   return{t:"Sıra sayıları",dz,dkn:0,kc:p-1,a:os[o.ai],opts:os,ai:o.ai,q:"Kırmızı tişörtlü çocuk kaçıncı sırada?",hint,failMsg:"Baştan say: birinci, ikinci",ansTxt:`Kırmızı tişörtlü çocuk ${p}. sırada`,oktiOk:"Sıra ilerliyor!",lvl:lv}};
 GFACT.e1asr1=[r=>e1aSrF(r,"E",3,4,0),r=>e1aSrF(r,"N",5,5,0),r=>e1aSrF(r,"F",6,6,1)];
 
@@ -22919,9 +22919,9 @@ const SPEC_E1A_BAK={H:440,
     yOkti(x,S,A,W-48,356,54,null,"right",0);
     e1aIp(x,W,acik&&!S.locked?"Elmalara iyi bak":"Örtüye dokun: elmalara kısa süre bak");
     s2Pick.cards(x,S,A,m1Opt)}};
-const e1aBakF=(r,lv,n0,n1,sur,iki)=>{const km=iki&&ri(r,0,1)?(ri(r,0,1)?[3,2]:[2,3]):[ri(r,n0,n1)],n=km.reduce((u,v)=>u+v,0),o=e1aUc(r,n,n>1?[n+1,n-1]:[2,3]);
-  return{t:"Saymadan tanıma",km,sur,a:n,opts:o.opts,ai:o.ai,q:"Tepside kaç elma gördün?",hint:"Zarın yüzlerini düşün.",failMsg:"Örtüyü yeniden aç ve bak",ansTxt:`Tepside ${n} elma var`,oktiOk:"Şipşak bildin!",lvl:lv}};
-GFACT.e1abak1=[r=>e1aBakF(r,"E",1,3,110,0),r=>e1aBakF(r,"N",4,5,100,0),r=>e1aBakF(r,"F",6,6,90,1)];
+const e1aBakF=(r,lv,n0,n1,sur,iki)=>{const km=iki===2?(()=>{const t=ri(r,n0,n1),u=ri(r,0,1)?Math.floor(t/2):Math.ceil(t/2);return[u,t-u]})():iki&&ri(r,0,1)?(ri(r,0,1)?[3,2]:[2,3]):[ri(r,n0,n1)],n=km.reduce((u,v)=>u+v,0),o=e1aUc(r,n,n>1?[n+1,n-1]:[2,3]);
+  return{t:"Saymadan tanıma",km,sur,a:n,opts:o.opts,ai:o.ai,q:"Tepside kaç elma gördün?",hint:"Zarın yüzlerini düşün.",failMsg:"Örtüyü yeniden aç ve bak",ansTxt:iki===2?`Tepside ${km[0]} ve ${km[1]}, ${n} elma var`:`Tepside ${n} elma var`,oktiOk:"Şipşak bildin!",lvl:lv}};
+GFACT.e1abak1=[r=>e1aBakF(r,"E",1,3,110,0),r=>e1aBakF(r,"N",4,5,64,ri(r,0,1)*2),r=>e1aBakF(r,"F",6,6,90,1)];
 
 // ---------------------------------------------------------------- KAYIT
 const E1A_DEF={e1aon:["Önünde Arkasında","🎒","Önünde, arkasında"],e1atop:["Top Sepeti","⚽","İçinde, dışında"],e1ayak:["Yakın Uzak","🏫","Yakın, uzak"],e1aetr:["Etrafında","🌳","Etrafında"],e1atum:["Tümsekte Çukurda","⛰️","Tümsekte, çukurda"],e1araf:["Yüksek Raf","📚","Yüksekte, alçakta"],e1agoz:["Raf Gözü","🧸","İki bilgiyle yer bulma"],e1aes:["Eşini Bul","🎒","Eş nesneler"],e1asr:["Kaçıncı Sırada","🥯","Sıra sayıları"],e1abak:["Bakıp Söyle","🍎","Saymadan tanıma"]};
@@ -22985,7 +22985,7 @@ const SPEC_E1B_BES={H:440,
     yOkti(x,S,A,W-75,352,104,null,"right",0);
     e1bUst(x,W,S,"Boş göze dokun: soluk kalem koy");
     s2Pick.cards(x,S,A,m1Opt)}};
-const mkE1bBes=(r,lv,tur)=>{const n=pick(r,tur===0?[4,3]:tur===1?[2,1]:[2,3]);let dz=[0,1,2,3,4].map(i=>i<n?1:0);if(tur===2){let k=0;do{dz=shuffle(r,dz)}while(dz.lastIndexOf(1)-dz.indexOf(1)===n-1&&k++<40)}
+const mkE1bBes=(r,lv,tur)=>{const n=pick(r,tur===0?[4,3]:tur===1?[2,1]:[2,3]);let dz=[0,1,2,3,4].map(i=>i<n?1:0);if(tur===2||tur===1&&r()<.5){let k=0;do{dz=shuffle(r,dz)}while(dz.lastIndexOf(1)-dz.indexOf(1)===n-1&&k++<40)}
   const ans=5-n,o=e1bOpts(r,ans,[n,ans+1,ans-1].filter(v=>v>=1&&v<=5));
   return{t:"5'i oluşturan sayılar",n,dz,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:"Kutu dolsun diye kaç kalem daha gerekir?",hint:"Boş gözleri say.",failMsg:"Boş gözlere dokun ve say",ansTxt:`${n} kalem ile ${ans} kalem, 5 kalem eder`,oktiOk:"Kutu doldu!",lvl:lv}};
 GFACT.e1bbes1=[r=>mkE1bBes(r,"E",0),r=>mkE1bBes(r,"N",1),r=>mkE1bBes(r,"F",2)];
@@ -23006,7 +23006,7 @@ const SPEC_E1B_FAZ={H:440,
     e1bUst(x,W,S,"Kutuda 5 kalem var. Dışarıdaki kalemlere dokun");
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkE1bFaz=(r,lv,tur)=>{const n=pick(r,tur===0?[6,7]:tur===1?[8,9]:[6,7,8,9]),k=n-5,o=e1bOpts(r,n,[k].concat(shuffle(r,[n-1,n+1,5])).filter(v=>v>=1&&v<=10));
-  return{t:"Beş ve fazlası",n,k,sag:tur===2?1:0,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:"Masada kaç kalem var?",hint:"Kutu dolu: beş. Oradan devam et.",failMsg:"Beşten sonra say: altı, yedi",ansTxt:`5 ve ${k}, ${n} eder`,oktiOk:"Hepsini saydın!",lvl:lv}};
+  return{t:"Beş ve fazlası",n,k,sag:tur===2||tur===1&&r()<.5?1:0,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:"Masada kaç kalem var?",hint:"Kutu dolu: beş. Oradan devam et.",failMsg:"Beşten sonra say: altı, yedi",ansTxt:`5 ve ${k}, ${n} eder`,oktiOk:"Hepsini saydın!",lvl:lv}};
 GFACT.e1bfaz1=[r=>mkE1bFaz(r,"E",0),r=>mkE1bFaz(r,"N",1),r=>mkE1bFaz(r,"F",2)];
 
 // ---------------------------------------------------------------- 13) ONLUK KUTU (10'a kadar sayılar)
@@ -23020,7 +23020,7 @@ const SPEC_E1B_ON={H:384,
     if(S.locked)e1bKapak(x,X,Y,5*sw+14,2*sh+14,e1bYum((dt-34)/28),"#b08a4a");
     yOkti(x,S,A,W-62,352,74,null,"right",0);
     e1bUst(x,W,S,"Göze dokun: boya koy ya da geri al")}};
-const mkE1bOn=(r,lv,tur)=>{const n=tur===0?pick(r,[6,7]):tur===1?pick(r,[8,9]):10,hz=tur===2?shuffle(r,[0,1,2,3,4]).slice(0,3):[],s=tur===2?"Kutuda 10 boya olsun.":`Kutuya ${n} boya koy.`;
+const mkE1bOn=(r,lv,tur)=>{const n=tur===0?pick(r,[5,6]):tur===1?pick(r,[7,8,9]):10,hz=tur===2?shuffle(r,[0,1,2,3,4]).slice(0,3):[],s=tur===2?"Kutuda 10 boya olsun.":`Kutuya ${n} boya koy.`;
   return{t:"10'a kadar sayılar",n,hz,a:n,q:s,hint:"Üst sıra dolunca beş eder.",failMsg:"Kutudaki boyaları say",ansTxt:`Kutuda ${n} boya var`,oktiOk:"Kutu hazır!",lvl:lv}};
 GFACT.e1bon1=[r=>mkE1bOn(r,"E",0),r=>mkE1bOn(r,"N",1),r=>mkE1bOn(r,"F",2)];
 
@@ -23138,7 +23138,7 @@ const SPEC_E1B_IKI={H:440,
     yOkti(x,S,A,W-54,357,60,null,"right",0);
     e1bUst(x,W,S,"Çifte dokun: ikişer say");
     s2Pick.cards(x,S,A,m1Opt)}};
-const mkE1bIki=(r,lv,tur)=>{const cn=tur===0?pick(r,[2,3]):tur===1?4:5,ans=2*cn,o=e1bOpts(r,ans,[cn,ans-2,ans+2].filter(v=>v>=1));
+const mkE1bIki=(r,lv,tur)=>{const cn=tur===0?pick(r,[2,3]):tur===1?pick(r,[4,5,6]):5,ans=2*cn,o=e1bOpts(r,ans,[cn,ans-2,ans+2].filter(v=>v>=1));
   return{t:"İkişer ritmik sayma",cn,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:"İkişer sayarak bul: kaç ayakkabı var?",hint:"Her çiftte iki ayakkabı var: iki, dört.",failMsg:"Çiftlere dokun, ikişer say",ansTxt:`${Array.from({length:cn},(_,i)=>2*(i+1)).join(", ")} → ${ans} ayakkabı`,oktiOk:"İkişer saydın!",lvl:lv}};
 GFACT.e1biki1=[r=>mkE1bIki(r,"E",0),r=>mkE1bIki(r,"N",1),r=>mkE1bIki(r,"F",2)];
 
@@ -23246,12 +23246,13 @@ const SPEC_E2A_KOS={H:440,
     f.cm.forEach((tp,i)=>{const c=E2AKC[tp],cx=E2AKX[i],ac=S.locked||S.ac[i]!=null,iyi=S.locked&&f.dk.includes(i),by=E2AKB-(iyi?Math.abs(Math.sin(S.t*.12+i))*6:0);
       x.fillStyle="rgba(0,0,0,.16)";x.beginPath();x.ellipse(cx+3,E2AKB-3,40,8,0,0,Math.PI*2);x.fill();
       if(tp==="kure"){const R=34,cy=by-R,g=x.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,"rgba(225,243,255,.95)");g.addColorStop(1,"rgba(104,170,230,.8)");x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fill();x.strokeStyle="#2f6ea8";x.lineWidth=3;x.stroke();x.strokeStyle="#3f79b5";x.lineWidth=2;x.setLineDash([6,5]);x.beginPath();x.ellipse(cx,cy,R,R*.3,0,0,Math.PI*2);x.stroke();x.setLineDash([])}
-      else if(tp==="sil"){const rx=29,ry=10,h=58,yb=by-ry,yt=yb-h;x.fillStyle="rgba(130,190,240,.66)";x.beginPath();x.moveTo(cx-rx,yt);x.lineTo(cx-rx,yb);x.ellipse(cx,yb,rx,ry,0,Math.PI,0,true);x.lineTo(cx+rx,yt);x.closePath();x.fill();x.strokeStyle="#2f6ea8";x.lineWidth=3;x.stroke();x.fillStyle="rgba(200,232,255,.9)";x.beginPath();x.ellipse(cx,yt,rx,ry,0,0,Math.PI*2);x.fill();x.stroke();x.strokeStyle="#3f79b5";x.lineWidth=2;x.setLineDash([6,5]);x.beginPath();x.ellipse(cx,yb,rx,ry,0,Math.PI,Math.PI*2);x.stroke();x.setLineDash([])}
+      else if(tp==="sil"){const rx=29,ry=10,h=58,yb=by-ry,yt=yb-h;x.fillStyle="rgba(130,190,240,.66)";x.beginPath();x.moveTo(cx-rx,yt);x.lineTo(cx-rx,yb);x.ellipse(cx,yb,rx,ry,0,Math.PI,0,true);x.lineTo(cx+rx,yt);x.closePath();x.fill();x.strokeStyle="#2f6ea8";x.lineWidth=3;x.stroke();x.fillStyle="rgba(200,232,255,.9)";x.beginPath();x.ellipse(cx,yt,rx,ry,0,0,Math.PI*2);x.fill();x.stroke();x.strokeStyle="#3f79b5";x.lineWidth=2;x.setLineDash([6,5]);x.beginPath();x.ellipse(cx,yb,rx,ry,0,Math.PI,Math.PI*2);x.stroke();x.setLineDash([]);
+        if(ac&&f.ken){x.strokeStyle="#e8574a";x.lineWidth=5;x.beginPath();x.ellipse(cx,yt,rx,ry,0,0,Math.PI*2);x.stroke();x.beginPath();x.ellipse(cx,yb,rx,ry,0,0,Math.PI);x.stroke()}}
       else{const G=e2aKosG(tp,cx,by),ciz=(e,col,lw,kes)=>{x.strokeStyle=col;x.lineWidth=lw;x.lineCap="round";x.setLineDash(kes?[6,5]:[]);x.beginPath();x.moveTo(G.P[e[0]][0],G.P[e[0]][1]);x.lineTo(G.P[e[1]][0],G.P[e[1]][1]);x.stroke();x.setLineDash([]);x.lineCap="butt"};
         G.E.forEach(e=>{if(e.includes(G.g))ciz(e,"#3f79b5",2,1)});G.F.forEach(z=>{x.fillStyle=z[1];e2aYol(x,z[0].map(k=>G.P[k]));x.fill()});G.E.forEach(e=>{if(!e.includes(G.g))ciz(e,"#2f6ea8",3,0)});
         if(ac&&f.ken)G.E.forEach(e=>ciz(e,"#e8574a",e.includes(G.g)?3.5:5,0));
         if(ac&&!f.ken)G.P.forEach(v=>{x.fillStyle="#fff";x.beginPath();x.arc(v[0],v[1],8,0,Math.PI*2);x.fill();x.fillStyle="#e8574a";x.beginPath();x.arc(v[0],v[1],6.5,0,Math.PI*2);x.fill()})}
-      if(ac)m6Pill(x,c[2]?`${ne} var`:`${ne} yok`,cx,168+(i%2)*10,14,c[2]?"#1e7a45":"#b8392f",c[2]?"#e2f7e8":"#fff0f0");
+      const vr=f.ken?tp!=="kure":!!c[2];if(ac)m6Pill(x,vr?`${ne} var`:`${ne} yok`,cx,168+(i%2)*10,14,vr?"#1e7a45":"#b8392f",vr?"#e2f7e8":"#fff0f0");
       e2aKosEt(x,cx,by+(z=>z>1?31:24)(c[0].split(" ").length)+(E2AKB-by),c[0])});
     yOkti(x,S,A,W-42,356,46,null,"right",0);
     e2aUst(x,S,W,f.ken?"Bir cisme dokun: kenarlarını ara":"Bir cisme dokun: köşelerini ara");x.restore();
@@ -23325,7 +23326,7 @@ const SPEC_E2A_TANI={H:440,
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkE2aTani=(r,lv,ixs,cis)=>{const ci=pick(r,ixs),c=E2ATC[ci],k=cis?2:1,o=m1Opts(r,c[k],E2ATC.filter((_,i)=>i!==ci).map(z=>z[k]));
   return{t:"Geometrik cisimleri tanıma",ci,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:cis?"Çantadaki cisim hangisine benzer?":"Çantadaki cisim hangisi?",q:cis?"Okti çantaya bir cisim sakladı. İpuçlarına göre bu cisim hangi geometrik cisme benzer?":"Okti çantaya bir cisim sakladı. İpuçlarına göre çantadaki cisim hangisi?",hint:"Üç ipucunu da aç. Son ipucu cismin yüzlerini anlatır.",failMsg:"İpuçlarını yeniden oku",pickMsg:"Önce bir karta dokun",ansTxt:cis?`${c[1]}: ${c[2].toLowerCase()}`:`Çantadan ${c[1].toLowerCase()} çıktı`,oktiOk:"Çanta açıldı!",lvl:lv}};
-GFACT.e2atani2=[r=>mkE2aTani(r,"E",[0,2],0),r=>mkE2aTani(r,"N",[1,3],0),r=>mkE2aTani(r,"F",[0,1,2,3],1)];
+GFACT.e2atani2=[r=>mkE2aTani(r,"E",[0,2],0),r=>mkE2aTani(r,"N",[1,3],ri(r,0,1)),r=>mkE2aTani(r,"F",[0,1,2,3],1)];
 
 // ---------------------------------------------------------------- E6) ŞEKİL AVI (çevremizde geometrik şekiller)
 const E2AVN={kapi:["Kapı","Dikdörtgen",[26,186,78,136],[65,246]],tahta:["Tahta","Dikdörtgen",[116,158,166,86],[199,201]],saat:["Saat","Daire",[318,176,23],[318,211]],pano:["Pano","Kare",[293,227,50,50],[318,290]],afis:["Afiş","Dikdörtgen",[295,226,46,62],[318,301]],gonye:["Gönye","Üçgen",[[174,256],[169,298],[212,298]],[190,318]]};
@@ -23351,7 +23352,7 @@ const mkE2aAv=(r,lv,tur)=>{let es,hd,o,sign,hint,anst,dk;const lst=z=>z.length==
   if(tur==="say"){es=["kapi","tahta","saat",r()<.5?"afis":"pano"];if(r()<.6)es.push("gonye");hd="Dikdörtgen";dk=es.filter(k=>E2AVN[k][1]===hd);const n=dk.length;o=m1Opts(r,n,[1,2,3,4].filter(v=>v!==n));sign="Kaç nesne dikdörtgen şeklinde?";hint="Dikdörtgenin dört köşesi vardır. İki kenarı uzun, iki kenarı kısadır.";anst=`${lst(dk.map(k=>E2AVN[k][0]))}: ${n} dikdörtgen`}
   else{es=["kapi","tahta","saat","pano","gonye"];hd=tur==="kolay"?pick(r,["Daire","Üçgen"]):"Kare";if(tur!=="kolay"&&r()<.5)es=["kapi","tahta","saat","pano"];dk=es.filter(k=>E2AVN[k][1]===hd);const ad=E2AVN[dk[0]][0];o=m1Opts(r,ad,shuffle(r,es.filter(k=>k!==dk[0]).map(k=>E2AVN[k][0])).slice(0,3));sign=`Hangi nesne ${hd.toLowerCase()} şeklinde?`;hint=hd==="Daire"?"Dairenin köşesi yoktur. Yuvarlak olanı ara.":hd==="Üçgen"?"Üçgenin üç köşesi vardır. Köşeleri say.":"Karenin dört kenarı da eşit uzunluktadır.";anst=`${ad}: ${hd.toLowerCase()}`}
   return{t:"Çevremizde geometrik şekiller",es,dk,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q:`Okti sınıfta şekil arıyor. ${sign}`,hint,failMsg:"Nesnelere dokun ve şekillerine bak",ansTxt:anst,oktiOk:"Şekli yakaladın!",lvl:lv}};
-GFACT.e2aav2=[r=>mkE2aAv(r,"E","kolay"),r=>mkE2aAv(r,"N","kare"),r=>mkE2aAv(r,"F","say")];
+GFACT.e2aav2=[r=>mkE2aAv(r,"E","kolay"),r=>mkE2aAv(r,"N",r()<.5?"kare":"kolay"),r=>mkE2aAv(r,"F","say")];
 
 // ---------------------------------------------------------------- E7) ŞEKLİN ETRAFINDA DOLAŞ (kenar ve köşe)
 const E2ADS={ucgen:["Üçgen",[[-95,78],[0,-82],[95,78]]],kare:["Kare",[[-80,80],[-80,-80],[80,-80],[80,80]]],dik:["Dikdörtgen",[[-116,60],[-116,-60],[116,-60],[116,60]]],kareD:["Kare",[[-88,0],[0,-88],[88,0],[0,88]]],ucgenT:["Üçgen",[[-95,-74],[95,-74],[0,84]]],dikD:["Dikdörtgen",[[-106,-3],[50,-93],[106,3],[-50,93]]]};
@@ -23686,7 +23687,7 @@ const SPEC_E2B_TAH={H:440,
 const mkE2bTah=(r,lv,tur)=>{const yak=tur===0?pick(r,[20,40]):ri(r,2,4)*10;let sp=tur===2?pick(r,[-4,-3,3,4]):pick(r,[-2,-1,1,2]);if(yak===20&&sp<0)sp=-sp;if(yak===40&&sp>0)sp=-sp;const n=yak+sp,kk=Math.floor(n/10),bb=n%10;
   const dol=Array(9).fill(2);let kal=n-18;while(kal>0){const k=ri(r,0,8);if(dol[k]<6){dol[k]++;kal--}}
   const poz=[];dol.forEach((c,k)=>{const bx=44+(k%3)*91,by=178+Math.floor(k/3)*63;shuffle(r,[0,1,2,3,4,5]).slice(0,c).forEach(h=>poz.push([bx+(h%3)*29+ri(r,-1,1),by+Math.floor(h/3)*30+ri(r,-1,1),r()<.5?1:0]))});
-  const o=e2bSik(r,yak,[],(tur===0?[yak-20,yak+20,yak+40,60]:[yak-10,yak+10,yak+20,yak-20]).filter(z=>z>0&&z<=100));
+  const o=e2bSik(r,yak,[],(tur===0?[yak-20,yak+20,yak+40,60,80]:[yak-10,yak+10,yak+20,yak-20,yak+30]).filter(z=>z>0&&z<=100));
   return{t:"Nesne sayısını tahmin etme",n,poz:shuffle(r,poz),a:yak,opts:o.opts,ai:o.ai,sign:"",q:"Sınıf masasında dağınık boya kalemleri var. Kalemlerin sayısına en yakın tahmin hangisi?",hint:"Kalemleri onluk demetlere topla. Demetleri onar onar say.",failMsg:"Demetleri onar onar say",ansTxt:`${kk} demet ve ${bb} kalem: ${n} → en yakın tahmin ${yak}`,oktiOk:"İyi tahmin!",lvl:lv}};
 GFACT.e2btah2=[r=>mkE2bTah(r,"E",0),r=>mkE2bTah(r,"N",1),r=>mkE2bTah(r,"F",2)];
 
@@ -23754,7 +23755,7 @@ const SPEC_E3A_KOLI={H:480,
     e3aIpucu(x,W,"Rafa dokun: on paket bir koliye girsin");
     s2Pick.cards(x,S,A,m1Opt)}};
 const e3aMkKoli=(r,lv,k0,k1)=>{const kol=ri(r,k0,k1),pk=ri(r,11,14-kol),kl=pk-10,yz=(y,o)=>`${y} yüzlük ${o} onluk`,ans=yz(kol+1,kl),o=m1Opts(r,ans,[yz(kol,kl),yz(kol+1,pk),yz(kol,kl+1)]);
-  return{t:"Sayıları çözümleme",kol,pk,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`${yz(kol,pk)} = ?`,q:`Depoda ${kol} koli ve ${pk} paket kalem var. Bir koli 1 yüzlük, bir paket 1 onluktur. On paket bir koliye konunca kaç yüzlük ve kaç onluk olur?`,hint:"On onluk bir yüzlük eder. Kalan paketleri ayrıca say.",failMsg:"Kolileri ve kalan paketleri say",ansTxt:`${yz(kol,pk)} = ${ans}`,oktiOk:"Koliler hazır!",lvl:lv}};
+  return{t:"Sayıları çözümleme",kol,pk,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`${yz(kol,pk)} = ?`,q:`Depoda ${kol} koli ve ${pk} paket kalem var. Koli yüzlük, paket onluk. Kaç yüzlük, kaç onluk olur?`,hint:"On onluk bir yüzlük eder. Kalan paketleri ayrıca say.",failMsg:"Kolileri ve kalan paketleri say",ansTxt:`${yz(kol,pk)} = ${ans}`,oktiOk:"Koliler hazır!",lvl:lv}};
 GFACT.e3akoli3=[r=>e3aMkKoli(r,"E",1,1),r=>e3aMkKoli(r,"N",1,2),r=>e3aMkKoli(r,"F",2,3)];
 
 // ---------------------------------------------------------------- E3A-2) RAKAM KURUCU (üç kartla sayı yazma)
@@ -24118,7 +24119,7 @@ const SPEC_E3B_MAS={H:396,
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkE3bMasF=(r,lv,liste)=>{const n=pick(r,liste),ans=2*n+2,o=e3bSec(r,ans,[4*n],[2*n,4*n-2,2*n+4,3*n]);
   return{t:"Örüntüler",n,gos:Math.min(n,4),a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:`${n} masa birleşince kaç kişi oturur?`,q:`Boş kalan her kenarına bir sandalye konan ${n} masa yan yana birleşince kaç kişi oturabilir?`,hint:"Bir masa ekle ve sandalyeleri say. Her yeni masa kaç sandalye ekliyor?",failMsg:"Kenarları say",ansTxt:`${n} arkada, ${n} önde, 2 yanda → ${ans}`,oktiOk:"Süper!",lvl:lv}};
-GFACT.e3bmas3=[r=>mkE3bMasF(r,"E",[2,3]),r=>mkE3bMasF(r,"N",[4,5]),r=>mkE3bMasF(r,"F",[6,7,8,10])];
+GFACT.e3bmas3=[r=>mkE3bMasF(r,"E",[2,3]),r=>mkE3bMasF(r,"N",[4,5,6]),r=>mkE3bMasF(r,"F",[6,7,8,10])];
 
 // ---------------------------------------------------------------- 17) BASAMAK TUZAĞI (çözümleme: yüzlük, onluk, birlik)
 const E3B_PR={100:"#e0564a",10:"#3d8fe0",1:"#3aa76d"};
@@ -25603,7 +25604,7 @@ const SPEC_E3C_ROM={H:372,
     x.restore()}};
 const e3cRomF=(r,lv,n0,n1)=>{let ns;const kar=[[4,6],[9,11],[14,16],[19,21]].filter(z=>z[0]>=n0&&z[1]<=n1);if(lv!=="E"&&kar.length){const z=kar[ri(r,0,kar.length-1)];let u;do{u=ri(r,n0,n1)}while(z.includes(u));ns=shuffle(r,[z[0],z[1],u])}else ns=shuffle(r,Array.from({length:n1-n0+1},(_,i)=>n0+i)).slice(0,3);
   let kn=shuffle(r,ns);if(kn.join()===ns.join())kn=[kn[1],kn[2],kn[0]];
-  return{t:"Romen rakamları",ns,kn,ks:ri(r,0,5),a:"ok",q:"Kapı numaraları Romen rakamıyla yazılmış. Her çocuğu kendi numarasının yazdığı kapıya götür.",hint:lv==="E"?"I bir, V beş, X on demektir. Küçük rakam sağdaysa eklenir, soldaysa çıkarılır.":"X on, V beş, I bir demektir. Küçük rakam sağdaysa eklenir, soldaysa çıkarılır.",failMsg:"Kapıdaki rakamları tek tek oku",ansTxt:kn.map(n=>`${e3cRom(n)} = ${n}`).join(", "),oktiOk:"Herkes kapısında!",lvl:lv}};
+  return{t:"Romen rakamları",ns,kn,ks:ri(r,0,5),a:"ok",q:"Kapı numaraları Romen rakamıyla yazılmış. Her çocuğu kendi numarasının yazılı olduğu kapıya götür.",hint:lv==="E"?"I bir, V beş, X on demektir. Küçük rakam sağdaysa eklenir, soldaysa çıkarılır.":"X on, V beş, I bir demektir. Küçük rakam sağdaysa eklenir, soldaysa çıkarılır.",failMsg:"Kapıdaki rakamları tek tek oku",ansTxt:kn.map(n=>`${e3cRom(n)} = ${n}`).join(", "),oktiOk:"Herkes kapısında!",lvl:lv}};
 GFACT.e3crom3=[r=>e3cRomF(r,"E",1,10),r=>e3cRomF(r,"N",6,20),r=>e3cRomF(r,"F",11,24)];
 
 // ---------------------------------------------------------------- E3C-8) DOĞRU MU YANLIŞ MI (eski: dogru3) · MEB s. 33-35: en yakın onluğa yuvarlama kontrolü
@@ -25990,6 +25991,49 @@ const EVE4C={e4cbol:HCx("Bölük Kartları","Bölükler ve basamak değeri","Kâ
   e4ctah:HCx("Hatalı Tahmini Yakala","Yuvarlama ve tahmin","Market fişi",["Fişteki üç fiyatı en yakın onluğa yuvarlayın, birini bilerek yanlış yapın.","Çocuğunuz yanlışı bulsun.","Doğrusunu söylesin."],"Hatayı nasıl fark ettin?"),
   e4cdy:HCx("Doğru mu Yanlış mı","Basamak değeri ve karşılaştırma","Kâğıt, kalem",["Bir sayı hakkında üç cümle söyleyin.","Çocuğunuz her biri için doğru ya da yanlış desin.","Yanlış cümleyi düzeltsin."],"Yanlış cümleyi nasıl düzelttin?")};
 Object.keys(DEFE4C).forEach(b=>{const id=b+4,eski=DEFE4C[b][3];if(!GFACT[id])return;GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});if(typeof G==="undefined")return;G[id]={id,name:DEFE4C[b][0],ico:DEFE4C[b][1],task:DEFE4C[b][2]};KTIER[id]={E:[[0]],N:[[1]],F:[[2]]};ENGINES[id]=ENGE4C[b];if(typeof HOME!=="undefined")HOME[id]=EVE4C[b];if(SETS[9]&&SETS[9][4])SETS[9][4]=SETS[9][4].map(z=>z===eski?id:z)});
+
+// =====================================================================================
+// EYLÜL KONTROL (23 Aralık 2026): AYNI GÜN TEKRAR KİLİDİ ve FİNAL SAYI SINIRI (yalnız ay 09, e1–e4 oyunları)
+// Sade final 5. turu başka günlerin 3.–4. turlarından seçiyor; seçenek azsa aynı gün daha önce çıkan tur
+// (aynı sahne, aynı soru) finalde yeniden geliyordu. Burada en son sarmalayıcı olarak:
+//  1) bir tur, önceki turlarla aynı sahne+soruysa aynı oyunun başka günlerinden aynı düzeyde, bugün çıkmamış bir turla değişir
+//     (final için sayısı 3.–4. turu geçmeyen tercih edilir);
+//  2) finaldeki en büyük sayı 3.–4. turdakileri geçiyorsa final ile en büyük sayılı tur yer değiştirir.
+// Sayfa yüklendikten sonra kurulur; böylece öteki bütün sarmalayıcıların (sade final, kısa yönerge) üstüne gelir.
+// =====================================================================================
+;(function(){
+ const ATLA=["ai","opts","lvl","fin","_sade","celebMs","r","alt","hint","failMsg","oktiOk","_eya","_fsb","t","pickMsg","keepOrder"];
+ const vk=f=>{try{return JSON.stringify(f,(k,v)=>typeof v==="function"||ATLA.includes(k)?undefined:v)}catch(e){return String(f&&f.q)}};
+ const nums=f=>{const p=[];const add=v=>{if(v==null)return;if(Array.isArray(v))v.forEach(add);else if(typeof v==="object"){if(v.t!=null)add(v.t);if(v.txt!=null)add(v.txt)}else p.push(String(v))};
+  ["q","ask","ansTxt","a","cards","lines","rows","L","Rt","bins","plate"].forEach(k=>{try{add(f[k])}catch(e){}});
+  const s=p.join(" | ").replace(/(\d)[ .\u00A0](?=\d{3}\b)/g,"$1");return(s.match(/\d+/g)||[]).map(Number)};
+ const mx=f=>{const n=nums(f);return n.length?Math.max(...n):0};
+ // sayıları yer değiştirmiş aynı soru (ör. "4, 8 ve 3" / "3, 8 ve 4" → ikisi de 834): q'da en az iki sayı varsa sayılar sıralanarak karşılaştırılır
+ const nk=f=>{try{const q=String(f&&f.q||""),ns=q.match(/\d+/g)||[];if(ns.length<2)return null;return q.replace(/\d+/g,"#")+"|"+ns.slice().sort().join(",")+"|"+JSON.stringify(f.a)+"|"+(f.ansTxt||"")}catch(e){return null}};
+ const ayni=(x,y)=>vk(x)===vk(y)||(nk(x)!=null&&nk(x)===nk(y));
+ const BAY=["lvl","fin","_sade","celebMs"];
+ const tasi=(yeni,eski)=>{BAY.forEach(k=>{delete yeni[k];if(eski[k]!==undefined)yeni[k]=eski[k]});return yeni};
+ window._eyTekLog=window._eyTekLog||[];
+ function kur(){if(typeof dailyFacts2!=="function"||window._eyTek)return;window._eyTek=1;const _d=dailyFacts2;
+  dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);
+   try{if(String(ds).slice(5,7)!=="09"||!/^e[1-4]/.test(String(id))||!Array.isArray(out)||out.length<5)return out;
+    let havuz=null;const gun=+String(ds).slice(8,10);
+    const al=()=>{if(havuz)return havuz;havuz=[];for(let k=1;k<=14;k++){const d2=((gun-1+k*2)%30)+1;if(d2===gun)continue;
+      try{const o=_d.call(this,g,String(ds).slice(0,8)+String(d2).padStart(2,"0"),id);if(Array.isArray(o)&&o.length>=5)o.slice(0,4).forEach((f,j)=>{if(f&&typeof f.q==="string")havuz.push([j,f])})}catch(e){}}return havuz};
+    for(let i=1;i<5;i++){if(!out.slice(0,i).some(z=>ayni(z,out[i])))continue;
+     const ar=i<2?[0,1]:[2,3];let c=al().filter(([j,f])=>ar.includes(j)&&!out.some(z=>ayni(z,f))).map(z=>z[1]);
+     if(i===4){const cap=Math.max(mx(out[2]),mx(out[3]),1),ok=c.filter(f=>mx(f)<=cap);c=ok.length?ok:c.sort((a,b)=>mx(a)-mx(b))}
+     if(c.length){out[i]=tasi(Object.assign({},c[0]),out[i]);window._eyTekLog.push([ds,g,id,"tekrar",i+1])}
+     else window._eyTekLog.push([ds,g,id,"tekrar-kaldı",i+1])}
+    // binlik ayracı boşluğu satır sonunda sayıyı bölmesin ("pazar 2 / 142"): yazılarda bölünmez boşluk
+    const nb=t=>typeof t==="string"?t.replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00A0"):t;
+    out.forEach(f=>[f,f&&f.alt].forEach(z=>{if(z&&typeof z==="object")["q","ansTxt","hint","failMsg"].forEach(k=>{if(typeof z[k]==="string")z[k]=nb(z[k])})}));
+    const m3=mx(out[2]),m4=mx(out[3]),m5=mx(out[4]);
+    if(m5>Math.max(m3,m4)&&!out[4]._eya){const j=m3>=m4?2:3,a=out[j],b=out[4];out[j]=tasi(Object.assign({},b),a);out[4]=tasi(Object.assign({},a),b);window._eyTekLog.push([ds,g,id,"final-yer",j+1])}
+   }catch(e){console.error("EYLUL TEKRAR",e)}
+   return out}}
+ if(typeof document!=="undefined"&&document.readyState==="loading")document.addEventListener("DOMContentLoaded",kur);else setTimeout(kur,0);
+})();
 
 }catch(e){console.error("EYLUL HATA eylul4c",e)}}
 
