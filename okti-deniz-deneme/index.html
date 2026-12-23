@@ -87,7 +87,7 @@ function uret(kadar){
       if(Math.random()<.55*d){const k=Math.random()<.5?'14_anasi_pembe':'15_anasi_mor';S.nes.push({t:'anasi',k,x:rnd(x0,x1),y0:rnd(YUZEY()+70,ZEMIN()-80),faz:rnd(0,6),gen:rnd(30,80),r:24,tehlike:1})}
       if(Math.random()<.3*d)S.nes.push({t:'kirpi',x:rnd(x0,x1),y:rnd(YUZEY()+70,ZEMIN()-90),sk:1,r:18,tehlike:1,faz:rnd(0,6)});
       if(b>=1&&Math.random()<.35*d)S.nes.push({t:'kestane',x:rnd(x0,x1),y:ZEMIN()-20,r:20,tehlike:1});
-      if(b>=1&&Math.random()<.14*d)S.nes.push({t:'ag',x:rnd(x0,x1),y:rnd(YUZEY()+90,ZEMIN()-120),r:50});
+      if(b>=1&&Math.random()<.14*d)S.nes.push({t:'ag',x:rnd(x0,x1),y:YUZEY()+70+rnd(0,40),r:85});
       if(b>=2&&Math.random()<.22*d)S.nes.push({t:'yilan',x:rnd(x0,x1),y:rnd(YUZEY()+90,ZEMIN()-90),x0:0,yon:Math.random()<.5?1:-1,r:22,tehlike:1,faz:rnd(0,6)});
       if(b>=3&&Math.random()<.12*d)S.nes.push({t:'girdap',x:rnd(x0,x1),y:rnd(YUZEY()+120,ZEMIN()-120),r:34,tehlike:1});
       if(b>=4&&Math.random()<.4*d)S.nes.push({t:'fener',x:rnd(x0,x1),y:rnd(YUZEY()+80,ZEMIN()-90),r:26,tehlike:1,faz:rnd(0,6),vx:-30});
@@ -317,7 +317,7 @@ function ciz(){
       case 'miknatis':spr('36_miknatis',px,n.y,40,0,Math.sin(t*3)*.2);break;
       case 'maske':spr('42_maske',px,n.y+Math.sin(t*2)*5,52);break;
       case 'sandik':spr(n.acik?'19_sandik_acik':'18_sandik',px,n.y-6,n.acik?70:60);break;
-      case 'ag':spr('32_ag',px,n.y,120,0,Math.sin(t+n.x)*.05,.95);break;
+      case 'ag':{x.strokeStyle='rgba(120,90,50,.8)';x.lineWidth=3;x.beginPath();x.moveTo(px-95,0);x.lineTo(px-95,n.y-60);x.moveTo(px+95,0);x.lineTo(px+95,n.y-60);x.stroke();spr('32_ag',px,n.y+Math.sin(t*1.2+n.x)*6,230,0,Math.sin(t+n.x)*.03,.95);break}
       case 'anasi':{x.save();x.globalAlpha=.28;x.fillStyle=n.k.includes('pembe')?'#ff7ad9':'#9a7bff';x.beginPath();x.arc(px,n.y,n.r+14+Math.sin(t*4+n.faz)*3,0,7);x.fill();x.restore();spr(n.k,px,n.y+6,66,0,Math.sin(t*2+n.faz)*.1);break}
       case 'kirpi':spr('04_kirpi',px,n.y,40*n.sk,Math.sin(n.faz)>0);if(n.sk>1.3){x.strokeStyle='rgba(255,80,80,.5)';x.lineWidth=3;x.beginPath();x.arc(px,n.y,n.r+6,0,7);x.stroke()}break;
       case 'kestane':spr('16_kestane',px,n.y,44);break;
