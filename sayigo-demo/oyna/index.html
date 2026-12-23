@@ -14575,14 +14575,21 @@ if(typeof G!=="undefined")[2,3,4].forEach(g=>{const id="kizak"+g;if(G[id])G[id]=
 // ---------------- 11) Kar Evi Işıkları (panel motoru · soru türü: SIRA SAYILARI soldan/sağdan/üstten/alttan)
 
 // Kar Evi Işıkları: pencereye doğrudan dokun
+// Barış: tek ışık aranan turda çocuk saydığı yolu görür: dokunduğu ışığa kadar baştan bütün ışıklar yanar, sayı yazılır, seçtiği ışık çerçevelenir
+const ISIK_YOL=f=>f&&f.R===1&&f.need&&f.need.length===1;
+const ISIK_SAG=f=>/sağdan/i.test((f.q||"")+" "+(f.ask||""));
+function ISIK_SEC(f,S,k){const C=f.C;if(S.sec===k){S.sec=null;S.on.clear();return}S.sec=k;const yeni=new Set();if(ISIK_SAG(f)){for(let i=k;i<C;i++)yeni.add(i)}else{for(let i=0;i<=k;i++)yeni.add(i)}yeni.forEach(i=>{if(!S.on.has(i))S.lit[i]=S.t+(ISIK_SAG(f)?(C-1-i):i)*3});S.on=yeni}
+function ISIK_KATMAN(x,S,A,M){const f=S.f;if(!ISIK_YOL(f)||S.sec==null||!S.on||!S.on.size)return;const C=f.C,sag=ISIK_SAG(f);
+  for(const i of S.on){const q=M.win(f,A,i),n=sag?C-i:i+1;x.save();x.fillStyle="rgba(30,40,80,.75)";x.beginPath();x.arc(q.x,q.y+q.s*.85,11,0,7);x.fill();x.fillStyle="#fff";x.font="800 13px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText(String(n),q.x,q.y+q.s*.85+1);x.restore()}
+  const q=M.win(f,A,S.sec),w=q.s*1.25,h=q.s*1.55,pul=1+Math.sin((S.t||0)/6)*.04;x.save();x.translate(q.x,q.y+q.s*.12);x.scale(pul,pul);x.strokeStyle="#ffd54a";x.lineWidth=4;x.setLineDash([7,5]);x.shadowColor="#ffd54a";x.shadowBlur=10;x.beginPath();x.roundRect(-w/2,-h/2,w,h,10);x.stroke();x.restore()}
 const SPEC_ISIK={H:380,
-  init(f,S,A){A.c.noTheme=true;S.on=new Set();S.msg=null;S.lit={};
-    A.btn("↩ Temizle",()=>{if(!S.locked)S.on.clear()});
-    A.btn(f.fireLab||"Tamam ✓",()=>{if(S.locked)return;if(!S.on.size){msg(S,"Önce bir pencereye dokun");return}const ok=S.on.size===f.need.length&&f.need.every(v=>S.on.has(v));if(ok)A.done();else{A.fail();msg(S,f.failMsg)}},"")},
+  init(f,S,A){A.c.noTheme=true;S.on=new Set();S.msg=null;S.lit={};S.sec=null;
+    A.btn("↩ Temizle",()=>{if(!S.locked){S.on.clear();S.sec=null}});
+    A.btn(f.fireLab||"Tamam ✓",()=>{if(S.locked)return;if(!S.on.size){msg(S,"Önce bir pencereye dokun");return}const ok=ISIK_YOL(f)?S.sec===f.need[0]:(S.on.size===f.need.length&&f.need.every(v=>S.on.has(v)));if(ok)A.done();else{A.fail();msg(S,f.failMsg)}},"")},
   map(f,k){return k},
   geo(f,A){const W=A.W,H=A.H,ws=Math.min(50,(W-76)/f.C-10,(H-34-64-80)/f.R-16),gap=ws+10,rh=ws+16,hw=f.C*gap+30,wallH=Math.max(f.R*rh+26,f.R===1?ws+96:0),gy=H-34,wx=W/2-hw/2,wy=gy-wallH;return{ws,gap,rh,hw,wallH,gy,wx,wy}},
   win(f,A,k){const g=this.geo(f,A),r=Math.floor(k/f.C),c=k%f.C;return{x:A.W/2+(c-(f.C-1)/2)*g.gap,y:g.wy+22+r*g.rh+g.ws/2,s:g.ws}},
-  down(p,S,A){const f=S.f;if(S.locked)return;for(let k=0;k<f.R*f.C;k++){const q=this.win(f,A,k);if(Math.abs(p.x-q.x)<q.s/2+4&&Math.abs(p.y-q.y)<q.s/2+4){if(S.on.has(k))S.on.delete(k);else{S.on.add(k);S.lit[k]=S.t}try{beep(S.on.has(k)?880:520,.06,"sine",.06)}catch(e){sfx.pop()}return}}},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let k=0;k<f.R*f.C;k++){const q=this.win(f,A,k);if(Math.abs(p.x-q.x)<q.s/2+4&&Math.abs(p.y-q.y)<q.s/2+4){if(ISIK_YOL(f)){ISIK_SEC(f,S,k);try{beep(880,.06,"sine",.06)}catch(e){sfx.pop()}return}if(S.on.has(k))S.on.delete(k);else{S.on.add(k);S.lit[k]=S.t}try{beep(S.on.has(k)?880:520,.06,"sine",.06)}catch(e){sfx.pop()}return}}},
   draw(x,S,A){const f=S.f,W=A.W,H=A.H,g=this.geo(f,A),t=S.t;
     // gökyüzü yıldızları + kar
     x.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<26;i++){const px=(i*67.3)%W,py=(i*41.7+t*.35*(1+i%3))%(g.gy-10);x.beginPath();x.arc(px,py,1+(i%3)*.6,0,7);x.fill()}
@@ -29917,7 +29924,7 @@ TARA1_DRAW.isik1=function(x,S,A,od){const f=S.f,W=A.W,H=A.H,t=S.t,g=this.geo(f,A
     if(on){x.save();x.translate(q.x,q.y);x.rotate(Math.PI);const okB=TARA1_SP(x,"bulb",0,0,q.s);x.restore();if(!okB){x.fillStyle="#ffd84d";x.beginPath();x.arc(q.x,q.y,q.s*.35,0,7);x.fill()}}
     else if(this._t1off){const z=q.s*1.2;x.save();x.translate(q.x,q.y);x.rotate(Math.PI);x.drawImage(this._t1off,-z/2,-z/2,z,z);x.restore()}
     else{x.fillStyle="#8a93a8";x.beginPath();x.arc(q.x,q.y,q.s*.35,0,7);x.fill()}}
-  TARA1_topTip(x,S,A,f)};
+  ISIK_KATMAN(x,S,A,this);TARA1_topTip(x,S,A,f)};
 TARA1_METH.bterazi={slot:o=>function(A,i){const b=o.call(this,A,i);return Object.assign({},b,{x:10+i*102,w:96})}};
 // --- kadam: elle çizilmiş "+" yok; kardan adam 3D değil ama ölçülen nesne (elle bırakıldı)
 // --- kdonme: Okti havada durmasın (buz bloğunun üstünde) → üst katmanda
