@@ -68973,7 +68973,42 @@ const kayit=()=>{try{if(!game||game.preview||!game.i||game.i>=5)return;store.dev
 const _nr=nextRound;nextRound=function(){kayit();return _nr.apply(this,arguments)};
 const _fi=finish;finish=function(){try{if(store.devam&&game&&store.devam.k===key())delete store.devam}catch(e){}return _fi.apply(this,arguments)};
 const _sp=startPlay;startPlay=function(dateStr,forced,preview){const r=_sp.apply(this,arguments);try{const d=store.devam;if(!preview&&d&&d.k===key()&&d.i>0&&d.i<5){game.i=d.i;game.score=d.score||0;game.log=d.log||[];game.bonus=d.bonus||0;game.t0=Date.now()-(d.sec||0)*1000;$("#score").textContent="⭐ "+game.score+(game.bonus?"  🌟 "+game.bonus:"");nextRound();setMsg("Kaldığın yerden devam ediyorsun, "+(game.i+1)+". sorudasın.","good")}}catch(e){}return r};
-})();</script><script id="sade-final">// =====================================================================================
+})();</script><script id="filtre-yama">/* Safari (iPad/iPhone) canvas 'filter' desteklemez: hue-rotate/saturate/grayscale/sepia/brightness ile boyanan resimler renk kaybeder.
+   Bu yama yalnız filtre ÇALIŞMAYAN tarayıcıda devreye girer: filtreyi kendisi saklar, drawImage'de resmi bir kez piksel piksel boyayıp önbellekten çizer. */
+(function(){try{
+  const P=CanvasRenderingContext2D.prototype;
+  // gerçekten çalışıyor mu? 1x1 kırmızıyı 120° döndür, hâlâ kırmızıysa çalışmıyor
+  const tc=document.createElement('canvas');tc.width=tc.height=1;const t=tc.getContext('2d');t.filter='hue-rotate(120deg)';t.fillStyle='#ff0000';t.fillRect(0,0,1,1);const d=t.getImageData(0,0,1,1).data;
+  if(!(d[0]>200&&d[1]<60))return; // filtre çalışıyor: dokunma
+  const desc=Object.getOwnPropertyDescriptor(P,'filter');
+  Object.defineProperty(P,'filter',{configurable:true,get(){return this.__fx||'none'},set(v){this.__fx=String(v||'none')}});
+  const os=P.save,or=P.restore;P.save=function(){(this.__fxs||(this.__fxs=[])).push(this.__fx||'none');return os.call(this)};P.restore=function(){if(this.__fxs&&this.__fxs.length)this.__fx=this.__fxs.pop();return or.call(this)};
+  function matris(s){let m=[1,0,0,0,1,0,0,0,1],b=1;const re=/(hue-rotate|saturate|grayscale|sepia|brightness)\(\s*([-\d.]+)(deg|%)?\s*\)/g;let k,ok=false;
+    const mul=(a,c)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r[i*3+j]=a[i*3]*c[j]+a[i*3+1]*c[3+j]+a[i*3+2]*c[6+j];return r};
+    while((k=re.exec(s))){ok=true;let v=+k[2];if(k[3]==='%')v/=100;let q;
+      if(k[1]==='hue-rotate'){const a=v*Math.PI/180,c=Math.cos(a),n=Math.sin(a);q=[.213+c*.787-n*.213,.715-c*.715-n*.715,.072-c*.072+n*.928,.213-c*.213+n*.143,.715+c*.285+n*.140,.072-c*.072-n*.283,.213-c*.213-n*.787,.715-c*.715+n*.715,.072+c*.928+n*.072]}
+      else if(k[1]==='saturate'){q=[.213+.787*v,.715-.715*v,.072-.072*v,.213-.213*v,.715+.285*v,.072-.072*v,.213-.213*v,.715-.715*v,.072+.928*v]}
+      else if(k[1]==='grayscale'){const g=1-Math.min(1,v);q=[.2126+.7874*g,.7152-.7152*g,.0722-.0722*g,.2126-.2126*g,.7152+.2848*g,.0722-.0722*g,.2126-.2126*g,.7152-.7152*g,.0722+.9278*g]}
+      else if(k[1]==='sepia'){const g=1-Math.min(1,v);q=[.393+.607*g,.769-.769*g,.189-.189*g,.349-.349*g,.686+.314*g,.168-.168*g,.272-.272*g,.534-.534*g,.131+.869*g]}
+      else{b*=v;continue}
+      m=mul(q,m)}
+    return ok?{m,b}:null}
+  const ON=new WeakMap();
+  function boyali(img,fs){let mp=ON.get(img);if(!mp){mp=new Map();ON.set(img,mp)}if(mp.has(fs))return mp.get(fs);
+    const w=img.naturalWidth||img.videoWidth||img.width,h=img.naturalHeight||img.videoHeight||img.height;if(!w||!h){return null}
+    const f=matris(fs);if(!f){mp.set(fs,null);return null}
+    const sc=Math.min(1,640/Math.max(w,h)),cw=Math.max(1,Math.round(w*sc)),ch=Math.max(1,Math.round(h*sc));const c=document.createElement('canvas');c.width=cw;c.height=ch;const o=c.getContext('2d');
+    o.__fx='none';or.call(o);o.drawImage(img,0,0,cw,ch);let dd;try{dd=o.getImageData(0,0,cw,ch)}catch(e){mp.set(fs,null);return null}const p=dd.data,m=f.m,b=f.b;
+    for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r=p[i],g=p[i+1],bl=p[i+2];p[i]=Math.max(0,Math.min(255,(m[0]*r+m[1]*g+m[2]*bl)*b));p[i+1]=Math.max(0,Math.min(255,(m[3]*r+m[4]*g+m[5]*bl)*b));p[i+2]=Math.max(0,Math.min(255,(m[6]*r+m[7]*g+m[8]*bl)*b))}
+    o.putImageData(dd,0,0);c.__sc=sc;mp.set(fs,c);return c}
+  const od=P.drawImage;P.drawImage=function(img){const fs=this.__fx;if(!fs||fs==='none'||!img)return od.apply(this,arguments);
+    const c=boyali(img,fs);if(!c)return od.apply(this,arguments);const a=[...arguments];a[0]=c;
+    if(a.length===3){const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;return od.call(this,c,a[1],a[2],w,h)}
+    if(a.length===9){const s=c.__sc;a[1]*=s;a[2]*=s;a[3]*=s;a[4]*=s}
+    return od.apply(this,a)};
+  window._filtreYama=true;
+}catch(e){console.error('filtre yama',e)}})();
+</script><script id="sade-final">// =====================================================================================
 // SADE FİNAL (20 Aralık 2026, kullanıcı kararı): final tek adım, sayılar 3.–4. turdan büyük değil,
 // yönerge kısa (1–2. sınıf ≤15, 3–4. sınıf ≤20 kelime), çocuk okur okumaz anlar.
 // PİLOT: yalnız Şubat 3. ve 4. sınıf. Kapsam SADE_KAPSAM ile genişler (ay: [sınıflar]).
