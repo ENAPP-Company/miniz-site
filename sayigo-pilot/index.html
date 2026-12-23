@@ -69082,21 +69082,32 @@ const SZ=window.SOZEL_URET=window.SOZEL_URET||{};
 // 1 Ocak · Kabarcık Ritmi (geriye/ileri sayma)
 SZ.kabarcik=g=>{const lim=g===1?20:100,b=g===1?ri(9,lim):ri(40,95),ad=g===1?1:sec([1,10]);
   return{sp:"e_1fae7",
-   tek:{q:`Okti'nin ${b} kabarcığı var.`,s:`${ad} kabarcık patladı. Kaç kabarcık kaldı?`,a:b-ad,sec:secenek(b-ad,g)},
-   iki:[{q:`Okti'nin ${b} kabarcığı var.`,s:`${ad} kabarcık patladı. Kaç kabarcık kaldı?`,a:b-ad,sec:secenek(b-ad,g)},
-        {q:`Şimdi ${b-ad} kabarcık var.`,s:`${ad} kabarcık daha patladı. Kaç kabarcık kaldı?`,a:b-2*ad,sec:secenek(b-2*ad,g)}]}};
+   tek:{q:`Okti'nin ${b} kabarcığı var.`,s:`${ad} kabarcık patladı. Kaç kabarcık kaldı?`,a:b-ad,sec:secenek(b-ad,g),gorsel:{tur:"sil",sp:"e_1fae7",n:b,k:ad}},
+   iki:[{q:`Okti'nin ${b} kabarcığı var.`,s:`${ad} kabarcık patladı. Kaç kabarcık kaldı?`,a:b-ad,sec:secenek(b-ad,g),gorsel:{tur:"sil",sp:"e_1fae7",n:b,k:ad}},
+        {q:`Şimdi ${b-ad} kabarcık var.`,s:`${ad} kabarcık daha patladı. Kaç kabarcık kaldı?`,a:b-2*ad,sec:secenek(b-2*ad,g),gorsel:{tur:"sil",sp:"e_1fae7",n:b-ad,k:ad}}]}};
 // 2 Ocak · Deniz Kabuğu Ayna (simetri)
 SZ.dkatla=g=>{const n=ri(2,g===1?5:8),yon=sec(["solunda","sağında"]),ters=yon==="solunda"?"Sağda":"Solda";
   return{sp:"e_1f41a",
-   tek:{q:`Aynanın ${yon} bir kırmızı kabuk var.`,s:"Kabuğun aynadaki görüntüsü hangi tarafta?",a:ters,sec:["Solda","Sağda"]},
-   iki:[{q:`Aynanın solunda ${n} kabuk var.`,s:"Aynada kaç kabuk görünür?",a:n,sec:secenek(n,g)},
-        {q:`Aynanın ${yon} bir kırmızı kabuk var.`,s:"Kabuğun aynadaki görüntüsü hangi tarafta?",a:ters,sec:["Solda","Sağda"]}]}};
+   tek:{q:`Aynanın ${yon} bir kırmızı kabuk var.`,s:"Kabuğun aynadaki görüntüsü hangi tarafta?",a:ters,sec:["Solda","Sağda"],gorsel:{tur:"ayna",sp:"e_1f41a",n:1,sol:yon==="solunda"}},
+   iki:[{q:`Aynanın solunda ${n} kabuk var.`,s:"Aynada kaç kabuk görünür?",a:n,sec:secenek(n,g),gorsel:{tur:"ayna",sp:"e_1f41a",n,sol:true}},
+        {q:`Aynanın ${yon} bir kırmızı kabuk var.`,s:"Kabuğun aynadaki görüntüsü hangi tarafta?",a:ters,sec:["Solda","Sağda"],gorsel:{tur:"ayna",sp:"e_1f41a",n:1,sol:yon==="solunda"}}]}};
 // 3 Ocak · Mercan Tepsisi (ipucuyla yerleştirme)
 SZ.mtep1=g=>{const C=["balık","yengeç","yıldız"];const o=karis([1,2,3]);const [b,y,z]=o;
   return{sp:"e_1f980",
-   tek:{q:`Üç kare var. Balık ${b}. karede.`,s:`Yengeç ${z}. karede değil. Yengeç kaçıncı karede?`,a:y,sec:[1,2,3].filter(k=>k!==b)},
-   iki:[{q:`Üç kare var. Balık ${b}. karede.`,s:`Yıldız ${y}. karede değil. Yıldız kaçıncı karede?`,a:z,sec:[1,2,3].filter(k=>k!==b)},
-        {q:`Balık ${b}., yıldız ${z}. karede.`,s:"Yengeç boş kareye geçti. Yengeç kaçıncı karede?",a:y,sec:[1,2,3]}]}};
+   tek:{q:`Üç kare var. Balık ${b}. karede.`,s:`Yengeç ${z}. karede değil. Yengeç kaçıncı karede?`,a:y,sec:[1,2,3].filter(k=>k!==b),gorsel:{tur:"kare",dolu:{[b]:"e_1f41f"},yok:{[z]:"e_1f980"}}},
+   iki:[{q:`Üç kare var. Balık ${b}. karede.`,s:`Yıldız ${y}. karede değil. Yıldız kaçıncı karede?`,a:z,sec:[1,2,3].filter(k=>k!==b),gorsel:{tur:"kare",dolu:{[b]:"e_1f41f"},yok:{[y]:"e_2b50"}}},
+        {q:`Balık ${b}., yıldız ${z}. karede.`,s:"Yengeç boş kareye geçti. Yengeç kaçıncı karede?",a:y,sec:[1,2,3],gorsel:{tur:"kare",dolu:{[b]:"e_1f41f",[z]:"e_2b50"}}}]}};
+// ---------- görsel ipucu (yalnız 1. sınıf, sayı ≤ 20): yanlış cevaptan sonra kartta belirir
+function gorselCiz(cv,G){const x=cv.getContext("2d"),W=cv.width,H=cv.height,t0=performance.now();const sp=(k,cx,cy,w)=>{try{window.SPR&&SPR.d(x,k,cx,cy,w)}catch(_){}};
+  const kare=()=>{x.clearRect(0,0,W,H);if(G.tur==="sil"){const n=G.n,k=G.k,col=Math.min(10,n),row=Math.ceil(n/col),w=Math.min(W/(col+.6),H/(row+.4)),ox=(W-col*w)/2+w/2,oy=(H-row*w)/2+w/2,el=(performance.now()-t0)/1000;
+      for(let i=0;i<n;i++){const cx=ox+(i%col)*w,cy=oy+Math.floor(i/col)*w,son=i>=n-k;if(son&&el>.9){const a=Math.max(0,1-(el-.9)/.5);if(a>0){x.globalAlpha=a;sp(G.sp,cx,cy,w*.86*(1+(1-a)*.6));x.globalAlpha=1}x.strokeStyle="#ff4d6d";x.lineWidth=3;x.setLineDash([4,4]);x.beginPath();x.arc(cx,cy,w*.4,0,7);x.stroke();x.setLineDash([])}else sp(G.sp,cx,cy,w*.86)}
+      return el<1.6}
+    if(G.tur==="ayna"){x.fillStyle="#cfe6ff";x.fillRect(W/2-4,8,8,H-16);x.fillStyle="#9cc7f0";x.fillRect(W/2-1,8,2,H-16);const n=G.n,w=Math.min(130,(W/2-30)/(Math.max(n,1)+.4));
+      for(let i=0;i<n;i++){const d=(i+.7)*w,lx=W/2-14-d,rx=W/2+14+d;x.globalAlpha=G.sol?1:.35;sp(G.sp,lx,H/2,w*.9);x.globalAlpha=G.sol?.35:1;sp(G.sp,rx,H/2,w*.9);x.globalAlpha=1}return false}
+    if(G.tur==="kare"){const w=Math.min(150,(W-40)/3),ox=(W-3*w-16)/2;for(let i=1;i<=3;i++){const X=ox+(i-1)*(w+8),Y=H/2-w/2;x.fillStyle="#fff";x.strokeStyle="#b9a6ff";x.lineWidth=4;x.beginPath();x.roundRect(X,Y,w,w,16);x.fill();x.stroke();
+        x.fillStyle="#7c4dff";x.font="800 24px system-ui";x.textAlign="center";x.fillText(i+".",X+22,Y+30);const d=G.dolu&&G.dolu[i],y=G.yok&&G.yok[i];if(d)sp(d,X+w/2,Y+w/2+8,w*.6);if(y){x.globalAlpha=.4;sp(y,X+w/2,Y+w/2+8,w*.5);x.globalAlpha=1;x.strokeStyle="#ff4d6d";x.lineWidth=6;x.beginPath();x.moveTo(X+18,Y+18);x.lineTo(X+w-18,Y+w-18);x.moveTo(X+w-18,Y+18);x.lineTo(X+18,Y+w-18);x.stroke()}}return false}
+    return false};
+  const dongu=()=>{if(!cv.isConnected)return;if(kare())requestAnimationFrame(dongu)};dongu()}
 // ---------- arayüz
 function stil(){if(document.getElementById("sozel-stil"))return;const s=document.createElement("style");s.id="sozel-stil";s.textContent=`
 #sozel{padding:14px 12px 6px;text-align:center}
@@ -69111,9 +69122,9 @@ function stil(){if(document.getElementById("sozel-stil"))return;const s=document
 #sozel .sz-sec button.dog{background:#22b573;box-shadow:0 4px 0 #168a55}`;document.head.appendChild(s)}
 function kur(area,f,adimNo,adimTop,s,sp,bitince){stil();[...area.children].forEach(ch=>{if(ch.id!=="sozel"&&!ch.dataset.szGizli){ch.dataset.szGizli=ch.style.display||"-";ch.style.display="none"}});let e=area.querySelector("#sozel");if(!e){e=document.createElement("div");e.id="sozel";area.appendChild(e)}
   e.innerHTML=`<div class="sz-kart"><div class="sz-ust">${adimTop>1?`<span>${adimNo}. adım</span><span class="sz-adim">${Array.from({length:adimTop},(_,i)=>`<i class="${i<adimNo?"on":""}"></i>`).join("")}</span>`:"Son soru"}</div><canvas width="176" height="176"></canvas><div class="sz-s"></div><div class="sz-sec"></div></div>`;
-  e._kilit=0;e.querySelector(".sz-s").textContent=s.s;const cv=e.querySelector("canvas");try{const x=cv.getContext("2d");if(window.SPR)SPR.d(x,sp,88,88,150)}catch(_){}
+  e._kilit=0;e._gorsel=0;e.querySelector(".sz-s").textContent=s.s;const cv=e.querySelector("canvas");try{const x=cv.getContext("2d");if(window.SPR)SPR.d(x,sp,88,88,150)}catch(_){}
   const kut=e.querySelector(".sz-sec");(s.sec||[s.a]).forEach(v=>{const b=document.createElement("button");b.textContent=String(v);b.onclick=()=>{if(b.classList.contains("yan")||e._kilit)return;
-    if(v===s.a){b.classList.add("dog");e._kilit=1;bitince()}else{b.classList.add("yan");try{sfx.bad()}catch(_){}game.tries++;setMsg("🔎 Bir daha oku: "+s.s,"hint")}};kut.appendChild(b)})}
+    if(v===s.a){b.classList.add("dog");e._kilit=1;bitince()}else{b.classList.add("yan");try{sfx.bad()}catch(_){}game.tries++;const G=s.gorsel,lim=G&&G.n?G.n<=20:true;if(G&&store.grade===1&&lim&&!e._gorsel){e._gorsel=1;cv.width=600;cv.height=G.tur==="sil"?Math.min(260,90+Math.ceil(G.n/10)*60):200;cv.style.width="100%";cv.style.height="auto";gorselCiz(cv,G);setMsg("🔎 Resme bak, bir daha dene.","hint")}else setMsg("🔎 Bir daha oku: "+s.s,"hint")}};kut.appendChild(b)})}
 function oyna(){const f=game.facts[4],u=f._sozel;const area=document.getElementById("area");const iki=game.score>=4;f._sozelIki=iki;const P=iki?u.iki:[u.tek];
   const adim=i=>{const s=P[i];$("#q").textContent=s.q;setMsg("","");kur(area,f,i+1,P.length,s,u.sp,()=>{if(i<P.length-1){setMsg("Doğru! Şimdi 2. adım.","good");setTimeout(()=>{if(game&&game.facts[4]===f)adim(i+1)},1100)}else{f.a=s.a;f.ansTxt=String(s.a);const t=game.tries;game.tries=Math.max(0,t-1);judge(s.a)}})};
   adim(0)}
