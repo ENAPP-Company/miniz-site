@@ -444,7 +444,7 @@ function menu(){dugmeler=[];const t=performance.now()/1000;
     // başlat düğmesi (resimdeki yazının üstüne)
     const [b0x,b0y]=P(156,1084),bw=442*s,bh=118*s,nab=1+Math.sin(t*4)*.02;
     x.save();x.translate(b0x+bw/2,b0y+bh/2);x.scale(nab,nab);const g=x.createLinearGradient(0,-bh/2,0,bh/2);g.addColorStop(0,'#ffb23d');g.addColorStop(1,'#ff7a1a');x.fillStyle=g;x.strokeStyle='#ffe3a8';x.lineWidth=4*s;x.beginPath();x.roundRect(-bw/2,-bh/2,bw,bh,bh/2);x.fill();x.stroke();
-    x.fillStyle='#fff';x.font='900 '+Math.round(44*s)+'px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('Yüz! ▶',0,2);x.textBaseline='alphabetic';x.restore();
+    x.fillStyle='#fff';{let fs=44*s;x.font='900 '+Math.round(fs)+'px system-ui';while(x.measureText('Okti\'yle Maceraya! ▶').width>bw*.86&&fs>12){fs-=1;x.font='900 '+Math.round(fs)+'px system-ui'}}x.textAlign='center';x.textBaseline='middle';x.fillText('Okti\'yle Maceraya! ▶',0,2);x.textBaseline='alphabetic';x.restore();
     dugmeler.push({x:b0x,y:b0y,w:bw,h:bh,f:()=>basla(0)});
     if(rekor){const [rx,ry]=P(378,1225);x.fillStyle='#fff';x.font='800 '+Math.round(26*s)+'px system-ui';x.textAlign='center';x.lineWidth=5;x.strokeStyle='rgba(20,40,90,.6)';x.strokeText('En çok inci: '+rekor,rx,ry);x.fillText('En çok inci: '+rekor,rx,ry)}
     return}
@@ -454,7 +454,7 @@ function menu(){dugmeler=[];const t=performance.now()/1000;
   x.font='700 16px system-ui';x.strokeText('Parmağını kaydır, Okti o yöne yüzsün.',W/2,H*.46+30);x.fillText('Parmağını kaydır, Okti o yöne yüzsün.',W/2,H*.46+30);
   x.font='800 15px system-ui';x.fillText('Sınıf',W/2,H*.46+68);
   const bw=56,bx=W/2-2*bw-18;for(let s=1;s<=4;s++)dugme(String(s),bx+(s-1)*(bw+12),H*.46+80,bw,46,s===sinif?'#7b5cff':'rgba(255,255,255,.3)',()=>{sinif=s});
-  dugme('Yüz!',W/2-100,H*.46+144,200,58,'#ff8a3d',()=>basla(0));
+  dugme('Okti\'yle Maceraya!',W/2-100,H*.46+144,200,58,'#ff8a3d',()=>basla(0));
   if(rekor){x.fillStyle='#fff';x.font='700 15px system-ui';x.fillText('En çok inci: '+rekor,W/2,H*.46+232)}}
 function bitis(kazandi){if(S.kapi)S.kapi.secenek=[];S.yazi=[];S.ok.rozet=null;S.gizleOkti=1;ciz();S.gizleOkti=0;dugmeler=[];x.fillStyle='rgba(5,25,60,.78)';x.fillRect(0,0,W,H);
   if(kazandi){spr('41_prenses',W/2+20,H*.25,190);spr('okti_happy',W/2-110,H*.3,90);for(let i=0;i<3;i++)spr('sparkles',W/2-80+i*80,H*.12+Math.sin(performance.now()/300+i)*6,34)}
