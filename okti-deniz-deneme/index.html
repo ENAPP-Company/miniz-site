@@ -176,7 +176,7 @@ function inciAl(n,px,py){S.inci+=n;S.toplamInci+=n;S.kalpIlerleme+=n;while(S.kal
 function konfeti(px,py){for(let i=0;i<40;i++)S.part.push({x:px,y:py,vx:rnd(-260,260),vy:rnd(-320,-60),t:rnd(.8,1.6),c:sec(['#ffd54a','#ff7ad9','#7dffb0','#6bd0ff','#fff']),s:rnd(3,6)})}
 
 // ---------- güncelle ----------
-function guncelle(dt){
+function guncelle(dt){efOlc(dt);
   const o=S.ok,g=sinif;S.t+=dt;
   const bol=Math.min(4,Math.floor(o.x/BOLGE_UZ));
   if(bol!==S.bolge)S.bolge=bol;
@@ -291,15 +291,52 @@ function sayiCiz(t,cx,cy,h,zemin){t=String(t).replace(/ /g,'');const M={'+':'op_
   if(zemin){x.fillStyle=zemin;x.beginPath();x.roundRect(cx-w/2-10,cy-h*.55,w+20,h*1.1,h*.4);x.fill()}
   let px=cx-w/2;for(const q of par){if(q.k){const hh=q.op?h*.62:h*.9;spr(q.k,px+q.ww/2,cy,q.ww)}else{x.fillStyle=q.c==='−'?'#2f7fe0':q.c==='÷'?'#2aa860':'#3b2a7a';x.font='900 '+Math.round(h*(q.c==='−'||q.c==='÷'?1.25:1))+'px system-ui';x.lineWidth=4;x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.strokeText(q.c,px+q.ww/2,cy);x.fillText(q.c,px+q.ww/2,cy);x.textBaseline='alphabetic'}px+=q.ww+2}}
 function etiket(t,px,py,boy,renk,zemin){x.font='900 '+boy+'px system-ui';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(t).width+boy*.9;if(zemin!==false){x.fillStyle=zemin||'rgba(255,255,255,.95)';x.beginPath();x.roundRect(px-w/2,py-boy*.75,w,boy*1.5,boy*.6);x.fill()}x.fillStyle=renk||'#3b2a7a';x.fillText(t,px,py+1);x.textBaseline='alphabetic'}
+
+// ---- hareketli arka plan efektleri (kodla): ışık huzmeleri, kumda su yansıması, dalgalanma, parçacıklar, gece parıltısı ----
+const EF={hafif:false,serit:16,ort:16,kost:null,par:[],olc:[],kontrol:0};
+(function(){try{if((navigator.hardwareConcurrency||4)<=2)EF.hafif=true}catch(e){}
+  // kumdaki su ışığı deseni: bir kez üretilir, sonra kaydırılarak çizilir
+  const N=192,c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d'),d=g.createImageData(N,N);
+  for(let yy=0;yy<N;yy++)for(let xx=0;xx<N;xx++){const u=xx/N*Math.PI*2,v=yy/N*Math.PI*2;
+    let a=Math.sin(u*3+Math.sin(v*2)*1.3)+Math.sin(v*3+Math.sin(u*2)*1.3)+Math.sin((u+v)*2+Math.sin(u-v));
+    a=Math.abs(a)/3;let k=Math.pow(1-Math.min(1,a*1.6),5);const o=(yy*N+xx)*4;d.data[o]=255;d.data[o+1]=255;d.data[o+2]=235;d.data[o+3]=Math.round(k*255)}
+  g.putImageData(d,0,0);EF.kost=c;
+  for(let i=0;i<34;i++)EF.par.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,v:.004+Math.random()*.012,f:Math.random()*6,d:.25+Math.random()*.75});
+})();
+function efOlc(dt){if(EF.hafif)return;EF.olc.push(dt);if(EF.olc.length>90){const ort=EF.olc.reduce((a,b)=>a+b,0)/EF.olc.length;EF.olc=[];if(ort>0.03){EF.kontrol++;if(EF.kontrol>=2)EF.hafif=true}else EF.kontrol=0}}
+function efektCiz(b,gecis){const t=S.t,kx=S.kamX,gc=gece(),gun=1-gc;
+  // 1) ışık huzmeleri: yukarıdan iner, sallanır, aşağı doğru solar
+  const nh=EF.hafif?3:6;x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<nh;i++){const sp=W+500,bx=((i*sp/nh+170-kx*.08)%sp+sp)%sp-250,sal=Math.sin(t*.35+i*1.7)*60,gen=60+((i*37)%50),ac=(.06+.05*Math.sin(t*.6+i*2.1))*(gc>0?.55:1);
+    const gr=x.createLinearGradient(0,0,0,H*.85);const rk=gc>0?'170,210,255':'255,255,230';gr.addColorStop(0,'rgba('+rk+','+ac+')');gr.addColorStop(1,'rgba('+rk+',0)');x.fillStyle=gr;
+    x.beginPath();x.moveTo(bx,-10);x.lineTo(bx+gen,-10);x.lineTo(bx+gen*2.6+sal+120,H*.85);x.lineTo(bx+sal+40,H*.85);x.fill()}
+  x.restore();
+  // 2) kumda su yansıması: küçük bir tuvalde çizilir, maskelenir, tek seferde büyütülür
+  if(EF.kost){const y0=H*.64,hh=H-y0,q=4,cw=Math.ceil(W/q),ch=Math.ceil(hh/q);let C=EF.kc;if(!C){C=EF.kc=document.createElement('canvas')}if(C.width!==cw||C.height!==ch){C.width=cw;C.height=ch}
+    const c=C.getContext('2d'),T=EF.kost,ts=Math.max(40,cw/4.5);c.globalCompositeOperation='source-over';c.clearRect(0,0,cw,ch);
+    for(let k=0;k<(EF.hafif?1:2);k++){const ofx=(((k?-1:1)*t*14/q-kx*(k?.5:.42)/q)%ts+ts)%ts,ofy=((t*(k?9:6)/q)%ts+ts)%ts;c.globalAlpha=k?.75:1;
+      for(let yy=-ts+ofy;yy<ch;yy+=ts)for(let xx=-ts+ofx;xx<cw;xx+=ts)c.drawImage(T,xx,yy,ts,ts)}
+    c.globalAlpha=1;c.globalCompositeOperation='destination-in';const mg=c.createLinearGradient(0,0,0,ch);mg.addColorStop(0,'rgba(0,0,0,0)');mg.addColorStop(.45,'rgba(0,0,0,.6)');mg.addColorStop(1,'rgba(0,0,0,1)');c.fillStyle=mg;c.fillRect(0,0,cw,ch);
+    x.save();x.globalCompositeOperation='lighter';x.globalAlpha=gc>0?.08:.2;x.drawImage(C,0,y0,W,hh);x.restore()}
+  // 3) suda süzülen küçük parçacıklar
+  x.save();for(const p of EF.par){p.y-=p.v*.016;if(p.y<-.02)p.y=1.02;const px=((p.x*W-kx*.25*p.d+Math.sin(t*.7+p.f)*14)%W+W)%W,py=p.y*H;
+    x.globalAlpha=(.25+.25*Math.sin(t*1.3+p.f))*(gc>0?.9:.7);x.fillStyle=gc>0?'#9ff4ff':'#ffffff';x.beginPath();x.arc(px,py,p.r*(gc>0?1.4:1),0,7);x.fill()}x.restore();
+  // 4) gece: parlayan bitkiler yavaşça yanıp söner
+  if(gc>0){x.save();x.globalCompositeOperation='lighter';const yer=[[.08,.62],[.2,.8],[.3,.55],[.72,.6],[.86,.78],[.94,.5],[.55,.86]];
+    yer.forEach((q,i)=>{const a=(.10+.09*Math.sin(t*1.2+i*1.9))*gc,cx=q[0]*W,cy=q[1]*H,r=Math.min(W,H)*.16;const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba('+(i%2?'120,255,230':'190,140,255')+','+a+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r)});x.restore()}
+}
 function arkaCiz(){
   const g0=x.createLinearGradient(0,0,0,H);g0.addColorStop(0,'#5fd0f0');g0.addColorStop(1,'#11558f');x.fillStyle=g0;x.fillRect(0,0,W,H);
   const px=S&&S.ok?S.ok.x:0,bf=px/BOLGE_UZ,b=Math.min(4,Math.floor(bf)),ic=bf-b;
   const dikey=W/H<1;
   const bgCiz=(n,al,ilerle)=>{if(al<=0)return;const k=(dikey&&hazir('bg'+n+'d'))?'bg'+n+'d':'bg'+n+'y';if(!hazir(k))return;const i=IM[k],sc=Math.max(W/i.naturalWidth,H/i.naturalHeight)*1.08,w=i.naturalWidth*sc,h=i.naturalHeight*sc;
-    const kay=(w-W)*(0.5-ilerle);x.save();x.globalAlpha=al;x.drawImage(i,(W-w)/2+kay*0.9,(H-h)/2,w,h);x.restore()};
+    const kay=(w-W)*(0.5-ilerle),ox=(W-w)/2+kay*0.9,oy=(H-h)/2;x.save();x.globalAlpha=al;
+    if(EF.hafif){x.drawImage(i,ox,oy,w,h)}else{const N=EF.serit,sh=h/N,ih=i.naturalHeight/N,tt=S?S.t:0;for(let j=0;j<N;j++){const dx=Math.sin(tt*1.1+j*.55)*3.2;x.drawImage(i,0,j*ih,i.naturalWidth,ih+.5,ox+dx,oy+j*sh,w,sh+1)}}
+    x.restore()};
   const ilerle=Math.max(0,Math.min(1,ic));
   bgCiz(b+1,1,ilerle);
   const gecis=Math.max(0,(ic-0.92)/0.08);if(b<4&&gecis>0)bgCiz(b+2,gecis,0);
+  if(S)efektCiz(b,gecis);
 }
 function tabanCiz(){const k='27_taban';if(!hazir(k))return;const i=IM[k],oran=i.naturalHeight/i.naturalWidth,h=Math.min(W*1.1*oran,H*.3),w=h/oran,y=H-h*.92,ofs=((S.kamX)%(w*2)+w*2)%(w*2);
   for(let j=-1;j*w-ofs<W+w;j++){const px=j*w-ofs;x.save();if(((j%2)+2)%2===1){x.translate(px+w,y);x.scale(-1,1);x.drawImage(i,0,0,w,h)}else x.drawImage(i,px,y,w,h);x.restore()}
@@ -309,8 +346,6 @@ function ciz(){
   arkaCiz();
   let sx=0,sy=0;if(S.sarsinti>0){sx=rnd(-4,4);sy=rnd(-4,4)}
   x.save();x.translate(sx,sy);
-  // ışık huzmeleri (gündüz)
-  if(gece()<1){x.save();x.globalCompositeOperation='lighter';x.globalAlpha=1-gece();for(let i=0;i<5;i++){const bx=((i*260-kx*.12)%(W+400)+W+400)%(W+400)-200;x.fillStyle='rgba(255,255,255,0.045)';x.beginPath();x.moveTo(bx,0);x.lineTo(bx+70,0);x.lineTo(bx+220+Math.sin(t*.5+i)*30,H);x.lineTo(bx+90,H);x.fill()}x.restore()}
   // dev balık
   if(S.dev){const d=S.dev;sprCanli(d.k,d.x-kx,d.y+Math.sin(t)*6,d.k==='10_balina'?300:220,d.v<0,t*2,.05,'balik',.92)}
   // yapılar (gemi vb.) ve taban
