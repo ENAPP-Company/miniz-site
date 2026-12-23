@@ -14581,7 +14581,7 @@ const ISIK_SAG=f=>/sağdan/i.test((f.q||"")+" "+(f.ask||""));
 function ISIK_SEC(f,S,k){const C=f.C;if(S.sec===k){S.sec=null;S.on.clear();return}S.sec=k;const yeni=new Set();if(ISIK_SAG(f)){for(let i=k;i<C;i++)yeni.add(i)}else{for(let i=0;i<=k;i++)yeni.add(i)}yeni.forEach(i=>{if(!S.on.has(i))S.lit[i]=S.t+(ISIK_SAG(f)?(C-1-i):i)*3});S.on=yeni}
 function ISIK_KATMAN(x,S,A,M){const f=S.f;if(!ISIK_YOL(f)||S.sec==null||!S.on||!S.on.size)return;const C=f.C,sag=ISIK_SAG(f);
   for(const i of S.on){const q=M.win(f,A,i),n=sag?C-i:i+1;x.save();x.fillStyle="rgba(30,40,80,.75)";x.beginPath();x.arc(q.x,q.y+q.s*.85,11,0,7);x.fill();x.fillStyle="#fff";x.font="800 13px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText(String(n),q.x,q.y+q.s*.85+1);x.restore()}
-  const q=M.win(f,A,S.sec),w=q.s*1.25,h=q.s*1.55,pul=1+Math.sin((S.t||0)/6)*.04;x.save();x.translate(q.x,q.y+q.s*.12);x.scale(pul,pul);x.strokeStyle="#ffd54a";x.lineWidth=4;x.setLineDash([7,5]);x.shadowColor="#ffd54a";x.shadowBlur=10;x.beginPath();x.roundRect(-w/2,-h/2,w,h,10);x.stroke();x.restore()}
+  const q=M.win(f,A,S.sec),w=q.s*1.25,h=q.s*1.35,pul=1+Math.sin((S.t||0)/6)*.04;x.save();x.translate(q.x,q.y-q.s*.05);x.scale(pul,pul);x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=8;x.beginPath();x.roundRect(-w/2,-h/2,w,h,10);x.stroke();x.strokeStyle="#e8202a";x.lineWidth=5;x.setLineDash([9,6]);x.beginPath();x.roundRect(-w/2,-h/2,w,h,10);x.stroke();x.restore()}
 const SPEC_ISIK={H:380,
   init(f,S,A){A.c.noTheme=true;S.on=new Set();S.msg=null;S.lit={};S.sec=null;
     A.btn("↩ Temizle",()=>{if(!S.locked){S.on.clear();S.sec=null}});
