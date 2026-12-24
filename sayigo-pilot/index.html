@@ -59554,7 +59554,7 @@ Object.assign(TOCA1_Q,{
   agla1:f=>{const S=(f.sets||[]).map(s=>s.lab);const ic=l=>l==="Mavi"?["mavi balıkları","mavi olmayanları"]:l==="Çizgili"?["çizgili balıkları","çizgisiz olanları"]:[`${l.toLocaleLowerCase("tr")} olanları`,"olmayanları"];
     if(S.length===1){const [a,b]=ic(S[0]);f.q=`${toca1Up(a)} ağın içine, ${b} ağın dışına koy.`}else if(S.length===2)f.q=`Her balığı doğru yere koy: ${S[0].toLocaleLowerCase("tr")} ağı, ${S[1].toLocaleLowerCase("tr")} ağı, iki ağın kesiştiği yer ya da dışarısı.`},
   tdal1:f=>{if(f.hint)f.hint=f.hint.replace(/\. ekle yerine çıkar, çıkar yerine ekle\./,". Ekle yerine çıkar, çıkar yerine ekle.")},
-  pbal1:(f,r)=>{if(f.t==="İki katı"){const s=toca1Ri(r,2,5);Object.assign(f,{start:s,target:2*s,k:1,path:["d2"],ops:["d2"],a:`pb-${s}-${2*s}`,ansTxt:`${s} → 2 katı: ${2*s}`,hint:`Şişince sayı iki katına çıkar: ${s} ile ${s} birlikte ${2*s} eder.`})}
+  pbal1:(f,r)=>{if(f.t==="İki katı"){const s=toca1Ri(r,2,5);Object.assign(f,{start:s,target:2*s,k:1,path:["d2"],ops:["d2"],a:`pb-${s}-${2*s}`,ansTxt:`${s} + ${s} = ${2*s}`,hint:`Şişince sayıya kendisi kadar eklenir: ${s} ile ${s} birlikte ${2*s} eder.`})}
     f.q=`Balon balığında ${f.start} yazıyor. Düğmelere basarak sayıyı ${f.target} yap. En çok ${f.k} kez basabilirsin.`;f.ask="Düğmeye bas, sayı değişir"},
   ksif1:f=>{const ops=(f.msgs||[]).some(m=>/ile|eksik|\+|−/.test(m));f.msgs=(f.msgs||[]).map(m=>String(m).replace(/^(\d+) (?:ile|\+) (\d+)$/,"$1 ile $2 birlikte"));
     f.q=ops?"Mesajdaki her kutunun sayısını bul. Şifre tablosunda o sayının harfine dokun.":"Mesajdaki her sayıyı şifre tablosunda bul ve o sayının harfine dokun."}
@@ -59728,7 +59728,7 @@ const TOCA1_SEG="abcdefg",TOCA1_DG={0:"abcdef",1:"bc",2:"abged",3:"abgcd",4:"fgb
 const toca1Msk=d=>TOCA1_SEG.split("").map(c=>TOCA1_DG[d].includes(c));
 const toca1Dec=m=>{for(let d=0;d<10;d++){const k=toca1Msk(d);if(k.every((v,i)=>v===m[i]))return d}return null};
 const toca1Val=on=>{const n=on.length/7;let v=0;for(let i=0;i<n;i++){const d=toca1Dec(on.slice(i*7,i*7+7));if(d==null)return null;if(n>1&&i===0&&d===0)return null;v=v*10+d}return v};
-function toca1CubukF(r,lv){const C=[];const nums=lv==="E"?[0,1,2,3,4,5,6,7,8,9]:[...Array(90)].map((_,i)=>i+10);
+function toca1CubukF(r,lv){const C=[];const nums=lv==="E"?[0,1,2,3,4,5,6,7,8,9]:[...Array(11)].map((_,i)=>i+10);
   nums.forEach(n=>{const ds=String(n).split("").map(Number),on=[].concat(...ds.map(toca1Msk));for(let p=0;p<on.length;p++){if(!on[p])continue;for(let q=0;q<on.length;q++){if(on[q])continue;const nx=on.slice();nx[p]=false;nx[q]=true;const v=toca1Val(nx);if(v==null||v===n)continue;const ayni=Math.floor(p/7)===Math.floor(q/7);if(lv==="N"&&!ayni)continue;if(lv==="F"&&ayni)continue;if(lv!=="E"&&(v<10||v>99))continue;C.push([n,v])}}});
   const U=[...new Map(C.map(c=>[c.join("-"),c])).values()];const [n,m]=U[Math.floor(r()*U.length)];
   return{t:lv==="E"?"Rakamları tanıma":"Sayıları tanıma",n0:n,n1:m,a:"cubuk-"+m,q:`Kumda çubuklarla ${n} yazıyor. Yalnız bir çubuğu taşıyarak ${m} sayısını yap.`,hint:`${n} ile ${m} sayısının çubuklarını karşılaştır: ${n} sayısında olup ${m} sayısında olmayan çubuğu, boş yere taşı.`,failMsg:`Kumda ${m} yazmıyor. Baştan'a bas, yeniden dene.`,ansTxt:`Bir çubuk taşındı: ${n} → ${m}`,lvl:lv}}
@@ -59768,6 +59768,9 @@ Object.keys(TOCA1_YENI).forEach(id=>{const D=TOCA1_YENI[id];try{if(typeof G!=="u
   GFACT[id]=GFACT[id].map(fn=>r=>{const f=fn(r);f.keepOrder=1;return f});
   if(SETS[1]&&SETS[1][1]&&SETS[1][1].includes(D[0]))SETS[1][1]=SETS[1][1].map(k=>k===D[0]?id:k)}catch(e){toca1Err("kayit "+id,e)}});
 TOCA1_IDS.forEach(TOCA1_wrap);
+
+// 1. sınıfta "2 katı" yok: şişme düğmesi "aynısını ekle" olarak yazılır (2. ve 4. sınıf kendi etiketini her karede yeniden yazar)
+try{if(typeof PB_OPS!=="undefined"&&PB_OPS.d2)PB_OPS.d2.lab="Şiş (aynısını ekle)"}catch(e){}
 
 }catch(e){console.error("TARAMA HATA /home/claude/w/tarama_ocak1.ok.js",e)}}
 
