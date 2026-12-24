@@ -29254,7 +29254,7 @@ GFACT.k3cay3=[r=>k3cAyF(r,"E",0),r=>k3cAyF(r,"N",1),r=>k3cAyF(r,"F",2)];
 
 // ---------------------------------------------------------------- 6) DOĞRU ÖLÇÜM (cetvellerle ölçerken boşluk bırakmama, üst üste getirmeme) · s. 128–130
 const K3C_OL={x0:66,u:70,ry:[132,204,276]};
-const k3cCetvel=(x,X,Y,w,h,renk)=>{x.fillStyle="rgba(60,30,10,.25)";x.fillRect(X+2,Y+3,w,h);x.fillStyle=renk;x.fillRect(X,Y,w,h);x.strokeStyle="#7a5210";x.lineWidth=1.4;x.strokeRect(X,Y,w,h);x.lineWidth=1.2;for(let k=1;k<10;k++){const tx=X+k*w/10;x.beginPath();x.moveTo(tx,Y);x.lineTo(tx,Y+(k===5?9:6));x.stroke()}label(x,"10 cm",X+w/2,Y+h-7,12,"#3a2a10")};
+const k3cCetvel=(x,X,Y,w,h,renk,lx)=>{x.fillStyle="rgba(60,30,10,.25)";x.fillRect(X+2,Y+3,w,h);x.fillStyle=renk;x.fillRect(X,Y,w,h);x.strokeStyle="#7a5210";x.lineWidth=1.4;x.strokeRect(X,Y,w,h);x.lineWidth=1.2;for(let k=1;k<10;k++){const tx=X+k*w/10;x.beginPath();x.moveTo(tx,Y);x.lineTo(tx,Y+(k===5?9:6));x.stroke()}label(x,"10 cm",X+(lx==null?w/2:lx),Y+h-7,lx!=null&&lx<24?10:12,"#3a2a10")};
 const k3cOlBas=(f,j)=>{const U=K3C_OL.u,tp=f.sr[j],g=f.gp;return[0,1,2].map(i=>tp==="d"?i*U:tp==="b"?i*(U+g):tp==="u"?i*(U-g):g+i*U)};
 const SPEC_K3C_OLC={H:384,
   init(f,S,A){A.c.noTheme=true;k3cTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir sıraya dokun":null,()=>{const tp=f.sr[S.sel];return tp==="b"?"Bu sırada cetvellerin arasında boşluk var":tp==="u"?"Bu sırada cetveller üst üste gelmiş":"Bu sırada ilk cetvel tahtanın ucundan başlamıyor"})},
@@ -29263,7 +29263,7 @@ const SPEC_K3C_OLC={H:384,
     k3cKes(x,W,()=>{k3cOrman(x,W,90);k3cMasaUst(x,30,96,W-60,214);
       O.ry.forEach((y,j)=>{const sec=sc===j;if(sec){x.fillStyle=S.locked?"rgba(61,187,138,.35)":"rgba(255,200,40,.45)";x.beginPath();x.roundRect(36,y-32,W-72,60,10);x.fill();x.strokeStyle=S.locked?"#1f9e63":"#f2a20c";x.lineWidth=3;x.stroke()}
         x.fillStyle="rgba(60,30,10,.25)";x.fillRect(O.x0+3,y+4,L,20);x.fillStyle="#a8743e";x.fillRect(O.x0,y,L,20);x.strokeStyle="#6b4423";x.lineWidth=1.5;x.strokeRect(O.x0,y,L,20);x.strokeStyle="rgba(90,50,20,.35)";x.beginPath();x.moveTo(O.x0+6,y+7);x.lineTo(O.x0+L-8,y+8);x.moveTo(O.x0+10,y+14);x.lineTo(O.x0+L-20,y+13);x.stroke();
-        k3cOlBas(f,j).forEach((bx,i)=>k3cCetvel(x,O.x0+bx,y-20,O.u,20,i%2?"#ffd166":"#ffe9a8"));
+        k3cOlBas(f,j).forEach((bx,i)=>k3cCetvel(x,O.x0+bx,y-20,O.u,20,i%2?"#ffd166":"#ffe9a8",f.sr[j]==="u"&&i<2?Math.max(16,(O.u-f.gp)/2):null));
         if(S.locked&&sec)m6Pill(x,"3 cetvel: 30 cm",O.x0+L/2,y+38,12,"#166534","#dcfce7")});
       n1Img(x,"hr_beaver",62,352-k3cSicra(S,dt),44)});
     yOkti(x,S,A,W-50,356,46,null,"right",0);
@@ -29277,7 +29277,7 @@ const K3C_IP={x0:62,x1:318,y:180};
 const SPEC_K3C_IP={H:440,
   init(f,S,A){A.c.noTheme=true;f.kw=100;S.kat=0;k3cPk.init(f,S,A)},
   down(p,S,A){const I=K3C_IP;if(k3cPk.down(p,S,A))return;if(p.x>I.x0-14&&p.x<I.x1+14&&Math.abs(p.y-I.y)<36){S.kat=S.kat?0:1;sfx.pop()}},
-  draw(x,S,A){const f=S.f,W=A.W,I=K3C_IP,dt=k3cSure(S),kat=S.kat||S.locked,L=I.x1-I.x0;k3cPanel(x,W,"Masadaki ip");
+  draw(x,S,A){const f=S.f,W=A.W,dt=k3cSure(S),kat=S.kat||S.locked,L=Math.round(80+176*Math.min(1,f.tam/120)),I=Object.assign({},K3C_IP,{x0:Math.round(W/2-L/2),x1:Math.round(W/2+L/2)});k3cPanel(x,W,"Masadaki ip");
     k3cKes(x,W,()=>{k3cOrman(x,W,90);k3cMasaUst(x,30,96,W-60,170);
       if(kat){for(let i=0;i<f.np;i++){const px=I.x0+i*L/f.np;x.fillStyle=i%2?"rgba(255,183,102,.45)":"rgba(155,107,224,.25)";x.fillRect(px,I.y-16,L/f.np,32)}}
       x.strokeStyle="#7a4a1e";x.lineWidth=7;x.lineCap="round";x.beginPath();x.moveTo(I.x0,I.y);for(let k=1;k<=32;k++){const px=I.x0+k*L/32;x.lineTo(px,I.y+Math.sin(k*.9)*1.2)}x.stroke();
@@ -29296,7 +29296,7 @@ const k3cIpF=(r,lv,tur)=>{let tam,np,yon,cv,etk,soru;
   else{np=pick(r,[2,4]);cv=np===2?ri(r,8,45):ri(r,4,24);tam=cv*np;yon="par";etk=np===2?`Yarısı ${cv} cm`:`Çeyreği ${cv} cm`;soru="İpin tamamının uzunluğu kaç santimetredir?"}
   const ans=yon==="tam"?cv:tam,ad=yon==="tam"?[np===2?tam/4:tam/2,tam,cv+np,np===2?tam*2:cv*2]:[np===2?cv*4:cv*2,cv,cv+np,tam+cv],sec=[ans];
   ad.forEach(v=>{if(sec.length<3&&v>0&&v<=200&&v%1===0&&!sec.includes(v))sec.push(v)});const opts=shuffle(r,sec).map(v=>`${v} cm`);
-  return{t:"Uzunluk ölçme",np,yon,cv:yon==="tam"?cv:tam,etk,opts,ai:opts.indexOf(`${ans} cm`),a:`${ans} cm`,q:soru,hint:np===2?"Yarısını bulmak için ip iki eş parçaya bölünür. Tamamı iki yarımdan oluşur.":"Çeyreğini bulmak için ip dört eş parçaya bölünür. Tamamı dört çeyrekten oluşur.",failMsg:"İpe dokun: eş parçalara katla",ansTxt:yon==="tam"?`${tam} cm ${np} eş parçaya bölünür: her parça ${cv} cm`:`${np} tane ${cv} cm: tamamı ${tam} cm`,oktiOk:`${ans} santimetre!`,lvl:lv}};
+  return{t:"Uzunluk ölçme",np,tam,yon,cv:yon==="tam"?cv:tam,etk,opts,ai:opts.indexOf(`${ans} cm`),a:`${ans} cm`,q:soru,hint:np===2?"Yarısını bulmak için ip iki eş parçaya bölünür. Tamamı iki yarımdan oluşur.":"Çeyreğini bulmak için ip dört eş parçaya bölünür. Tamamı dört çeyrekten oluşur.",failMsg:"İpe dokun: eş parçalara katla",ansTxt:yon==="tam"?`${tam} cm ${np} eş parçaya bölünür: her parça ${cv} cm`:`${np} tane ${cv} cm: tamamı ${tam} cm`,oktiOk:`${ans} santimetre!`,lvl:lv}};
 GFACT.k3cip3=[r=>k3cIpF(r,"E",0),r=>k3cIpF(r,"N",1),r=>k3cIpF(r,"F",2)];
 
 // ---------------------------------------------------------------- 8) HANGİ CETVEL (uzunluğu ölçmeye uygun cetveli seçme: 10 cm, 30 cm, 50 cm, 1 m) · s. 132
@@ -58057,7 +58057,7 @@ const TNIS3_CIT=tnis3Spec({H:520,cardY:400,cardH:46,size:20,
   ust:(f,S)=>{const s=f.L.filter((_,i)=>S.on[i]);return s.length?`Çit: ${s.join(" + ")} = ${s.reduce((a,b)=>a+b,0)} m`:"Kenarlara dokunarak çiti çek"},
   soz:"Çevre, bütün kenarların toplamıdır. Her kenarı bir kez say."});
 function tnis3CitF(r,sev){const n=sev==="kolay"?4:sev==="orta"?tnis3Pk(r,[3,4]):tnis3Pk(r,[5,6]);let P,L;
-  if(n===4&&sev==="kolay"){const a=tnis3Ri(r,4,9),b=tnis3Ri(r,2,a-1);P=tnis3Dik(190,238,60+a*20,50+b*18);L=[a,b,a,b]}
+  if(n===4&&sev==="kolay"){const a=tnis3Ri(r,4,9),b=tnis3Ri(r,2,a-1);P=tnis3Dik(190,238,a*24,Math.max(36,b*24));L=[a,b,a,b]}
   else{P=tnis3Sekil(r,n,190,240,n===3?118:108);const sc=sev==="orta"?18:22;L=P.map((q,i)=>{const z=P[(i+1)%n];return Math.max(2,Math.round(Math.hypot(z[0]-q[0],z[1]-q[1])/sc))})}
   const a=L.reduce((s,v)=>s+v,0);const o=tnis3NOpts(r,a,[a-L[0],a+L[1],a+2,a-2,a+L[0]]);
   return{t:"Çevre",P,L,sol:L.map((_,i)=>i),opts:o,ai:o.indexOf(a),a,q:`Bahçenin çevresine çit çekilecek. Çit kaç metre olur?`,hint:"Bütün kenarları birer kez topla.",ansTxt:`${L.join(" + ")} = ${a} m`}}
