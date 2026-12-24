@@ -67722,7 +67722,9 @@ const SZ=window.SOZEL_URET=window.SOZEL_URET||{};
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sec=a=>a[Math.floor(Math.random()*a.length)];
 const karis=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LIM={1:20,2:100,3:1000,4:999999};
-const K=(n,k)=>{try{return TRs(n,k)}catch(e){return n+"'"+k}};
+const TRW=n=>{n=Math.abs(n);const U=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],O=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];if(n===0)return"sıfır";if(n%10)return U[n%10];if(n%100)return O[(n%100)/10];if(n%1000)return"yüz";if(n%1000000)return"bin";return"milyon"};
+const K=(n,k)=>{const w=TRW(n),v=[...w].filter(c=>"aeıioöuü".includes(c)).pop(),back="aıou".includes(v),son=w.slice(-1),sesli="aeıioöuü".includes(son),sert="çfhkpsşt".includes(son);const a=back?"a":"e";
+  let e="";if(k==="e")e=(sesli?"y":"")+a;else if(k==="de")e=(sert?"t":"d")+a;else if(k==="den")e=(sert?"t":"d")+a+"n";else if(k==="er")e=(sesli?"ş":"")+a+"r";else if(k==="in"){const i=back?(("ou".includes(v))?"u":"ı"):(("öü".includes(v))?"ü":"i");e=(sesli?"n":"")+i+"n"}return n+"'"+e};
 function secN(a,g,ad){const s=new Set([a]);const d=ad||(a<=20?[1,2,-1,-2,3]:a<=100?[1,2,10,-1,-10]:a<=1000?[10,100,-10,-100,1]:[100,1000,-100,-1000,10]);let t=0;while(s.size<3&&t<80){t++;const v=a+sec(d);if(v>=0&&v<=LIM[g])s.add(v)}return karis([...s])}
 const S=(g,q,s,a,se)=>({q,s,a,sec:se||(typeof a==="number"?secN(a,g):[a])});
 const T=(tek,iki,sp)=>({sp:sp||"e_1f419",tek,iki});
@@ -67731,13 +67733,13 @@ const kayit=(ad,fn)=>{[1,2,3,4].forEach(g=>{SZ[ad+g]=(gg,o)=>fn(gg,o)})};
 const B=(g,a1,a2,a3,a4)=>[0,a1,a2,a3,a4][g];
 
 // ---------- ORTAK OYUNLAR (her sınıfta var) ----------
-kayit("omer",g=>{const [n,a,b]=B(g,[ri(12,18),ri(3,5),ri(2,4)],[ri(50,90),ri(12,25),ri(10,20)],[ri(400,900),ri(100,200),ri(50,150)],[ri(2000,9000),ri(500,1500),ri(300,900)]);
+kayit("omer",g=>{const [n,a,b]=B(g,[ri(12,18),ri(3,5),ri(2,4)],[ri(50,90),ri(12,25),ri(10,20)],[ri(400,900),ri(100,200),ri(50,150)],[ri(3000,9000),ri(500,1500),ri(300,900)]);
   const s1=S(g,`Merdivende ${n} basamak var. Okti ${a} basamak çıktı.`,"Kaç basamak kaldı?",n-a);
   return T(s1,[s1,S(g,`${n-a} basamak kaldı. Okti ${b} basamak daha çıktı.`,"Şimdi kaç basamak kaldı?",n-a-b)],"e_1fa9c")});
 kayit("aile",g=>{const d=B(g,1,2,5,25),b=B(g,ri(1,6),ri(2,20),ri(5,60),ri(25,200)),k=ri(3,5);const v=i=>b+(i-1)*d;
   const q=d===1?`Yavrular ${K(b,"den")} başlayıp birer artıyor.`:`Yavrular ${K(b,"den")} başlayıp ${K(d,"er")} artıyor.`;
   const s1=S(g,q,`${k}. yavrunun numarası kaç?`,v(k));
-  return T(s1,[s1,S(g,`${k}. yavru ${v(k)}.`,`${k+2}. yavrunun numarası kaç?`,v(k+2))])});
+  return T(s1,[s1,S(g,`${k}. yavrunun numarası ${v(k)}.`,`${k+2}. yavrunun numarası kaç?`,v(k+2))])});
 kayit("bbal",g=>{const L=B(g,20,99,999,9999);let n;do{n=[ri(2,L),ri(2,L),ri(2,L)]}while(new Set(n).size<3);const mx=Math.max(...n),mn=Math.min(...n);
   const s1=S(g,`Balıklarda ${n[0]}, ${n[1]} ve ${n[2]} yazıyor.`,"En büyük balıkta hangi sayı var?",mx,karis(n.slice()));
   return T(s1,[s1,S(g,`En büyük balık ${mx}, en küçük balık ${mn}.`,"Aralarındaki fark kaç?",mx-mn)],"e_1f41f")});
@@ -69412,7 +69414,9 @@ const SZ=window.SOZEL_URET=window.SOZEL_URET||{};
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sec=a=>a[Math.floor(Math.random()*a.length)];
 const karis=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LIM={1:20,2:100,3:1000,4:999999};
-const K=(n,k)=>{try{return TRs(n,k)}catch(e){return n+"'"+k}};
+const TRW=n=>{n=Math.abs(n);const U=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],O=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];if(n===0)return"sıfır";if(n%10)return U[n%10];if(n%100)return O[(n%100)/10];if(n%1000)return"yüz";if(n%1000000)return"bin";return"milyon"};
+const K=(n,k)=>{const w=TRW(n),v=[...w].filter(c=>"aeıioöuü".includes(c)).pop(),back="aıou".includes(v),son=w.slice(-1),sesli="aeıioöuü".includes(son),sert="çfhkpsşt".includes(son);const a=back?"a":"e";
+  let e="";if(k==="e")e=(sesli?"y":"")+a;else if(k==="de")e=(sert?"t":"d")+a;else if(k==="den")e=(sert?"t":"d")+a+"n";else if(k==="er")e=(sesli?"ş":"")+a+"r";else if(k==="in"){const i=back?(("ou".includes(v))?"u":"ı"):(("öü".includes(v))?"ü":"i");e=(sesli?"n":"")+i+"n"}return n+"'"+e};
 function secN(a,g,ad){const s=new Set([a]);const d=ad||(a<=20?[1,2,-1,-2,3]:a<=100?[1,2,10,-1,-10]:a<=1000?[10,100,-10,-100,1]:[100,1000,-100,-1000,10]);let t=0;while(s.size<3&&t<80){t++;const v=a+sec(d);if(v>=0&&v<=LIM[g])s.add(v)}return karis([...s])}
 const S=(g,q,s,a,se)=>({q,s,a,sec:se||(typeof a==="number"?secN(a,g):[a])});
 const T=(tek,iki,sp)=>({sp:sp||"e_1f419",tek,iki});
@@ -69421,13 +69425,13 @@ const kayit=(ad,fn)=>{[1,2,3,4].forEach(g=>{SZ[ad+g]=(gg,o)=>fn(gg,o)})};
 const B=(g,a1,a2,a3,a4)=>[0,a1,a2,a3,a4][g];
 
 // ---------- ORTAK OYUNLAR (her sınıfta var) ----------
-kayit("omer",g=>{const [n,a,b]=B(g,[ri(12,18),ri(3,5),ri(2,4)],[ri(50,90),ri(12,25),ri(10,20)],[ri(400,900),ri(100,200),ri(50,150)],[ri(2000,9000),ri(500,1500),ri(300,900)]);
+kayit("omer",g=>{const [n,a,b]=B(g,[ri(12,18),ri(3,5),ri(2,4)],[ri(50,90),ri(12,25),ri(10,20)],[ri(400,900),ri(100,200),ri(50,150)],[ri(3000,9000),ri(500,1500),ri(300,900)]);
   const s1=S(g,`Merdivende ${n} basamak var. Okti ${a} basamak çıktı.`,"Kaç basamak kaldı?",n-a);
   return T(s1,[s1,S(g,`${n-a} basamak kaldı. Okti ${b} basamak daha çıktı.`,"Şimdi kaç basamak kaldı?",n-a-b)],"e_1fa9c")});
 kayit("aile",g=>{const d=B(g,1,2,5,25),b=B(g,ri(1,6),ri(2,20),ri(5,60),ri(25,200)),k=ri(3,5);const v=i=>b+(i-1)*d;
   const q=d===1?`Yavrular ${K(b,"den")} başlayıp birer artıyor.`:`Yavrular ${K(b,"den")} başlayıp ${K(d,"er")} artıyor.`;
   const s1=S(g,q,`${k}. yavrunun numarası kaç?`,v(k));
-  return T(s1,[s1,S(g,`${k}. yavru ${v(k)}.`,`${k+2}. yavrunun numarası kaç?`,v(k+2))])});
+  return T(s1,[s1,S(g,`${k}. yavrunun numarası ${v(k)}.`,`${k+2}. yavrunun numarası kaç?`,v(k+2))])});
 kayit("bbal",g=>{const L=B(g,20,99,999,9999);let n;do{n=[ri(2,L),ri(2,L),ri(2,L)]}while(new Set(n).size<3);const mx=Math.max(...n),mn=Math.min(...n);
   const s1=S(g,`Balıklarda ${n[0]}, ${n[1]} ve ${n[2]} yazıyor.`,"En büyük balıkta hangi sayı var?",mx,karis(n.slice()));
   return T(s1,[s1,S(g,`En büyük balık ${mx}, en küçük balık ${mn}.`,"Aralarındaki fark kaç?",mx-mn)],"e_1f41f")});
