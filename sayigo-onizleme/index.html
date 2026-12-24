@@ -70260,9 +70260,9 @@ const YL={W:380,H:330,LY:150,
     // karakter
     let pv=S.pos,zy=0,yon=f.yon||1;
     if(S.an){const a=S.an,u=(S.t-a.t0)/a.her,i=Math.min(a.yol.length-2,Math.floor(u)),fr=clamp(u-i,0,1),va=a.yol[i],vb=a.yol[i+1];pv=va+(vb-va)*fr;zy=Math.sin(fr*Math.PI)*Math.min(40,Math.max(10,Math.abs(X(vb)-X(va))*.5));yon=vb>=va?1:-1;S.yon=yon;
-      if(u>=a.yol.length-1){const v=a.yol[a.yol.length-1];S.an=null;S.pos=v;S.acik=true;
-        if(this.son(f,S)===f.cev&&(f.tur!=="tahmin"||true)){S.okT=S.t;A.done()}
-        else{S.yan={t:S.t};const d=this.son(f,S)-f.cev;soyle(S,f.tur==="tahmin"?"Yengeç taşa basamadı. Adımları yeniden say.":f.tur==="boy"?(d<0?"Bayrağa varamadı. Adımı uzat.":"Bayrağı geçti. Adımı kısalt."):f.halka?"Yunus halkaya varamadı. Yolu yeniden kur.":"Yunus bayrağa varamadı. Yolu yeniden kur.");A.fail()}}}
+      if(u>=a.yol.length-1){const v=a.yol[a.yol.length-1];S.an=null;S.pos=v;
+        if(this.son(f,S)===f.cev){S.acik=true;S.okT=S.t;A.done()}
+        else{S.yan={t:S.t};const d=this.son(f,S)-f.cev;soyle(S,f.tur==="tahmin"?"Yengeç taşa basamadı. Adımları yeniden say.":f.tur==="boy"?(d<0?"Bayrağa varamadı. Adımı uzat.":"Bayrağı geçti. Adımı kısalt."):f.halka?(d<0?"Halka daha ileride kaldı. Yolu yeniden kur.":"Yunus halkayı geçti. Yolu yeniden kur."):"Yunus bayrağa varamadı. Yolu yeniden kur.");A.fail()}}}
     else if(S.yan&&!kil&&S.t-S.yan.t>150){S.yan=null;S.pos=f.bas}
     if(ok&&f.tur==="tahmin"){const u=clamp((S.t-S.okT)/90,0,1);pv=f.cev+((f.yon<0?f.lo+2:f.hi-2)-f.cev)*u;zy=Math.abs(Math.sin(u*9))*6}
     else if(ok)zy=Math.abs(Math.sin((S.t-S.okT)/7))*10*Math.max(0,1-(S.t-S.okT)/120);
@@ -70300,7 +70300,7 @@ function y2Gun(r){const b1=ri(r,2,8),s=ri(r,1,2)*10+b1,a=ri(r,3,4),p1=s+a*10,b=r
 // ---- Yunus Zıplaması (2. sınıf, 25 Ocak): onluk ve birlik adımlarla iki basamaklı toplama ve çıkarma
 function yzGun(r){for(let k=0;k<300;k++){const s=ri(r,2,3)*10+ri(r,1,4),n1=10+ri(r,1,4),p1=s+n1,n2=10+ri(r,5,9),p2=p1+n2,n3=10+ri(r,1,3),p3=p2-n3,n4=10+ri(r,4,9);
     if(p1%10+n2%10<10||p2%10<n3%10||p3%10>=n4%10||p2>88||p1%10+0>9||s%10+n1%10>9)continue;const p4=p3-n4,n5=20+ri(r,3,6),p5=p4+n5;
-    const T=(bas,cev,q,t,ip)=>{const lo=Math.floor((Math.min(bas,cev)-3)/10)*10,hi=Math.ceil((Math.max(bas,cev)+3)/10)*10;return ylTur({tur:"zipla",kar:"hr_dolphin",t,q,hint:ip,bas,cev,lo,hi,dug:[-10,-1,1,10],halka:1,isaret:bayraklar(lo,hi,10),soz:"Onluk ve birlik kutularıyla yolu kur.",okSoz:`${bas} ${cev>bas?"+":"−"} ${Math.abs(cev-bas)} = ${cev}`,ansTxt:`${bas} ${cev>bas?"+":"−"} ${Math.abs(cev-bas)} = ${cev}`})};
+    const T=(bas,cev,q,t,ip)=>{const lo=Math.floor((Math.min(bas,cev)-3)/10)*10,hi=Math.ceil((Math.max(bas,cev)+3)/10)*10;return ylTur({tur:"zipla",kar:"hr_dolphin",t,q,hint:ip,bas,cev,lo,hi,dug:cev>bas?[-1,1,10]:[-10,-1,1],halka:1,isaret:bayraklar(lo,hi,10),soz:"Onluk ve birlik kutularıyla yolu kur.",okSoz:`${bas} ${cev>bas?"+":"−"} ${Math.abs(cev-bas)} = ${cev}`,ansTxt:`${bas} ${cev>bas?"+":"−"} ${Math.abs(cev-bas)} = ${cev}`})};
     return[T(s,p1,`Yunus ${s} sayısında. ${n1} ileri zıplat, halkadan geçsin.`,"Zihinden toplama",`${n1} sayısında kaç onluk, kaç birlik var?`),
       T(p1,p2,`Yunus durduğu yerden ${n2} ileri gidecek. Yolunu kur.`,"Onluğu geçen toplama","Önce onluk, sonra birlik adımları at."),
       T(p2,p3,`Şimdi geri dönüyor. Yunusu ${n3} geri zıplat.`,"Zihinden çıkarma","Geri giderken de önce onluk, sonra birlik."),
@@ -70308,26 +70308,202 @@ function yzGun(r){for(let k=0;k<300;k++){const s=ri(r,2,3)*10+ri(r,1,4),n1=10+ri
       T(p4,p5,`Son zıplayış: yunusu ${n5} ileri götür.`,"Zihinden toplama","Önce onluk, sonra birlik adımları at.")]}
   throw new Error("yz üretilemedi")}
 // ---- Yunus Çarpım Yarışı (3. sınıf): adım boyu ve adım sayısı görülür
-function y3Gun(r){const b1=ri(r,2,4),k1=ri(r,3,5),b2=5,k2=ri(r,6,9),b3=ri(r,6,7),k3=ri(r,6,9),b4=ri(r,8,9),k4=ri(r,6,9),b5=ri(r,6,9),k5=ri(r,3,5);
-  const Z=(b,k,q,rk,ip)=>ylTur({tur:"zipla",kar:"hr_dolphin",t:"Çarpım tablosu",q,hint:ip,bas:0,cev:b*k,lo:0,hi:b*10,dug:[-b,b],halka:1,rakip0:0,rakip:rk*b,isaret:bayraklar(0,b*10,10,b*10),soz:`Her kutu ${b} sayı ilerletir.`,okSoz:`${k} × ${b} = ${b*k}`,ansTxt:`${k} × ${b} = ${b*k}`});
-  const B=(b,k,q,rk,ip)=>ylTur({tur:"zipla",kar:"hr_dolphin",t:"Bölmeye geçiş",q,hint:ip,bas:0,cev:b*k,lo:0,hi:b*10,dug:[-b,b],rakip0:0,rakip:rk*b,isaret:[{v:0,lab:0},{v:b*k,bayrak:1,lab:b*k,hedef:1}],soz:`Her kutu ${b} sayı ilerletir. Kaç adım gerek?`,okSoz:`${b*k} ÷ ${b} = ${k}`,ansTxt:`${b*k} ÷ ${b} = ${k}`});
-  return[Z(b1,k1,`Yunus her adımda ${b1} sayı ilerliyor. Kaplumbağayla yarışıyor: yunusu ${k1} adım yüzdür.`,3,"Adımları ritmik say."),
-    Z(b2,k2,`Şimdi adım boyu 5. Yunusu ${k2} adım yüzdür, halkadan geçsin.`,5,"Beşer beşer say."),
-    B(b3,k3,`Bayrak ${b3*k3} sayısında. Yunus ${ek(b3,"er")} ilerliyor. Tam bayrağa götür.`,5,`${b3} kaç kez toplanınca ${b3*k3} eder?`),
-    Z(b4,k4,`Adımlar uzadı: her adım ${b4} sayı. Yunusu ${k4} adım yüzdür.`,5,"Bildiğin bir çarpımdan başla, üstüne ekle."),
-    B(b5,k5,`Son bayrak ${b5*k5} sayısında. Yunus ${ek(b5,"er")} ilerliyor, bayrağa ulaştır.`,3,`${b5} kaç kez toplanınca ${b5*k5} eder?`)]}
-// ---- Yunus Bölme Yarışı (4. sınıf): geriye eşit adımlar (ölçme bölmesi) ve eşit adım boyu (paylaştırma)
-function y4Gun(r){const d1=ri(r,4,6),q1=ri(r,4,7),d2=ri(r,7,9),q2=ri(r,6,9),n3=ri(r,2,3),L3=ri(r,4,7)*10,n4=ri(r,4,6),L4=ri(r,6,9)*10,d5=ri(r,6,9),q5=ri(r,7,9);
-  const G=(d,q,qs,ip)=>ylTur({tur:"zipla",kar:"hr_dolphin",yon:-1,t:"Bölme tablosu",q:qs,hint:ip,bas:d*q,cev:0,lo:0,hi:d*10,dug:[-d,d],isaret:[{v:0,bayrak:1,bitis:1,lab:0,hedef:1},{v:d*q,lab:d*q}],rakip0:d*10,rakip:d*2,soz:`Her kutu ${d} sayı geri götürür. Kaç adım gerek?`,okSoz:`${d*q} ÷ ${d} = ${q}`,ansTxt:`${d*q} ÷ ${d} = ${q}`});
-  const P=(n,L,qs,ip)=>ylTur({tur:"boy",kar:"hr_dolphin",t:"Onlukları bölme",q:qs,hint:ip,bas:0,cev:n*L,kac:n,boy0:10,boyMin:10,lo:0,hi:n*L+Math.max(40,Math.round(n*L*.25/10)*10),dug:[-10,10],isaret:[{v:0,lab:0},{v:n*L,bayrak:1,lab:n*L,hedef:1}],soz:"Adım boyunu ayarla, son adım bayrağa konsun.",okSoz:`${n*L} ÷ ${n} = ${L}`,ansTxt:`${n*L} ÷ ${n} = ${L}`});
-  return[G(d1,q1,`Yunus ${d1*q1} sayısında, bitiş sıfırda. ${ek(d1,"er")} geri yüzdür, kaplumbağadan önce varsın.`,`${d1} kaç kez çıkınca sıfıra iner?`),
-    G(d2,q2,`Yeni tur: yunus ${d2*q2} sayısında. ${ek(d2,"er")} geri git, tam sıfıra var.`,`${d2} ile hangi sayı çarpılınca ${d2*q2} eder?`),
-    P(n3,L3,`Bayrak ${n3*L3} sayısında. Yunus ${n3} eşit adımda varacak. Adım boyunu ayarla.`,"Önce sıfırı ayır, böl, sonra sıfırı geri koy."),
-    P(n4,L4,`Bayrak uzakta: ${n4*L4}. Yunus ${n4} eşit adım atacak. Adım boyunu bul.`,"Adım boyu çarpı adım sayısı bayrağı vermeli."),
-    G(d5,q5,`Son tur: yunus ${d5*q5} sayısında. ${ek(d5,"er")} geri yüzdür, sıfıra ulaştır.`,`${d5} ile hangi sayı çarpılınca ${d5*q5} eder?`)]}
+function y3Gun(r){const Z=sec(r,[[[3,4],[4,3],[6,4],[8,3]],[[4,3],[6,3],[5,3],[9,4]],[[2,6],[3,4],[8,4],[7,4]],[[3,6],[9,2],[6,3],[9,3]],[[4,4],[8,2],[8,3],[7,3]]]);
+  const F=bayraklar(0,90,10,90);let p=0;const out=[];const rk=[20,40,60,80];
+  Z.forEach((q,i)=>{const b=q[0],k=q[1],bas=p,cev=p+b*k,hedef=i===2;p=cev;
+    const soru=i===0?`Yunus her adımda ${b} sayı ilerliyor. Kaplumbağayla yarışıyor: ${k} adım yüzdür.`:i===1?`Yunus ${bas} sayısında. Adım boyu ${b} oldu. ${k} adım daha yüzdür.`:i===2?`Bayrak ${cev} sayısında. Yunus ${ek(b,"er")} ilerliyor. Durduğu yerden bayrağa götür.`:`Adımlar uzadı: her adım ${b} sayı. Yunusu ${k} adım daha yüzdür.`;
+    const ans=i===0?`${k} × ${b} = ${cev}`:`${bas} + ${k} × ${b} = ${cev}`;
+    out.push(ylTur({tur:"zipla",kar:"hr_dolphin",t:hedef?"Bölmeye geçiş":"Çarpım tablosu",q:soru,hint:hedef?`Bayrağa kaç sayı kaldı? İçinde kaç tane ${b} var?`:"Adımları ritmik say.",bas,cev,lo:0,hi:90,dug:[-b,b],halka:hedef?0:1,rakip0:i?rk[i-1]:0,rakip:rk[i],isaret:hedef?F.concat([{v:cev,lab:cev,hedef:1}]):F,soz:`Her kutu ${b} sayı ilerletir.`,okSoz:ans,ansTxt:ans}))});
+  const b5=ri(r,6,9),k5=ri(r,3,5);out.push(ylTur({tur:"zipla",kar:"hr_dolphin",t:"Bölmeye geçiş",q:`Yeni yarış: bayrak ${b5*k5} sayısında. Yunus ${ek(b5,"er")} ilerliyor, bayrağa ulaştır.`,hint:`${b5} kaç kez toplanınca ${b5*k5} eder?`,bas:0,cev:b5*k5,lo:0,hi:90,dug:[-b5,b5],rakip0:0,rakip:30,isaret:F.concat([{v:b5*k5,lab:b5*k5,hedef:1}]),soz:`Her kutu ${b5} sayı ilerletir.`,okSoz:`${b5*k5} ÷ ${b5} = ${k5}`,ansTxt:`${b5*k5} ÷ ${b5} = ${k5}`}));
+  return out}
+// ---- Yunus Bölme Yarışı (4. sınıf): geriye eşit adımlar (ölçme bölmesi) ve eşit adım boyu (paylaştırma); turlar zincir
+function y4Gun(r){const Mq=sec(r,[[24,4],[24,6],[36,4],[36,6],[48,6]]),M=Mq[0],d2=Mq[1],d1=ri(r,7,9),k1=ri(r,2,Math.min(4,Math.floor((90-M)/d1))),P1=M+d1*k1,n3=ri(r,2,3),L3=ri(r,4,6)*10,T3=n3*L3,n4=ri(r,3,4),L4=ri(r,6,8)*10,T4=T3+n4*L4,d5=ri(r,6,9),q5=ri(r,7,9);
+  const F=bayraklar(0,90,10);
+  const G=(bas,cev,d,qs,ip,ans,rk0,rk1)=>ylTur({tur:"zipla",kar:"hr_dolphin",yon:-1,t:"Bölme tablosu",q:qs,hint:ip,bas,cev,lo:0,hi:90,dug:[-d,d],isaret:F.concat([{v:cev,lab:cev,hedef:1}]),rakip0:rk0,rakip:rk1,soz:`Her kutu ${d} sayı geri götürür. Kaç adım gerek?`,okSoz:ans,ansTxt:ans});
+  const P=(bas,n,L,qs,ip,hi)=>ylTur({tur:"boy",kar:"hr_dolphin",t:"Onlukları bölme",q:qs,hint:ip,bas,cev:bas+n*L,kac:n,boy0:10,boyMin:10,lo:0,hi,dug:[-10,10],isaret:[{v:0,lab:0},{v:bas,lab:bas},{v:bas+n*L,bayrak:1,lab:bas+n*L,hedef:1}].filter((q,i)=>i!==1||bas>0),soz:"Adım boyunu ayarla, son adım bayrağa konsun.",okSoz:`${n*L} ÷ ${n} = ${L}`,ansTxt:`${n*L} ÷ ${n} = ${L}`});
+  const hi=Math.ceil((T4+40)/50)*50;
+  return[G(P1,M,d1,`Yunus ${P1} sayısında, ilk bayrak ${M} sayısında. ${ek(d1,"er")} geri yüzdür, kaplumbağadan önce varsın.`,`Bayrağa kaç sayı var? İçinde kaç tane ${d1} var?`,`${P1-M} ÷ ${d1} = ${k1}`,90,60),
+    G(M,0,d2,`Yunus ${M} sayısında, bitiş sıfırda. ${ek(d2,"er")} geri git, tam sıfıra var.`,`${d2} ile hangi sayı çarpılınca ${M} eder?`,`${M} ÷ ${d2} = ${M/d2}`,60,10),
+    P(0,n3,L3,`Dönüş yolu: bayrak ${T3} sayısında. Yunus sıfırdan ${n3} eşit adımda varacak. Adım boyunu ayarla.`,"Önce sıfırı ayır, böl, sonra sıfırı geri koy.",hi),
+    P(T3,n4,L4,`Yunus ${T3} sayısında, yeni bayrak ${T4} sayısında. ${n4} eşit adım atacak. Adım boyunu bul.`,"Önce aradaki uzaklığı bul, sonra adım sayısına böl.",hi),
+    ylTur({tur:"zipla",kar:"hr_dolphin",yon:-1,t:"Bölme tablosu",q:`Yeni yarış: yunus ${d5*q5} sayısında. ${ek(d5,"er")} geri yüzdür, sıfıra ulaştır.`,hint:`${d5} ile hangi sayı çarpılınca ${d5*q5} eder?`,bas:d5*q5,cev:0,lo:0,hi:90,dug:[-d5,d5],isaret:F.concat([{v:0,lab:0,hedef:1}]),rakip0:90,rakip:20,soz:`Her kutu ${d5} sayı geri götürür.`,okSoz:`${d5*q5} ÷ ${d5} = ${q5}`,ansTxt:`${d5*q5} ÷ ${d5} = ${q5}`})]}
 const ylSpec=F=>Object.assign({},YL,{bg:denizBg});
 OYUN.ddalga={sinif:2,uret:ddGun,spec:ylSpec};OYUN.dyunus2={sinif:2,uret:y2Gun,spec:ylSpec};OYUN.yunus={sinif:2,uret:yzGun,spec:ylSpec};OYUN.dyunus3={sinif:3,uret:y3Gun,spec:ylSpec};OYUN.dyunus4={sinif:4,uret:y4Gun,spec:ylSpec};
 try{G.ddalga.task="Yengecin adımını bul, taşı konacağı sayıya koy";G.dyunus2.task="Her onluk bir bayrak: yunusu ileri geri yüzdür";G.dyunus3.task="Adım boyu ve adım sayısıyla çarp";G.dyunus4.task="Eşit adımlarla böl, yunusu bitişe götür";G.yunus.task="Onluk ve birlik adımlarla zihinden hesapla"}catch(e){zbErr("yl görev",e)}
+
+// =====================================================================================
+// 4) BATIK GEMİ HARİTASI (bhar1–4) — Barış abinin koordinat notu: yapı aynı (kartlar, harfli-sayılı harita, gizli kelime)
+//    Doğru karede sandık açılır, içinden harf çıkar ve hemen gizli kelimedeki yerine gider. Yanlış kare boş çıkar.
+//    Harita boş değil: ada, kaya, mercan, yelkenli (soluk; harf-sayı okumayı zorlaştırmaz).
+// =====================================================================================
+const BH_IK=["e_1f41f","e_1f980","e_1f422","e_1f420","e_1f421"],BH_HARF="ABCDEFGH";
+const BH_KEL={3:["KUM","SAL","ADA","KOY","BOT","SİS","DİP"],4:["İNCİ","GEMİ","ÇIPA","KAYA","KIYI","OLTA"],5:["DALGA","YOSUN","LİMAN","FENER","DENİZ","MİDYE","BALIK"],6:["HAZİNE","PUSULA","KAPTAN","MERCAN","YENGEÇ","SANDAL"]};
+const BH_SUS=["hr_rock","hr_coral","hr_palm_tree","hr_sailboat","hr_rock","hr_coral"];
+const BH_PLAN={1:[[3,3,3],[3,3,3],[3,4,3],[3,4,4],[3,4,4]],2:[[4,4,3],[4,4,3],[4,4,4],[4,5,4],[4,5,5]],3:[[5,5,4],[5,5,4],[5,5,5],[5,6,5],[5,6,6]],4:[[5,6,5],[5,6,5],[6,6,6],[6,6,6],[6,7,6]]};
+const BH_SORU={1:["Kartlardaki resmi ve sayıyı haritada bul. O kareye dokun, sandığı aç.","Her kart bir sandığın yerini söylüyor. Sandıkları aç, kelimeyi tamamla.","Önce resmin sütununu, sonra sayının satırını bul. Sandıklara dokun."],
+  2:["Kartlardaki kareleri haritada bul. Sandıkları aç, gizli kelimeyi tamamla.","Her kart bir sandığın yerini söylüyor. Hepsini aç, kelimeyi oku.","Önce harfin sütununu, sonra sayının satırını bul. Sandıklara dokun."]};
+BH_SORU[3]=BH_SORU[2];BH_SORU[4]=BH_SORU[2];
+function bhGun(g){return function(r){const kul=new Set(),out=[],sira=[0,1,2,1,0];BH_PLAN[g].forEach((p,i)=>{const R=p[0],C=p[1],k=p[2];let w;for(let d=0;d<40;d++){w=sec(r,BH_KEL[k]);if(!kul.has(w))break}kul.add(w);
+    const cells=karis(r,[...Array(R*C).keys()]).slice(0,k);const sus={};karis(r,[...Array(R*C).keys()]).slice(0,Math.max(2,Math.round(R*C*.28))).forEach((c,j)=>{sus[c]=BH_SUS[j%BH_SUS.length]});
+    out.push({R,C,ikon:g===1?1:0,hedef:cells,kel:w,sus,a:"harita-"+cells.join("."),t:k+" kare",q:BH_SORU[g][sira[i]],hint:g===1?"Resmin sütununda yukarı çık, sayının satırında dur.":"Harf sütunu, sayı satırı söyler. 1. satır en altta.",ansTxt:"Gizli kelime: "+w,celebMs:2600})});return out}}
+const BH={W:380,
+  geo(f,A){const cs=Math.min(60,Math.floor((A.W-70)/f.C),Math.floor(246/f.R)),w=f.C*cs,h=f.R*cs;return{x:(A.W-w)/2+14,y:66,cs,w,h}},
+  gerek(f){const G=this.geo(f,{W:380});return G.y+G.h+34+48+54},
+  kutu(f,A,c){const G=this.geo(f,A);return{x:G.x+(c%f.C)*G.cs,y:G.y+Math.floor(c/f.C)*G.cs,w:G.cs,h:G.cs}},
+  harfYer(f,A,k){const G=this.geo(f,A),L=f.hedef.length,bw=30,x0=A.W/2-(L*(bw+6)-6)/2+44;return{x:x0+k*(bw+6),y:G.y+G.h+40,w:bw,h:34}},
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.ac={};S.bos={};S.okT=null;S.harf=[...f.kel];
+    A.btn("Tamam",()=>{if(S.locked)return;if(Object.keys(S.ac).length<f.hedef.length){soyle(S,"Daha açılmamış sandık var. Kartlara bak.");return}S.okT=S.t;A.done()},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let c=0;c<f.R*f.C;c++){if(!hit(p,this.kutu(f,A,c)))continue;const k=f.hedef.indexOf(c);
+      if(k>=0){if(S.ac[k]==null){S.ac[k]=S.t;ses("goal");soyle(S,"Sandık açıldı, harf yerine gitti!")}return}
+      if(S.bos[c]==null){S.bos[c]=S.t;soyle(S,f.ikon?"Burada sandık yok. Önce resim, sonra sayı.":"Burada sandık yok. Önce harf, sonra sayı.");A.fail()}return}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,G=this.geo(f,A),kil=kilitli(),n=f.hedef.length,ok=S.locked&&S.okT!=null;
+    // kartlar
+    const cw=f.ikon?58:Math.min(50,(W-20)/n-6),gap=6,lx=(W-n*cw-(n-1)*gap)/2;
+    f.hedef.forEach((c,i)=>{const bx=lx+i*(cw+gap),by=8,acik=S.ac[i]!=null;x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.roundRect(bx+1,by+4,cw,40,8);x.fill();x.fillStyle=acik?"#d9f7e2":"#fff8e6";x.beginPath();x.roundRect(bx,by,cw,40,8);x.fill();x.strokeStyle=acik?"#3dbb8a":"#a0763c";x.lineWidth=acik?2.5:1.5;x.stroke();
+      const col=c%f.C,row=f.R-Math.floor(c/f.C);if(f.ikon){spr(x,BH_IK[col],bx+18,by+20,26);yaz(x,row,bx+43,by+21,20,"#3b2a14","900")}else yaz(x,BH_HARF[col]+row,bx+cw/2,by+21,19,"#3b2a14","900")});
+    // harita kâğıdı
+    x.save();x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.roundRect(G.x-34,G.y-6,G.w+46,G.h+38,10);x.fill();const pg=x.createLinearGradient(0,G.y,0,G.y+G.h);pg.addColorStop(0,"#fbefcf");pg.addColorStop(1,"#efd8a2");x.fillStyle=pg;x.beginPath();x.roundRect(G.x-36,G.y-10,G.w+46,G.h+38,10);x.fill();x.strokeStyle="rgba(120,70,20,.55)";x.lineWidth=1.5;x.stroke();x.restore();
+    for(let c=0;c<f.R*f.C;c++){const b=this.kutu(f,A,c),rr=Math.floor(c/f.C),cc=c%f.C;x.fillStyle=(rr+cc)%2?"#bfe6f5":"#a8dbf0";x.fillRect(b.x,b.y,b.w,b.h);
+      x.strokeStyle="rgba(255,255,255,.4)";x.lineWidth=1;x.beginPath();x.moveTo(b.x+5,b.y+b.h*.78);x.quadraticCurveTo(b.x+b.w*.3,b.y+b.h*.68,b.x+b.w*.5,b.y+b.h*.78);x.quadraticCurveTo(b.x+b.w*.7,b.y+b.h*.88,b.x+b.w-5,b.y+b.h*.78);x.stroke();
+      x.strokeStyle="rgba(100,60,20,.6)";x.lineWidth=1.2;x.strokeRect(b.x+.5,b.y+.5,b.w-1,b.h-1);
+      const k=f.hedef.indexOf(c);
+      if(k>=0&&S.ac[k]!=null){const u=clamp((S.t-S.ac[k])/40,0,1);x.fillStyle="rgba(255,235,150,.75)";x.beginPath();x.roundRect(b.x+3,b.y+3,b.w-6,b.h-6,6);x.fill();spr(x,"hr_package",b.x+b.w/2,b.y+b.h/2+2,b.w*.62,{sy:1+Math.sin(Math.min(1,u*2)*Math.PI)*.12})}
+      else{if(f.sus[c])spr(x,f.sus[c],b.x+b.w/2,b.y+b.h/2-2,b.w*.52,{al:.75});
+        if(S.bos[c]!=null){const u=(S.t-S.bos[c])/60;x.fillStyle="rgba(40,70,110,.28)";x.beginPath();x.ellipse(b.x+b.w/2,b.y+b.h*.6,b.w*.3,b.h*.16,0,0,PI2);x.fill();if(u<1){x.strokeStyle="rgba(255,255,255,"+(1-u)+")";x.lineWidth=1.5;for(let q=0;q<3;q++){x.beginPath();x.arc(b.x+b.w/2+(q-1)*8,b.y+b.h*.5-u*22-q*4,3+q,0,PI2);x.stroke()}}}}}
+    x.strokeStyle="#6b4423";x.lineWidth=2.5;x.strokeRect(G.x,G.y,G.w,G.h);
+    for(let rr=0;rr<f.R;rr++)yaz(x,f.R-rr,G.x-18,G.y+rr*G.cs+G.cs/2+1,Math.min(22,G.cs*.5),"#5a3c14","900");
+    for(let c=0;c<f.C;c++){const cx=G.x+c*G.cs+G.cs/2,cy=G.y+G.h+15;if(f.ikon)spr(x,BH_IK[c],cx,cy,Math.min(28,G.cs*.6));else yaz(x,BH_HARF[c],cx,cy,Math.min(22,G.cs*.5),"#5a3c14","900")}
+    // gizli kelime: açılan harf hemen yerine gider
+    const y0=this.harfYer(f,A,0);yaz(x,"Gizli kelime:",y0.x-58,y0.y+18,13,"#fff");
+    for(let k=0;k<n;k++){const b=this.harfYer(f,A,k),acik=S.ac[k]!=null,u=acik?clamp((S.t-S.ac[k]-14)/34,0,1):0;x.fillStyle=u>=1?"#fff3bf":"rgba(255,248,230,.92)";x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,7);x.fill();x.strokeStyle=u>=1?"#e0a100":"#a0763c";x.lineWidth=u>=1?2.5:1.5;x.stroke();
+      if(u>=1)yaz(x,S.harf[k],b.x+b.w/2,b.y+b.h/2+1+(ok?-Math.abs(Math.sin((S.t-S.okT)/7-k*.6))*4:0),20,"#7a4a00","900");else if(!acik)yaz(x,"?",b.x+b.w/2,b.y+b.h/2+1,16,"#c9a77a","900")}
+    for(let k=0;k<n;k++){if(S.ac[k]==null)continue;const u=clamp((S.t-S.ac[k]-14)/34,0,1);if(u<=0||u>=1){if(u<=0){const c=this.kutu(f,A,f.hedef[k]);x.fillStyle="#fff3bf";x.beginPath();x.arc(c.x+c.w/2,c.y+c.h/2-10,12,0,PI2);x.fill();yaz(x,S.harf[k],c.x+c.w/2,c.y+c.h/2-9,16,"#7a4a00","900")}continue}
+      const c=this.kutu(f,A,f.hedef[k]),b=this.harfYer(f,A,k),e=1-Math.pow(1-u,3),px=c.x+c.w/2+(b.x+b.w/2-c.x-c.w/2)*e,py=c.y+c.h/2-10+(b.y+b.h/2-c.y-c.h/2+10)*e-Math.sin(u*Math.PI)*26;x.fillStyle="#fff3bf";x.beginPath();x.arc(px,py,13,0,PI2);x.fill();x.strokeStyle="#e0a100";x.lineWidth=2;x.stroke();yaz(x,S.harf[k],px,py+1,17,"#7a4a00","900")}
+    const hepsi=Object.keys(S.ac).length>=n;
+    const soz=ok?"Gizli kelime: "+f.kel+"!":(S.msg&&S.t-S.msg.t<(kil?99999:170))?S.msg.m:hepsi?"Kelime tamam. Tamam'a bas.":f.ikon?"Önce resim, sonra sayı.":"Önce harf, sonra sayı.";
+    serit(x,W,H,{h:54,soz,mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
+[1,2,3,4].forEach(g=>{OYUN["bhar"+g]={sinif:g,uret:bhGun(g),spec:F=>Object.assign({},BH,{H:Math.max.apply(null,[300].concat(F.filter(f=>f&&f.hedef).map(f=>BH.gerek(f)))),bg:denizBg})}});
+
+// =====================================================================================
+// 5) KAPTANIN ŞİFRESİ (ksif1–4): alt alta işlem listesi ve harf tablosu yerine şifre kilidi.
+//    Kilidin her sayısının bir balık sürüsü var; miktar gözle görülür (işlem yazısı yok, en sonda özet).
+//    Çocuk sayıya dokunur, sürüsüne bakar, okla sayıyı ayarlar. Tamam'da doğru sayılar oturur, yanlış sayı sallanır, kilit açılmaz.
+// =====================================================================================
+const KS={W:380,H:346,
+  cark(f,i){const n=f.ip.length,w=n>3?86:104,g=6,x0=(380-n*w-(n-1)*g)/2;return{x:x0+i*(w+g),y:228,w,h:50}},
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.v=f.ip.map(()=>0);S.sel=0;S.dog=f.ip.map(()=>0);S.yan=f.ip.map(()=>-999);S.okT=null;
+    A.btn("Tamam",()=>{if(S.locked)return;let ilk=-1;f.ip.forEach((q,i)=>{if(S.v[i]===q.c)S.dog[i]=1;else{S.dog[i]=0;S.yan[i]=S.t;if(ilk<0)ilk=i}});
+      if(ilk<0){S.okT=S.t;A.done();return}S.sel=ilk;soyle(S,"Kilit açılmadı. Sallanan sayının sürüsünü yeniden say.");A.fail()},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.ip.length;i++){const b=this.cark(f,i);if(!hit(p,b))continue;const u=(p.x-b.x)/b.w;
+      if(S.sel!==i){S.sel=i;ses("pop");if(u>.3&&u<.7)return}
+      if(u<=.34){if(S.v[i]>0){S.v[i]--;S.dog[i]=0;ses("pop")}}else if(u>=.66){if(S.v[i]<9){S.v[i]++;S.dog[i]=0;ses("pop")}}return}},
+  suru(x,q,t,W){ // sürü: miktar gözle görülür
+    const X0=24,Y0=52,PW=W-48,PH=160;const n=q.n,nokta=q.nokta,cols=q.cols,rows=Math.ceil(n/cols),pit=nokta?Math.min(22,Math.floor(PW/cols),Math.floor(PH/rows)):Math.min(n<=10?46:34,Math.floor(PW/(cols+(q.bosluk?1:0))),Math.floor(PH/rows)),gw=cols*pit+(q.bosluk?pit*.6:0),gh=rows*pit,ox=X0+(PW-gw)/2+pit/2,oy=Y0+(PH-gh)/2+pit/2;
+    for(let i=0;i<n;i++){const c=i%cols,r_=Math.floor(i/cols),giden=i>=n-q.giden,ikinci=!giden&&i>=n-q.giden-q.ikinci;let cx=ox+c*pit+(q.bosluk&&c>=q.bosluk?pit*.6:0),cy=oy+r_*pit;
+      const yz=azHareket()?0:Math.sin(t*.05+i*1.3)*1.6;
+      if(nokta){x.save();x.globalAlpha=giden?.22:1;x.fillStyle=giden?"#fff":"#ffd24a";x.beginPath();x.arc(cx,cy+yz*.4,pit*.36,0,PI2);x.fill();x.restore()}
+      else spr(x,ikinci?"hr_tropical_fish":"hr_fish",cx+(giden?6+((t*.2)%8):0),cy+yz,pit*.82,{al:giden?.28:1,flip:giden?1:0})}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,kil=kilitli(),n=f.ip.length,ok=S.locked&&S.okT!=null;
+    // dört kilit: gün boyunca sırayla açılır
+    for(let k=0;k<4;k++){const acik=k<f.sira||(ok&&k===f.sira);spr(x,acik?"e_1f513":"e_1f512",W/2-63+k*42,24,k===f.sira?30:24,{al:k>f.sira?.55:1})}
+    // seçili sayının sürüsü
+    x.fillStyle="rgba(255,255,255,.16)";x.beginPath();x.roundRect(12,44,W-24,176,14);x.fill();
+    if(ok){spr(x,"e_1f513",W/2-40,132,70,{rot:Math.sin((S.t-S.okT)/8)*.1});spr(x,"hr_gem_stone",W/2+44,132-Math.abs(Math.sin((S.t-S.okT)/9))*10,54)}
+    else{this.suru(x,f.ip[S.sel],S.t,W);const b=this.cark(f,S.sel);x.fillStyle="rgba(255,255,255,.16)";x.beginPath();x.moveTo(b.x+b.w/2-12,220);x.lineTo(b.x+b.w/2+12,220);x.lineTo(b.x+b.w/2,228);x.closePath();x.fill()}
+    // şifre çarkları
+    for(let i=0;i<n;i++){const b=this.cark(f,i),sal=S.t-S.yan[i]<50?Math.sin((S.t-S.yan[i])*.9)*4:0,sec_=S.sel===i&&!ok,dog=S.dog[i]||ok;x.save();x.translate(sal,0);
+      x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.roundRect(b.x+1,b.y+4,b.w,b.h,12);x.fill();x.fillStyle=dog?"#d9f7e2":sec_?"#fff7d6":"#eef2f8";x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,12);x.fill();x.strokeStyle=dog?"#3dbb8a":sec_?"#ffb020":"#9aa7bd";x.lineWidth=sec_||dog?3:1.5;x.stroke();
+      yaz(x,S.v[i],b.x+b.w/2,b.y+b.h/2+1,26,"#22314d","900");if(!ok){yaz(x,"◀",b.x+15,b.y+b.h/2+1,17,S.v[i]>0?"#5b3fd6":"#c3c8d6","900");yaz(x,"▶",b.x+b.w-15,b.y+b.h/2+1,17,S.v[i]<9?"#5b3fd6":"#c3c8d6","900")}x.restore()}
+    const soz=ok?"Kilit açıldı!":(S.msg&&S.t-S.msg.t<(kil?99999:190))?S.msg.m:f.soz;
+    serit(x,W,H,{h:54,soz,mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
+// ipucu üreteçleri: c cevap (0–9), yazı yalnız en sondaki özet için
+const ksT=(r,mx)=>{const c=ri(r,3,mx),a=ri(r,1,c-1);return{c,n:c,cols:5,giden:0,ikinci:c-a,ozet:`${a} ile ${c-a} birlikte ${c}`,oz2:`${a} + ${c-a} = ${c}`}};
+const ksC=(r,lo,hi)=>{const a=ri(r,lo,hi),c=ri(r,Math.max(1,a-9),Math.min(9,a-1));return{c,n:a,cols:a>10?7:5,giden:a-c,ikinci:0,ozet:`${a} balıktan ${a-c} gitti, ${c} kaldı`,oz2:`${a} − ${a-c} = ${c}`}};
+const ksM=(r)=>{const q=sec(r,[[2,2],[2,3],[2,4],[3,2],[3,3],[4,2]]);return{c:q[0]*q[1],n:q[0]*q[1],cols:q[1],giden:0,ikinci:0,ozet:"",oz2:`${q[0]} × ${q[1]} = ${q[0]*q[1]}`}};
+const ksB=(r,nokta,mxk)=>{const k=ri(r,2,mxk),c=ri(r,2,9);return{c,n:k*c,cols:c,giden:0,ikinci:0,nokta:nokta||k*c>20?1:0,sat:k,ozet:"",oz2:`${k*c} ÷ ${k} = ${c}`}};
+const ksI=(r)=>{for(;;){const k=ri(r,3,8),m=ri(r,3,8),c=ri(r,1,9);if(k*m-c<10||k*m>64)continue;return{c,n:k*m,cols:m,giden:k*m-c,ikinci:0,nokta:1,ozet:"",oz2:`${k} × ${m} − ${k*m-c} = ${c}`}}};
+function ksGun(g){return function(r){const P={1:[[2,"T7"],[3,"T9"],[2,"C10"],[3,"K1"],[3,"C15"]],2:[[3,"T9"],[3,"C14"],[4,"K2"],[4,"C18"],[4,"C18"]],3:[[3,"M"],[3,"B5"],[4,"K3"],[4,"B9"],[4,"B9"]],4:[[3,"D6"],[4,"D9"],[3,"I"],[4,"K4"],[4,"I"]]}[g];
+  const uret=k=>k==="T7"?ksT(r,7):k==="T9"?ksT(r,9):k==="C10"?ksC(r,5,10):k==="C14"?ksC(r,11,14):k==="C15"?ksC(r,10,15):k==="C18"?ksC(r,12,18):k==="M"?ksM(r):k==="B5"?ksB(r,0,5):k==="B9"?ksB(r,0,9):k==="D6"?ksB(r,1,6):k==="D9"?ksB(r,1,9):ksI(r);
+  const kar={K1:["T9","C10"],K2:["T9","C18"],K3:["M","B9"],K4:["D9","I"]};
+  const S1=["Her sayının bir balık sürüsü var. Sürüyü say, kilidin sayısını oklarla ayarla.","Sayıya dokun, sürüsüne bak. Kaç balık varsa kilide onu yaz.","Kaptanın kilidi sayılarla açılır. Her sürüyü say, sayıları ayarla."];
+  const S2={T:"Sarı ve mavi balıkları birlikte say.",C:"Soluk balıklar gitti. Kalanları say, kilidin sayısını ayarla.",M:"Sıra sayısı ile bir sıradaki balığı birlikte düşün, hepsini bul.",B:"Balıklar eşit sıralara dizildi. Bir sırada kaç balık var? Kilide yaz.",D:"Noktalar eşit sıralara dizildi. Bir sırada kaç nokta var? Kilide yaz.",I:"Soluk noktalar gitti. Kalan noktaları bul, kilidin sayısını ayarla.",K:S1[1]};
+  const IP={T:"İki rengi birlikte say.",C:"Yalnız parlak balıkları say.",M:"Sıraları tek tek topla.",B:"Bir sırayı say; bütün sıralar eşit.",D:"Bir sırayı say; bütün sıralar eşit.",I:"Bütün noktalardan soluk olanları çıkar.",K:"Her sürüye ayrı ayrı bak."};
+  const out=[];P.forEach((p,i)=>{const n=p[0],k=p[1],ip=[];const gor=new Set();for(let j=0;j<n;j++){let q;for(let d=0;d<30;d++){q=uret(kar[k]?kar[k][j%2]:k);const key=q.oz2;if(!gor.has(key)&&!(j>0&&ip[j-1].c===q.c))break}gor.add(q.oz2);if(q.nokta==null)q.nokta=0;if(k[0]==="T")q.bosluk=0;ip.push(q)}
+    const h=k[0];const ozet=ip.map(q=>g===1?q.ozet:q.oz2).join(g===1?". ":",  ");
+    out.push({ip,sira:Math.min(i,3),a:"sifre-"+ip.map(q=>q.c).join(""),t:({T:"Toplama",C:"Çıkarma",M:"Çarpma",B:"Bölme",D:"Bölme",I:"İki işlem",K:"Karışık"})[h],q:i===0?S1[0]:i===4?S1[1]:h==="K"?S1[2]:S2[h],hint:IP[h],soz:"Sayıya dokun, oklarla ayarla.",ansTxt:"Şifre "+ip.map(q=>q.c).join(" ")+(g===1?"":": "+ozet),celebMs:2600})});
+  return out}}
+[1,2,3,4].forEach(g=>{OYUN["ksif"+g]={sinif:g,uret:ksGun(g),spec:F=>Object.assign({},KS,{bg:denizBg})}});
+try{[1,2,3,4].forEach(g=>{G["ksif"+g].task="Balık sürülerini say, kilidin şifresini bul"})}catch(e){}
+
+// =====================================================================================
+// 6) 1. SINIF OCAK: Yunus Yarışı (dyaris), Kabarcık Ritmi (kabarcik), Pusula (ypus1). 20'ye kadar, + ve − işareti yok.
+// =====================================================================================
+// ---- dyaris: sayı yolu motoru, birer birer ileri ve geri sayma; rakip kaplumbağa; her tur yunusun durduğu sayıdan
+function d1Gun(r){const F=[0,5,10,15,20].map(v=>({v,bayrak:1,lab:v,bitis:v===20}));const s=ri(r,2,5),k1=ri(r,2,3),p1=s+k1,k2=ri(r,1,2),p2=p1-k2,k3=ri(r,4,6),p3=p2+k3,ort={tur:"zipla",kar:"hr_dolphin",lo:0,hi:20,isaret:F,dug:[-1,1]};
+  const T=(bas,cev,q,t,ip,rk0,rk,halka)=>ylTur(Object.assign({},ort,{bas,cev,q,t,hint:ip,halka:halka?1:0,rakip0:rk0,rakip:rk,soz:"Her kutu bir sayı yüzdürür.",okSoz:cev>bas?`${bas} sayısından ${cev-bas} ileri: ${cev}`:`${bas} sayısından ${bas-cev} geri: ${cev}`,ansTxt:cev>bas?`${bas} sayısından ${cev-bas} ileri: ${cev}`:`${bas} sayısından ${bas-cev} geri: ${cev}`}));
+  return[T(s,p1,`Yunus ${s} sayısında. Kaplumbağayla yarışıyor. Yunusu ${k1} sayı ileri yüzdür.`,"İleri sayma","Her adımda bir sonraki sayıya geçer.",0,5,1),
+    T(p1,p2,`Dalga yunusu geri itti. Yunusu ${k2} sayı geri yüzdür.`,"Geri sayma","Geri giderken sayılar küçülür.",5,9,1),
+    T(p2,p3,`Yunus hızlandı. Durduğu yerden ${k3} sayı ileri gitsin.`,"İleri sayma","Parmağınla çizgileri tek tek say.",9,13,1),
+    T(p3,20,"Bitiş bayrağı 20 sayısında. Yunusu birer birer bitişe götür.","20'ye kadar sayma","Bitişe kaç çizgi kaldı, say.",13,18,0),
+    T(18,18-ri(r,3,5),"Dönüş yarışı: yunus 18 sayısında. Halkaya kadar geri yüzdür.","Geri sayma","Geri giderken sayılar küçülür.",20,15,1)].map((f,i)=>{if(i===4){f.q=`Dönüş yarışı: yunus 18 sayısında. Yunusu ${18-f.cev} sayı geri yüzdür.`}return f})}
+OYUN.dyaris={sinif:1,uret:d1Gun,spec:ylSpec};
+// ---- kabarcik: sayılı kabarcıkları ritmik sayma sırasıyla patlat; sıra üstteki ipe dizilir; son kabarcıktaki balık kurtulur
+const KB={W:380,H:340,
+  yer(f,i){const c=i%3,r_=Math.floor(i/3);return{x:70+c*120+(r_%2?18:-10),y:104+r_*74}},
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.pat=[];S.sal={};S.okT=null;
+    A.btn("↩ Baştan",()=>{if(S.locked)return;S.pat=[]});
+    A.btn("Tamam",()=>{if(S.locked)return;if(S.pat.length<f.dizi.length){soyle(S,"Daha patlatılacak kabarcık var.");return}S.okT=S.t;A.done()},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.kab.length;i++){const v=f.kab[i];if(S.pat.includes(v))continue;const q=this.yer(f,i),y=q.y+Math.sin(S.t*.04+i*1.7)*5;if(Math.hypot(p.x-q.x,p.y-y)>34)continue;
+      if(v===f.dizi[S.pat.length]){S.pat.push(v);ses("pop")}else{S.sal[v]=S.t;soyle(S,"Bu kabarcık patlamadı. Sıradaki sayı hangisi?");A.fail()}return}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,kil=kilitli(),ok=S.locked&&S.okT!=null,n=f.dizi.length;
+    // ip: patlatılan sayılar sırayla dizilir (eşit aralık)
+    const iw=Math.min(52,(W-40)/n),ix=(W-n*iw)/2;x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=2;x.beginPath();x.moveTo(ix,36);x.lineTo(ix+n*iw,36);x.stroke();
+    for(let k=0;k<n;k++){const cx=ix+k*iw+iw/2,dolu=k<S.pat.length||k===0&&false;x.fillStyle=dolu?"#fff":"rgba(255,255,255,.25)";x.beginPath();x.arc(cx,36,16,0,PI2);x.fill();if(dolu)yaz(x,f.dizi[k],cx,37,15,"#1f5fa8","900");else if(k===0&&f.ilkGoster)yaz(x,f.dizi[0],cx,37,15,"rgba(255,255,255,.9)","900")}
+    f.kab.forEach((v,i)=>{const q=this.yer(f,i),son=v===f.dizi[n-1];const pi=S.pat.indexOf(v);if(pi>=0){if(son){const u=ok?clamp((S.t-S.okT)/80,0,1):0;spr(x,"hr_fish",q.x+u*60,q.y-u*30+Math.sin(S.t/9)*3,34,{flip:1})}return}
+      const sal=S.sal[v]!=null&&S.t-S.sal[v]<40?Math.sin((S.t-S.sal[v])*.9)*5:0,y=q.y+(azHareket()?0:Math.sin(S.t*.04+i*1.7)*5),R=30;
+      if(son)spr(x,"hr_fish",q.x+sal,y+8,24,{al:.8});
+      x.save();const g=x.createRadialGradient(q.x+sal-R*.35,y-R*.4,R*.1,q.x+sal,y,R);g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(.4,"rgba(200,235,255,.5)");g.addColorStop(1,"rgba(150,190,255,.6)");x.fillStyle=g;x.beginPath();x.arc(q.x+sal,y,R,0,PI2);x.fill();x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=2;x.stroke();x.restore();yaz(x,v,q.x+sal,y-(son?8:0)+1,20,"#17406e","900")});
+    const soz=ok?"Balık kurtuldu!":(S.msg&&S.t-S.msg.t<(kil?99999:170))?S.msg.m:S.pat.length>=n?"Hepsi patladı. Tamam'a bas.":f.soz;
+    serit(x,W,H,{h:54,soz,mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
+function kbGun(r){const T=(bas,ad,n,q,t,soz,ip)=>{const dizi=[];for(let i=0;i<n;i++)dizi.push(bas+i*ad);const kul=new Set(dizi),cel=[];for(let d=0;cel.length<9-n&&d<200;d++){const v=ri(r,Math.max(1,Math.min(bas,dizi[n-1])-2),Math.min(20,Math.max(bas,dizi[n-1])+2));if(!kul.has(v)){kul.add(v);cel.push(v)}}
+    return{dizi,kab:karis(r,dizi.concat(cel)),ilkGoster:1,a:"kab-"+dizi.join("."),t,q,hint:ip,soz,ansTxt:dizi.join(", "),celebMs:2600}};
+  const a=ri(r,2,5),b=ri(r,9,12),c=ri(r,1,2)*2,d=ri(r,8,10)*2;
+  return[T(a,1,5,`${a} sayısından başla, birer birer ileri say. Kabarcıkları sırayla patlat.`,"İleri sayma","Sıradaki sayının kabarcığına dokun.","Bir sonraki sayı bir fazladır."),
+    T(b,-1,5,`Şimdi geri say: ${b} sayısından başla. Kabarcıkları sırayla patlat.`,"Geri sayma","Geri sayarken sayılar küçülür.","Bir önceki sayı bir eksiktir."),
+    T(c,2,5,`${c} sayısından başla, ikişer ikişer say. Son kabarcıktaki balığı kurtar.`,"İkişer sayma","İkişer sayarken bir sayı atlanır.","Her seferinde bir sayıyı atla."),
+    T(d,-2,5,`İkişer ikişer geri say: ${d} sayısından başla. Balığa ulaş.`,"İkişer geri sayma","Geri sayarken de bir sayı atlanır.","Küçülerek git, her seferinde bir sayı atla."),
+    T(5,5,4,"5 sayısından başla, beşer beşer say. Kabarcıkları sırayla patlat.","Beşer sayma","Beşer sayarken 5, 10 diye gider.","Bir elin parmakları kadar ekle.")]}
+OYUN.kabarcik={sinif:1,uret:kbGun,spec:F=>Object.assign({},KB,{bg:denizBg})};
+// ---- ypus1: pusula ibresini çeyrek dönüşlerle çevir; Tamam'da balık ibrenin gösterdiği yere yüzer
+const YP_H=[["hr_palm_tree","adaya",0,-1],["hr_rock","kayaya",1,0],["hr_coral","mercana",0,1],["hr_sailboat","yelkenliye",-1,0]];
+const YP={W:380,H:340,CX:190,CY:150,
+  kut(f){const D=f.dug,w=150,g=10,x0=(380-D.length*w-(D.length-1)*g)/2;return D.map((d,i)=>({d,x:x0+i*(w+g),y:236,w,h:44}))},
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.yon=f.bas;S.aci=f.bas;S.gec=[];S.an=null;S.yan=null;S.okT=null;
+    A.btn("↩ Geri al",()=>{if(S.locked||S.an||!S.gec.length)return;S.yon-=S.gec.pop()});
+    A.btn("Tamam",()=>{if(S.locked||S.an)return;if(!S.gec.length){soyle(S,"Önce ibreyi çevir.");return}S.an={t0:S.t}},"")},
+  down(p,S,A){const f=S.f;if(S.locked||S.an)return;S.yan=null;for(const b of this.kut(f)){if(hit(p,b)){if(S.gec.length>=8)return;S.yon+=b.d;S.gec.push(b.d);ses("pop");return}}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,kil=kilitli(),ok=S.locked&&S.okT!=null,CX=this.CX,CY=this.CY,R=92;
+    S.aci+=(S.yon-S.aci)*.2;const ym=((S.yon%4)+4)%4;
+    YP_H.forEach((h,i)=>{const hx=CX+h[2]*(R+44),hy=CY+h[3]*(R-6);if(i===f.hedef){x.fillStyle="rgba(255,216,92,.35)";x.beginPath();x.arc(hx,hy,30,0,PI2);x.fill()}spr(x,h[0],hx,hy,40)});
+    // pusula (ölçü aleti)
+    x.save();x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.arc(CX,CY,46,0,PI2);x.fill();x.strokeStyle="#7a4a1c";x.lineWidth=3;x.stroke();for(let k=0;k<4;k++){const a=k*Math.PI/2;x.beginPath();x.moveTo(CX+Math.sin(a)*38,CY-Math.cos(a)*38);x.lineTo(CX+Math.sin(a)*45,CY-Math.cos(a)*45);x.stroke()}
+    x.translate(CX,CY);x.rotate(S.aci*Math.PI/2);x.fillStyle="#e5484d";x.beginPath();x.moveTo(0,-38);x.lineTo(9,0);x.lineTo(-9,0);x.closePath();x.fill();x.fillStyle="#9aa7bd";x.beginPath();x.moveTo(0,30);x.lineTo(7,0);x.lineTo(-7,0);x.closePath();x.fill();x.fillStyle="#7a4a1c";x.beginPath();x.arc(0,0,5,0,PI2);x.fill();x.restore();
+    // balık: Tamam'da ibrenin gösterdiği yere yüzer
+    let bx=CX,by=CY+30;if(S.an||S.yan||ok){const h=YP_H[ym],u=S.an?clamp((S.t-S.an.t0)/70,0,1):1,e=1-Math.pow(1-u,2);bx=CX+(h[2]*(R+44)-0)*e;by=CY+30+(h[3]*(R-6)-30)*e;
+      if(S.an&&u>=1){S.an=null;if(ym===f.hedef){S.okT=S.t;A.done()}else{S.yan={t:S.t};soyle(S,"Balık "+YP_H[ym][1]+" gitti. İbreyi yeniden çevir.");A.fail()}}}
+    if(S.yan&&!kil&&S.t-S.yan.t>150)S.yan=null;
+    spr(x,"hr_fish",bx,by+Math.sin(S.t/12)*2,34,{flip:bx>=CX?1:0});
+    if(!ok)this.kut(f).forEach(b=>{x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.roundRect(b.x+1,b.y+3,b.w,b.h,11);x.fill();x.fillStyle="#fff7e0";x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,11);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=2;x.stroke();yaz(x,b.d>0?"sağa çeyrek dön ↻":"↺ sola çeyrek dön",b.x+b.w/2,b.y+b.h/2+1,13,"#5b3fd6","900")});
+    const soz=ok?"Balık "+YP_H[f.hedef][1]+" ulaştı!":(S.msg&&S.t-S.msg.t<(kil?99999:190))?S.msg.m:"Kırmızı uç balığın gideceği yeri gösterir.";
+    serit(x,W,H,{h:54,soz,mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
+function ypGun(r){let bas=ri(r,0,3);const T=(fark,dug,q,t,ip)=>{const hedef=((bas+fark)%4+4)%4;const f={bas,hedef,dug,a:"pus-"+bas+hedef+dug.length,t,q:q(YP_H[hedef][1]),hint:ip,ansTxt:"İbre "+YP_H[hedef][1].replace(/[ae]$/,"")+"yı gösterdi".replace("yı",""),celebMs:2600};f.ansTxt="Balık "+YP_H[hedef][1]+" ulaştı";bas=hedef;return f};
+  return[T(1,[-1,1],h=>`Balık ${h} gitmek istiyor. Pusulanın kırmızı ucunu oraya çevir.`,"Sağa dönüş","Sağa dönüş saat yönündedir."),
+    T(-1,[-1,1],h=>`Şimdi balığı ${h} gönder. İbreyi çeyrek dönüşle çevir.`,"Sola dönüş","Sola dönüş saatin tersinedir."),
+    T(2,[-1,1],h=>`Balık ${h} gidecek. İbreyi kaç çeyrek çevirmek gerekir?`,"Yarım dönüş","İki çeyrek dönüş yarım dönüş eder."),
+    T(-1,[1],h=>`Yalnız sağa dönülebiliyor. Balığı ${h} ulaştır.`,"Üç çeyrek dönüş","Sağa dönmeye devam et, sayarak ilerle."),
+    T(1,[-1],h=>`Yalnız sola dönülebiliyor. Balığı ${h} gönder.`,"Üç çeyrek dönüş","Sola dönmeye devam et, sayarak ilerle.")]}
+OYUN.ypus1={sinif:1,uret:ypGun,spec:F=>Object.assign({},YP,{bg:denizBg})};
+try{G.dyaris.task="Birer birer say, yunusu bitişe götür";G.kabarcik.task="Kabarcıkları sayma sırasıyla patlat";G.ypus1.task="Pusulayı çevir, balığı gideceği yere gönder"}catch(e){}
 
 // =====================================================================================
 // 9) KAYIT: tur verisi (dailyFacts) ve motorlar (ENGINES)
@@ -70618,11 +70794,45 @@ SAHNE.inci={
     S.inc.forEach(q=>{const px=lerp(q.sx,q.tx,u),py=lerp(q.sy,q.ty,u);x.save();if(q.b===0&&sol<1)x.globalAlpha=sol;if(q.d)Z.inciOn(x,px,py,IR);else Z.inci(x,px,py,IR);x.restore()});
     if(S.coz[0]&&u<.05){const nb=1+.08*Math.sin(t/9);x.save();x.strokeStyle="#ffd85c";x.lineWidth=3;x.beginPath();x.roundRect(3,37,190,114,12);x.stroke();x.translate(98,94);x.scale(nb,nb);x.fillStyle="#ffd85c";x.beginPath();x.arc(0,0,11,0,TAU);x.fill();x.strokeStyle="#7a5a00";x.lineCap="round";x.beginPath();x.moveTo(-5,0);x.lineTo(5,0);x.moveTo(0,-5);x.lineTo(0,5);x.stroke();x.restore()}
     oktiSoz(x,S,280)}};
-Z.FIN.dhata=(g,r)=>{let a,b,kap,c;for(let i=0;i<300;i++){a=Z.ri(r,21,36);b=Z.ri(r,11,Math.min(28,a-5));kap=Z.sec(r,[50,60]);c=kap-a-b;if(a%10===0||b%10===0||a%10+b%10>9||c<6||c>35)continue;if(new Set([c,a+b,kap-a]).size<3)continue;break}
-  const yol=Z.karis(r,[["topla","İki dalışın incilerini toplarız."],["cikar",`${Z.ek(a,"den")} ${Z.ek(b,"i")} çıkarırız.`],["kapekle",`${kap} ile ${Z.ek(a,"i")} toplarız.`]]),yan=Z.karis(r,[c+10,kap-a,a+b].concat(c>12?[c-10,c-10]:[])).filter((q,i,A)=>q!==c&&A.indexOf(q)===i).slice(0,2),say=[c].concat(yan).sort((p,q)=>p-q);
-  return{tur:"B",kalip:"inci",baglam:"Okti iki dalışın incilerini keseye koyacak.",veri:{a,b,kap,cevap:c},
-    asama:[{soru:"Kalan boş yeri bulmak için önce ne yapmalıyız?",siklar:yol.map(y=>y[1]),yollar:yol.map(y=>y[0]),dogru:yol.findIndex(y=>y[0]==="topla"),ipucu:"Bütün inciler keseye girecek. Önce kaç inci olduğunu bulmalıyız.",aciklama:"Önce iki dalışın incilerini toplarız.",cevapTxt:"önce iki dalışın incilerini toplarız"},
-           {soru:"Kesede kaç incilik boş yer kalır?",siklar:say.map(String),dogru:say.indexOf(c),ipucu:"Önce iki dalışı topla. Sonra kesenin alabileceği sayıdan çıkar.",aciklama:`${a} + ${b} = ${a+b}. Kesede ${kap} − ${a+b} = ${c} incilik yer kalır.`}],
+/* B (yeni): Ajan 1'in Dalgıcın Defteri sahnesiyle aynı dünya: gözlüklü yüzücü, tekne, kese (para torbası), altın destesi (10) ve tek altın, sandıkta yuvalar */
+Z._deste=null;
+Z.deste=(x,cx,cy,al)=>{const im=Z.im("hr_coin");if(!im)return;if(!Z._deste){const c=document.createElement("canvas");c.width=52;c.height=176;const y=c.getContext("2d");for(let k=0;k<10;k++)y.drawImage(im,0,176-34-k*15.6,52,34);Z._deste=c}x.save();if(al!=null)x.globalAlpha*=al;x.drawImage(Z._deste,cx-6.5,cy-22,13,44);x.restore()};
+const AY=[58,104],SY=150,AX0=44;
+SAHNE.altin={
+  kur(S){const v=S.v,n=v.kap/10,sx0=150,I=[];let s=0,l=0;const T=Math.floor(v.a/10)+Math.floor(v.b/10);
+    [v.a,v.b].forEach((q,bi)=>{const t=Math.floor(q/10),e=q%10;for(let i=0;i<t;i++)I.push({d:1,sx:AX0+i*16,sy:AY[bi],tx:sx0+s*17,ty:SY,b:bi}),s++;for(let k=0;k<e;k++)I.push({d:0,sx:AX0+t*16+8+k*21,sy:AY[bi],tx:sx0+T*17,ty:SY+19.6-l*4.36,b:bi}),l++});
+    S.alt=I;S.san={n,sx0,T,L:l}},
+  olay(S){const v=S.v,o=S.olay,a0=S.u.asama[0];
+    if(o.tip==="yanlis"&&o.as===0){o.yol=a0.yollar[o.i];o.soz=o.yol==="cikar"?"Çıkarırsak altın azalır. Oysa hepsi sandığa girecek.":`Sandık şimdi boş. ${v.kap}, alabileceği altın sayısı.`}
+    else if(o.tip==="yanlis")o.soz="Boş kalan yuvaları say.";
+    else if(o.as===0)o.soz=o.tip==="dogru"?"Evet! Önce altınları toplarız.":"Önce altınları toplarız.";
+    else o.soz=o.tip==="dogru"?`Sandıkta ${v.cevap} altınlık yer kaldı!`:"Boş yuvaları birlikte sayalım."},
+  ciz(x,S){const v=S.v,t=S.t,o=S.olay,K=S.san;
+    // su yüzeyi: yüzücü ve tekne; halat sandığa iner
+    x.save();x.fillStyle="rgba(255,255,255,.35)";x.fillRect(0,0,FW,24);x.strokeStyle="#8a6a3a";x.lineWidth=2;x.beginPath();x.moveTo(322,24);x.lineTo(322,SY-26);x.stroke();x.restore();
+    Z.spr(x,"hr_person_swimming",262,17+Math.sin(t/20)*1.2,30);Z.spr(x,"e_1f6e5",322,15+Math.sin(t/24)*1.2,32);
+    Z.kum(x,FW,180,FH);
+    let u=0;if(S.coz[1])u=Z.yum((t-S.coz[1])/40);else if(o&&o.tip==="yanlis"&&o.as===1){const e=t-o.t;u=e<40?Z.yum(e/40):e<200?1:e<236?1-Z.yum((e-200)/36):0}
+    // keseler
+    [v.a,v.b].forEach((q,bi)=>{Z.panel(x,6,AY[bi]-23,240,46,{zemin:"rgba(255,255,255,.2)",r:10});Z.spr(x,"hr_money_bag",22,AY[bi],30);Z.hap(x,(bi+1)+". kese: "+q,300,AY[bi],13,{pd:8})});
+    if(S.coz[0]&&u<.05){x.save();x.strokeStyle="#ffd85c";x.lineWidth=3;x.beginPath();x.roundRect(3,AY[0]-26,246,98,12);x.stroke();const nb=1+.08*Math.sin(t/9);x.translate(232,81);x.scale(nb,nb);x.fillStyle="#ffd85c";x.beginPath();x.arc(0,0,11,0,TAU);x.fill();x.strokeStyle="#7a5a00";x.lineCap="round";x.beginPath();x.moveTo(-5,0);x.lineTo(5,0);x.moveTo(0,-5);x.lineTo(0,5);x.stroke();x.restore()}
+    // sandık ve yuvaları
+    const SB={x:56,y:SY-27,w:298,h:54};x.save();x.fillStyle="rgba(10,40,80,.22)";x.beginPath();x.roundRect(SB.x+1,SB.y+3,SB.w,SB.h,9);x.fill();const g=x.createLinearGradient(0,SB.y,0,SB.y+SB.h);g.addColorStop(0,"#d3a165");g.addColorStop(1,"#b57c40");x.fillStyle=g;x.beginPath();x.roundRect(SB.x,SB.y,SB.w,SB.h,9);x.fill();x.strokeStyle="#6e4520";x.lineWidth=2;x.stroke();x.restore();
+    Z.yazi(x,"Sandık",102,SY-9,13,"#4a2c0a");Z.yazi(x,v.kap+" altın alır",102,SY+9,12,"#4a2c0a");
+    const yuva=(i,renk,w)=>{x.save();x.setLineDash(renk?[]:[3,3]);x.strokeStyle=renk||"rgba(90,60,20,.75)";x.lineWidth=w||1.6;x.fillStyle="rgba(255,255,255,.28)";x.beginPath();x.roundRect(K.sx0+i*17-7.5,SY-23,15,46,4);x.fill();x.stroke();x.restore()};
+    for(let i=0;i<K.n;i++)yuva(i);
+    if(o&&o.tip==="yanlis"&&o.as===0&&o.yol==="kapekle"&&t-o.t<160&&Math.floor((t-o.t)/12)%2===0)Z.halka(x,SB,"#ffd85c",3);
+    if(u>=1){const renk=S.coz[1]?"#2fd27c":"#ffb020";x.save();x.globalAlpha=.6+.4*Math.sin(t/7);for(let i=K.T+(K.L>0?1:0);i<K.n;i++)yuva(i,renk,2.6);
+      if(K.L>0){x.strokeStyle=renk;x.lineWidth=2.4;x.beginPath();x.roundRect(K.sx0+K.T*17-7.5,SY-23,15,46-K.L*4.36-2,4);x.stroke()}x.restore();
+      if(S.coz[1]&&t-S.coz[1]>50)Z.hap(x,v.cevap+" boş yer",K.sx0+K.n*17+34,SY,12,{pd:7})}
+    const sol=o&&o.tip==="yanlis"&&o.as===0&&o.yol==="cikar"&&t-o.t<150?(.35+.3*Math.abs(Math.sin((t-o.t)/10))):1;
+    S.alt.forEach(q=>{const px=lerp(q.sx,q.tx,u),py=lerp(q.sy,q.ty,u),al=q.b===0&&sol<1?sol:null;if(q.d)Z.deste(x,px,py,al);else{const s=lerp(20,13,u);x.save();x.translate(px,py);x.scale(1,lerp(1,.55,u));Z.spr(x,"hr_coin",0,0,s,{alpha:al});x.restore()}});
+    oktiSoz(x,S,290)}};
+Z.FIN.dhata=(g,r)=>{let a,b,kap,c;for(let i=0;i<300;i++){a=Z.ri(r,21,37);b=Z.ri(r,11,Math.min(28,a-5));kap=Z.sec(r,[50,60]);c=kap-a-b;if(a%10===0||b%10===0||a%10+b%10>9||a%10>8||c<6||c>35)continue;if(new Set([c,a+b,kap-a]).size<3)continue;break}
+  const yol=Z.karis(r,[["topla","İki kesenin altınlarını toplarız."],["cikar",`${Z.ek(a,"den")} ${Z.ek(b,"i")} çıkarırız.`],["kapekle",`${kap} ile ${Z.ek(a,"i")} toplarız.`]]),yan=Z.karis(r,[c+10,kap-a,a+b].concat(c>12?[c-10,c-10]:[])).filter((q,i,A)=>q!==c&&A.indexOf(q)===i).slice(0,2),say=[c].concat(yan).sort((p,q)=>p-q);
+  return{tur:"B",kalip:"altin",baglam:"Dalgıç iki kese altını sandığa koyacak.",veri:{a,b,kap,cevap:c},
+    asama:[{soru:"Kalan boş yeri bulmak için önce ne yapmalıyız?",siklar:yol.map(y=>y[1]),yollar:yol.map(y=>y[0]),dogru:yol.findIndex(y=>y[0]==="topla"),ipucu:"Bütün altınlar sandığa girecek. Önce kaç altın olduğunu bulmalıyız.",aciklama:"Önce iki kesenin altınlarını toplarız.",cevapTxt:"önce iki kesenin altınlarını toplarız"},
+           {soru:"Sandıkta kaç altınlık boş yer kalır?",siklar:say.map(String),dogru:say.indexOf(c),ipucu:"Önce iki keseyi topla. Sonra sandığın alabileceği sayıdan çıkar.",aciklama:`${a} + ${b} = ${a+b}. Sandıkta ${kap} − ${a+b} = ${c} altınlık yer kalır.`}],
     ozet:`${a} + ${b} = ${a+b}, ${kap} − ${a+b} = ${c}`}};
 
 /* ---------- C · Dalga Örüntüsü: sayılı dalgalar, yengeç eşit adımlarla kayaya gider ---------- */
@@ -70717,7 +70927,97 @@ if(typeof nextRound==="function"&&!window.zb2NR){window.zb2NR=1;const _n=nextRou
 }catch(e){zHata("final",e)}
 
 /* ============================== BÖLÜM 3 · OCAK 3–4. SINIF DÜZELTMELERİ ============================== */
-/* (denetimden sonra eklenecek) */
+try{
+// 3.1 · Boş Tamam yanlış sayılmasın: çocuk sahnede hiçbir hamle yapmadan Tamam'a basarsa deneme sayılmaz, kısa uyarı çıkar.
+//       (denetimde boş Tamam'ı yanlış sayan 12 oyun; yalnız Ocak, 3. ve 4. sınıf)
+Z.BOS_TAMAM={dizi:1,omer3:1,akvaryum:1,dcboya:1,blok:1,dcozum:1,mercankesir:1,omer4:1,dkesir:1,dalan:1,dboya4:1,dcozum4:1};
+const bosDurum={g:null,i:-1,dokundu:false};
+const bosIlgili=()=>{try{return typeof game!=="undefined"&&game&&game.g&&Z.BOS_TAMAM[game.g.id]&&String(game.date).slice(5,7)==="01"&&(+store.grade===3||+store.grade===4)&&!(game.facts[game.i]&&game.facts[game.i]._zb2fin)&&game.i<4}catch(e){return false}};
+const tamamMi=b=>!!b&&/^Tamam/.test((b.textContent||"").trim());
+addEventListener("pointerdown",e=>{try{if(!bosIlgili())return;if(bosDurum.g!==game||bosDurum.i!==game.i){bosDurum.g=game;bosDurum.i=game.i;bosDurum.dokundu=false}
+  const a=document.getElementById("area");if(!a||!a.contains(e.target))return;const b=e.target.closest&&e.target.closest("button");if(tamamMi(b))return;bosDurum.dokundu=true}catch(_){}},true);
+addEventListener("click",e=>{try{if(!bosIlgili())return;const b=e.target.closest&&e.target.closest("button");if(!tamamMi(b))return;const a=document.getElementById("area");if(!a||!a.contains(b))return;
+  if(bosDurum.g!==game||bosDurum.i!==game.i){bosDurum.g=game;bosDurum.i=game.i;bosDurum.dokundu=false}
+  if(bosDurum.dokundu||game.kilit)return;e.stopImmediatePropagation();e.preventDefault();try{sfx.pop()}catch(_){}setMsg("Önce sahnede hamleni yap. Sonra Tamam'a bas.","hint")}catch(_){}},true);
+}catch(e){zHata("bos tamam",e)}
+
+try{
+// 3.2 · AHTAPOT AİLELERİ (aile3, aile4): sahne küçük ekrana sığacak biçimde yeniden yerleştirildi (oynanış ve tur verisi aynı).
+//       Eski tuval 644 birim yüksekti (360×640'ta Tamam 739 px'te kalıyordu). Yeni tuval 360×404: gölet üstte, aileler altta sıra sıra, Okti sağ altta.
+const AC=["#3dbb8a","#ef5a4f","#f6c445","#4dabf7"],AN=["Yeşil","Kırmızı","Sarı","Mavi"];
+Object.assign(Z.BOYA,{yesil:{h:150/360,sm:1.1,sa:.05,lm:.82,la:.05},mavi:{h:208/360,sm:1.15,sa:.06,lm:.9,la:.05}});const AR=["yesil","kirmizi","sari","mavi"];
+// yavru: Fluent 3D ahtapot, ailesinin rengine boyanmış; sırası göğsündeki beyaz pulda
+const yavru=(x,cx,cy,s,fi,k)=>{if(!Z.spr(x,"hr_octopus",cx,cy-s*.05,s*.92,{src:Z.boyali("hr_octopus",AR[fi])})){x.save();x.fillStyle=AC[fi];x.beginPath();x.arc(cx,cy,s*.4,0,7);x.fill();x.restore()}
+  x.save();x.fillStyle="#fff";x.strokeStyle="rgba(0,0,0,.3)";x.lineWidth=1.2;x.beginPath();x.arc(cx,cy+s*.2,s*.21,0,7);x.fill();x.stroke();x.restore();Z.yazi(x,k+1,cx,cy+s*.2,Math.max(12,Math.round(s*.32)),"#22314d",{kalin:900})};
+const SPEC_AILE2={W:360,H:404,
+  kim(f,at,c){const q=f.clue[c];if(q&&q.t==="full")return{f:q.f,k:q.k};const i=at[c];return i==null?null:f.toks[i]},
+  denetle(f,at){const n=f.R*f.C,C=f.C;for(let c=0;c<n;c++){const q=f.clue[c],w=this.kim(f,at,c);if(q&&q.t!=="full"&&((q.f!=null&&q.f!==w.f)||(q.k!=null&&q.k!==w.k)))return{h:[c],m:"Bu kare ipucuna uymuyor."}}
+    for(let fi=0;fi<f.lens.length;fi++)for(let k=0;k<f.lens[fi]-1;k++){let a=-1,b=-1;for(let c=0;c<n;c++){const w=this.kim(f,at,c);if(w.f===fi&&w.k===k)a=c;if(w.f===fi&&w.k===k+1)b=c}
+      if(!(Math.abs(a-b)===C||(Math.abs(a-b)===1&&Math.floor(a/C)===Math.floor(b/C))))return{h:[a,b],m:`${AN[fi]} ${k+1} ile ${k+2} yan yana değil.`}}return null},
+  golet(f){const cs=Math.min(64,Math.floor(336/f.C),Math.floor(196/f.R)),w=f.C*cs;return{x:(360-w)/2,y:34,cs,w,h:f.R*cs}},
+  kare(f,c){const B=this.golet(f);return{x:B.x+(c%f.C)*B.cs,y:B.y+Math.floor(c/f.C)*B.cs,w:B.cs,h:B.cs}},
+  sira(f){if(f._zb2s)return f._zb2s;const B=this.golet(f),n=f.lens.length,y0=B.y+B.h+14,sh=Math.min(42,Math.floor((404-y0-4)/n)),ts=sh-4,pos={},lab=[];
+    f.lens.forEach((L,fi)=>{const y=y0+fi*sh;lab.push({fi,y,L});let k=0;f.toks.forEach((tk,i)=>{if(tk.f!==fi)return;pos[i]={x:50+k*(ts+4),y:y+2,w:ts,h:ts};k++})});return f._zb2s={pos,lab,sh,ts}},
+  tepsi(f,i){return this.sira(f).pos[i]},
+  init(f,S,A){S.at={};S.sel=null;S.kotu=null;
+    A.btn("↩ Boşalt",()=>{S.at={};S.sel=null;S.kotu=null});
+    A.btn("Tamam",()=>{const n=f.R*f.C;if([...Array(n).keys()].some(c=>!(f.clue[c]&&f.clue[c].t==="full")&&S.at[c]==null)){A.soz("Önce bütün yavruları gölete yerleştir.");try{sfx.pop()}catch(_){}return}
+      const e=this.denetle(f,S.at);if(!e)A.dogru();else{S.kotu=e.h;A.soz(e.m,99999);A.yanlis()}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;
+    for(let i=0;i<f.toks.length;i++){if(Object.values(S.at).includes(i))continue;if(Z.vur(p,this.tepsi(f,i),2)){S.sel=S.sel===i?null:i;try{sfx.pop()}catch(_){}return}}
+    for(let c=0;c<f.R*f.C;c++){if(!Z.vur(p,this.kare(f,c)))continue;if(f.clue[c]&&f.clue[c].t==="full"){A.soz("Bu yavrunun yeri sabit.");return}
+      if(S.sel!=null){S.at[c]=S.sel;S.sel=null;S.kotu=null;try{sfx.pop()}catch(_){}return}if(S.at[c]!=null){S.sel=S.at[c];delete S.at[c];S.kotu=null;try{sfx.pop()}catch(_){}}return}},
+  draw(x,S,A){const f=S.f,B=this.golet(f),t=S.t,cs=B.cs,R=this.sira(f);Z.kum(x,360,386,404,{cakil:false});
+    // üst satır: Okti'nin sözü (yönerge ya da hatanın nedeni)
+    const ipuVar=Object.values(f.clue).some(q=>q.t!=="full"),soz=Z.sozSec(S,{soz:S.sel!=null?"Şimdi gölette bir kareye dokun.":ipuVar?"Gri sayı: sırası belli. Renkli çerçeve: ailesi belli.":"Yavruya, sonra kareye dokun.",ok:"Aileler sırada!"});
+    Z.hap(x,soz,180,15,13,{pd:9});
+    x.save();x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.roundRect(B.x-8,B.y-4,B.w+16,B.h+14,16);x.fill();x.fillStyle="#86d3ee";x.beginPath();x.roundRect(B.x-8,B.y-8,B.w+16,B.h+16,16);x.fill();x.strokeStyle=S.locked?"#22b573":"rgba(255,255,255,.6)";x.lineWidth=S.locked?4:2;x.stroke();x.restore();
+    for(let c=0;c<f.R*f.C;c++){const b=this.kare(f,c),q=f.clue[c],w=this.kim(f,S.at,c);x.save();x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.roundRect(b.x+3,b.y+3,cs-6,cs-6,9);x.fill();
+      if(q&&q.t!=="full"){if(q.f!=null){x.strokeStyle=AC[q.f];x.lineWidth=3.5;x.beginPath();x.roundRect(b.x+4,b.y+4,cs-8,cs-8,9);x.stroke()}if(q.k!=null&&!w){x.fillStyle="#8a94a6";x.beginPath();x.arc(b.x+cs/2,b.y+cs/2,cs*.2,0,7);x.fill();Z.yazi(x,q.k+1,b.x+cs/2,b.y+cs/2,Math.round(cs*.26),"#fff")}}
+      x.restore();
+      if(w){const zip=S.locked?-Math.abs(Math.sin((t-S.okT)/7+c))*5:0;yavru(x,b.x+cs/2,b.y+cs/2+1+zip,cs*.8,w.f,w.k)}
+      if(q&&q.t==="full"){x.save();x.fillStyle="rgba(20,40,70,.55)";x.beginPath();x.arc(b.x+cs-9,b.y+9,3.5,0,7);x.fill();x.restore()}
+      if(S.kotu&&S.kotu.includes(c)&&!S.locked){x.save();x.strokeStyle="#ef4b4b";x.lineWidth=3.5;x.beginPath();x.roundRect(b.x+2,b.y+2,cs-4,cs-4,9);x.stroke();x.restore()}}
+    R.lab.forEach(r=>{x.save();x.fillStyle="rgba(10,30,60,.32)";x.beginPath();x.roundRect(6,r.y,300,R.sh-2,10);x.fill();x.fillStyle=AC[r.fi];x.beginPath();x.roundRect(9,r.y+(R.sh-2)/2-12,38,24,12);x.fill();x.restore();Z.yazi(x,"1→"+r.L,28,r.y+(R.sh-2)/2,13,r.fi===2?"#5a4300":"#fff")});
+    f.toks.forEach((tk,i)=>{if(Object.values(S.at).includes(i))return;const b=this.tepsi(f,i),sal=S.sel===i?0:Math.sin(t/20+i*1.3)*1.6;yavru(x,b.x+b.w/2+sal,b.y+b.h/2,b.w*.95,tk.f,tk.k);if(S.sel===i)Z.halka(x,b)});
+    Z.okti(x,360,333,398,48,{mood:S.locked?"wow":(S.t-S.badT<190?"think":"happy"),hop:S.locked?t-S.okT:0})}};
+Z.SPEC_AILE2=SPEC_AILE2;
+[["aile3",3],["aile4",4]].forEach(([id,g])=>{if(typeof ENGINES==="undefined"||!ENGINES[id])return;const eski=ENGINES[id];ENGINES[id]=function(area){try{if(window.zb2Aile!==false&&Z.ocak(g)&&game.g&&game.g.id===id&&game.facts[0]&&game.facts[0].toks&&!game.facts.some(f=>f&&f._zb1))return Z.motor(SPEC_AILE2)(area)}catch(e){zHata("aile motor",e)}return eski.apply(this,arguments)}});
+}catch(e){zHata("aile",e)}
+try{
+// 3.3 · BATIK GEMİ HARİTASI (bhar3, bhar4): sahne küçük ekrana sığacak biçimde yeniden yerleştirildi (tur verisi aynı).
+//       Değişenler: kart, işaretlenir işaretlenmez yeşil tik almıyor (deneme-yanılmayla bulunuyordu); Tamam'da yanlış işaretin karesine kendi adı yazılır (ör. C2), çocuk kartla farkını görür.
+const HARF="ABCDEFGH";
+const SPEC_BHAR2={W:360,H:404,
+  geo(f){const cs=Math.min(44,Math.floor(290/f.C),Math.floor(236/f.R)),w=f.C*cs;return{x:(360-w)/2+10,y:80,cs,w,h:f.R*cs}},
+  kare(f,id){const G=this.geo(f);return{x:G.x+(id%f.C)*G.cs,y:G.y+Math.floor(id/f.C)*G.cs,w:G.cs,h:G.cs}},
+  ad(f,id){return HARF[id%f.C]+(f.R-Math.floor(id/f.C))},
+  init(f,S,A){S.isaret=new Set();S.sonuc=null;
+    A.btn("↩ Temizle",()=>{S.isaret=new Set();S.sonuc=null});
+    A.btn("Tamam",()=>{const k=f.targets.length;if(S.isaret.size!==k){A.soz(`Kartlarda ${k} kare var. ${k} kare işaretle.`);try{sfx.pop()}catch(_){}return}
+      if(f.targets.every(c=>S.isaret.has(c))){S.sonuc=null;A.dogru()}else{S.sonuc={t:S.t};A.soz("Kırmızı karenin adı kartlarda var mı?",99999);A.yanlis()}},"")},
+  down(p,S,A){const f=S.f;if(S.locked)return;const G=this.geo(f),c=Math.floor((p.x-G.x)/G.cs),r=Math.floor((p.y-G.y)/G.cs);if(c<0||c>=f.C||r<0||r>=f.R||p.x<G.x||p.y<G.y)return;const id=r*f.C+c;if(S.isaret.has(id))S.isaret.delete(id);else S.isaret.add(id);S.sonuc=null;try{sfx.pop()}catch(_){}},
+  draw(x,S,A){const f=S.f,G=this.geo(f),t=S.t,cs=G.cs,n=f.list.length;Z.kum(x,360,386,404,{cakil:false});
+    Z.hap(x,Z.sozSec(S,{soz:"Önce harfin sütunu, sonra sayının satırı.",ok:"Hazine kelimesi açıldı!"}),180,15,13,{pd:9});
+    // koordinat kartları
+    const cw=Math.min(50,Math.floor((344-(n-1)*6)/n)),lx=(360-n*cw-(n-1)*6)/2;
+    f.list.forEach((l,i)=>{const bx=lx+i*(cw+6),by=32;x.save();x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.roundRect(bx+1,by+3,cw,34,8);x.fill();x.fillStyle="#fff3d6";x.beginPath();x.roundRect(bx,by,cw,34,8);x.fill();const tam=S.locked||(S.sonuc&&S.isaret.has(f.targets[i]));x.strokeStyle=tam?"#22b573":"#a0763c";x.lineWidth=tam?3:1.5;x.stroke();x.restore();Z.yazi(x,l.t,bx+cw/2,by+17,19,"#3b2a14",{baloo:1})});
+    // harita kâğıdı
+    x.save();x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.roundRect(G.x-34,G.y-6,G.w+46,G.h+38,10);x.fill();const g=x.createLinearGradient(0,G.y,0,G.y+G.h);g.addColorStop(0,"#fbefcf");g.addColorStop(1,"#ecd29a");x.fillStyle=g;x.beginPath();x.roundRect(G.x-36,G.y-10,G.w+48,G.h+40,10);x.fill();x.strokeStyle="rgba(120,70,20,.6)";x.lineWidth=1.5;x.stroke();x.restore();
+    for(let id=0;id<f.R*f.C;id++){const b=this.kare(f,id),r=Math.floor(id/f.C),c=id%f.C;x.save();x.fillStyle=(r+c)%2?"rgba(80,160,200,.3)":"rgba(80,160,200,.42)";x.fillRect(b.x,b.y,cs,cs);x.strokeStyle="rgba(100,60,20,.6)";x.lineWidth=1.2;x.strokeRect(b.x+.5,b.y+.5,cs-1,cs-1);x.restore();
+      const hedef=f.targets.indexOf(id);
+      if(S.locked&&hedef>=0){const ap=Z.sinir((t-S.okT-hedef*12)/12,0,1);if(ap>0){x.save();x.globalAlpha=ap;x.fillStyle="#fcc419";x.beginPath();x.roundRect(b.x+3,b.y+3,cs-6,cs-6,6);x.fill();x.restore();if(ap>=1)Z.yazi(x,[...f.word][hedef],b.x+cs/2,b.y+cs/2,Math.round(cs*.5),"#7a4a00",{baloo:1})}}
+      else if(S.isaret.has(id)){const kotu=S.sonuc&&hedef<0;if(kotu){x.save();x.fillStyle="rgba(239,75,75,.85)";x.beginPath();x.roundRect(b.x+3,b.y+3,cs-6,cs-6,6);x.fill();x.restore();Z.yazi(x,this.ad(f,id),b.x+cs/2,b.y+cs/2,Math.round(cs*.38),"#fff",{baloo:1})}else Z.carpi(x,b.x+cs/2,b.y+cs/2,cs*.22,S.sonuc?"#22b573":"#b3261e",4)}}
+    x.save();x.strokeStyle="#6b4423";x.lineWidth=2.5;x.strokeRect(G.x,G.y,G.w,G.h);x.restore();
+    for(let r=0;r<f.R;r++)Z.yazi(x,f.R-r,G.x-18,G.y+r*cs+cs/2,20,"#5a3c14",{baloo:1});
+    for(let c=0;c<f.C;c++)Z.yazi(x,HARF[c],G.x+c*cs+cs/2,G.y+G.h+16,20,"#5a3c14",{baloo:1});
+    // gizli kelime
+    const L=[...f.word],bw=28,ty=G.y+G.h+52,x0=180-(L.length*(bw+5)-5)/2+24;Z.yazi(x,"Kelime:",x0-34,ty,13,"#fff",{kenar:"rgba(10,40,80,.5)"});
+    L.forEach((h,k)=>{x.save();x.fillStyle=S.locked?"#ffe066":"rgba(255,248,230,.92)";x.beginPath();x.roundRect(x0+k*(bw+5),ty-15,bw,30,7);x.fill();x.strokeStyle="#a0763c";x.lineWidth=1.5;x.stroke();x.restore();const acik=S.locked&&t-S.okT>k*12+12;Z.yazi(x,acik?h:"?",x0+k*(bw+5)+bw/2,ty,acik?18:15,acik?"#5a3300":"#c9a77a",{baloo:1})});
+    Z.okti(x,360,28,400,44,{mood:S.locked?"wow":(S.t-S.badT<190?"think":"happy"),hop:S.locked?t-S.okT:0})}};
+Z.SPEC_BHAR2=SPEC_BHAR2;
+[["bhar3",3],["bhar4",4]].forEach(([id,g])=>{if(typeof ENGINES==="undefined"||!ENGINES[id])return;const eski=ENGINES[id];ENGINES[id]=function(area){try{if(window.zb2Bhar!==false&&Z.ocak(g)&&game.g&&game.g.id===id&&game.facts[0]&&Array.isArray(game.facts[0].targets)&&!game.facts.some(f=>f&&(f.icons||f._zb1)))return Z.motor(SPEC_BHAR2)(area)}catch(e){zHata("bhar motor",e)}return eski.apply(this,arguments)}});
+}catch(e){zHata("bhar",e)}
 })();
 </script><script id="zbk3">/* =====================================================================================
    SAYIGO · AJAN 3 KATMANI · tarama_zb3.js (24 Aralık 2026)
@@ -70756,14 +71056,14 @@ const ocak12=()=>{try{return typeof game!=="undefined"&&game&&String(game.date).
 // 1) K1 · küçük ekranda Tamam ilk ekrana sığsın
 //    Kendi oyunlarımızda sahne tam genişliğin %76'sına kadar küçülür, düğmeler sıkışır.
 // =====================================================================================
-const ZB3_SIG=["aile1","aile2","bhar1","bhar2","bbal2","agla2","tdal1","tdal2","fkod2","dsaat","inci","dsandik","araba","incikutu","dterazi","pbal2","iskel1","iskel2"];
+const ZB3_SIG=["aile1","aile2","bhar1","bhar2","bbal2","agla2","tdal1","tdal2","fkod2","dsaat","inci","dsandik","araba","incikutu","dterazi","pbal2","iskel1","iskel2","ypus2"];
 try{const st=document.createElement("style");st.id="zb3-css";st.textContent=
 "body.kucuk #area.zb3-dar .tiles-row{margin-top:4px!important;padding:2px 4px!important;gap:6px}"+
 "body.kucuk #area.zb3-dar .tiles-row button{min-height:44px;padding-top:6px;padding-bottom:6px}";document.head.appendChild(st)}catch(e){}
 function zb3Sigdir(){try{const area=document.getElementById("area");if(!area)return;const on=document.body.classList.contains("kucuk")&&ocak12()&&ZB3_SIG.includes(game.g.id)&&!area.querySelector("#sozel");
   area.classList.toggle("zb3-dar",!!on);if(!on)return;const c=[...area.querySelectorAll("canvas")].find(z=>z.offsetParent);if(!c)return;
   const tas=area.getBoundingClientRect().bottom+scrollY+4-innerHeight;if(tas<=2)return;const r=c.getBoundingClientRect(),tam=c.parentElement.getBoundingClientRect().width;
-  const oran=r.width/r.height,nw=Math.max(Math.round(tam*.76),Math.floor((r.height-tas)*oran));if(nw<r.width-1){c._zb3w=nw;c.style.width=nw+"px";c.style.marginInline="auto"}}catch(e){}}
+  const oran=r.width/r.height,nw=Math.max(Math.round(tam*(game.g.id==="pbal2"?.66:.76)),Math.floor((r.height-tas)*oran));if(nw<r.width-1){c._zb3w=nw;c.style.width=nw+"px";c.style.marginInline="auto"}}catch(e){}}
 Z.sigdir=zb3Sigdir;
 {const _nr=nextRound;nextRound=function(){const r=_nr.apply(this,arguments);try{setTimeout(zb3Sigdir,90);setTimeout(zb3Sigdir,320)}catch(e){}return r}}
 try{addEventListener("resize",()=>setTimeout(zb3Sigdir,120))}catch(e){}
@@ -70877,6 +71177,61 @@ const IN=Object.assign({},AR,{rafAd:"olması gereken",
     img(x,"hr_rock",343,G.BY+46,54,false);img(x,"hr_crab",343,G.BY+6+(S.locked?-Math.abs(Math.sin((t-S.okT)/7))*6:0),46,false)}});
 
 // =====================================================================================
+// 3b) İNCİ HAZİNESİ (inci) · yeni oynanış: sayıyı ikiye ayırıp onluğa tamamla (Liman Kasaları'ndan farklı)
+//     Toplamada: gelen incilerden kaçı ipi tamamlar? Çıkarmada: sepetin kaçı tek incilerle dolar?
+// =====================================================================================
+function in2Turlar(r){const F=[];let cur=ri(r,1,2)*10+ri(r,6,8);
+  const ekle=(op,k,q,hint,lvl)=>{const s=cur,o=s%10,e=op==="+"?s+k:s-k,need=op==="+"?10-o:o;F.push({t:op==="+"?"Eldeli toplama":"Onluk bozarak çıkarma",op,s,k,e,need,q,hint,lvl,
+    ansTxt:op==="+"?`${s} + ${need} = ${s+need}, ${k-need} daha: ${e}`:`${s} − ${need} = ${s-need}, ${k-need} daha: ${e}`,a:"zb3in2-"+F.length+"-"+e,_zb3:"inci",keepOrder:1});cur=e};
+  const art=()=>{const o=cur%10;return ri(r,Math.min(9,11-o),9)},eks=()=>{const o=cur%10;return ri(r,o+1,Math.min(9,o+5))};
+  const tek=()=>{if(cur%10===0||cur%10===9)cur+=cur%10===0?3:-2};
+  tek();let k=art();ekle("+",k,`Yengeç ${k} inci getirdi. Kaçı ipi tamamlar? O kadarına dokun.`,"İpteki boş yerleri say.","E");
+  tek();k=art();ekle("+",k,`${k} inci daha geldi. İpi tamamlayan kısmı ayır.`,"Önce ip 10 olsun, kalanlar yeni ipe geçer.","E");
+  tek();k=eks();ekle("−",k,`Yengecin sepetine ${k} inci gidecek. Kaçı ipteki tek incilerle dolar?`,"Önce ipteki tek incileri ver. Kalanı bir diziden gelir.","N");
+  tek();k=eks();ekle("−",k,`Sepete ${k} inci daha koy. Önce tek incileri ayır.`,"Tek inciler bitince bir dizi açılır.","N");
+  tek();k=art();ekle("+",k,`Son ${k} inci geldi. İpi tamamlayan kısmı seç.`,"İpteki boş yerleri say.","F");return F}
+const IN2={H:404,bg(){},
+  init(f,S,A){A.c.noTheme=true;S.sec=0;S.msg=null;S.okT=null;S.dene=null;
+    A.btn("↩ Baştan",()=>{if(S.locked)return;S.sec=0;S.dene=null;S.msg=null});
+    A.btn("Tamam",()=>{if(S.locked)return;if(!S.sec){S.msg={m:f.op==="+"?"Önce gelen incilere dokun.":"Önce sepetteki yerlere dokun.",t:S.t};return}
+      if(S.sec===f.need){S.okT=S.t;A.done();return}S.dene={t:S.t,sec:S.sec};
+      S.msg={m:f.op==="+"?(S.sec<f.need?"İp dolmadı, boş yer kaldı.":"İpe sığmadı, inci dışarıda kaldı."):(S.sec<f.need?"İpte hâlâ tek inci var. Önce onları ver.":"İpte o kadar tek inci yok."),t:S.t,uzun:1};A.fail()},"")},
+  slot(i){return{x:40+i*30+15,y:176}},
+  sira(f,i,W){return{x:(W-f.k*30)/2+i*30+15,y:250}},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.k;i++){const q=this.sira(f,i,A.W);if(Math.abs(p.x-q.x)<=15&&Math.abs(p.y-q.y)<=22){S.sec=S.sec===i+1?i:i+1;S.dene=null;S.msg=null;ses("pop");return}}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,t=S.t,o=f.s%10,T=Math.floor(f.s/10),ok=S.locked&&S.okT!=null,u=ok?clamp((t-S.okT)/22,0,1):0,dn=S.dene&&!S.locked?S.dene:null,du=dn?clamp((t-dn.t)/18,0,1)*clamp((150-(t-dn.t))/18,0,1):0;
+    let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2f9fd6");g.addColorStop(1,"#0f5d92");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=1.3;for(let i=0;i<9;i++){const bx=(i*71+20)%W+Math.sin(t/25+i)*4,by=300-((t*.5+i*47)%300);x.beginPath();x.arc(bx,by,2+(i%3),0,7);x.stroke()}
+    x.fillStyle="#f1dca8";x.fillRect(0,306,W,H-306);
+    // raf: hazır diziler (her biri 10 inci)
+    x.fillStyle="#8a5a2b";x.fillRect(0,128,W,7);const Tn=ok&&u>=1?(f.op==="+"?T+1:T-1):T;
+    for(let i=0;i<Tn;i++){const hop=ok&&f.op==="+"&&i===Tn-1?-Math.abs(Math.sin((t-S.okT)/7))*6:0;IN.onluk(x,{x:10+i*28,y:60+hop,w:23,h:66})}
+    yazi(x,"diziler",W-34,118,11,"#e8f4ff");
+    // ip: 10 yer
+    x.strokeStyle="#d8c9ff";x.lineWidth=2;x.beginPath();x.moveTo(30,176);x.lineTo(350,176);x.stroke();
+    for(let i=0;i<10;i++){const q=this.slot(i);x.strokeStyle=dn&&f.op==="+"&&i>=o+dn.sec&&dn.sec<f.need?`rgba(245,158,11,${.5+.5*Math.sin(t/4)})`:"rgba(255,255,255,.55)";x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.arc(q.x,q.y,12,0,7);x.stroke();x.setLineDash([])}
+    yazi(x,"ip",18,176,12,"#e8f4ff");
+    const P=[]; // ipteki inciler
+    if(f.op==="+"){if(ok&&u>=1){for(let i=0;i<f.k-f.need;i++)P.push(this.slot(i))}else for(let i=0;i<o;i++)P.push(this.slot(i))}
+    else{if(ok&&u>=1){for(let i=0;i<10-(f.k-f.need);i++)P.push(this.slot(i))}else for(let i=0;i<o;i++){if(ok&&i<f.need)continue;if(dn&&i<Math.min(dn.sec,o)&&du>0)continue;P.push(this.slot(i))}}
+    P.forEach(q=>IN.inciT(x,q.x,q.y,12));
+    // alt sıra: gelen inciler (toplama) ya da yengecin sepeti (çıkarma)
+    const q0=this.sira(f,0,W);x.fillStyle="rgba(255,255,255,.2)";x.beginPath();x.roundRect(q0.x-21,228,f.k*30+12,44,12);x.fill();
+    for(let i=0;i<f.k;i++){const q=this.sira(f,i,W),sc=i<S.sec;
+      if(f.op==="+"){let px=q.x,py=q.y;if(ok){if(u>=1)continue;const hd=i<f.need?this.slot(o+i):this.slot(i-f.need);px=q.x+(hd.x-q.x)*u;py=q.y+(hd.y-q.y)*u-Math.sin(u*Math.PI)*16}
+        else if(dn&&i<dn.sec){const hd=this.slot(Math.min(9,o+i)),tas=o+i>9;px=q.x+(hd.x-q.x)*du+(tas?(o+i-9)*26*du:0);py=q.y+(hd.y-q.y)*du-(tas?Math.abs(Math.sin(t/4))*8*du:0)}
+        IN.inciT(x,px,py,12);if(sc&&!ok&&!du){x.strokeStyle="#ffd85c";x.lineWidth=3;x.beginPath();x.arc(px,py,14,0,7);x.stroke()}}
+      else{x.strokeStyle=sc&&!ok?"#ffd85c":"rgba(255,255,255,.7)";x.lineWidth=sc&&!ok?3:1.5;x.beginPath();x.arc(q.x,q.y,13,0,7);x.stroke();
+        if(ok){const kay=i<f.need?this.slot(i):{x:10+(T-1)*28+11,y:93};const uu=clamp((t-S.okT-(i<f.need?0:14))/20,0,1);IN.inciT(x,kay.x+(q.x-kay.x)*uu,kay.y+(q.y-kay.y)*uu-Math.sin(uu*Math.PI)*16,12)}
+        else if(dn&&i<Math.min(dn.sec,o)&&du>0){const kay=this.slot(i);IN.inciT(x,kay.x+(q.x-kay.x)*du,kay.y+(q.y-kay.y)*du,12)}
+        else if(dn&&i<dn.sec&&i>=o){x.strokeStyle=`rgba(245,158,11,${.5+.5*Math.sin(t/4)})`;x.lineWidth=3;x.beginPath();x.arc(q.x,q.y,13,0,7);x.stroke()}}}
+    yazi(x,f.op==="+"?"gelen inciler":"yengecin sepeti",W/2,216,11,"#e8f4ff");
+    img(x,"hr_crab",W-34,306,44,false);
+    if(ok&&t-S.okT>30){x.save();x.fillStyle="rgba(255,255,255,.95)";const tw=Math.min(W-16,f.ansTxt.length*8.6+30);x.beginPath();x.roundRect(W/2-tw/2,276,tw,26,10);x.fill();yazi(x,f.ansTxt,W/2,290,14,"#166534",900);x.restore()}
+    const soz=ok?(f.op==="+"?"İp doldu, yeni bir dizi oldu!":"Sepet doldu!"):S.msg&&t-S.msg.t<(S.msg.uzun?400:170)?S.msg.m:S.sec?"Seçtiklerin sarı. Hazırsan Tamam'a bas.":f.op==="+"?"Bir ipe 10 inci sığar.":"Tek inciler bitince bir dizi açılır.";
+    oktiCiz(x,40,H-8,54,ok?"wow":"happy",ok?t-S.okT:0);balon(x,W,74,H-48,soz,W-130)}};
+
+// =====================================================================================
 // 4) İNCİ KUTULARI (incikutu) · 2. sınıf · eşit gruplar (tekrarlı toplama)
 //    İnciler baştan görünür. Çocuk kutuları dizer; Tamam'da inciler kutulara dağılır: kutu azsa inci dışarıda kalır, çoksa kutu boş kalır.
 // =====================================================================================
@@ -70982,9 +71337,217 @@ const IS={H:404,bg(){},
     balon(x,W,12,H-56,soz,220);x.save();x.fillStyle="#fff";x.restore()}};
 
 // =====================================================================================
+// 7) YUNUS SORAR (yunustf) · 2. sınıf · sayıları karşılaştırma ve sıralama
+//    Çocuk şamandıraları yer değiştirerek küçükten büyüğe dizer. Tamam'da direkler sayı kadar yükselir, yunus üstlerinden atlar:
+//    sıra bozuksa alçalan direkte takılır.
+// =====================================================================================
+function ytTurlar(r){const F=[];let tas=null;const uret=(n,yakin)=>{const s=new Set();if(tas!=null)s.add(tas);let g=0;const on=ri(r,2,8);while(s.size<n&&g++<200){const v=yakin?clamp(on*10+ri(r,-12,14),11,99):ri(r,11,99);if([...s].every(z=>Math.abs(z-v)>(yakin?0:5)))s.add(v)}return [...s]};
+  const Q=["Yunus soruyor: şamandıraları küçükten büyüğe dizer misin? İkisine dokun, yer değişsin.","Yeni şamandıralar geldi. Küçük sayı solda olsun.","Dört şamandıra var. Küçükten büyüğe sırala.","Sayılar birbirine yakın. Onluklara, sonra birliklere bak.","Son parkur: şamandıraları küçükten büyüğe diz."];
+  const Hn=["Önce onluklara bak: onluğu çok olan büyüktür.","Onluklar eşitse birliklere bak."];
+  [[3,0],[3,0],[4,0],[4,1],[4,1]].forEach(([n,yk],i)=>{let v=uret(n,yk),g=0;do{v=shuffle(r,v)}while(v.every((z,j)=>j===0||v[j-1]<z)&&g++<20);const so=v.slice().sort((a,b)=>a-b);tas=so[so.length-1]>90?null:so[so.length-1];
+    F.push({t:"Sayıları sıralama",v,so,q:Q[i],hint:Hn[yk],lvl:["E","E","N","N","F"][i],ansTxt:so.join(" < "),a:"zb3yt-"+i+"-"+so.join("."),_zb3:"yunustf",keepOrder:1})});return F}
+const YT={H:404,bg(){},
+  init(f,S,A){A.c.noTheme=true;S.o=f.v.slice();S.sel=null;S.msg=null;S.okT=null;S.dene=null;S.hist=[];
+    A.btn("↩ Geri al",()=>{if(S.locked)return;const h=S.hist.pop();if(h){S.o=h;S.sel=null;S.dene=null}});
+    A.btn("Tamam",()=>{if(S.locked)return;if(!S.hist.length){S.msg={m:"İki şamandıraya dokun, yer değişsin.",t:S.t};return}const bi=S.o.findIndex((z,j)=>j>0&&S.o[j-1]>z);
+      if(bi<0){S.okT=S.t;S.dene={t:S.t,dur:S.o.length};A.done()}else{S.dene={t:S.t,dur:bi};S.msg={m:"Bu direk daha alçak. Yunus atlayamadı.",t:S.t,uzun:1};A.fail()}},"")},
+  px(f,i,W){const m=(W-40)/f.v.length;return 20+m*i+m/2},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<S.o.length;i++){if(Math.abs(p.x-this.px(f,i,A.W))<34&&p.y>60&&p.y<300){S.dene=null;if(S.sel==null){S.sel=i;ses("pop")}else if(S.sel===i)S.sel=null;else{S.hist.push(S.o.slice());const a=S.o[S.sel];S.o[S.sel]=S.o[i];S.o[i]=a;S.kay={a:S.sel,b:i,t:S.t};S.sel=null;S.msg=null;ses("step")}return}}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,t=S.t,SU=250;let g=x.createLinearGradient(0,0,0,SU);g.addColorStop(0,"#8fd3f4");g.addColorStop(1,"#d9f1fb");x.fillStyle=g;x.fillRect(0,0,W,SU);
+    g=x.createLinearGradient(0,SU,0,320);g.addColorStop(0,"#3aa6d8");g.addColorStop(1,"#1f7fb8");x.fillStyle=g;x.fillRect(0,SU,W,70);x.fillStyle="#f1dca8";x.fillRect(0,320,W,H-320);
+    x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=1.5;for(let i=0;i<2;i++){x.beginPath();for(let px=0;px<=W;px+=8){const py=SU+10+i*24+Math.sin((px+t*.8+i*40)/22)*2;px?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+    const dn=S.dene,yuk=v=>30+v*1.5,ac=dn?clamp((t-dn.t)/20,0,1)*(S.locked?1:clamp((190-(t-dn.t))/20,0,1)):0;
+    for(let i=0;i<S.o.length;i++){const v=S.o[i];let cx=this.px(f,i,W);if(S.kay&&t-S.kay.t<10&&(i===S.kay.a||i===S.kay.b)){const o=this.px(f,i===S.kay.a?S.kay.b:S.kay.a,W);cx=o+(cx-o)*(t-S.kay.t)/10}
+      const h=22+(yuk(v)-22)*ac,bob=Math.sin(t/14+i)*2*(1-ac),top=SU-h+bob,kot=dn&&!S.locked&&i===dn.dur&&ac>.9;
+      x.fillStyle=kot?"#f59e0b":"#e2574c";x.beginPath();x.roundRect(cx-7,top,14,h+8,4);x.fill();x.fillStyle="#fff";for(let yy=top+10;yy<SU-4;yy+=20)x.fillRect(cx-7,yy,14,5);
+      img(x,"e_1f6df",cx,SU+16+bob,34,false);
+      // sayı kartı: onluk çubukları ve birlikler de görünür
+      const ky=top-56;x.fillStyle="#fff";x.strokeStyle=S.sel===i?"#ffd85c":"#b9a8f5";x.lineWidth=S.sel===i?4:2;x.beginPath();x.roundRect(cx-33,ky,66,52,9);x.fill();x.stroke();yazi(x,String(v),cx,ky+15,20,"#2b2a33",900);
+      const tn=Math.floor(v/10),on=v%10;for(let k=0;k<tn;k++){x.fillStyle="#7c4dff";x.fillRect(cx-30+k*4.6,ky+28,3.4,19)}for(let k=0;k<on;k++){x.fillStyle="#ff8a3d";x.beginPath();x.arc(cx+14+(k%3)*6,ky+31+Math.floor(k/3)*6,2.4,0,7);x.fill()}}
+    // yunus: Tamam'dan sonra direklerin üstünden atlar
+    {let ux=18,uy=SU+4,rot=0;if(dn){const p=Math.max(0,(t-dn.t-22)/18),son=dn.dur>=S.o.length?S.o.length-1:dn.dur-1,pp=Math.min(p,son+(dn.dur<S.o.length?.45:0)),i0=Math.floor(pp),fr=pp-i0;
+        if(p>0){const a=this.px(f,Math.min(i0,S.o.length-1),W),b=this.px(f,Math.min(i0+1,S.o.length-1),W),ya=SU-yuk(S.o[Math.min(i0,S.o.length-1)]),yb=SU-yuk(S.o[Math.min(i0+1,S.o.length-1)]);ux=a+(b-a)*fr;uy=ya+(yb-ya)*fr-Math.sin(fr*Math.PI)*26-84;rot=Math.sin(fr*Math.PI*2)*.25}
+        else{ux=18+ (this.px(f,0,W)-18)*clamp((t-dn.t)/22,0,1);uy=SU+4-(SU+4-(SU-yuk(S.o[0])-84))*clamp((t-dn.t)/22,0,1)}
+        if(!S.locked&&t-dn.t>190)S.dene=null}
+      else uy+=Math.sin(t/12)*3;
+      x.save();x.translate(ux,uy);x.rotate(rot);const im=IM("hr_dolphin");if(im){x.scale(-1,1);x.drawImage(im,-24,-24,48,48)}x.restore()}
+    if(S.locked&&t-S.okT>S.o.length*18+30){x.save();x.fillStyle="rgba(255,255,255,.95)";const tw=f.ansTxt.length*10+30;x.beginPath();x.roundRect(W/2-tw/2,286,tw,28,10);x.fill();yazi(x,f.ansTxt,W/2,301,16,"#166534",900);x.restore()}
+    const soz=S.locked?"Yunus bütün direkleri aştı!":S.msg&&t-S.msg.t<(S.msg.uzun?400:170)?S.msg.m:S.sel!=null?"Şimdi yer değişeceği şamandıraya dokun.":"Mor çubuk onluk, turuncu nokta birlik.";
+    oktiCiz(x,40,H-8,54,S.locked?"wow":"happy",S.locked?t-S.okT:0);balon(x,W,74,H-44,soz,W-84)}};
+
+// =====================================================================================
+// 8) SAYI ÜÇGENİ (aile) · 2. sınıf · toplama-çıkarma ilişkisi (bütün ve parçalar)
+//    Çocuk üçgendeki sayıları işlem kutularına kendi eliyle koyar. Tamam'da şeritler çıkar: iki taraf eşit uzunlukta değilse işlem tutmuyor.
+// =====================================================================================
+function suTurlar(r){const aile=()=>{let w,a;do{w=ri(r,23,88);a=ri(r,11,w-11)}while(a===w-a||Math.abs(a-(w-a))<3);return{w,p1:a,p2:w-a}};const A=aile();let B;do{B=aile()}while(B.w===A.w);
+  const mk=(i,X,eqs,taslar,q,hint,lvl,gizli)=>({t:"Toplama-çıkarma ilişkisi",w:X.w,p1:X.p1,p2:X.p2,eqs,taslar,gizli:gizli||0,q,hint,lvl,ansTxt:eqs.map(e=>e.op==="+"?`${X.p1} + ${X.p2} = ${X.w}`:(e.sab&&e.sab[1]!=null?`${X.w} − ${e.sab[1]} = ${X.w-e.sab[1]}`:`${X.w} − ${X.p1} = ${X.p2}`)).join(", "),a:"zb3su-"+i+"-"+X.w+"-"+X.p1,_zb3:"aile",keepOrder:1});
+  const d=X=>{let v;do{v=X.p2+(r()<.5?10:-10)+ (r()<.5?0:1)}while(v<=0||v===X.p1||v===X.p2||v===X.w||v+X.p1===X.w);return v};
+  return [mk(0,A,[{op:"+",sab:[null,null,A.w]}],shuffle(r,[A.p1,A.p2,A.w]),"Yengeç ailesi sayılarını taşıyor. Parçaları kutulara koy, toplama doğru olsun.","Bütün en üstte. İki parça birlikte bütünü verir.","E"),
+    mk(1,A,[{op:"−",sab:[A.w,null,null]}],shuffle(r,[A.p1,A.p2,A.w]),"Aynı üçgenle çıkarma yap. Bütünden bir parça çıkınca öbürü kalır.","Çıkarılan ve kalan, üçgenin alt köşeleridir.","E"),
+    mk(2,B,[{op:"+",sab:[B.p1,null,B.w]}],shuffle(r,[B.p2,B.p2+10===B.p1?B.p2+20:B.p2+10,B.p2-10>0&&B.p2-10!==B.p1?B.p2-10:B.p2+30]),"Yeni ailede bir yengecin sayısı kayıp. Doğru taşı boş kutuya koy.","Parçadan bütüne kadar say. Aradaki fark eksik parçadır.","N",1),
+    mk(3,B,[{op:"−",sab:[B.w,B.p1,null]},{op:"−",sab:[B.w,B.p2,null]}],shuffle(r,[B.p1,B.p2,B.w]),"Aynı üçgenden iki çıkarma çıkar. İkisinin de sonucunu koy.","Bir parçayı çıkarırsan öbür parça kalır.","N"),
+    mk(4,A,[{op:"+",sab:[null,null,null]},{op:"−",sab:[null,null,null]}],shuffle(r,[A.p1,A.p2,A.w]),"İlk üçgen geri geldi. Bir toplama ve bir çıkarma kur.","Toplamada bütün sonda, çıkarmada başta durur.","F")]}
+const SU={H:404,bg(){},
+  init(f,S,A){A.c.noTheme=true;S.v=f.eqs.map(e=>e.sab.slice());S.sel=null;S.msg=null;S.okT=null;S.dene=null;
+    A.btn("↩ Boşalt",()=>{if(S.locked)return;S.v=f.eqs.map(e=>e.sab.slice());S.sel=null;S.dene=null});
+    A.btn("Tamam",()=>{if(S.locked)return;if(S.v.some(e=>e.some(z=>z==null))){S.msg={m:"Önce bütün kutuları doldur.",t:S.t};return}
+      const kotu=S.v.findIndex((e,i)=>f.eqs[i].op==="+"?e[0]+e[1]!==e[2]:e[0]-e[1]!==e[2]);S.dene={t:S.t,kotu};
+      if(kotu<0){S.okT=S.t;A.done()}else{S.msg={m:"Şeritlere bak: iki taraf eşit uzunlukta değil.",t:S.t,uzun:1};A.fail()}},"")},
+  kutu(f,e,k){const y=f.eqs.length>1?(e?238:170):186;return{x:52+k*104,y,w:64,h:40}},
+  tas(f,i){const n=f.taslar.length;return{x:(380-n*72)/2+i*72+4,y:308,w:64,h:38}},
+  down(p,S,A){const f=S.f;if(S.locked)return;const ic=(b)=>p.x>=b.x-4&&p.x<=b.x+b.w+4&&p.y>=b.y-4&&p.y<=b.y+b.h+4;
+    for(let i=0;i<f.taslar.length;i++)if(ic(this.tas(f,i))){S.sel=S.sel===i?null:i;ses("pop");return}
+    for(let e=0;e<f.eqs.length;e++)for(let k=0;k<3;k++){if(!ic(this.kutu(f,e,k)))continue;if(f.eqs[e].sab[k]!=null){S.msg={m:"Bu sayı yerinde kalır.",t:S.t};return}
+      S.dene=null;if(S.sel!=null){S.v[e][k]=f.taslar[S.sel];S.sel=null;ses("step")}else if(S.v[e][k]!=null){S.v[e][k]=null;ses("pop")}else S.msg={m:"Önce alttan bir sayı taşı seç.",t:S.t};return}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,t=S.t,ok=S.locked&&S.okT!=null;let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2f9fd6");g.addColorStop(1,"#0f5d92");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=1.3;for(let i=0;i<8;i++){const bx=(i*71+20)%W+Math.sin(t/25+i)*4,by=300-((t*.5+i*47)%300);x.beginPath();x.arc(bx,by,2+(i%3),0,7);x.stroke()}
+    x.fillStyle="#f1dca8";x.fillRect(0,352,W,H-352);
+    // üçgen: üstte bütün, altta iki parça
+    const K=[{x:W/2,y:66,v:f.w,e:"bütün"},{x:W/2-92,y:128,v:f.p1,e:"parça"},{x:W/2+92,y:128,v:f.gizli&&!ok?null:f.p2,e:"parça"}];
+    x.fillStyle=ok?"rgba(120,230,170,.35)":"rgba(255,255,255,.16)";x.strokeStyle="#ffd85c";x.lineWidth=3;x.beginPath();x.moveTo(K[0].x,K[0].y);x.lineTo(K[1].x,K[1].y);x.lineTo(K[2].x,K[2].y);x.closePath();x.fill();x.stroke();
+    K.forEach((q,i)=>{const hop=ok?-Math.abs(Math.sin((t-S.okT)/7-i))*5:0;x.fillStyle=["#ffe9a8","#bfe8ff","#d9c8ff"][i];x.strokeStyle="#2b4a6f";x.lineWidth=2;x.beginPath();x.roundRect(q.x-30,q.y-18+hop,60,36,10);x.fill();x.stroke();yazi(x,q.v==null?"?":String(q.v),q.x,q.y+1+hop,20,"#2b2a33",900);yazi(x,q.e,q.x+(i?0:52),q.y+(i?28:0),11,"#e8f4ff");img(x,"hr_crab",q.x+(i===1?-44:i===2?44:-46),q.y+14+hop,28,false)});img(x,"hr_coral",W-30,352,40,false);img(x,"hr_coral",W-74,352,28,false);
+    // işlem kutuları ve şeritler
+    const sc=250/f.w,renk=v=>v===f.w?"#f6c445":v===f.p1?"#5ab8f0":v===f.p2?"#a98bf0":"#f08a8a";
+    f.eqs.forEach((eq,e)=>{for(let k=0;k<3;k++){const b=this.kutu(f,e,k),v=S.v[e][k],sab=eq.sab[k]!=null;x.fillStyle=v==null?"rgba(255,255,255,.25)":sab?"#eef2f7":"#fff";x.strokeStyle=v==null?"rgba(255,255,255,.8)":"#2b4a6f";x.lineWidth=2;if(v==null)x.setLineDash([5,4]);x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,9);x.fill();x.stroke();x.setLineDash([]);if(v!=null)yazi(x,String(v),b.x+b.w/2,b.y+b.h/2+1,20,"#2b2a33",900);
+        if(k<2)yazi(x,k===0?(eq.op==="+"?"+":"−"):"=",b.x+b.w+20,b.y+b.h/2,22,"#fff",900)}
+      const dn=S.dene;if(S.v[e].some(z=>z!=null)){const al=1,y=this.kutu(f,e,0).y+44,[a,b,c]=S.v[e].map(z=>z==null?0:z);const ust=eq.op==="+"?[a,b]:[a],alt=eq.op==="+"?[c]:[b,c];
+        x.save();x.globalAlpha=al;[ust,alt].forEach((R,ri2)=>{let px=30;R.forEach(v=>{if(!v)return;const w=Math.max(4,v*sc);x.fillStyle=renk(v);x.strokeStyle="rgba(20,40,70,.6)";x.lineWidth=1;x.beginPath();x.roundRect(px,y+ri2*10,w,9,3);x.fill();x.stroke();px+=w})});
+        const u1=ust.reduce((s,v)=>s+v,0),a1=alt.reduce((s,v)=>s+v,0);if(dn&&(t-dn.t<220)&&!ok&&S.v[e].every(z=>z!=null)&&u1!==a1){const x0=30+Math.min(u1,a1)*sc,x1=30+Math.max(u1,a1)*sc;x.globalAlpha=al*(.5+.5*Math.sin(t/4));x.strokeStyle="#f59e0b";x.lineWidth=2.5;x.setLineDash([4,3]);x.strokeRect(x0,y+(u1<a1?0:10),Math.min(x1-x0,W-x0-4),9)}x.restore()}});
+    // sayı taşları (kumun üstündeki rafta)
+    x.fillStyle="#8a5a2b";x.fillRect(0,346,W,6);
+    f.taslar.forEach((v,i)=>{const b=this.tas(f,i),s=S.sel===i;x.fillStyle="#fff";x.strokeStyle=s?"#ffd85c":"#b9a8f5";x.lineWidth=s?4:2;x.beginPath();x.roundRect(b.x,b.y-(s?4:0),b.w,b.h,9);x.fill();x.stroke();yazi(x,String(v),b.x+b.w/2,b.y+b.h/2+1-(s?4:0),20,"#2b2a33",900)});
+    const soz=ok?"Yengeç ailesi bir arada!":S.msg&&t-S.msg.t<(S.msg.uzun?400:170)?S.msg.m:S.sel!=null?"Şimdi boş bir kutuya dokun.":"Bir sayı taşına, sonra kutuya dokun.";
+    oktiCiz(x,32,H-4,50,ok?"wow":"happy",ok?t-S.okT:0);balon(x,W,62,H-26,soz,W-150)}};
+
+// =====================================================================================
+// 10) HAZİNE SANDIĞI (dsandik) · 2. sınıf · ipuçlarıyla sayı bulma (onluk, birlik, karşılaştırma)
+//     Üç anahtar var. Her ipucunda çocuk ipucuna UYMAYAN anahtarı kendi eliyle ayırır. Sona kalan anahtar sandığı açar.
+// =====================================================================================
+function dsTurlar(r){const F=[];let onceki=null;
+  const havuz=(a,tur)=>{const T=Math.floor(a/10),O=a%10,L=[];
+    if(tur!==2){const b=clamp(a-ri(r,3,12),10,98);L.push({s:`${b} sayısından büyük`,k:"N",f:v=>v>b});const c=clamp(a+ri(r,3,12),11,99);L.push({s:`${c} sayısından küçük`,k:"N",f:v=>v<c});L.push({s:`Onluğu ${T}`,k:"T",f:v=>Math.floor(v/10)===T});L.push({s:`Birliği ${O}`,k:"O",f:v=>v%10===O})}
+    if(tur>=1){const lo=T*10,hi=T*10+10;L.push({s:`${lo} ile ${hi} arasında`,k:"T",f:v=>v>lo&&v<hi});L.push({s:a%2?"Tek sayı":"Çift sayı",k:"O",f:v=>v%2===a%2})}
+    if(tur>=2){L.push({s:`Rakamlarının toplamı ${T+O}`,k:"N",f:v=>Math.floor(v/10)+v%10===T+O})}
+    if(onceki!=null&&onceki!==a)L.push({s:`Önceki şifreden ${a>onceki?"büyük":"küçük"}`,k:"N",f:v=>a>onceki?v>onceki:v<onceki});return L};
+  const Q=["İpucuna uymayan anahtarlara dokun, ayır. Sona kalan anahtar sandığı açar.","Yeni sandık. Her ipucunda uymayan anahtarları ayır.","İpuçları zorlaştı. Uymayanları bul, ayır.","Son kilit. Uymayan bütün anahtarları ayır.","Kaptanın sandığı: uymayan anahtarları ayır."];
+  const yak=a=>clamp(a+[-10,10,-1,1,9,-9,11,-11,-2,2,20,-20][ri(r,0,11)]*ri(r,1,2),11,99);
+  for(let i=0;i<5;i++){let fz=null;for(let g=0;g<800&&!fz;g++){const a=ri(r,12,98);if(a%10===0||a===onceki)continue;const L=shuffle(r,havuz(a,Math.min(2,i<2?0:i<3?1:2)));const b=yak(a),c=yak(a),d=yak(a);if(new Set([a,b,c,d]).size<4)continue;
+      const c1=L.find(q=>q.f(a)&&q.f(c)&&!q.f(b)),c2=L.find(q=>q.f(a)&&!q.f(c)&&!q.f(d)&&q!==c1);if(c1&&c2)fz={a,b,c,d,c1,c2}}
+    if(!fz){fz={a:47,b:27,c:49,d:46,c1:{s:"Onluğu 4",k:"T",f:v=>Math.floor(v/10)===4},c2:{s:"Birliği 7",k:"O",f:v=>v%10===7}}}
+    const sira=shuffle(r,[fz.a,fz.b,fz.c]),ib=sira.indexOf(fz.b),s2=sira.slice();s2[ib]=fz.d;
+    F.push({t:"İpuçlarıyla sayı bulma",kod:fz.a,an:[sira,s2],ip:[fz.c1.s,fz.c2.s],ipk:[fz.c1.k,fz.c2.k],at:[[ib],[s2.indexOf(fz.c),ib].sort()],q:Q[i],hint:"İpucunu her anahtar için tek tek dene.",lvl:["E","E","N","N","F"][i],ansTxt:`${fz.a}: ${fz.c1.s.toLocaleLowerCase("tr")}, ${fz.c2.s.toLocaleLowerCase("tr")}`,a:"zb3ds-"+i+"-"+fz.a,_zb3:"dsandik",keepOrder:1});onceki=fz.a}
+  return F}
+const DS={H:404,bg(){},
+  init(f,S,A){A.c.noTheme=true;S.as=0;S.isa=[false,false,false];S.msg=null;S.okT=null;S.dene=null;S.gec=null;
+    A.btn("↩ Baştan",()=>{if(S.locked)return;S.isa=[false,false,false];S.dene=null});
+    A.btn("Tamam",()=>{if(S.locked||(S.gec&&S.t-S.gec<40))return;const sec=[0,1,2].filter(i=>S.isa[i]);if(!sec.length){S.msg={m:"İpucuna uymayan anahtarlara dokun.",t:S.t};return}
+      const dog=f.at[S.as];const hatali=[0,1,2].filter(i=>S.isa[i]!==dog.includes(i));
+      if(!hatali.length){if(S.as===1){S.okT=S.t;A.done()}else{S.as=1;S.isa=[false,false,false];S.gec=S.t;S.msg={m:"Doğru ayırdın. Yeni bir anahtar geldi, 2. ipucuna bak.",t:S.t,uzun:1};ses("goal")}}
+      else{S.dene={t:S.t,h:hatali,isa:S.isa.slice()};S.msg={m:"Sarı yanan yere bak: ipucu orayı söylüyor.",t:S.t,uzun:1};S.isa=[false,false,false];A.fail()}},"")},
+  an(f,i){return{x:66+i*124,y:206}},
+  down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<3;i++){const q=this.an(f,i);if(Math.abs(p.x-q.x)<46&&Math.abs(p.y-q.y)<52){S.isa[i]=!S.isa[i];S.dene=null;ses("pop");return}}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,t=S.t,ok=S.locked&&S.okT!=null;let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2f9fd6");g.addColorStop(1,"#0f5d92");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=1.3;for(let i=0;i<8;i++){const bx=(i*71+20)%W+Math.sin(t/25+i)*4,by=300-((t*.5+i*47)%300);x.beginPath();x.arc(bx,by,2+(i%3),0,7);x.stroke()}
+    x.fillStyle="#f1dca8";x.fillRect(0,330,W,H-330);
+    f.ip.forEach((s,i)=>{const acik=i<=S.as||ok,bx=10+i*184,simdi=i===S.as&&!ok;x.fillStyle=acik?"#fff":"rgba(255,255,255,.25)";x.strokeStyle=simdi?"#ffd85c":"rgba(255,255,255,.7)";x.lineWidth=simdi?4:1.5;x.beginPath();x.roundRect(bx,48,176,50,10);x.fill();x.stroke();
+      yazi(x,(i+1)+". ipucu",bx+88,60,11,acik?"#6b5ca5":"#e8f4ff");if(acik){let sz=14;x.font="800 14px Nunito, sans-serif";while(x.measureText(s).width>164&&sz>10){sz--;x.font="800 "+sz+"px Nunito, sans-serif"}yazi(x,s,bx+88,81,sz,"#2b2a33")}});
+    const AN=f.an[S.as],dn=S.dene&&t-S.dene.t<200?S.dene:null,kip=f.ipk[S.as];
+    for(let i=0;i<3;i++){const q=this.an(f,i),v=AN[i];let cx=q.x,cy=q.y+Math.sin(t/16+i*2)*3,sc=1,al=1;const giden=ok&&v!==f.kod,yeniG=S.gec!=null&&S.as===1&&i===f.at[0][0]?clamp((t-S.gec)/20,0,1):1;
+      if(yeniG<1)cy-=(1-yeniG)*120;
+      if(giden){const u=clamp((t-S.okT)/22,0,1);cy+=u*60;sc=1-u*.5;al=1-u*.5}
+      if(ok&&v===f.kod){const u=clamp((t-S.okT)/26,0,1);cx=q.x+(W/2+70-q.x)*u;cy=q.y+(290-q.y)*u-Math.sin(u*Math.PI)*20;sc=1-u*.4}
+      if(dn&&dn.h.includes(i))cx+=Math.sin(t*.9)*2.5*Math.max(0,1-(t-dn.t)/80);
+      x.save();x.globalAlpha=al;x.translate(cx,cy);x.scale(sc,sc);x.translate(-cx,-cy);const s=S.isa[i]&&!ok;x.fillStyle=s?"#fff3d6":"#fff";x.strokeStyle=s?"#f59e0b":"#b9a8f5";x.lineWidth=s?4:2;x.beginPath();x.roundRect(cx-44,cy-46,88,92,12);x.fill();x.stroke();
+      img(x,"e_1f511",cx,cy-8,36,false);yazi(x,String(v),cx,cy+6,22,"#2b2a33",900);const tn=Math.floor(v/10),on=v%10;for(let k=0;k<tn;k++){x.fillStyle="#7c4dff";x.fillRect(cx-38+k*5,cy+20,3.6,20)}for(let k=0;k<on;k++){x.fillStyle="#ff8a3d";x.beginPath();x.arc(cx+14+(k%3)*8,cy+23+Math.floor(k/3)*7,3,0,7);x.fill()}
+      if(s)yazi(x,"ayır",cx,cy-56,12,"#ffd85c");
+      // yanlışta neden: ipucunun baktığı yer sarı yanar, altında uyuyor / uymuyor yazar
+      if(dn&&dn.h.includes(i)){const uy=!f.at[S.as].includes(i);x.globalAlpha=.5+.5*Math.sin(t/4);x.strokeStyle="#f59e0b";x.lineWidth=3;x.beginPath();if(kip==="T")x.roundRect(cx-41,cy+17,Math.max(12,tn*5+4),26,4);else if(kip==="O")x.roundRect(cx+8,cy+17,30,26,4);else x.roundRect(cx-22,cy-8,44,26,6);x.stroke();x.globalAlpha=1;
+        x.fillStyle=uy?"#166534":"#b45309";x.beginPath();x.roundRect(cx-34,cy+50,68,18,8);x.fill();yazi(x,uy?"uyuyor":"uymuyor",cx,cy+59,12,"#fff")}
+      x.restore()}
+    {const cx=W/2,by=330,ac=ok?clamp((t-S.okT-26)/14,0,1):0;x.fillStyle="rgba(0,0,0,.18)";x.beginPath();x.ellipse(cx,by+2,50,6,0,0,7);x.fill();if(ac>0){x.fillStyle=`rgba(255,224,120,${.6*ac})`;x.beginPath();x.arc(cx,by-40,30+Math.sin(t/8)*4,0,7);x.fill();img(x,"e_1f48e",cx,by-30-ac*8,26,false)}
+      x.fillStyle="#8a5a2b";x.beginPath();x.roundRect(cx-42,by-34,84,34,5);x.fill();x.fillStyle="#f6c445";x.fillRect(cx-42,by-22,84,5);x.fillRect(cx-5,by-30,10,14);
+      x.save();x.translate(cx-42,by-34);x.rotate(-ac*.9);x.fillStyle="#b07a3c";x.beginPath();x.roundRect(0,-16,84,18,[10,10,2,2]);x.fill();x.restore()}
+    const soz=ok?"Sandık açıldı!":S.msg&&t-S.msg.t<(S.msg.uzun?400:170)?S.msg.m:S.isa.some(Boolean)?"Uymayanların hepsini seçtiysen Tamam'a bas.":"Sarı çerçeveli ipucunu oku.";
+    oktiCiz(x,34,H-6,50,ok?"wow":"happy",ok?t-S.okT:0);balon(x,W,66,H-34,soz,W-76)}};
+
+// =====================================================================================
+// 11) PUSULA (ypus2) · 2. sınıf · sağa ve sola çeyrek dönüş
+//     Çocuk dönüş komutlarını kendi dizer (Sağa dön, Sola dön). Tamam'da balık komutları sırayla yapar ve baktığı yere yüzer.
+// =====================================================================================
+const YP_N=[["hr_palm_tree","adaya","ada"],["hr_turtle","kaplumbağaya","kaplumbağa"],["hr_crab","yengece","yengeç"],["hr_spouting_whale","balinaya","balina"]];
+function ypTurlar(r){const F=[];let bas=0;const ekle=(hd,max,yasak,q,hint,lvl,t)=>{F.push({t,bas,hd,max,yasak,q,hint,lvl,ansTxt:`Balık ${YP_N[hd][1]} döndü`,a:"zb3yp-"+F.length+"-"+bas+"-"+hd,_zb3:"ypus2",keepOrder:1});bas=hd};
+  let hd=r()<.5?1:3;ekle(hd,1,null,`Balık ${YP_N[0][1]} bakıyor. Tek dönüşle ${YP_N[hd][1]} çevir.`,"Balığın sağı, senin sağınla aynı mı? Burnuna bak.","E","Sağa dön");
+  hd=(bas+(r()<.5?1:3))%4;ekle(hd,1,null,`Şimdi balığı tek dönüşle ${YP_N[hd][1]} çevir.`,"Kendini balığın yerine koy: sağ yüzgecin ne tarafta?","E","Balığa göre");
+  hd=(bas+2)%4;ekle(hd,2,null,`Balık ${YP_N[hd][1]} bakacak. İki dönüş kullan.`,"İki çeyrek dönüş, yarım dönüş eder.","N","Yarım dönüş");
+  hd=(bas+3)%4;ekle(hd,3,"L",`Sola dön düğmesi bozuk. Yalnız sağa dönerek ${YP_N[hd][1]} bak.`,"Üç kez sağa dönmek, bir kez sola dönmek gibidir.","N","Üç sağ");
+  hd=(bas+1)%4;ekle(hd,3,"R",`Bu kez yalnız sola dön. Balık ${YP_N[hd][1]} baksın.`,"Üç sol, bir sağ eder.","F","Üç sol");return F}
+const YP={H:372,bg(){},
+  init(f,S,A){A.c.noTheme=true;S.kom=[];S.msg=null;S.okT=null;S.dene=null;
+    const ekle=k=>()=>{if(S.locked||S.dene)return;if(S.kom.length>=f.max){S.msg={m:`En çok ${f.max} dönüş yapabilirsin. Geri al ile düzelt.`,t:S.t};return}S.kom.push(k);ses("pop")};
+    if(f.yasak!=="R")A.btn("Sağa dön ↻",ekle("R"));if(f.yasak!=="L")A.btn("Sola dön ↺",ekle("L"));
+    A.btn("↩ Geri al",()=>{if(S.locked||S.dene)return;S.kom.pop()});
+    A.btn("Tamam",()=>{if(S.locked||S.dene)return;if(!S.kom.length){S.msg={m:"Önce dönüş komutu diz.",t:S.t};return}let d=f.bas;S.kom.forEach(k=>{d=(d+(k==="R"?1:3))%4});
+      if(d===f.hd){S.okT=S.t;S.dene={t:S.t,son:d,ok:1};A.done()}else{S.dene={t:S.t,son:d,ok:0};S.msg={m:`Balık ${YP_N[d][1]} vardı. Hedef orası değildi.`,t:S.t,uzun:1};A.fail()}},"")},
+  yer(i,W){const cx=W/2,cy=190,R=[[0,-100],[128,0],[0,100],[-128,0]][i];return{x:cx+R[0],y:cy+R[1]}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,t=S.t,cx=W/2,cy=190;let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2f9fd6");g.addColorStop(1,"#0f5d92");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=1.5;[60].forEach(rr=>{x.beginPath();x.arc(cx,cy,rr,0,7);x.stroke()});
+    // pusula gülü: K, D, G, B
+    {x.save();x.translate(cx,cy);for(let k=0;k<8;k++){const a=k*Math.PI/4,L=k%2?30:56;x.fillStyle=k%2?"rgba(255,255,255,.22)":k===0?"rgba(239,83,80,.75)":"rgba(255,255,255,.4)";x.beginPath();x.moveTo(Math.sin(a)*L,-Math.cos(a)*L);x.lineTo(Math.sin(a+1.57)*7,-Math.cos(a+1.57)*7);x.lineTo(Math.sin(a-1.57)*7,-Math.cos(a-1.57)*7);x.fill()}x.restore();[["K",0,-70],["D",72,0],["G",0,70],["B",-72,0]].forEach(([h,dx,dy])=>{x.fillStyle="#fff";x.beginPath();x.arc(cx+dx,cy+dy,10,0,7);x.fill();yazi(x,h,cx+dx,cy+dy+1,13,h==="K"?"#c62828":"#1d3f66",900)})}
+    // komut şeridi
+    x.fillStyle="rgba(255,255,255,.2)";x.beginPath();x.roundRect(8,44,f.max*40+12,40,10);x.fill();for(let i=0;i<f.max;i++){const k=S.kom[i],bx=14+i*40;x.fillStyle=k?"#fff":"rgba(255,255,255,.25)";x.beginPath();x.roundRect(bx,48,34,32,8);x.fill();if(k)yazi(x,k==="R"?"↻":"↺",bx+17,65,22,k==="R"?"#1d6fd0":"#b4571a",900)}
+    yazi(x,"komutlar",40,94,11,"#e8f4ff");
+    // dört yön: canlılar kayaların üstünde değil, suda yüzer; hedef altın halkalı
+    for(let i=0;i<4;i++){const q=this.yer(i,W),hd=i===f.hd;x.fillStyle=hd?"rgba(255,216,92,.35)":"rgba(255,255,255,.16)";x.strokeStyle=hd?"#ffd85c":"rgba(255,255,255,.5)";x.lineWidth=hd?4:1.5;x.beginPath();x.arc(q.x,q.y+Math.sin(t/16+i)*2,32,0,7);x.fill();x.stroke();
+      img(x,YP_N[i][0],q.x,q.y+22+Math.sin(t/16+i)*2,44,false);if(hd)yazi(x,"hedef",q.x,q.y+(i===2?-42:44),12,"#ffd85c")}
+    // balık: komutları sırayla yapar
+    let ang=f.bas,ileri=0;const dn=S.dene;if(dn){const u=(t-dn.t)/22;let d=f.bas;for(let i=0;i<S.kom.length;i++){const fr=clamp(u-i,0,1);d+= (S.kom[i]==="R"?1:-1)*fr}ang=d;const son=u-S.kom.length;if(son>0){ileri=dn.ok?clamp(son/1.5,0,1):Math.sin(clamp(son/3,0,1)*Math.PI)}
+      if(!dn.ok&&son>3.2){S.dene=null}}
+    else S.kom.forEach(k=>{});
+    {const a=ang*Math.PI/2,dx=Math.sin(a),dy=-Math.cos(a),px=cx+dx*ileri*70,py=cy+dy*ileri*64;x.save();x.translate(px,py);x.rotate(a+Math.PI/2);if(dx>.1)x.scale(1,-1);const im=IM("hr_fish");if(im)x.drawImage(im,-28,-28,56,56);x.restore();
+      // burun oku
+      x.save();x.translate(px,py);x.rotate(a);x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=3;x.setLineDash([5,5]);x.beginPath();x.moveTo(0,-32);x.lineTo(0,-50);x.stroke();x.setLineDash([]);x.fillStyle="#fff";x.beginPath();x.moveTo(0,-58);x.lineTo(-6,-48);x.lineTo(6,-48);x.fill();x.restore()}
+    const soz=S.locked?"Balık hedefe vardı!":S.msg&&t-S.msg.t<(S.msg.uzun?400:170)?S.msg.m:S.kom.length?"Hazırsan Tamam'a bas, balık dönsün.":"Ok balığın burnunu gösterir.";
+    oktiCiz(x,30,H-4,46,S.locked?"wow":"happy",S.locked?t-S.okT:0);balon(x,W,58,H-22,soz,W-140)}};
+
+// =====================================================================================
+// 12) SAKLI SAYILAR (mask2) · 2. sınıf · eş gruplar: aynı canlı aynı sayıyı saklar
+//     İnciler ortada görünür. Çocuk incileri canlılara kendi eliyle paylaştırır; aynı canlılar eşit almalı, inci artmamalı.
+// =====================================================================================
+function msTurlar(r){const F=[];const mk=(st,val,q,hint,lvl,t,ans)=>F.push({t,st,val,q,hint,lvl,ansTxt:ans,a:"zb3ms-"+F.length+"-"+val.K+"-"+(val.B||0),_zb3:"mask2",keepOrder:1});
+  let v=ri(r,3,6);mk([{sl:["K","K"],top:2*v,bir:1}],{K:v},`İki kabuk aynı sayıda inci saklar. ${2*v} inciyi kabuklara paylaştır.`,"Birine bir, öbürüne bir: sırayla ver.","E","İki kabuk",`${v} ile ${v} birlikte ${2*v}: kabuk ${v}`);
+  let w=ri(r,1,3)*10;mk([{sl:["K","K","K"],top:3*w,bir:10}],{K:w},`Üç kabuk eşit saklar. Her dizide 10 inci var. Dizileri paylaştır.`,"Her kabuğa aynı sayıda dizi ver.","E","Üç kabuk",`${w} + ${w} + ${w} = ${3*w}: kabuk ${w}`);
+  v=ri(r,4,7);let b=ri(r,3,8);if(b===v)b++;mk([{sl:["K","K"],top:2*v,bir:1},{sl:["K","B"],top:v+b,bir:1}],{K:v,B:b},`Önce iki kabuğa eşit paylaştır. Sonra kabuk aynı sayıyı alsın, kalanı balığa ver.`,"Kabuk her yerde aynı sayıyı saklar.","N","Kabuk ve balık",`Kabuk ${v}, balık ${b}`);
+  v=ri(r,3,5);b=ri(r,5,9);if(b===v)b++;mk([{sl:["K","K","K"],top:3*v,bir:1},{sl:["B","K"],top:v+b,bir:1}],{K:v,B:b},`Üç kabuğa eşit paylaştır. Sonra balık ile kabuğun incilerini ayır.`,"Önce kabuğun sayısını bul, sonra onu kullan.","N","Kabuk ve balık",`Kabuk ${v}, balık ${b}`);
+  v=ri(r,1,2)*10;b=ri(r,3,5)*10;mk([{sl:["K","K"],top:2*v,bir:10},{sl:["K","B"],top:v+b,bir:10}],{K:v,B:b},`Diziler onluk. Önce kabuklara, sonra kabuk ile balığa paylaştır.`,"Kabuk her yerde aynı sayıyı saklar.","F","Onluklarla",`Kabuk ${v}, balık ${b}`);return F}
+const MS={H:404,bg(){},
+  init(f,S,A){A.c.noTheme=true;S.as=0;S.c=f.st[0].sl.map(()=>0);S.hist=[];S.msg=null;S.okT=null;S.dene=null;S.gec=null;
+    A.btn("↩ Geri al",()=>{if(S.locked)return;const h=S.hist.pop();if(h!=null){S.c[h]--;S.dene=null}});
+    A.btn("Tamam",()=>{if(S.locked||(S.gec&&S.t-S.gec<30))return;const st=f.st[S.as],kalan=st.top/st.bir-S.c.reduce((a,b)=>a+b,0);if(!S.hist.length){S.msg={m:"İncileri vermek için bir canlıya dokun.",t:S.t};return}
+      const kotu=st.sl.map((k,i)=>S.c[i]*st.bir!==f.val[k]);
+      if(kalan===0&&!kotu.some(Boolean)){if(S.as===f.st.length-1){S.okT=S.t;A.done()}else{S.as++;S.c=f.st[S.as].sl.map(()=>0);S.hist=[];S.gec=S.t;S.msg={m:"Kabuğun sayısını buldun. Şimdi ikinci sıra.",t:S.t,uzun:1};ses("goal")}}
+      else{S.dene={t:S.t,kalan,kotu};const esit=st.sl.every((k,i)=>st.sl.every((k2,j)=>k!==k2||S.c[i]===S.c[j]));S.msg={m:kalan>0?"İnciler ortada kaldı. Hepsini paylaştır.":!esit?"Aynı canlılar eşit almadı.":"Kabuk önceki sırada başka sayı saklıyordu.",t:S.t,uzun:1};A.fail()}},"")},
+  yer(f,S,i,W){const n=f.st[S.as].sl.length,m=W/n;return{x:m*i+m/2,y:214}},
+  down(p,S,A){const f=S.f;if(S.locked)return;const st=f.st[S.as],kalan=st.top/st.bir-S.c.reduce((a,b)=>a+b,0);for(let i=0;i<st.sl.length;i++){const q=this.yer(f,S,i,A.W);if(Math.abs(p.x-q.x)<54&&p.y>140&&p.y<300){if(kalan<=0){S.msg={m:"Ortada inci kalmadı. Geri al ile düzelt.",t:S.t};return}S.c[i]++;S.hist.push(i);S.son={i,t:S.t};S.dene=null;S.msg=null;ses("pop");return}}},
+  draw(x,S,A){const f=S.f,W=A.W,H=A.H,t=S.t,ok=S.locked&&S.okT!=null,st=f.st[S.as];let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2f9fd6");g.addColorStop(1,"#0f5d92");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=1.3;for(let i=0;i<8;i++){const bx=(i*71+20)%W+Math.sin(t/25+i)*4,by=300-((t*.5+i*47)%300);x.beginPath();x.arc(bx,by,2+(i%3),0,7);x.stroke()}
+    x.fillStyle="#f1dca8";x.fillRect(0,300,W,H-300);
+    // ortadaki inciler (sedef tepside)
+    const kalan=st.top/st.bir-S.c.reduce((a,b)=>a+b,0),dn=S.dene&&t-S.dene.t<200?S.dene:null;x.fillStyle="rgba(255,255,255,.22)";x.beginPath();x.roundRect(10,46,W-20,st.bir===10?70:58,12);x.fill();
+    for(let i=0;i<kalan;i++){const sal=dn&&dn.kalan>0?Math.sin(t*.9+i)*2:0;if(st.bir===10)IN.onluk(x,{x:22+i*34+sal,y:50,w:24,h:62});else IN.inciT(x,34+(i%12)*27+sal,62+Math.floor(i/12)*27,12)}
+    // canlılar ve aldıkları inciler
+    st.sl.forEach((k,i)=>{const q=this.yer(f,S,i,W),kt=dn&&dn.kotu[i]&&dn.kalan===0;x.fillStyle=kt?`rgba(245,158,11,${.3+.2*Math.sin(t/4)})`:"rgba(255,255,255,.16)";x.strokeStyle=kt?"#f59e0b":"rgba(255,255,255,.6)";x.lineWidth=kt?3:1.5;x.beginPath();x.roundRect(q.x-52,144,104,150,14);x.fill();x.stroke();
+      img(x,k==="K"?"hr_spiral_shell":"hr_tropical_fish",q.x,196+(ok?-Math.abs(Math.sin((t-S.okT)/7-i))*5:Math.sin(t/18+i)*2),46,false);
+      for(let j=0;j<S.c[i];j++){const dy=S.son&&S.son.i===i&&j===S.c[i]-1?-Math.max(0,1-(t-S.son.t)/8)*24:0;if(st.bir===10)IN.onluk(x,{x:q.x-44+j*22,y:204+dy,w:20,h:56});else IN.inciT(x,q.x-33+(j%4)*22,214+Math.floor(j/4)*22+dy,10.5)}
+      if(ok){x.fillStyle="#fff";x.beginPath();x.roundRect(q.x-22,270,44,22,8);x.fill();yazi(x,String(f.val[k]),q.x,282,16,"#166534",900)}});
+    // bulunan sayılar (önceki sıra)
+    if(S.as>0&&!ok){x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.roundRect(W-138,116,128,24,10);x.fill();img(x,"hr_spiral_shell",W-122,138,20,false);yazi(x,"kabuk = "+f.val.K,W-66,129,13,"#2b2a33")}
+    const soz=ok?"Saklı sayılar bulundu!":S.msg&&t-S.msg.t<(S.msg.uzun?400:170)?S.msg.m:kalan?"İnci vermek için bir canlıya dokun.":"Hepsi paylaşıldı. Tamam'a bas.";
+    oktiCiz(x,34,H-6,50,ok?"wow":"happy",ok?t-S.okT:0);balon(x,W,66,H-34,soz,W-76)}};
+
+// =====================================================================================
 // 9) KAYIT
 // =====================================================================================
-const OYUN={araba:{sinif:[2],uret:arTurlar,spec:AR},inci:{sinif:[2],uret:inTurlar,spec:IN},incikutu:{sinif:[2],uret:ikTurlar,spec:IK},dterazi:{sinif:[1],uret:dtTurlar,spec:DT},iskel1:{sinif:[1],uret:r=>isTurlar(r,1),spec:IS},iskel2:{sinif:[2],uret:r=>isTurlar(r,2),spec:IS}};
+const OYUN={araba:{sinif:[2],uret:arTurlar,spec:AR},inci:{sinif:[2],uret:in2Turlar,spec:IN2},incikutu:{sinif:[2],uret:ikTurlar,spec:IK},dterazi:{sinif:[1],uret:dtTurlar,spec:DT},iskel1:{sinif:[1],uret:r=>isTurlar(r,1),spec:IS},iskel2:{sinif:[2],uret:r=>isTurlar(r,2),spec:IS},yunustf:{sinif:[2],uret:ytTurlar,spec:YT},aile:{sinif:[2],uret:suTurlar,spec:SU},dsandik:{sinif:[2],uret:dsTurlar,spec:DS},ypus2:{sinif:[2],uret:ypTurlar,spec:YP},mask2:{sinif:[2],uret:msTurlar,spec:MS}};
 const benim=(g,ds,id)=>String(ds).slice(5,7)==="01"&&OYUN[id]&&OYUN[id].sinif.includes(+g)&&!Z.kapali[id];
 const _df=dailyFacts;
 dailyFacts=function(grade,dateStr,gameId){
