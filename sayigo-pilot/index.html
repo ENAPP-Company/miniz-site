@@ -67870,7 +67870,7 @@ SZ.blok=g=>{const y=ri(1,8),o=ri(0,9),b=ri(0,9);const s1=S(3,`${y} yüzlük, ${o
 SZ.labirent=g=>{const a=ri(3,8),b=ri(2,6),c=ri(2,6);const s1=S(3,`Okti ${a} kare ileri, sonra ${b} kare sağa gitti.`,"Toplam kaç kare yürüdü?",a+b);
   return T(s1,[s1,S(3,`Okti ${a+b} kare yürüdü. Kapıya ${c} kare daha var.`,"Kapıya varınca toplam kaç kare yürümüş olur?",a+b+c)],"e_1f6aa")};
 SZ.balinatf=g=>{const a=ri(3,9),b=ri(3,9),d=sec([0,1]),r=a*b+(d?0:sec([a,-a]));const s1=S(3,`Balina "${a} × ${b} = ${r}" diyor.`,"Doğru mu, yanlış mı?",d?"Doğru":"Yanlış",["Doğru","Yanlış"]);
-  return T(s1,[s1,S(3,`${a} × ${b} işleminin doğru sonucunu bul.`,`Bu sonuca ${a} eklersen kaç olur?`,a*b+a)],"e_1f40b")};
+  return T(s1,[s1,S(3,`${a} × ${b} işleminin doğru sonucunu bul.`,"Bu sonucun 2 katı kaç?",2*a*b)],"e_1f40b")};
 SZ.dcozum=g=>{const y=ri(1,9),o=ri(1,8),b=ri(1,9),n=y*100+o*10+b;const s1=S(3,`Kabarcıkta ${n} yazıyor.`,`${n} = ${y*100} + ? + ${b}. Soru işareti kaç?`,o*10);
   return T(s1,[s1,S(3,`${n} sayısına bak.`,"Onlar basamağındaki rakam 1 artarsa sayı kaç olur?",n+10)],"e_1fae7")};
 SZ.dkasa=g=>{const y=ri(2,9),o=ri(0,9),b=ri(0,9);const s1=S(3,`Kasadaki sayı ${y} yüzlük, ${o} onluk ve ${b} birlikten oluşuyor.`,"Kasadaki sayı kaç?",y*100+o*10+b);
@@ -69562,7 +69562,7 @@ SZ.blok=g=>{const y=ri(1,8),o=ri(0,9),b=ri(0,9);const s1=S(3,`${y} yüzlük, ${o
 SZ.labirent=g=>{const a=ri(3,8),b=ri(2,6),c=ri(2,6);const s1=S(3,`Okti ${a} kare ileri, sonra ${b} kare sağa gitti.`,"Toplam kaç kare yürüdü?",a+b);
   return T(s1,[s1,S(3,`Okti ${a+b} kare yürüdü. Kapıya ${c} kare daha var.`,"Kapıya varınca toplam kaç kare yürümüş olur?",a+b+c)],"e_1f6aa")};
 SZ.balinatf=g=>{const a=ri(3,9),b=ri(3,9),d=sec([0,1]),r=a*b+(d?0:sec([a,-a]));const s1=S(3,`Balina "${a} × ${b} = ${r}" diyor.`,"Doğru mu, yanlış mı?",d?"Doğru":"Yanlış",["Doğru","Yanlış"]);
-  return T(s1,[s1,S(3,`${a} × ${b} işleminin doğru sonucunu bul.`,`Bu sonuca ${a} eklersen kaç olur?`,a*b+a)],"e_1f40b")};
+  return T(s1,[s1,S(3,`${a} × ${b} işleminin doğru sonucunu bul.`,"Bu sonucun 2 katı kaç?",2*a*b)],"e_1f40b")};
 SZ.dcozum=g=>{const y=ri(1,9),o=ri(1,8),b=ri(1,9),n=y*100+o*10+b;const s1=S(3,`Kabarcıkta ${n} yazıyor.`,`${n} = ${y*100} + ? + ${b}. Soru işareti kaç?`,o*10);
   return T(s1,[s1,S(3,`${n} sayısına bak.`,"Onlar basamağındaki rakam 1 artarsa sayı kaç olur?",n+10)],"e_1fae7")};
 SZ.dkasa=g=>{const y=ri(2,9),o=ri(0,9),b=ri(0,9);const s1=S(3,`Kasadaki sayı ${y} yüzlük, ${o} onluk ve ${b} birlikten oluşuyor.`,"Kasadaki sayı kaç?",y*100+o*10+b);
