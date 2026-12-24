@@ -18958,7 +18958,7 @@ GFACT.nsut4=[r=>mkAsutF(r,"E",10,2,9,"oku"),r=>mkAsutF(r,"N",20,1,7,"fark"),r=>m
 const SPEC_NYOLU={H:440,
   init(f,S,A){A.c.noTheme=true;f.cardH=62;S.sec=-1;s2Pick.init(f,S,A)},
   down(p,S,A){if(!S.locked&&p.y>140&&p.y<350){S.sec=p.y<250?0:1;sfx.pop();return}s2Pick.down(p,S,A)},
-  draw(x,S,A){const f=S.f,W=A.W,P0=[62,252],P1=[W-66,252],tpl=f.yl.map(z=>z[0]+z[1]),mxt=Math.max(...tpl),M=[0,1].map(k=>[P0[0]+(P1[0]-P0[0])*Math.max(.3,Math.min(.7,f.yl[k][0]/tpl[k])),252+(k?1:-1)*(74*tpl[k]/mxt<40?40:74*tpl[k]/mxt)]),C=["#e8574a","#2f8fd8"];uiPanel(x,14,118,W-28,240,"Bahçe haritası: kuş bakışı");
+  draw(x,S,A){const f=S.f,W=A.W,P0=[62,252],P1=[W-66,252],tpl=f.yl.map(z=>z[0]+z[1]),mxt=Math.max(...tpl),mnt=Math.min(...tpl),Dd=P1[0]-P0[0],sc=1.06*Dd/mnt,M=[0,1].map(k=>{const A=f.yl[k][0]*sc,B=f.yl[k][1]*sc;let xx=(A*A-B*B+Dd*Dd)/(2*Dd);xx=Math.max(.15*Dd,Math.min(.85*Dd,xx));let h=Math.sqrt(Math.max(0,A*A-xx*xx));h=Math.max(28,Math.min(100,h));return[P0[0]+xx,252+(k?1:-1)*h]}),C=["#e8574a","#2f8fd8"];uiPanel(x,14,118,W-28,240,"Bahçe haritası: kuş bakışı");
     x.fillStyle=sGrad(x,0,140,0,358,[[0,"#bfe6a8"],[1,"#9ed88a"]]);x.fillRect(22,140,W-44,218);
     [0,1].forEach(k=>{const on=S.locked?k===f.kisa:S.sec===k;x.strokeStyle="#fff";x.lineWidth=on?13:10;x.lineJoin="round";x.lineCap="round";x.beginPath();x.moveTo(...P0);x.lineTo(...M[k]);x.lineTo(...P1);x.stroke();x.strokeStyle=on?C[k]:"#d9b98a";x.lineWidth=on?8:6;x.beginPath();x.moveTo(...P0);x.lineTo(...M[k]);x.lineTo(...P1);x.stroke();
       [[P0,M[k]],[M[k],P1]].forEach((s,j)=>m6Pill(x,`${f.yl[k][j]} m`,(s[0][0]+s[1][0])/2+(j?16:-16),(s[0][1]+s[1][1])/2+(k?12:-12),12,"#2b2a33","#fff"))});
@@ -18967,7 +18967,7 @@ const SPEC_NYOLU={H:440,
     m6Sign(x,W,S.locked?f.ansTxt:f.sign);
     n4Ipucu(x,W,"Bir yola dokun: iki parçasını topla");
     nOkti(x,S,A);s2Pick.cards(x,S,A,m1Opt)}};
-const mkYoluF=(r,lv,n0,n1,tip)=>{let yl,tp;do{yl=[0,1].map(()=>[ri(r,n0,n1),ri(r,n0,n1)]);tp=yl.map(z=>z[0]+z[1])}while(tp[0]===tp[1]||Math.abs(tp[0]-tp[1])>Math.max(12,n1/2));const kisa=tp[0]<tp[1]?0:1,frk=Math.abs(tp[0]-tp[1]);let ans,alt;
+const mkYoluF=(r,lv,n0,n1,tip)=>{let yl,tp;do{yl=[0,1].map(()=>[ri(r,n0,n1),ri(r,n0,n1)]);tp=yl.map(z=>z[0]+z[1])}while(tp[0]===tp[1]||Math.abs(tp[0]-tp[1])>Math.max(12,n1/2)||Math.max(...tp)/Math.min(...tp)>1.35||yl.some(z=>Math.abs(z[0]-z[1])>.45*(z[0]+z[1])));const kisa=tp[0]<tp[1]?0:1,frk=Math.abs(tp[0]-tp[1]);let ans,alt;
   if(tip==="hangi"){ans=kisa?"Taş yolu":"Lale yolu";alt=["Lale yolu","Taş yolu"]}else{ans=frk;alt=[frk+1,frk-1,frk+10,Math.abs(yl[0][0]-yl[1][0]),frk+2]}
   const o=m1Opts(r,ans,alt.filter(z=>z!==ans&&(typeof z!=="number"||z>0)));
   return{t:"Uzunlukları toplama ve karşılaştırma",yl,kisa,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign:tip==="hangi"?"Hangi yol daha kısa?":"Kısa yol kaç metre daha kısa?",q:tip==="hangi"?"Arı ayçiçeğine gidecek. Lale yolu mu, taş yolu mu daha kısa?":"Arı ayçiçeğine gidecek. Kısa olan yol, diğerinden kaç metre daha kısa?",hint:"Her yolun iki parçasını topla. Sonra iki toplamı karşılaştır.",failMsg:"Önce her yolun toplamını bul",ansTxt:`Lale yolu ${tp[0]} m, taş yolu ${tp[1]} m → fark ${frk} m`,oktiOk:"Kısa yolu buldun!",lvl:lv}};
@@ -29302,8 +29302,9 @@ GFACT.k3cip3=[r=>k3cIpF(r,"E",0),r=>k3cIpF(r,"N",1),r=>k3cIpF(r,"F",2)];
 // ---------------------------------------------------------------- 8) HANGİ CETVEL (uzunluğu ölçmeye uygun cetveli seçme: 10 cm, 30 cm, 50 cm, 1 m) · s. 132
 const K3C_CT=[[10,"10 cm",44],[30,"30 cm",104],[50,"50 cm",164],[100,"1 m",300]];
 // nesne: anahtar, panel adı, soru adı, uygun cetvel, çizim boyu, ölçü yönü
-const K3C_CN={mantar:["hr_mushroom","Masadaki mantar","Mantarın boyunu",10,84,10],kestane:["hr_chestnut","Masadaki kestane","Kestanenin boyunu",10,80,6],kitap:["hr_closed_book","Masadaki kitap","Kitabın uzun kenarını",30,88,5],defter:["hr_notebook","Masadaki defter","Defterin uzun kenarını",30,88,5],
-  sepet:["hr_basket","Masadaki sepet","Sepetin yüksekliğini",50,88,5],canta:["hr_backpack","Masadaki sırt çantası","Sırt çantasının boyunu",50,88,5],masa:[null,"Ormandaki piknik masası","Piknik masasının uzun kenarını",100,0,0]};
+// 24 Aralık: çizim boyu gerçek boya orantılı (kestane küçük, sepet ve çanta büyük)
+const K3C_CN={mantar:["hr_mushroom","Masadaki mantar","Mantarın boyunu",10,48,4],kestane:["hr_chestnut","Masadaki kestane","Kestanenin boyunu",10,34,2],kitap:["hr_closed_book","Masadaki kitap","Kitabın uzun kenarını",30,76,4],defter:["hr_notebook","Masadaki defter","Defterin uzun kenarını",30,72,4],
+  sepet:["hr_basket","Masadaki sepet","Sepetin yüksekliğini",50,104,5],canta:["hr_backpack","Masadaki sırt çantası","Sırt çantasının boyunu",50,118,5],masa:[null,"Ormandaki piknik masası","Piknik masasının uzun kenarını",100,0,0]};
 const k3cCtY=i=>384+i*36;
 const SPEC_K3C_CET={H:530,
   init(f,S,A){A.c.noTheme=true;k3cTamam(f,S,A,()=>S.sel===f.ai,()=>S.sel==null?"Önce bir cetvele dokun":null,()=>{const c=f.cs[S.sel];return c<f.uy?"Bu cetvel kısa: birçok kez kaydırman gerekir":"Bu cetvel çok uzun: daha kısası yeter"})},
@@ -59170,12 +59171,15 @@ tnis4Kayit("tnis4aav","n8acv4",{name:"Açı Avcısı",ico:"🏹",task:"Açının
 // kare, dikdörtgen ve üçgen var; özelliği verilen bahçeye dokunulur, zorda kare ile dikdörtgenin ortak özelliği seçilir
 // (s. 185–187: karenin tüm kenarları eşit; dikdörtgenin karşılıklı kenarları eşit; ortak ve farklı özellikler tablosu) ----------
 const tnis4BsY=[{cx:100,cy:176},{cx:280,cy:176},{cx:190,cy:310}];
-function tnis4BsP(b,i,dy){const y={cx:tnis4BsY[i].cx,cy:tnis4BsY[i].cy+(dy||0)};if(b.tip==="kare")return tnis4Dik(y.cx,y.cy,78,78);if(b.tip==="dik")return tnis4Dik(y.cx,y.cy,118,64);if(b.tip==="ucg")return tnis4Duzgun(3,y.cx,y.cy+10,52);return[[y.cx-58,y.cy-26],[y.cx+46,y.cy-34],[y.cx+60,y.cy+30],[y.cx-50,y.cy+34]]}
+// 24 Aralık: bütün bahçeler ortak ölçekle (1 m = u piksel) çizilir; 6 m'lik kenar 5 m'likten uzun görünür
+function tnis4BsU(B){let w=1,h=1;B.forEach(b=>{if(b.tip==="dik"||b.tip==="dort"){w=Math.max(w,b.L[0],b.L[2]);h=Math.max(h,b.L[1],b.L[3])}else{w=Math.max(w,b.L[0]);h=Math.max(h,b.tip==="ucg"?b.L[0]*.87:b.L[0])}});return Math.min(128/w,92/h)}
+function tnis4BsP(b,i,dy,u){u=u||12;const y={cx:tnis4BsY[i].cx,cy:tnis4BsY[i].cy+(dy||0)};const L=b.L;if(b.tip==="kare")return tnis4Dik(y.cx,y.cy,L[0]*u,L[0]*u);if(b.tip==="dik")return tnis4Dik(y.cx,y.cy,L[0]*u,Math.max(22,L[1]*u));if(b.tip==="ucg"){const sd=L[0]*u,hh=sd*.866;return[[y.cx,y.cy-hh/2],[y.cx+sd/2,y.cy+hh/2],[y.cx-sd/2,y.cy+hh/2]]}
+  const w0=L[0]*u,hgt=Math.max(24,((L[1]+L[3])/2)*u),w2=L[2]*u,sk=hgt*.18;return[[y.cx-w0/2+sk,y.cy-hgt/2],[y.cx+w0/2+sk,y.cy-hgt/2],[y.cx+w2/2-sk,y.cy+hgt/2],[y.cx-w2/2-sk,y.cy+hgt/2]]}
 const TNIS4_BSEK=tnis4Spec({H:540,cardY:(A,f)=>f.ortak?372:999,cardH:44,size:14,grid2:1,
   hits(f,A){if(f.ortak)return[];return f.B.map((_,i)=>{const y=tnis4BsY[i];return{x:y.cx-86,y:y.cy-62,w:172,h:128}})},tek:1,
   check(S,f){if(f.ortak)return null;const i=S.on.findIndex(Boolean);if(i<0)return{bos:"Bir bahçeye dokun."};return i===f.ai2?true:"Kenar uzunluklarına bak: hangileri eşit?"},
   draw(x,S,A,f){const W=A.W;tnis4Kagit(x,10,94,W-20,f.ortak?264:290,{title:"Bahçe planları"});f.B.forEach((b,i)=>{const y=tnis4BsY[i],on=!f.ortak&&S.on[i]&&!S.locked,ok=S.locked&&!f.ortak&&i===f.ai2;if(on||ok){x.save();x.fillStyle=ok?TNIS4_OKBG:"rgba(245,158,11,.16)";x.strokeStyle=ok?TNIS4_OK:TNIS4_SEL;x.lineWidth=3;x.beginPath();x.roundRect(y.cx-84,y.cy-60,168,124,12);x.fill();x.stroke();x.restore()}
-      const P=tnis4BsP(b,i,f.ortak?52:0);tnis4Poly(x,P,{fill:"#c9e9b4",line:ok?TNIS4_OK:"#3f5d2a",lw:3});tnis4KenarEt(x,P,b.L,"m",{size:11,d:13})})},
+      const P=tnis4BsP(b,i,f.ortak?52:0,tnis4BsU(f.B));tnis4Poly(x,P,{fill:"#c9e9b4",line:ok?TNIS4_OK:"#3f5d2a",lw:3});tnis4KenarEt(x,P,b.L,"m",{size:11,d:13})})},
   ust:f=>f.ortak?"Özellikleri bahçelerde karşılaştır":"Bahçeye dokun",soz:"Karenin bütün kenarları eşittir. Dikdörtgenin karşılıklı kenarları eşittir."});
 function tnis4BsekF(r,sev){const a=tnis4Ri(r,5,9),b=tnis4Ri(r,2,a-2),c=tnis4Ri(r,4,8);const kare={tip:"kare",L:[c,c,c,c]},dik={tip:"dik",L:[a,b,a,b]},ucg={tip:"ucg",L:[c,c,c]},dort={tip:"dort",L:tnis4Sh(r,[a,b+1,a+1,b])};
   if(sev==="ortak"||sev==="zor"){const dog="Karşılıklı kenarlar eşit";const o=tnis4TOpts(r,dog,["Bütün kenarlar eşit","Üç köşesi var","Hiçbir kenar eşit değil"]);
@@ -59314,7 +59318,7 @@ const TNIS4_SRL=tnis4Spec({H:520,
   btns(f,S,A){A.btn("↺ Baştan",()=>{if(S.locked)return;S.sira=[];sfx.pop()})},
   down(p,S,A){const f=S.f;const X=[64,148,232,316];const i=X.findIndex(cx=>Math.abs(p.x-cx)<40&&p.y>150&&p.y<360);if(i<0)return;const j=S.sira.indexOf(i);if(j>=0)S.sira.splice(j);else S.sira.push(i);sfx.pop()},
   check(S,f){if(S.sira.length<4)return{bos:"Dört saksıya sırayla dokun: önce en kısa fidan."};return S.sira.every((i,j)=>j===0||f.v[S.sira[j-1]]<f.v[i])?true:"Sıra doğru değil. Bütün boyları aynı birime çevir."},
-  draw(x,S,A,f){const W=A.W,X=[64,148,232,316];tnis4Masa(x,10,316,W-20,14);f.v.forEach((v,i)=>{const sira=S.locked?f.dog.indexOf(i):S.sira.indexOf(i);const w=52+v/f.mx*24;tnis4Img(x,"hr_potted_plant",X[i],318,w);tnis4Pill(x,f.yaz[i],X[i],344,{size:12,pad:6,maxW:78,bg:"#fffbea",line:"#e6c86a"});
+  draw(x,S,A,f){const W=A.W,X=[64,148,232,316];tnis4Masa(x,10,316,W-20,14);f.v.forEach((v,i)=>{const sira=S.locked?f.dog.indexOf(i):S.sira.indexOf(i);const w=Math.max(30,84*v/f.mx);tnis4Img(x,"hr_potted_plant",X[i],318,w);tnis4Pill(x,f.yaz[i],X[i],344,{size:12,pad:6,maxW:78,bg:"#fffbea",line:"#e6c86a"});
       if(sira>=0){x.save();x.fillStyle=S.locked?TNIS4_OK:TNIS4_SEL;x.beginPath();x.arc(X[i],218,15,0,7);x.fill();x.restore();label(x,String(sira+1),X[i],219,16,"#fff")}})},
   ust:(f,S)=>S.sira.length?`${S.sira.length}. saksı seçildi`:"En kısa fidandan başla",soz:"Boyları aynı birime çevir: 1 m = 100 cm, 1 cm = 10 mm."});
 function tnis4SrlF(r,sev){let v,yaz;if(sev==="kolay"){do{v=Array.from({length:4},()=>tnis4Ri(r,80,140))}while(new Set(v).size<4);yaz=v.map(c=>c>=100&&r()<.6?(c%100?`1 m ${c-100} cm`:"1 m"):`${c} cm`)}
