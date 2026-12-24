@@ -67841,7 +67841,7 @@ SZ.dsaat=g=>{const h=ri(1,9);const s1=S(2,`Dalış saat ${K(h,"de")} başladı. 
 SZ.aile=g=>{const a=ri(20,50),b=ri(11,40);const s1=S(2,`Üçgende ${a}, ${b} ve ${a+b} var.`,`${a} + ${b} kaç eder?`,a+b);
   return T(s1,[s1,S(2,`${a} + ${b} = ${a+b}.`,`${a+b} − ${a} kaç eder?`,b)],"e_1f53a")};
 SZ.incikutu=g=>{const k=sec([2,3,4,5]),n=ri(3,9);const s1=S(2,`${k*n} inci ${k} kutuya eşit konacak.`,"Her kutuya kaç inci düşer?",n);
-  return T(s1,[s1,S(2,`Her kutuda ${n} inci var. Bir kutu daha geldi.`,"Aynı sayıda inciyle kaç inci olur?",n*(k+1))],"e_1f9aa")};
+  return T(s1,[s1,S(2,`Her kutuda ${n} inci var. Bir kutu daha dolduruldu.`,"Şimdi toplam kaç inci var?",n*(k+1))],"e_1f9aa")};
 SZ.inci=g=>{const d=ri(2,7),t=ri(1,9);const s1=S(2,`${d} dizi inci ve ${t} tek inci var. Bir dizi 10 inci.`,"Kaç inci var?",d*10+t);
   return T(s1,[s1,S(2,`${d*10+t} inci var. 1 dizi hediye edildi.`,"Kaç inci kaldı?",d*10+t-10)],"e_1f9aa")};
 SZ.dalgic=g=>{const a=ri(10,40),b=ri(10,30),c=ri(5,15);const s1=S(2,`Dalgıç ${a} metrede. ${b} metre daha indi.`,"Dalgıç kaç metrede?",a+b);
@@ -67852,7 +67852,7 @@ SZ.yengec=g=>hata(2);
 SZ.dhafiza=g=>{const k=ri(2,5),n=ri(2,5);const s1=S(2,`${k} mercanda ${K(n,"er")} kabuk var.`,"Toplam kaç kabuk var?",k*n);
   return T(s1,[s1,S(2,`${k*n} kabuk var. Bir mercana ${n} kabuk daha kondu.`,"Toplam kaç kabuk oldu?",k*n+n)],"e_1fab8")};
 SZ.yunustf=g=>{const a=ri(20,50),b=ri(10,30),d=sec([0,1]),r=a+b+(d?0:10);const s1=S(2,`Yunus "${a} + ${b} = ${r}" diyor.`,"Doğru mu, yanlış mı?",d?"Doğru":"Yanlış",["Doğru","Yanlış"]);
-  return T(s1,[s1,S(2,`${a} + ${b} işlemine bak.`,"Doğru sonuç kaç?",a+b)],"e_1f42c")};
+  return T(s1,[s1,S(2,`${a} + ${b} işleminin doğru sonucunu bul.`,"Bu sonucun 10 fazlası kaç?",a+b+10)],"e_1f42c")};
 SZ.dsandik=g=>{const o=ri(2,8),b=ri(0,9);const s1=S(2,`Sandıktaki sayıda ${o} onluk ${b} birlik var.`,"Sandıktaki sayı kaç?",o*10+b);
   return T(s1,[s1,S(2,`Sayı ${o*10+b}. Okti 1 onluk daha ekledi.`,"Yeni sayı kaç?",o*10+b+10)],"e_1f9f0")};
 SZ.araba=g=>{const a=ri(20,80);const s1=S(2,`Mavi araba ${a} numara. Kırmızı araba ondan 10 fazla.`,"Kırmızı araba kaç numara?",a+10);
@@ -67870,7 +67870,7 @@ SZ.blok=g=>{const y=ri(1,8),o=ri(0,9),b=ri(0,9);const s1=S(3,`${y} yüzlük, ${o
 SZ.labirent=g=>{const a=ri(3,8),b=ri(2,6),c=ri(2,6);const s1=S(3,`Okti ${a} kare ileri, sonra ${b} kare sağa gitti.`,"Toplam kaç kare yürüdü?",a+b);
   return T(s1,[s1,S(3,`Okti ${a+b} kare yürüdü. Kapıya ${c} kare daha var.`,"Kapıya varınca toplam kaç kare yürümüş olur?",a+b+c)],"e_1f6aa")};
 SZ.balinatf=g=>{const a=ri(3,9),b=ri(3,9),d=sec([0,1]),r=a*b+(d?0:sec([a,-a]));const s1=S(3,`Balina "${a} × ${b} = ${r}" diyor.`,"Doğru mu, yanlış mı?",d?"Doğru":"Yanlış",["Doğru","Yanlış"]);
-  return T(s1,[s1,S(3,`${a} × ${b} işlemine bak.`,"Doğru sonuç kaç?",a*b)],"e_1f40b")};
+  return T(s1,[s1,S(3,`${a} × ${b} işleminin doğru sonucunu bul.`,`Bu sonuca ${a} eklersen kaç olur?`,a*b+a)],"e_1f40b")};
 SZ.dcozum=g=>{const y=ri(1,9),o=ri(1,8),b=ri(1,9),n=y*100+o*10+b;const s1=S(3,`Kabarcıkta ${n} yazıyor.`,`${n} = ${y*100} + ? + ${b}. Soru işareti kaç?`,o*10);
   return T(s1,[s1,S(3,`${n} sayısına bak.`,"Onlar basamağındaki rakam 1 artarsa sayı kaç olur?",n+10)],"e_1fae7")};
 SZ.dkasa=g=>{const y=ri(2,9),o=ri(0,9),b=ri(0,9);const s1=S(3,`Kasadaki sayı ${y} yüzlük, ${o} onluk ve ${b} birlikten oluşuyor.`,"Kasadaki sayı kaç?",y*100+o*10+b);
@@ -67883,7 +67883,7 @@ SZ.mercanes=g=>{const a=ri(3,9),b=ri(3,9);const s1=S(3,`Kartta ${a*b} ÷ ${a} ya
   return T(s1,[s1,S(3,`${a*b} ÷ ${a} = ${b}.`,`${b} × ${a} kaç eder?`,a*b)],"e_1fab8")};
 SZ.veral=g=>{const a=ri(3,6)*100-ri(1,3),b=ri(1,3)*100;const d=Math.ceil(a/100)*100-a;const s1=S(3,`${a} sayısını yuvarlak yapmak istiyoruz.`,`Kaç eklersek en yakın yüzlük olur?`,d);
   return T(s1,[s1,S(3,`${a} + ${d} = ${a+d}.`,`Şimdi ${a+d} + ${b} kaç eder?`,a+d+b)],"e_1f309")};
-SZ.sonar=g=>{const a=ri(310,890),r=Math.round(a/100)*100;const s1=S(3,`Sonar ${a} metre ölçtü.`,"En yakın yüzlüğe yuvarlarsan kaç olur?",r,karis([r,r+100,r-100]));
+SZ.sonar=g=>{const a=ri(3,8)*100+ri(1,8)*10+sec([1,2,3,6,7,8]),r=Math.round(a/100)*100;const s1=S(3,`Sonar ${a} metre ölçtü.`,"En yakın yüzlüğe yuvarlarsan kaç olur?",r,karis([r,r+100,r-100]));
   return T(s1,[s1,S(3,`${a} metre, yaklaşık ${r} metre.`,"En yakın onluğa yuvarlarsan kaç olur?",Math.round(a/10)*10)],"e_1f4e1")};
 
 // ---------- 4. SINIF ----------
@@ -67901,7 +67901,7 @@ SZ.dkasa4=g=>{const s=[ri(1,9),ri(0,9),ri(0,9),ri(0,9)],n=s[0]*1000+s[1]*100+s[2
   return T(s1,[s1,S(4,`Sayı ${n}.`,"Bu sayının 1000 fazlası kaç?",n+1000)],"e_1f9f0")};
 SZ.esit=g=>{const a=ri(120,480),b=ri(110,390),c=ri(100,a+b-100);const s1=S(4,`Solda ${a} + ${b} var.`,"Sol tarafın değeri kaç?",a+b);
   return T(s1,[s1,S(4,`Sol taraf ${a+b}. Sağda ${c} + ? var.`,"Denge için soru işareti kaç?",a+b-c)],"e_2696")};
-SZ.balikci=g=>{const b=sec([2,3,4,5]),q=ri(11,40)*10;const s1=S(4,`Balıkçı ${b*q} balığı ${b} kasaya eşit böldü.`,"Her kasaya kaç balık düştü?",q);
+SZ.balikci=g=>{const b=sec([3,4,5]),q=ri(11,40)*10;const s1=S(4,`Balıkçı ${b*q} balığı ${b} kasaya eşit böldü.`,"Her kasaya kaç balık düştü?",q);
   return T(s1,[s1,S(4,`Her kasada ${q} balık var. 1 kasa satıldı.`,"Kaç balık kaldı?",q*(b-1))],"e_1f3a3")};
 SZ.dtahmin4=g=>{const a=ri(21,89),b=ri(3,9);const ya=Math.round(a/10)*10;const s1=S(4,`${a} × ${b} işleminde ${a} sayısını onluğa yuvarla.`,"Tahmini sonuç kaç?",ya*b,karis([ya*b,ya*b+10*b,ya*b-10*b]));
   return T(s1,[s1,S(4,`Tahmin ${ya*b}.`,`Tam sonuç ${a} × ${b} kaç?`,a*b)],"e_1fae7")};
@@ -67909,7 +67909,7 @@ SZ.fenertf=g=>{const b=ri(3,9),q=ri(5,12),k=ri(1,b-1),t=b*q+k,d=sec([0,1]);const
   return T(s1,[s1,S(4,`${t} ÷ ${b} işleminde bölüm ${q}.`,"Kalan kaç?",k)],"e_1f4a1")};
 SZ.dcozum4=g=>{const s=[ri(1,9),ri(1,9),ri(1,9),ri(1,9),ri(1,9)],n=+s.join("");const s1=S(4,`Hazinede ${n} altın var.`,"Binler basamağındaki rakamın basamak değeri kaç?",s[1]*1000,karis([s[1]*1000,s[1]*100,s[1]]));
   return T(s1,[s1,S(4,`${n} sayısına bak.`,"Yüzler basamağındaki rakamın basamak değeri kaç?",s[2]*100,karis([s[2]*100,s[2]*10,s[2]*1000]))],"e_1f4b0")};
-SZ.sagla=g=>{const b=ri(3,9),q=ri(10,40),k=ri(0,b-1);const s1=S(4,`Bölen ${b}, bölüm ${q}, kalan ${k}.`,"Bölünen kaç?",b*q+k);
+SZ.sagla=g=>{const b=ri(3,9),q=ri(10,40),k=ri(1,b-1);const s1=S(4,`Bölen ${b}, bölüm ${q}, kalan ${k}.`,"Bölünen kaç?",b*q+k);
   return T(s1,[S(4,`Bölen ${b}, bölüm ${q}.`,`${b} × ${q} kaç eder?`,b*q),S(4,`${b} × ${q} = ${b*q}. Kalan ${k}.`,"Bölünen kaç?",b*q+k)],"e_2699")};
 SZ.kalan=g=>{const b=ri(3,9),q=ri(4,12),k=ri(1,b-1);const s1=S(4,`${b*q+k} balık var. Her kovaya ${b} balık sığıyor.`,"Kaç kova dolar?",q);
   return T(s1,[s1,S(4,`${q} kova doldu.`,"Kaç balık kovaya giremez?",k)],"e_1f41f")};
@@ -69533,7 +69533,7 @@ SZ.dsaat=g=>{const h=ri(1,9);const s1=S(2,`Dalış saat ${K(h,"de")} başladı. 
 SZ.aile=g=>{const a=ri(20,50),b=ri(11,40);const s1=S(2,`Üçgende ${a}, ${b} ve ${a+b} var.`,`${a} + ${b} kaç eder?`,a+b);
   return T(s1,[s1,S(2,`${a} + ${b} = ${a+b}.`,`${a+b} − ${a} kaç eder?`,b)],"e_1f53a")};
 SZ.incikutu=g=>{const k=sec([2,3,4,5]),n=ri(3,9);const s1=S(2,`${k*n} inci ${k} kutuya eşit konacak.`,"Her kutuya kaç inci düşer?",n);
-  return T(s1,[s1,S(2,`Her kutuda ${n} inci var. Bir kutu daha geldi.`,"Aynı sayıda inciyle kaç inci olur?",n*(k+1))],"e_1f9aa")};
+  return T(s1,[s1,S(2,`Her kutuda ${n} inci var. Bir kutu daha dolduruldu.`,"Şimdi toplam kaç inci var?",n*(k+1))],"e_1f9aa")};
 SZ.inci=g=>{const d=ri(2,7),t=ri(1,9);const s1=S(2,`${d} dizi inci ve ${t} tek inci var. Bir dizi 10 inci.`,"Kaç inci var?",d*10+t);
   return T(s1,[s1,S(2,`${d*10+t} inci var. 1 dizi hediye edildi.`,"Kaç inci kaldı?",d*10+t-10)],"e_1f9aa")};
 SZ.dalgic=g=>{const a=ri(10,40),b=ri(10,30),c=ri(5,15);const s1=S(2,`Dalgıç ${a} metrede. ${b} metre daha indi.`,"Dalgıç kaç metrede?",a+b);
@@ -69544,7 +69544,7 @@ SZ.yengec=g=>hata(2);
 SZ.dhafiza=g=>{const k=ri(2,5),n=ri(2,5);const s1=S(2,`${k} mercanda ${K(n,"er")} kabuk var.`,"Toplam kaç kabuk var?",k*n);
   return T(s1,[s1,S(2,`${k*n} kabuk var. Bir mercana ${n} kabuk daha kondu.`,"Toplam kaç kabuk oldu?",k*n+n)],"e_1fab8")};
 SZ.yunustf=g=>{const a=ri(20,50),b=ri(10,30),d=sec([0,1]),r=a+b+(d?0:10);const s1=S(2,`Yunus "${a} + ${b} = ${r}" diyor.`,"Doğru mu, yanlış mı?",d?"Doğru":"Yanlış",["Doğru","Yanlış"]);
-  return T(s1,[s1,S(2,`${a} + ${b} işlemine bak.`,"Doğru sonuç kaç?",a+b)],"e_1f42c")};
+  return T(s1,[s1,S(2,`${a} + ${b} işleminin doğru sonucunu bul.`,"Bu sonucun 10 fazlası kaç?",a+b+10)],"e_1f42c")};
 SZ.dsandik=g=>{const o=ri(2,8),b=ri(0,9);const s1=S(2,`Sandıktaki sayıda ${o} onluk ${b} birlik var.`,"Sandıktaki sayı kaç?",o*10+b);
   return T(s1,[s1,S(2,`Sayı ${o*10+b}. Okti 1 onluk daha ekledi.`,"Yeni sayı kaç?",o*10+b+10)],"e_1f9f0")};
 SZ.araba=g=>{const a=ri(20,80);const s1=S(2,`Mavi araba ${a} numara. Kırmızı araba ondan 10 fazla.`,"Kırmızı araba kaç numara?",a+10);
@@ -69562,7 +69562,7 @@ SZ.blok=g=>{const y=ri(1,8),o=ri(0,9),b=ri(0,9);const s1=S(3,`${y} yüzlük, ${o
 SZ.labirent=g=>{const a=ri(3,8),b=ri(2,6),c=ri(2,6);const s1=S(3,`Okti ${a} kare ileri, sonra ${b} kare sağa gitti.`,"Toplam kaç kare yürüdü?",a+b);
   return T(s1,[s1,S(3,`Okti ${a+b} kare yürüdü. Kapıya ${c} kare daha var.`,"Kapıya varınca toplam kaç kare yürümüş olur?",a+b+c)],"e_1f6aa")};
 SZ.balinatf=g=>{const a=ri(3,9),b=ri(3,9),d=sec([0,1]),r=a*b+(d?0:sec([a,-a]));const s1=S(3,`Balina "${a} × ${b} = ${r}" diyor.`,"Doğru mu, yanlış mı?",d?"Doğru":"Yanlış",["Doğru","Yanlış"]);
-  return T(s1,[s1,S(3,`${a} × ${b} işlemine bak.`,"Doğru sonuç kaç?",a*b)],"e_1f40b")};
+  return T(s1,[s1,S(3,`${a} × ${b} işleminin doğru sonucunu bul.`,`Bu sonuca ${a} eklersen kaç olur?`,a*b+a)],"e_1f40b")};
 SZ.dcozum=g=>{const y=ri(1,9),o=ri(1,8),b=ri(1,9),n=y*100+o*10+b;const s1=S(3,`Kabarcıkta ${n} yazıyor.`,`${n} = ${y*100} + ? + ${b}. Soru işareti kaç?`,o*10);
   return T(s1,[s1,S(3,`${n} sayısına bak.`,"Onlar basamağındaki rakam 1 artarsa sayı kaç olur?",n+10)],"e_1fae7")};
 SZ.dkasa=g=>{const y=ri(2,9),o=ri(0,9),b=ri(0,9);const s1=S(3,`Kasadaki sayı ${y} yüzlük, ${o} onluk ve ${b} birlikten oluşuyor.`,"Kasadaki sayı kaç?",y*100+o*10+b);
@@ -69575,7 +69575,7 @@ SZ.mercanes=g=>{const a=ri(3,9),b=ri(3,9);const s1=S(3,`Kartta ${a*b} ÷ ${a} ya
   return T(s1,[s1,S(3,`${a*b} ÷ ${a} = ${b}.`,`${b} × ${a} kaç eder?`,a*b)],"e_1fab8")};
 SZ.veral=g=>{const a=ri(3,6)*100-ri(1,3),b=ri(1,3)*100;const d=Math.ceil(a/100)*100-a;const s1=S(3,`${a} sayısını yuvarlak yapmak istiyoruz.`,`Kaç eklersek en yakın yüzlük olur?`,d);
   return T(s1,[s1,S(3,`${a} + ${d} = ${a+d}.`,`Şimdi ${a+d} + ${b} kaç eder?`,a+d+b)],"e_1f309")};
-SZ.sonar=g=>{const a=ri(310,890),r=Math.round(a/100)*100;const s1=S(3,`Sonar ${a} metre ölçtü.`,"En yakın yüzlüğe yuvarlarsan kaç olur?",r,karis([r,r+100,r-100]));
+SZ.sonar=g=>{const a=ri(3,8)*100+ri(1,8)*10+sec([1,2,3,6,7,8]),r=Math.round(a/100)*100;const s1=S(3,`Sonar ${a} metre ölçtü.`,"En yakın yüzlüğe yuvarlarsan kaç olur?",r,karis([r,r+100,r-100]));
   return T(s1,[s1,S(3,`${a} metre, yaklaşık ${r} metre.`,"En yakın onluğa yuvarlarsan kaç olur?",Math.round(a/10)*10)],"e_1f4e1")};
 
 // ---------- 4. SINIF ----------
@@ -69593,7 +69593,7 @@ SZ.dkasa4=g=>{const s=[ri(1,9),ri(0,9),ri(0,9),ri(0,9)],n=s[0]*1000+s[1]*100+s[2
   return T(s1,[s1,S(4,`Sayı ${n}.`,"Bu sayının 1000 fazlası kaç?",n+1000)],"e_1f9f0")};
 SZ.esit=g=>{const a=ri(120,480),b=ri(110,390),c=ri(100,a+b-100);const s1=S(4,`Solda ${a} + ${b} var.`,"Sol tarafın değeri kaç?",a+b);
   return T(s1,[s1,S(4,`Sol taraf ${a+b}. Sağda ${c} + ? var.`,"Denge için soru işareti kaç?",a+b-c)],"e_2696")};
-SZ.balikci=g=>{const b=sec([2,3,4,5]),q=ri(11,40)*10;const s1=S(4,`Balıkçı ${b*q} balığı ${b} kasaya eşit böldü.`,"Her kasaya kaç balık düştü?",q);
+SZ.balikci=g=>{const b=sec([3,4,5]),q=ri(11,40)*10;const s1=S(4,`Balıkçı ${b*q} balığı ${b} kasaya eşit böldü.`,"Her kasaya kaç balık düştü?",q);
   return T(s1,[s1,S(4,`Her kasada ${q} balık var. 1 kasa satıldı.`,"Kaç balık kaldı?",q*(b-1))],"e_1f3a3")};
 SZ.dtahmin4=g=>{const a=ri(21,89),b=ri(3,9);const ya=Math.round(a/10)*10;const s1=S(4,`${a} × ${b} işleminde ${a} sayısını onluğa yuvarla.`,"Tahmini sonuç kaç?",ya*b,karis([ya*b,ya*b+10*b,ya*b-10*b]));
   return T(s1,[s1,S(4,`Tahmin ${ya*b}.`,`Tam sonuç ${a} × ${b} kaç?`,a*b)],"e_1fae7")};
@@ -69601,7 +69601,7 @@ SZ.fenertf=g=>{const b=ri(3,9),q=ri(5,12),k=ri(1,b-1),t=b*q+k,d=sec([0,1]);const
   return T(s1,[s1,S(4,`${t} ÷ ${b} işleminde bölüm ${q}.`,"Kalan kaç?",k)],"e_1f4a1")};
 SZ.dcozum4=g=>{const s=[ri(1,9),ri(1,9),ri(1,9),ri(1,9),ri(1,9)],n=+s.join("");const s1=S(4,`Hazinede ${n} altın var.`,"Binler basamağındaki rakamın basamak değeri kaç?",s[1]*1000,karis([s[1]*1000,s[1]*100,s[1]]));
   return T(s1,[s1,S(4,`${n} sayısına bak.`,"Yüzler basamağındaki rakamın basamak değeri kaç?",s[2]*100,karis([s[2]*100,s[2]*10,s[2]*1000]))],"e_1f4b0")};
-SZ.sagla=g=>{const b=ri(3,9),q=ri(10,40),k=ri(0,b-1);const s1=S(4,`Bölen ${b}, bölüm ${q}, kalan ${k}.`,"Bölünen kaç?",b*q+k);
+SZ.sagla=g=>{const b=ri(3,9),q=ri(10,40),k=ri(1,b-1);const s1=S(4,`Bölen ${b}, bölüm ${q}, kalan ${k}.`,"Bölünen kaç?",b*q+k);
   return T(s1,[S(4,`Bölen ${b}, bölüm ${q}.`,`${b} × ${q} kaç eder?`,b*q),S(4,`${b} × ${q} = ${b*q}. Kalan ${k}.`,"Bölünen kaç?",b*q+k)],"e_2699")};
 SZ.kalan=g=>{const b=ri(3,9),q=ri(4,12),k=ri(1,b-1);const s1=S(4,`${b*q+k} balık var. Her kovaya ${b} balık sığıyor.`,"Kaç kova dolar?",q);
   return T(s1,[s1,S(4,`${q} kova doldu.`,"Kaç balık kovaya giremez?",k)],"e_1f41f")};
