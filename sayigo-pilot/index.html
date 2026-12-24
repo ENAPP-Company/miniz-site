@@ -69046,10 +69046,13 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
   try{if(!Array.isArray(out)||out.length<5)return out;
    // aynı gün iki tur birebir aynı olmasın (23 Aralık taraması)
    const js=f=>{try{return JSON.stringify(f,(k,v)=>typeof v==="function"?undefined:v)}catch(e){return String(f&&f.q)}};
-   const jsN=f=>{try{return JSON.stringify(f,(k,v)=>typeof v==="function"||["fin","lvl","_sade","_tf","celebMs"].includes(k)?undefined:v)}catch(e){return String(f&&f.q)}};
-   for(let i=1;i<4;i++){const onc=out.slice(0,i).map(jsN);if(onc.includes(jsN(out[i]))){const hav0=(i<2?adayE:aday2).concat(i<2?[]:aday).concat(adayE,aday2).filter(c=>!onc.includes(js(c))&&!onc.includes(jsN(c)));const hav=hav0.filter(c=>c.lvl===out[i].lvl).concat(hav0);if(hav.length){out[i]=Object.assign({},hav[0]);window._sadeLog.push([ds,gg,id,"tekrar-tur",i+1])}}}
+   const jsF=f=>{try{return JSON.stringify(f,(k,v)=>typeof v==="function"||k==="r"||k==="alt"||k==="fin"||k==="lvl"||k==="celebMs"||(k&&k[0]==="_")?undefined:v)}catch(e){return String(f&&f.q)}};
+   const jsV=f=>{const t=String(f&&f.ansTxt||"");return t&&JSON.stringify(f.a)!=='"ok"'?String(f.q)+"|"+JSON.stringify(f.a)+"|"+t:null};
+   const jsN=f=>jsF(f);const ayniVar=(f,L)=>L.some(g=>jsF(g)===jsF(f)||(jsV(f)&&jsV(f)===jsV(g)));
+   const cokAdim=f=>{const q=String(f&&f.q||"").replace(/Sonra Tamam'a bas\.?/g,"");return /iki yoldan|1\. yol|(^|[\s.])(Önce|önce|Sonra|sonra)\s/.test(q)};
+   for(let i=1;i<4;i++){const onc=out.slice(0,i).map(jsN);const oncF=out.slice(0,i);if(ayniVar(out[i],oncF)){const hav0=(i<2?adayE:aday2).concat(i<2?[]:aday).concat(adayE,aday2).filter(c=>!ayniVar(c,oncF));const hav=hav0.filter(c=>c.lvl===out[i].lvl).concat(hav0);if(hav.length){out[i]=Object.assign({},hav[0]);window._sadeLog.push([ds,gg,id,"tekrar-tur",i+1])}}}
    const cap=Math.max(mx(out[2]),mx(out[3]),1);const seen=new Set();out.slice(0,4).forEach(f=>seen.add(key(f)));const KL=Math.max(KEL[gg],kel(out[3])),AD=adim(out[3]);
-   {const ilk4=out.slice(0,4).map(jsN);aday=aday.filter(f=>!ilk4.includes(jsN(f))&&!out.slice(0,4).includes(f))}
+   {const ilk4=out.slice(0,4).map(jsN);const a0=aday;aday=a0.filter(f=>!ayniVar(f,out.slice(0,4))&&!out.slice(0,4).includes(f));if(!aday.length){const o4=out[4];if(o4&&!ayniVar(o4,out.slice(0,4))&&!cokAdim(o4)&&!o4._fsb){o4.fin=true;o4.lvl="F";window._sadeLog.push([ds,gg,id,"asil-final",kel(o4),mx(o4),0]);return out}aday=a0.filter(f=>!ayniVar(f,out.slice(1,4)));if(!aday.length)aday=a0.filter(f=>!ayniVar(f,[out[3]]));if(!aday.length)aday=a0}}
    const ok=aday.filter(f=>!seen.has(key(f))&&mx(f)<=cap);
    const iyi=ok.filter(f=>kel(f)<=KL&&adim(f)<=AD);
    let sec=null;
@@ -69067,6 +69070,24 @@ if(typeof dailyFacts2==="function"&&!window._sadeDF){window._sadeDF=1;const _d=d
      if(say(q)>lim&&son.test(q)){q=q.replace(son,"").replace(/\?\s*Sonra Tamam'a bas\.\s*$/,"?");f.q=q}};
    out.forEach(KIS);
   }catch(e){console.error("TARAMA HATA sade",e)}
+  try{if(id==="tnis3sres"&&Array.isArray(out)&&out.length>=5&&sig(out[2])===sig(out[3])){const al=["kelebek","ucurtma","cicek","ev","gemi","roket"];const kul=out.slice(0,4).map(f=>f.ad);const yeni=al.find(a=>!kul.includes(a));if(yeni&&typeof GFACT!=="undefined"){for(let k=0;k<40;k++){const fn=GFACT[id][k%GFACT[id].length];const c=fn(rng(seedOf(ds+"|x|"+k)));if(c&&!out.some(f=>sig(f)===sig(c))&&(!kul.includes(c.ad)||String(c.tip)!==String(out[2].tip))){c.lvl=out[2].lvl;c.keepOrder=1;c.noABC=1;out[2]=c;break}}}}}catch(e){}
+  return out}}
+})();
+
+// 24 Aralık: az çeşitli oyunlarda (yalnız 3–4 varyant) final 3./4. turla birebir aynı kalıyordu → aynı motorla, 3–4. tur düzeyinde yeni tek adımlı soru
+;(function(){
+const YED={
+ tmar2kurdele:o=>({t:"2 çeyrek ve 2 çeyrek",parca:[1],bas:[1,1],a:"ok",need:"Çeyrek kurdele ekle.",q:"Elinde 2 çeyrek kurdele var. Çeyrek kurdeleler ekleyerek bütün kurdeleyi tamamla.",hint:"Bütün kurdele 4 çeyrektir. Elinde 2 çeyrek var.",ansTxt:"2 çeyrek ve 2 çeyrek = 1 bütün kurdele."}),
+ tmar2pasta:o=>({t:"Üç çeyrek",den:4,num:3,a:"ok",need:"3 çeyrek için 4 eş dilimden 3 dilim seç.",q:"Pastayı 4 eş dilime böl. Sonra 3 çeyreğini seç.",hint:"Önce 4 dilim yap. Sonra 3 dilime dokun.",ansTxt:"4 eş dilimden 3'ü: 3 çeyrek pasta."}),
+ gdilim:o=>({t:"Birim kesir",den:8,num:2,a:"ok",q:"Gezegeni 8 eşit parçaya böl. Sonra 2 parçasını boya.",hint:"\"+ dilim\" ile 8 parça yap, sonra 2 parçaya dokun.",ansTxt:"2/8: 8 eş parçadan 2'si"}),
+ kterazi:o=>({t:"Çeyreklerle dengele",left:1,leftBlocks:[0,1,1],leftTxt:"1/2 + 1/4 + 1/4",pieces:[1],a:"ok",ask:"Sol kefede 1/2 ve iki 1/4 var. Sağa çeyrekler koy, dengele",q:"Sol kefede 1/2 ve iki 1/4 var. Sağ kefeye 1/4 blokları koy ve teraziyi dengele.",hint:"Bir yarım iki çeyrek eder.",ansTxt:"1/2 + 1/4 + 1/4 = 4 tane 1/4"}),
+ tmar2cetele:o=>({t:"Hafta içi günleri",a:5,gunler:[0,1,2,3,4],q:"Kuzu 1 hafta boyunca yalnız hafta içi günleri çizgi çekecek. Çetelede kaç çizgi olur?",hint:"Hafta içi pazartesiden cumaya: 5 gün.",ansTxt:"1 haftada 5 hafta içi günü: 5 çizgi."})};
+const sig=f=>{try{return JSON.stringify(f,(k,v)=>typeof v==="function"||k==="r"||k==="alt"||k==="fin"||k==="lvl"||k==="celebMs"||(k&&k[0]==="_")?undefined:v)}catch(e){return String(f&&f.q)}};
+if(typeof dailyFacts2==="function"&&!window._yedDF){window._yedDF=1;const _d=dailyFacts2;
+ dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);
+  try{if(YED[id]&&Array.isArray(out)&&out.length>=5){const s4=sig(out[4]),cok=/iki yoldan|1\. yol/.test(String(out[4].q||""));
+    if(cok||out.slice(0,4).some(f=>sig(f)===s4)){const y=YED[id](out[3]);const e=out[4];if(e&&e.celebMs)y.celebMs=e.celebMs;y.fin=true;y.lvl="F";y.keepOrder=1;y._sade=1;if(!out.slice(0,4).some(f=>sig(f)===sig(y)))out[4]=y}}}catch(e){}
+  try{if(id==="tnis3sres"&&Array.isArray(out)&&out.length>=5&&sig(out[2])===sig(out[3])){const al=["kelebek","ucurtma","cicek","ev","gemi","roket"];const kul=out.slice(0,4).map(f=>f.ad);const yeni=al.find(a=>!kul.includes(a));if(yeni&&typeof GFACT!=="undefined"){for(let k=0;k<40;k++){const fn=GFACT[id][k%GFACT[id].length];const c=fn(rng(seedOf(ds+"|x|"+k)));if(c&&!out.some(f=>sig(f)===sig(c))&&(!kul.includes(c.ad)||String(c.tip)!==String(out[2].tip))){c.lvl=out[2].lvl;c.keepOrder=1;c.noABC=1;out[2]=c;break}}}}}catch(e){}
   return out}}
 })();
 </script><script id="sozel-final">/* =====================================================================================
@@ -69229,6 +69250,12 @@ const K=[
  [/^(\d+) kemik (\d+) müzeye eşit dağıtıldı\. Sonra her müze (\d+) kemiğini temizlemeye gönderdi\. Her müzede kaç kemik kaldı\?/,"$1 kemik $2 müzeye eşit dağıtıldı. Her müze $3 kemiği temizliğe gönderdi. Her müzede kaç kaldı?"],
  [/^Dino (\d+) Şubat'ta bir fidan dikti\. (\d+) gün sonra fidan ilk yaprağını açtı\. Yaprak hangi gün açtı\?/,"Dino $1 Şubat'ta fidan dikti. $2 gün sonra ilk yaprak açtı. Hangi gün açtı?"],
  [/ günde bir gölde yüzüyor\./," günde bir yüzüyor."],
+ [/ yalnız hafta (içi|sonu) günlerinde çeteleye bir çizgi çekecek\./," yalnız hafta $1 günleri çizgi çekecek."],
+ [/^Çiftçi her yumurtanın üstüne tarihi yazıyor\. /,"Çiftçi yumurtalara tarih yazıyor. "],
+ [/^Çiftlikteki (\d+) ineğin her ayağına bir nal çakılacak\./,"$1 ineğin her ayağına nal çakılacak."],
+ [/^Ağılda (\d+) sıra kuzu var, her sırada (\d+) kuzu\. Keçiler (\d+) sıra, her sırada (\d+) keçi\. Hangisi daha çok, yoksa eşit mi\?/,"$1 sıra kuzu var, sırada $2. Keçiler $3 sıra, sırada $4. Hangisi çok, yoksa eşit mi?"],
+ [/^Ahır kapısının numarasını bul\. Önce üç basamaklı en küçük sayı nedir, düşün\. /,"Ahır kapısının numarasını bul. Üç basamaklı en küçük sayıyı düşün. "],
+ [/^Ahır kapısının numarasını bul\. Üç basamaklı en küçük sayıyı düşün\. (.*) Kapının numarası kaç\?$/,"Üç basamaklı en küçük sayıyı düşün. $1 Kapı numarası kaç?"],
  [/ Önce (\d+) sayısını en yakın yüzlüğe yuvarla, sonra çarp\./," $1 sayısını yüzlüğe yuvarlayıp çarp."],
  [/ Önce (\d+) sayısını en yakın onluğa yuvarla, sonra çarp\./," $1 sayısını onluğa yuvarlayıp çarp."],
  [/^Kütüphanede sayaç (.+?) kitabı gösteriyor\. Beyaz etiketli (\d+) raf daha sayılacak\. Her rafta 100 kitap var\. Bütün raflar sayılınca sayaç kaçı gösterir\?/,"Sayaç $1 kitap gösteriyor. 100'er kitaplık $2 raf daha sayılacak. Sayaç kaçı gösterir?"],
