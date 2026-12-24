@@ -26055,7 +26055,7 @@ Object.keys(DEFE4C).forEach(b=>{const id=b+4,eski=DEFE4C[b][3];if(!GFACT[id])ret
 setInterval(()=>{try{const c=document.querySelector("#area canvas");if(!c)return;const a=c.parentElement,dar=c.getBoundingClientRect().width<a.getBoundingClientRect().width-6;
   if(!dar){if(a._kr){a.style.background="";a._kr=0}return}
   const x=c.getContext("2d"),h=c.height,st=[];for(let i=0;i<=8;i++){const y=Math.min(h-2,Math.max(1,Math.round(h*i/8))),d=x.getImageData(2,y,1,1).data;st.push(`rgb(${d[0]},${d[1]},${d[2]}) ${Math.round(i*12.5)}%`)}
-  a.style.background=`linear-gradient(${st.join(",")})`;a._kr=1}catch(e){}},700);
+  const cr=c.getBoundingClientRect(),ar=a.getBoundingClientRect();a.style.background=`linear-gradient(${st.join(",")}) 0 ${Math.round(cr.top-ar.top)}px / 100% ${Math.round(cr.height)}px no-repeat`;a._kr=1}catch(e){}},700);
 
 }catch(e){console.error("EYLUL HATA eylul_son",e)}}
 
@@ -41621,7 +41621,7 @@ if(typeof SKIN!=="undefined"){SKIN[12]=SKIN[12]||{};Object.assign(SKIN[12],{bant
 // GÖRSEL DÜZELTMELER VE OKTİ
 // =====================================================================================
 // ---------- 1. SAYI FABRİKASI: ipucu kutusunda Okti yerine 🐙 emojisi ve parantez vardı; Okti yoktu. Artık ipucu Okti'nin balonunda ----------
-tara4Wrap("bulmaca",{kilit:(f,st)=>st.locked&&!f.stepTxt,ext:80,ow:56,uzun:1,after:(area)=>{const n=area.querySelector(".bubble");if(n)n.style.display="none"},soz:f=>f.note||"Adım adım çöz.",ok:()=>"Makineler çalıştı!"});
+tara4Wrap("bulmaca",{kilit:(f,st)=>st.locked&&!f.stepTxt,ext:80,ow:56,uzun:1,after:(area)=>{const h=()=>{(area.parentElement||area).querySelectorAll(".bubble").forEach(n=>{if(/Okti:/.test(n.textContent))n.style.display="none"})};h();setTimeout(h,60);setTimeout(h,400)},soz:f=>f.note||"Adım adım çöz.",ok:()=>"Makineler çalıştı!"});
 // ---------- 2. ÜRETİM BANDI: hikâye tuvalde ikinci kez yazıyordu ve kolilerle uyuşmuyordu; Okti yoktu ----------
 tara4Wrap("bant",{kilit:(f,st)=>st.locked&&!f.stepTxt,ext:TARA4_EXT,soz:f=>{const S=f.steps||[];return S.length===3?"Önce iki sayıyı da yuvarla.":"Önce yuvarla, sonra çarp."},ok:f=>"Tahmin tamam!"});
 // ---------- 4. BATIK GEMİ HAFIZASI: tropik deniz kış temasına uymuyordu (renkli tropik balıklar); artık buzun altında soğuk deniz. Okti yoktu ----------
@@ -69216,7 +69216,8 @@ const K=[
  [/ Kısa yoldan git\. Önce 2 ile çarp\. Sonra yine 2 ile çarp\. Her taşa gelecek sayıyı seç\./," Kısa yol: 2 ile çarp, yine 2 ile çarp. Taşlara sayıları seç."],
  [/^Şekil (\d+) kattan oluşuyor\. Her katta aynı sayıda üçgen var\. Bir kattaki üçgenleri say, kat sayısıyla çarp\./,"Şekil $1 katlı, katlar eş. Bir kattaki üçgenleri say, kat sayısıyla çarp."],
  [/^Kasada (\d+) elma, (\d+) sıra ve (\d+) sütun hâlinde dizili\. /,"$1 elma $2 sıra, $3 sütun dizili. "],
- [/ Önce (\d+) sayısını en yakın yüzlüğe yuvarla, sonra çarp\./," $1'ı yüzlüğe yuvarlayıp çarp."],
+ [/ Önce (\d+) sayısını en yakın yüzlüğe yuvarla, sonra çarp\./," $1 sayısını yüzlüğe yuvarlayıp çarp."],
+ [/ Önce (\d+) sayısını en yakın onluğa yuvarla, sonra çarp\./," $1 sayısını onluğa yuvarlayıp çarp."],
  [/^Kütüphanede sayaç (.+?) kitabı gösteriyor\. Beyaz etiketli (\d+) raf daha sayılacak\. Her rafta 100 kitap var\. Bütün raflar sayılınca sayaç kaçı gösterir\?/,"Sayaç $1 kitap gösteriyor. 100'er kitaplık $2 raf daha sayılacak. Sayaç kaçı gösterir?"],
  [/ Eşittir ya da eşit değildir işaretini seç\./," Doğru işareti seç."],
  [/ Sayacın tekerleklerini çevirerek yeni sayıyı göster\./," Yeni sayıyı sayaçta göster."],
@@ -69226,7 +69227,7 @@ const K=[
 ];
 window.SAYIGO_KISA=q=>{if(typeof q!=="string")return q;let s=q;K.forEach(([a,b])=>{s=s.replace(a,b)});return s.replace(/\s{2,}/g," ").trim()};
 if(typeof dailyFacts2==="function"&&!window._kisaDF){window._kisaDF=1;const _d=dailyFacts2;
- dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);try{const ay=+String(ds).slice(5,7),erken=+g===1&&[9,10,11,12,1].includes(ay);(out||[]).forEach(f=>{if(f&&typeof f.q==="string")f.q=window.SAYIGO_KISA(f.q);if(erken&&f){/* MEB: 1. sınıfta Şubat'tan önce + işareti yok */["ansTxt","q"].forEach(k=>{if(typeof f[k]==="string")f[k]=f[k].replace(/(\d+) \+ (\d+) = (\d+)/g,"$1 ile $2 birlikte $3 eder")})}})}catch(e){console.error("TARAMA HATA kisa",e)}return out}}
+ dailyFacts2=function(g,ds,id){const out=_d.apply(this,arguments);try{const ay=+String(ds).slice(5,7),erken=+g===1&&[9,10,11,12,1].includes(ay);(out||[]).forEach(f=>{if(f&&typeof f.q==="string")f.q=window.SAYIGO_KISA(f.q);if(f&&typeof f.ansTxt==="string")f.ansTxt=f.ansTxt.replace(/ · /g," ve ").replace(/\s*\(([^()]+)\)/g,", $1");if(erken&&f){/* MEB: 1. sınıfta Şubat'tan önce + işareti yok */["ansTxt","q"].forEach(k=>{if(typeof f[k]==="string")f[k]=f[k].replace(/(\d+) \+ (\d+) = (\d+)/g,"$1 ile $2 birlikte $3 eder")})}})}catch(e){console.error("TARAMA HATA kisa",e)}return out}}
 })();
 </script><script id="rota-adim">// =====================================================================================
 // AYAK İZİ ROTASI · ADIM ADIM (21 Aralık 2026, kullanıcı isteği): çocuk kartları sırayla izleyip ara durağa dokunuyor,
