@@ -19981,7 +19981,7 @@ const SPEC_Y1BAY={H:440,
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkY1Bay=(r,lv,k,glo,ghi)=>{const g=ri(r,glo,ghi),N=g*k;const o=m1Opts(r,N,[N+k,N-k,g,N+1]);
   return{t:"Ritmik sayma",k,g,N,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`19 Mayıs için caddeye bayraklar asıldı. Her grupta ${k} bayrak var. Kaç bayrak asıldı?`,hint:`Her gruba dokundukça ${k} ekle: ${k}, ${2*k}, ${3*k}...`,failMsg:`${TRs(k,"er")} saymayı dene`,ansTxt:`${N} bayrak asıldı`,lvl:lv}};
-GFACT.y1bay1=[r=>mkY1Bay(r,"E",2,3,6),r=>mkY1Bay(r,"N",5,3,6),r=>mkY1Bay(r,"F",10,3,6)];
+GFACT.y1bay1=[r=>mkY1Bay(r,"E",2,3,6),r=>mkY1Bay(r,"N",5,2,4),r=>mkY1Bay(r,"F",5,2,3)];
 
 // ---------------------------------------------------------------- Y2) PAZAR SEPETİ (toplama ve çıkarma problemleri)
 const SPEC_Y1PAZ={H:440,
@@ -20232,7 +20232,7 @@ const SPEC_Y2VIT={H:440,
     S.locked&&m6Sign(x,W,f.ansTxt||"Hangi işaret gelmeli?");
     m6Pill(x,"Fiyata dokun: onluk ve birlikler görünsün",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,(x,o,b)=>label(x,String(o),b.x+b.w/2,b.y+b.h/2+2,28,"#2b2a33"))}};
-const mkY2Vit=(r,lv,mode)=>{let a,b;if(mode==="on"){a=ri(r,2,8)*10+ri(r,0,9);do{b=ri(r,2,8)*10+ri(r,0,9)}while(Math.floor(a/10)===Math.floor(b/10))}else if(mode==="bir"){const t=ri(r,2,9);a=t*10+ri(r,0,9);do{b=t*10+ri(r,0,9)}while(a===b)}else{if(r()<.35){a=b=ri(r,21,98)}else{const d1=ri(r,1,9),d2=ri(r,1,9);a=d1*10+d2;b=d2*10+d1;if(a===b)b=a+1}}
+const mkY2Vit=(r,lv,mode)=>{let a,b;if(mode==="on"){a=ri(r,11,19);b=ri(r,2,9);if(r()<.5){const t=a;a=b;b=t}}else if(mode==="bir"){a=ri(r,10,19);do{b=ri(r,10,19)}while(a===b)}else{if(r()<.35){a=b=ri(r,11,19)}else{a=ri(r,11,18);b=a+1;if(r()<.5){const t=a;a=b;b=t}}}
   const s=a>b?">":a<b?"<":"=",toy=m7Sp(r,Y2TOY).slice(0,2);const opts=[">","<","="];
   return{t:"Sayıları karşılaştırma",n:[a,b],toy,a:s,opts,ai:opts.indexOf(s),q:`${a} TL ile ${b} TL'yi karşılaştır. Hangi işaret gelmeli?`,hint:"Önce onlukları karşılaştır. Onluklar eşitse birliklere bak.",failMsg:"Önce onluklara bak",ansTxt:`${a} ${s} ${b}`,lvl:lv}};
 GFACT.y2vit1=[r=>mkY2Vit(r,"E","on"),r=>mkY2Vit(r,"N","bir"),r=>mkY2Vit(r,"F","ters")];
@@ -20400,9 +20400,9 @@ const SPEC_Y3KAP={H:440,
     S.locked&&m6Sign(x,W,f.ansTxt||"Soru işaretli kapının numarası kaç?");
     m6Pill(x,"Kapı numaraları bir kurala göre gidiyor",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
-const mkY3Kap=(r,lv,ds,lo,hi,kset)=>{const d=pick(r,ds),n=5;let s0;do{s0=ri(r,lo,hi)}while(s0+d*(n-1)<1||s0+d*(n-1)>100);const s=[...Array(n)].map((_,i)=>s0+d*i),k=pick(r,kset),a=s[k];const o=m1Opts(r,a,[a+d,a-d,a+1,a-1]);
+const mkY3Kap=(r,lv,ds,lo,hi,kset)=>{const d=pick(r,ds),n=5;let s0;do{s0=ri(r,lo,hi)}while(s0+d*(n-1)<1||s0+d*(n-1)>20||s0>20);const s=[...Array(n)].map((_,i)=>s0+d*i),k=pick(r,kset),a=s[k];const o=m1Opts(r,a,[a+d,a-d,a+1,a-1]);
   return{t:"Örüntüler",s,d,k,a:o.opts[o.ai],opts:o.opts,ai:o.ai,q:`Sokaktaki kapı numaraları ${s.map((v,i)=>i===k?"?":v).join(", ")} diye gidiyor. Soru işaretli kapının numarası kaç?`,hint:"İki komşu kapının farkına bak. Hep aynı sayı kadar artıyor ya da azalıyor.",failMsg:"Farkı bul",ansTxt:d>0?`Her kapıda ${d} artıyor: ${a}`:`Her kapıda ${-d} azalıyor: ${a}`,lvl:lv}};
-GFACT.y3kap1=[r=>mkY3Kap(r,"E",[2],2,10,[3,4]),r=>mkY3Kap(r,"N",[5,10],5,30,[2,3,4]),r=>mkY3Kap(r,"F",[-2,-5,3],20,60,[1,2,3])];
+GFACT.y3kap1=[r=>mkY3Kap(r,"E",[2],2,10,[3,4]),r=>mkY3Kap(r,"N",[2,3],1,8,[2,3,4]),r=>mkY3Kap(r,"F",[-2,-3],14,20,[1,2,3])];
 
 // ---------------------------------------------------------------- Y19) DONDURMA PAYLAŞIMI (eşit paylaştırma)
 // ortak: masa (bacaklı), dolap
@@ -20840,11 +20840,11 @@ const SPEC_Y5CIC={H:440,
     m6Pill(x,"Çiçeklere dokun: 10 tanesi bir demet olsun",W/2,88,13,"#4a3420","rgba(255,255,255,.92)");
     s2Pick.cards(x,S,A,m1Opt)}};
 const mkY5Cic=(r,lv,mode)=>{let N,ans,o,sign,q,anst,dm0=0;
-  if(mode==="dem"){N=ri(r,21,49);ans=Math.floor(N/10);sign="Kaç demet olur?";q=`Çiçekçide ${N} çiçek var. 10'ar çiçekle demet yapılırsa kaç demet olur?`;anst=`${N} = ${ans} demet ${N%10} tane`;o=m1Opts(r,ans,[N%10,ans+1,ans-1,N])}
-  else if(mode==="say"){const d=ri(r,2,7),t=ri(r,1,9);N=d*10+t;dm0=d;ans=N;sign="Kaç çiçek var?";q=`Kovada ${d} demet var, her demette 10 çiçek. Tezgâhta ${t} çiçek daha var. Kaç çiçek var?`;anst=`${d} demet ${t} tane = ${N}`;o=m1Opts(r,ans,[t*10+d,d+t,N+10,N-1])}
+  if(mode==="dem"){N=ri(r,12,19);ans=N%10;sign="Kaç çiçek kalır?";q=`Çiçekçide ${N} çiçek var. 10 çiçekle bir demet yapıldı. Kaç çiçek kaldı?`;anst=`${N} = 1 demet ${N%10} tane`;o=m1Opts(r,ans,[ans+1,ans-1,10,N])}
+  else if(mode==="say"){const d=1,t=ri(r,1,9);N=d*10+t;dm0=d;ans=N;sign="Kaç çiçek var?";q=`Kovada ${d} demet var, her demette 10 çiçek. Tezgâhta ${t} çiçek daha var. Kaç çiçek var?`;anst=`${d} demet ${t} tane = ${N}`;o=m1Opts(r,ans,[d+t,N+1,N-1,t])}
   else{const d=ri(r,2,6),t=ri(r,11,18);N=d*10+t;dm0=d;ans=N;sign=`${d} demet ve ${t} tane kaç çiçek eder?`;q=`Kovada ${d} demet var. Tezgâhta ${t} çiçek var. Tezgâhtakilerden de demet yap. Toplam kaç çiçek var?`;anst=`${d} demet + ${t} tane = ${Math.floor(N/10)} demet ${N%10} tane = ${N}`;o=m1Opts(r,ans,[d*10+t-10,Number(`${d}${t}`)>99?N+10:Number(`${d}${t}`),N+1,N-10])}
   return{t:"Onluk ve birlik",N,dm0,a:o.opts[o.ai],opts:o.opts,ai:o.ai,sign,q,hint:"10 çiçek 1 demet eder. Önce demetleri, sonra tek çiçekleri say.",failMsg:"Demetleri ve tek çiçekleri say",ansTxt:anst,oktiOk:"Ne güzel demetler!",lvl:lv}};
-GFACT.y5cic1=[r=>mkY5Cic(r,"E","dem"),r=>mkY5Cic(r,"N","say"),r=>mkY5Cic(r,"F","boz")];
+GFACT.y5cic1=[r=>mkY5Cic(r,"E","dem"),r=>mkY5Cic(r,"N","say"),r=>mkY5Cic(r,"F","say")];
 
 // ---------------------------------------------------------------- Y34) BAZLAMA FIRINI (bütün ve yarım) · 1. sınıf
 const SPEC_Y5EKM={H:440,
@@ -69090,6 +69090,14 @@ if(typeof dailyFacts2==="function"&&!window._yedDF){window._yedDF=1;const _d=dai
   try{if(id==="tnis3sres"&&Array.isArray(out)&&out.length>=5&&sig(out[2])===sig(out[3])){const al=["kelebek","ucurtma","cicek","ev","gemi","roket"];const kul=out.slice(0,4).map(f=>f.ad);const yeni=al.find(a=>!kul.includes(a));if(yeni&&typeof GFACT!=="undefined"){for(let k=0;k<40;k++){const fn=GFACT[id][k%GFACT[id].length];const c=fn(rng(seedOf(ds+"|x|"+k)));if(c&&!out.some(f=>sig(f)===sig(c))&&(!kul.includes(c.ad)||String(c.tip)!==String(out[2].tip))){c.lvl=out[2].lvl;c.keepOrder=1;c.noABC=1;out[2]=c;break}}}}}catch(e){}
   return out}}
 })();
+
+// Kumbara Sayımı (yalnız 1. sınıf, Mayıs): MEB sınırı 20 — 100/50 TL yok, toplam en fazla 20 TL
+try{if(typeof GFACT!=="undefined"&&GFACT.kumbara&&GFACT.kumbara.length>=3){const K0=GFACT.kumbara;
+  GFACT.kumbara=[
+    r=>{const kinds=shuffle(r,[10,5,1]);const cnt=kinds.map(()=>ri(r,1,3));const ask=ri(r,0,2);const m=[];kinds.forEach((v,i)=>{for(let k=0;k<cnt[i];k++)m.push(v)});const a=cnt[ask];return{t:"Para sayma (adet)",mode:"adet",m:shuffle(r,m),v:kinds[ask],a,wrong:pad3(a,[a+1,a-1,a+2,m.length].filter(v=>v>0&&v!==a),1),q:`Kumbaradan kaç tane ${kinds[ask]} TL çıktı?`,hint:`Sadece ${kinds[ask]} TL'leri say. Değerine değil, sayısına bak.`,ansTxt:`${a} tane ${kinds[ask]} TL`}},
+    r=>{for(let g=0;g<80;g++){const T=ri(r,12,20);const m=payNotes(T);if(m.length<2||m.length>6)continue;return{t:"Para sayma (değer)",mode:"deger",m:shuffle(r,m),a:T,wrong:pad3(T,[m.length,T-5,T+1,T-1].filter(v=>v>0&&v!==T&&v<=20),1),fmt:v=>v+" TL",q:"Kumbaradaki paralar toplam kaç TL eder?",hint:"Büyük paradan başla, sonra küçükleri ekle.",ansTxt:m.length>1?m.join(" + ")+` = ${T} TL`:`${T} TL`}}return K0[1](r)},
+    r=>{const sm=ri(r,2,9),big=[10,20][ri(r,0,1)];const swap=r()<.5;const a=swap?"Mehmet":"Hüseyin";const q=swap?`Hüseyin'de ${sm} tane 1 TL, Mehmet'te 1 tane ${big} TL var. Kimin parası daha çok?`:`Hüseyin'de 1 tane ${big} TL, Mehmet'te ${sm} tane 1 TL var. Kimin parası daha çok?`;return{t:"Adet ve değer",mode:"kiyas",sm,big,swap,a,wrong:[a==="Mehmet"?"Hüseyin":"Mehmet"],q,hint:"Paranın sayısına değil, değerine bak. Çok tane olması çok para demek değildir.",ansTxt:`${big} TL > ${sm} TL → ${a}`}},
+    ...K0.slice(3)]}}catch(e){}
 </script><script id="sozel-final">/* =====================================================================================
    SÖZEL FİNAL (23 Aralık 2026, Barış + kullanıcı kararı)
    - 5. tur (final) kısa bir sözel problemdir: küçük hikâye + tek koşul + o günün becerisi.
@@ -69256,6 +69264,8 @@ const K=[
  [/^Ağılda (\d+) sıra kuzu var, her sırada (\d+) kuzu\. Keçiler (\d+) sıra, her sırada (\d+) keçi\. Hangisi daha çok, yoksa eşit mi\?/,"$1 sıra kuzu var, sırada $2. Keçiler $3 sıra, sırada $4. Hangisi çok, yoksa eşit mi?"],
  [/^Ahır kapısının numarasını bul\. Önce üç basamaklı en küçük sayı nedir, düşün\. /,"Ahır kapısının numarasını bul. Üç basamaklı en küçük sayıyı düşün. "],
  [/^Ahır kapısının numarasını bul\. Üç basamaklı en küçük sayıyı düşün\. (.*) Kapının numarası kaç\?$/,"Üç basamaklı en küçük sayıyı düşün. $1 Kapı numarası kaç?"],
+ [/^(\d+) − \? = (\d+)\. Arı (\d+) numaralı lalede\. Arıyı (\d+) numaralı laleye kadar geri zıplat\./,"$1 − ? = $2. Arı $3 numaralı lalede. $4 numaralı laleye geri zıplat."],
+ [/^Depoya (\d+) koli, sonra (\d+) koli daha geldi\. Kolilerde 10'ar kitap var\./,"Depoya $1 koli, sonra $2 koli geldi. Kolilerde 10'ar kitap var."],
  [/ Önce (\d+) sayısını en yakın yüzlüğe yuvarla, sonra çarp\./," $1 sayısını yüzlüğe yuvarlayıp çarp."],
  [/ Önce (\d+) sayısını en yakın onluğa yuvarla, sonra çarp\./," $1 sayısını onluğa yuvarlayıp çarp."],
  [/^Kütüphanede sayaç (.+?) kitabı gösteriyor\. Beyaz etiketli (\d+) raf daha sayılacak\. Her rafta 100 kitap var\. Bütün raflar sayılınca sayaç kaçı gösterir\?/,"Sayaç $1 kitap gösteriyor. 100'er kitaplık $2 raf daha sayılacak. Sayaç kaçı gösterir?"],
