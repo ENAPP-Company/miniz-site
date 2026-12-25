@@ -74284,35 +74284,33 @@ body.zb2-fin #screen-play .banner-side{flex-direction:row;align-items:center;gap
 const PX=17.2,H0=212;
 const kayma=S=>{const e=S.t-S.badT;return e<26?Math.sin(e*.9)*3:0};
 /* ---------- Akvaryum: iki karta dokun, sonra bölmeyi bul ---------- */
-const AK={kart:i=>({x:6+i*117,y:4,w:114,h:50}),TX:14,TY:70,cs:46,bek:i=>({x:192+i*56,y:120})};
-SAHNE.fAkv={
-  kur(S){S.sec=[]},
-  dokun(p,S,karar){if(S.as!==0||S.bekle)return;const v=S.v;for(let i=0;i<3;i++){const k=AK.kart(i);if(p.x>=k.x-2&&p.x<=k.x+k.w+2&&p.y>=0&&p.y<=k.y+k.h+6){
-      const n=S.sec.indexOf(i);if(n>=0)S.sec.splice(n,1);else if(S.sec.length<2)S.sec.push(i);try{sfx.pop()}catch(e){}
-      if(S.sec.length===2){const ok=!S.sec.includes(v.fazla);S.bekle=true;setTimeout(()=>{S.bekle=false;karar(ok);if(!ok)S.sec=[]},450)}return}}},
+const AK={H:228,kart:i=>({x:6+i*117,y:4,w:114,h:62}),TX:87,TY:84,cs:62};
+SAHNE.fAkv={H:AK.H,
+  // Anla: çocuk kartları okur, kırmızı balığın giremeyeceği BOŞ bölmelere dokunur (kaç tane ve hangi kart olduğu söylenmez), Tamam'a basar
+  kur(S){S.isar=[]},
+  dokun(p,S){if(S.as!==0)return;const {TX,TY,cs}=AK,a=Math.floor((p.x-TX)/cs),b=Math.floor((p.y-TY)/cs);if(a<0||a>2||b<0||b>1)return;const k=b*3+a+1;if(!S.v.bos.includes(k))return;
+    const n=S.isar.indexOf(k);if(n>=0)S.isar.splice(n,1);else S.isar.push(k);try{sfx.pop()}catch(e){}},
+  tamam(S,karar){if(!S.isar.length){setMsg("Önce akvaryumda göster.","hint");return}const d=S.v.kartlar.filter(q=>q.kim===S.v.sor).map(q=>q.x).sort().join();karar(S.isar.slice().sort().join()===d)},
   ciz(x,S){const v=S.v,t=S.t,{TX,TY,cs}=AK;
-    x.fillStyle="#fdf1d8";x.fillRect(0,0,FW,H0);x.fillStyle="#c99a63";x.fillRect(0,170,FW,H0-170);x.fillStyle="#a97b47";x.fillRect(0,170,FW,3);
+    x.fillStyle="#fdf1d8";x.fillRect(0,0,FW,AK.H);x.fillStyle="#c99a63";x.fillRect(0,206,FW,AK.H-206);x.fillStyle="#a97b47";x.fillRect(0,206,FW,3);
     const hucre=k=>({x:TX+((k-1)%3)*cs,y:TY+Math.floor((k-1)/3)*cs}),g0=S.yard===2&&S.as===0,g1=S.yard===2&&S.as===1&&!S.coz[1];
-    v.kartlar.forEach((q,i)=>{const K=AK.kart(i),c=v.bek[q.kim],s0=!!S.coz[0],sec=!s0&&S.sec.includes(i),sol=s0&&i===v.fazla;x.save();x.translate(!s0?kayma(S):0,0);if(sol)x.globalAlpha=.35;
-      x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.roundRect(K.x+1,K.y+3,K.w,K.h,10);x.fill();x.fillStyle=sec?"#efe8ff":"#fffdf5";x.beginPath();x.roundRect(K.x,K.y,K.w,K.h,10);x.fill();
-      x.strokeStyle=s0&&!sol?"#22b573":sec?"#6a3fe0":"#c9b98a";x.lineWidth=(s0&&!sol)||sec?3.5:1.6;x.stroke();
+    v.kartlar.forEach((q,i)=>{const K=AK.kart(i),c=v.bek[q.kim],s0=!!S.coz[0],sec=g0&&i!==v.fazla,sol=s0&&i===v.fazla;x.save();x.translate(!s0?kayma(S):0,0);if(sol)x.globalAlpha=.35;
+      x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.roundRect(K.x+1,K.y+3,K.w,K.h,10);x.fill();x.fillStyle=sec?"#fff3c4":"#fffdf5";x.beginPath();x.roundRect(K.x,K.y,K.w,K.h,10);x.fill();
+      x.strokeStyle=s0&&!sol?"#22b573":sec?"#ffb020":"#c9b98a";x.lineWidth=sec?3.5+1.5*Math.sin(t/9):s0&&!sol?3.5:1.6;x.stroke();
       x.fillStyle="#6a3fe0";x.beginPath();x.arc(K.x+13,K.y+13,11.5,0,TAU);x.fill();Z.yazi(x,"ABC"[i],K.x+13,K.y+13,PX,"#fff");
-      const nab=g0?1+.16*Math.max(0,Math.sin((t-S.yardT)/9)):1;can(x,c,K.x+43,K.y+29,32*nab);
-      const m=14,gx=K.x+K.w-7-3*m,gy=K.y+11;for(let k=1;k<=6;k++){const cx=gx+((k-1)%3)*m,cy=gy+Math.floor((k-1)/3)*m;x.fillStyle="#fff";x.fillRect(cx,cy,m,m);x.strokeStyle="#7d8796";x.lineWidth=1;x.strokeRect(cx+.5,cy+.5,m-1,m-1);if(k===q.x)Z.carpi(x,cx+m/2,cy+m/2,4,"#e5484d",2.2)}x.restore()});
-    {x.save();x.font=Z.font(PX);const tw=x.measureText("burada değil").width,w=tw+38,cx=262,cy=76;x.fillStyle="#5b6473";x.beginPath();x.roundRect(cx-w/2,cy-13,w,26,13);x.fill();Z.carpi(x,cx-w/2+16,cy,5,"#ff8a8a",2.6);x.fillStyle="#fff";x.textAlign="left";x.textBaseline="middle";x.fillText("burada değil",cx-w/2+28,cy+1);x.restore()}
-    const bitti=S.coz[1]&&t-S.coz[1]>84;
+      const nab=sec?1+.12*Math.max(0,Math.sin(t/12)):1;can(x,c,K.x+36,K.y+38,42*nab);
+      const m=16,gx=K.x+K.w-6-3*m,gy=K.y+15;for(let k=1;k<=6;k++){const cx=gx+((k-1)%3)*m,cy=gy+Math.floor((k-1)/3)*m;x.fillStyle="#fff";x.fillRect(cx,cy,m,m);x.strokeStyle="#7d8796";x.lineWidth=1;x.strokeRect(cx+.5,cy+.5,m-1,m-1);if(k===q.x)Z.carpi(x,cx+m/2,cy+m/2,4.8,"#e5484d",2.2)}x.restore()});
+    const bitti=S.coz[1]&&t-S.coz[1]>40;
     x.save();x.fillStyle="#8a5a2b";x.beginPath();x.roundRect(TX-8,TY+2*cs+5,3*cs+16,8,3);x.fill();x.fillStyle="#5d7f9a";x.beginPath();x.roundRect(TX-6,TY-6,3*cs+12,2*cs+12,8);x.fill();if(bitti){x.strokeStyle="#22b573";x.lineWidth=4;x.stroke()}
     for(let k=1;k<=6;k++){const b=hucre(k),g=x.createLinearGradient(0,b.y,0,b.y+cs);g.addColorStop(0,"#d9f4ff");g.addColorStop(1,"#8fd3f4");x.fillStyle=g;x.beginPath();x.roundRect(b.x+2,b.y+2,cs-4,cs-4,5);x.fill();x.fillStyle="#e8d7a6";x.fillRect(b.x+3,b.y+cs-8,cs-6,5)}x.restore();
-    for(let k=1;k<=6;k++){const b=hucre(k);Z.yazi(x,k,b.x+10,b.y+13,PX,"#1f4f8f")}
-    const yer=b=>({x:b.x+cs/2+5,y:b.y+cs/2+7});
-    v.yerli.forEach((c,i)=>{const q=yer(hucre(c.kare));can(x,c,q.x,q.y+(bitti?-Math.abs(Math.sin((t-S.coz[1])/7+i))*4:Math.sin(t/26+i*2)*1.2),28)});
-    if(g1)v.kartlar.filter(q=>q.kim===v.sor).forEach((q,i)=>{if(t-S.yardT>20+i*45){const b=hucre(q.x);Z.carpi(x,b.x+cs/2+3,b.y+cs/2+3,11,"#e5484d",4.5)}});
-    v.bek.forEach((c,i)=>{const h=AK.bek(i);let px=h.x,py=h.y,s=38,yerde=false,ev=true;
-      if(S.coz[1]){const sira=i===v.sor?0:(i<v.sor?i+1:i),e=t-S.coz[1]-sira*26-(sira?8:0),u=Z.yum(e/24),q=yer(hucre(v.son[i]));px=lerp(h.x,q.x,u);py=lerp(h.y,q.y,u)-Math.sin(u*Math.PI)*18;s=lerp(38,29,u);yerde=u>=1;ev=e<=0;if(yerde&&bitti)py-=Math.abs(Math.sin((t-S.coz[1])/7+i+3))*4}
-      else px+=Math.sin(t/22+i*1.7)*2;
-      if(ev){Z.panel(x,h.x-26,h.y-26,52,52,{zemin:"rgba(255,255,255,.55)",r:10});if(i===v.sor&&(S.coz[0]||g0))Z.halka(x,{x:h.x-25,y:h.y-25,w:50,h:50},"#ffb020",g0?3+1.6*Math.sin(t/9):3.5)}
-      can(x,c,px,py,s)});
-    Z.nesne(x,"hr_person_standing_l",330,H0-3,58)}};
+    for(let k=1;k<=6;k++){const b=hucre(k);Z.yazi(x,k,b.x+12,b.y+15,20,"#1f4f8f")}
+    const yer=b=>({x:b.x+cs/2+5,y:b.y+cs/2+6});
+    v.yerli.forEach((c,i)=>{const q=yer(hucre(c.kare));can(x,c,q.x,q.y+(bitti?-Math.abs(Math.sin((t-S.coz[1])/7+i))*4:Math.sin(t/26+i*2)*1.2),42)});
+    if(g1&&!S.coz[1]){const n=Math.floor((t-S.yardT)/40)%v.bos.length,b=hucre(v.bos[n]);Z.halka(x,{x:b.x+5,y:b.y+5,w:cs-10,h:cs-10},"#ffb020",4)}
+    S.isar.forEach(k=>{const b=hucre(k),d=!S.coz[0]?kayma(S):0;Z.carpi(x,b.x+cs/2+4+d,b.y+cs/2+4,14,"#e5484d",5.5)});
+    // doğru cevapta kırmızı balık kartından çıkıp bölmesine girer
+    if(S.coz[1]){const ki=v.kartlar.findIndex(q=>q.kim===v.sor),K=AK.kart(ki),e=t-S.coz[1],u=Z.yum(e/34),q=yer(hucre(v.cevap));can(x,v.bek[v.sor],lerp(K.x+36,q.x,u),lerp(K.y+38,q.y,u)-Math.sin(u*Math.PI)*10-(bitti?Math.abs(Math.sin(e/7))*4:0),42)}
+    Z.nesne(x,"hr_person_standing_l",322,AK.H-4,92)}};
 /* ---------- Balıkçı: iki tekne, beş bölmeli tezgâh ---------- */
 const BL={X0:78,cy:[24,71],H:232,kutu:i=>({x:13+i*67,y:148})};
 SAHNE.fBal={H:BL.H,
@@ -74365,15 +74363,16 @@ Z.finBaslat=function(f){const u=f._zb2fin;if(!u||!SAHNE[u.kalip]||!u.yeni)return
       else{deneme++;hataVar=true;game.tries=Math.max(1,game.tries||0);S.badT=S.t;try{sfx.bad()}catch(_){}
         const iki=deneme>=2;if(iki&&S.yard!==2){S.yard=2;S.yardT=S.t;if(K.gorsel)K.gorsel(S)}else if(!iki)S.yard=1;
         setMsg(a.yardim[iki?1:0],"hint");dug.forEach(b=>b.disabled=true);if(dug[j])dug[j].classList.add("den");setTimeout(()=>{if(!bitti)dug.forEach(b=>{b.disabled=false;b.classList.remove("den")})},iki?1800:900)}};
+    if(a.tamam){const b=document.createElement("button");b.type="button";b.className="zb2-opt fin-tamam";b.textContent="Tamam";b.style.cssText="background:#6a3fe0;color:#fff";b.onclick=()=>{if(!bitti)K.tamam(S,ok=>karar(ok,0))};sk.appendChild(b);dug.push(b)}
     if(sikli)a.siklar.forEach((s,j)=>{const b=document.createElement("button");b.type="button";b.className="zb2-opt";b.textContent=String(s);b.onclick=()=>karar(j===a.dogru,j);sk.appendChild(b);dug.push(b)})};
   game.round=ff=>{if(!ff||!ff._zb2fin)return;S.f=ff;S.u=u;S.v=u.veri;S.locked=false;S.parts=[];S.coz=[0,0];S.dizT=0;S.yard=0;try{K.kur(S)}catch(e){console.error(e)}asama(0)};
   game.round(f)};
 SAHNE.fBal.gorsel=S=>{if(S.as===1&&!S.dizT)S.dizT=S.t};
 /* ---------- içerik ---------- */
 const eA=Z.FIN.mtep2,eB=Z.FIN.dhata,eC=Z.FIN.ddalga;
-Z.FIN.mtep2=(g,r)=>{const u=eA(g,r),[a,b]=u.asama,v=u.veri;if(!v.akv)return u;u.yeni=1;u.kalip="fAkv";a.dokun=1;a.baglam=b.baglam="Sıra kırmızı balıkta. Her bölmede tek balık olur.";
-  a.soru="Kırmızı balığı anlatan iki kartı seç.";a.cevapTxt="iki kart";a.yardim=["Kartlardaki balıklara tekrar bak.","Parlayan balık hangi kartlarda var?"];
-  b.yardim=["Kartlardaki çarpılar neyi gösteriyor?","Çarpı gelen bölmelere bir daha bak."];return u};
+Z.FIN.mtep2=(g,r)=>{const u=eA(g,r),[a,b]=u.asama,v=u.veri;if(!v.akv)return u;u.yeni=1;u.kalip="fAkv";a.dokun=1;a.tamam=1;v.kartlar[v.fazla].x=v.cevap;a.baglam=b.baglam="Satıcı, kırmızı balığı kartlara göre yerleştirecek.";
+  a.soru="Kırmızı balık hangi boş bölmelere giremez? Dokun.";a.cevapTxt="giremediği bölmeler";a.yardim=["Kartlardaki çarpılar ne anlatıyor?","Işık yanan kartları yeniden oku."];
+  b.yardim=["Koyduğun çarpılar ne anlatıyor?","Işık yanan bölmelere tek tek bak."];return u};
 Z.FIN.dhata=(g,r)=>{let u;for(let i=0;i<80;i++){u=eB(g,r);if(u.kalip!=="tezgah")return u;if(u.veri.a+u.veri.b<=44)break}
   const v=u.veri,[a,b]=u.asama,{a:p,b:q}=v;v.kap=50;const c=v.cevap=50-p-q,d=p+" ile "+Z.ek(q,"i")+" toplarız.";u.yeni=1;u.kalip="fBal";a.baglam=b.baglam="Balıkçı, balıkları tezgâha dizecek.";
   a.soru="Balıklar dizilince kaç yer boş kalır? Bulmak için önce ne yapmalıyız?";const Y={topla:d,cikar:`${Z.ek(p,"den")} ${Z.ek(q,"i")} çıkarırız.`,kapekle:`50 ile ${Z.ek(p,"i")} toplarız.`};a.siklar=a.yollar.map(k=>Y[k]);a.cevapTxt="önce "+d.replace(/\.$/,"");
