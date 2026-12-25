@@ -12703,7 +12703,7 @@ P.fillText=function(t,...a){if(typeof t==="string"){if(g1Early()){const t0=t;t=s
 P.strokeText=function(t,...a){if(typeof t==="string"){if(g1Early())t=sozel(t);t=trFix(t)}return oS.call(this,t,...a)};
 {const _tip=tip;tip=function(x,t,...a){if(typeof t==="string"&&g1Early())t=sozel(t);return _tip(x,t,...a)}}
 // DOM yazıları
-const fixNode=n=>{if(n.nodeType===3){const v=n.nodeValue;if(v&&/\d|artı|eksi/.test(v)){let w=v;if(/[+−]|\d - \d|artı|eksi /.test(v)&&g1Early())w=sozel(w);if(w.indexOf("'")>=0)w=trFix(w);if(w!==v)n.nodeValue=w}}else if(n.nodeType===1&&n.tagName!=="SCRIPT"&&n.tagName!=="STYLE"){for(const c of n.childNodes)fixNode(c)}};
+const fixNode=n=>{if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test((n.parentNode||{}).nodeName||""))return;const v=n.nodeValue;if(v&&/\d|artı|eksi/.test(v)){let w=v;if(/[+−]|\d - \d|artı|eksi /.test(v)&&g1Early())w=sozel(w);if(w.indexOf("'")>=0)w=trFix(w);if(w!==v)n.nodeValue=w}}else if(n.nodeType===1&&n.tagName!=="SCRIPT"&&n.tagName!=="STYLE"){for(const c of n.childNodes)fixNode(c)}};
 const start=()=>{fixNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")fixNode(m.target);else m.addedNodes.forEach(fixNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true})};
 if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
 })();
@@ -68334,7 +68334,7 @@ if(typeof renderParent==="function"&&!window._zk4RP){window._zk4RP=1;const _rp=r
 
 // --- sayfadaki metin düğümlerini çevir ---
 const ZK4_ATLA=new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","CANVAS"]);
-function zk4Dugum(n){if(!n)return;if(n.nodeType===3){const v=n.nodeValue;if(v&&/[()·]/.test(v)){const y=zk4Metin(v);if(y!==v)n.nodeValue=y}return}
+function zk4Dugum(n){if(!n)return;if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test((n.parentNode||{}).nodeName||""))return;const v=n.nodeValue;if(v&&/[()·]/.test(v)){const y=zk4Metin(v);if(y!==v)n.nodeValue=y}return}
   if(n.nodeType!==1||ZK4_ATLA.has(n.nodeName))return;if(n.id==="q"||n.id==="area")return;
   if(!/[()·]/.test(n.textContent||""))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:t=>{let p=t.parentNode;while(p&&p!==n){if(ZK4_ATLA.has(p.nodeName)||p.id==="q"||p.id==="area")return NodeFilter.FILTER_REJECT;p=p.parentNode}return NodeFilter.FILTER_ACCEPT}});
   const L=[];let t;while((t=w.nextNode()))L.push(t);L.forEach(zk4Dugum)}
@@ -70739,7 +70739,7 @@ try{G.ypus3.task=G.ypus4.task="İbreyi döndür, balığı doğru yöne gönder"
 // =====================================================================================
 // Takvim sırası tur verisinden (zorluk puanı) hesaplanıyor; yeni veriler günleri kaydırmasın diye Ocak sırası
 // bu katman yüklenmeden önceki hâliyle sabitlenir (mtep 3/4 Ocak, dhata 1/3/2 Ocak, ddalga 2 Ocak, dyunus 3/2/3 Ocak, yunus 25 Ocak).
-const SIRA={};try{const g0=store.grade;try{[1,2,3,4].forEach(g=>{store.grade=g;SIRA[g]=[];for(let d=1;d<=31;d++)SIRA[g].push(gameForDate("2027-01-"+String(d).padStart(2,"0"),g).id)})}finally{store.grade=g0}}catch(e){zbErr("sıra oku",e)}
+const SIRA={"1": ["kabarcik", "dkatla", "mtep1", "omer1", "aile1", "bbal1", "bhar1", "agla1", "halat1", "ypus1", "ksif1", "denge", "boy", "dboya", "mask1", "olcu", "dsudoku", "dyaris", "balikagi", "pbal1", "dboy", "dterazi", "iskel1", "toca1cubuk", "toca1geri", "kgemi1", "tdal1", "dhazine", "fkod1", "balikboy", "esles"], "2": ["dhata", "ddalga", "dyunus2", "mtep2", "omer2", "aile2", "mask2", "bbal2", "bhar2", "agla2", "halat2", "ypus2", "ksif2", "scub2", "pbal2", "dcetvel", "dsaat", "aile", "kgemi2", "iskel2", "incikutu", "inci", "dalgic", "tdal2", "yunus", "yengec", "dhafiza", "yunustf", "dsandik", "fkod2", "araba"], "3": ["dizi", "dyunus3", "dhata3", "mtep3", "omer3", "aile3", "bbal3", "bhar3", "agla3", "halat3", "ypus3", "ksif3", "scub3", "pbal3", "mask3", "tdal3", "akvaryum", "kgemi3", "dcboya", "iskel3", "blok", "labirent", "balinatf", "dcozum", "dkasa", "denizalti", "dtahmin", "fkod3", "mercanes", "veral", "sonar"], "4": ["mercankesir", "dhata4", "dyunus4", "mtep4", "omer4", "aile4", "mask4", "bbal4", "bhar4", "agla4", "halat4", "ypus4", "ksif4", "scub4", "pbal4", "dkesir", "dalan", "kgemi4", "hazinek", "iskel4", "dboya4", "dkasa4", "tdal4", "esit", "balikci", "dtahmin4", "fenertf", "fkod4", "dcozum4", "sagla", "kalan"]};
 try{const _gf=gameForDate;gameForDate=function(k,grade){const x=_gf.apply(this,arguments);try{const g=+(grade||store.grade),S0=SIRA[g];if(S0&&S0.length===31&&String(k).slice(0,7)==="2027-01"&&x&&!x._hz){const id=S0[+String(k).slice(8,10)-1];if(id&&id!==x.id){const y=setFor(1,g).find(q=>q.id===id);if(y)return y}}}catch(e){}return x}}catch(e){zbErr("sıra",e)}
 Z.SIRA=SIRA;
 const _df=dailyFacts;
