@@ -81232,4 +81232,17 @@ Object.assign(Z.FIN_SINIF,{yunustf:2,dsandik:2,dcozum:3,dcozum4:4,dtahmin:3,dtah
 }catch(e){console.error("FIN1 tekil7",e)}
 
 }catch(e){console.error("FIN1",e)}})();
-</script><script id="son-ana">/* bütün katmanlar yüklendikten sonra ana ekran kartı güncel ad ve görevle yeniden çizilir */(function(){try{const h=document.getElementById("screen-home");if(typeof renderHome==="function"&&(!h||!h.hidden))renderHome()}catch(e){console.error("ana ekran",e)}})();</script></body></html>
+</script><script id="son-ana">/* bütün katmanlar yüklendikten sonra ana ekran kartı güncel ad ve görevle yeniden çizilir */(function(){try{const h=document.getElementById("screen-home");if(typeof renderHome==="function"&&(!h||!h.hidden))renderHome()}catch(e){console.error("ana ekran",e)}})();</script><script id="finliste">/* ?final : Ocak finallerini doğrudan açan inceleme çubuğu (yalnız önizleme) */
+;(function(){try{if(/[?&](oyun|ornek)/.test(location.search))return;
+try{const _s=Storage.prototype.setItem;Storage.prototype.setItem=function(){if(this===window.localStorage)return;return _s.apply(this,arguments)}}catch(e){} // inceleme, cihazdaki kaydı değiştirmez
+const GUN=31,st={g:1,d:1};try{const k=JSON.parse(sessionStorage.getItem("finliste")||"null");if(k&&k.g)Object.assign(st,k)}catch(e){}
+const css=document.createElement("style");css.textContent='#finbar{position:sticky;top:0;z-index:99999;background:#2b2a4a;color:#fff;padding:8px 10px;font:700 15px Nunito,system-ui,sans-serif;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#finbar div{display:flex;gap:6px;align-items:center}#finbar button,#finbar select{font:inherit;border:0;border-radius:10px;min-height:40px;background:#4a4880;color:#fff;flex:1;padding:0 6px}#finbar button.on{background:#ffd85c;color:#2b2a4a}#finbar select{-webkit-appearance:none;appearance:none;background:#fff;color:#2b2a4a;flex:1.7;text-align:center;text-align-last:center}';document.head.appendChild(css);
+const bar=document.createElement("div");bar.id="finbar";document.body.insertBefore(bar,document.body.firstChild);
+const ds=d=>"2027-01-"+String(d).padStart(2,"0"),yaz=()=>{try{sessionStorage.setItem("finliste",JSON.stringify(st))}catch(e){}};
+const ac=()=>{yaz();store.grade=st.g;store.full=true;try{if(typeof cleanup==="function")cleanup()}catch(e){}startPlay(ds(st.d));game.i=4;game.tries=0;nextRound();ciz();scrollTo(0,0)};
+const git=n=>{let k=(st.g-1)*GUN+st.d-1+n,T=4*GUN;k=(k+T)%T;st.g=Math.floor(k/GUN)+1;st.d=k%GUN+1;ac()};
+function ciz(){bar.innerHTML="";const a=document.createElement("div");for(let g=1;g<=4;g++){const b=document.createElement("button");b.type="button";b.textContent=g+". sınıf";if(g===st.g)b.className="on";b.onclick=()=>{st.g=g;ac()};a.appendChild(b)}
+ const c=document.createElement("div"),o=document.createElement("button"),s=document.createElement("select"),i=document.createElement("button");o.type=i.type="button";o.textContent="◀ Geri";i.textContent="İleri ▶";o.onclick=()=>git(-1);i.onclick=()=>git(1);s.setAttribute("aria-label","Gün");
+ for(let d=1;d<=GUN;d++){const e=document.createElement("option");e.value=d;e.textContent=d+" Ocak finali";if(d===st.d)e.selected=true;s.appendChild(e)}s.onchange=()=>{st.d=+s.value;ac()};c.append(o,s,i);bar.append(a,c)}
+const bas=()=>{ac()};if(document.readyState==="complete")setTimeout(bas,300);else addEventListener("load",()=>setTimeout(bas,300))}catch(e){console.error("FINLISTE",e)}})();
+</script></body></html>
