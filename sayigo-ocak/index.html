@@ -82814,7 +82814,7 @@ const KU={W:380,H:372,GY:212,LX:82,RX:262,TW:86,TX:55,TB:270,bg(){},
     A.btn("↩ Baştan",()=>{if(S.locked||S.an)return;S.kes=0;S.msg=null;ses("pop")});
     A.btn("Tamam",()=>{if(S.locked||S.an)return;if(!S.kes){soyle(S,"Önce testereyi kaydır, bir taş kes.");return}S.msg=null;S.cek=false;S.an={t0:S.t,v:S.kes,fark:S.kes!==f.cev,bitti:false,son:0}},"")},
   kur(S,px){const U=this.TB/S.f.max,n=S.f.snap||1,v=clamp(Math.round((px-this.TX)/U/n)*n,0,S.f.max);if(v!==S.kes){S.kes=v;if(v)S.toz.push({x:this.TX+v*U,t:S.t,v:Math.random()*2-1});if(v%(S.f.boy/2)===0)tin(300+v/S.f.max*300,.04)}},
-  down(p,S){if(S.locked||S.an||p.y<218||p.y>318)return;ipucuKapat();S.msg=null;if(p.x<50){S.kes=Math.max(0,S.kes-1);ses("pop");return}if(p.x>330){S.kes=Math.min(S.f.max,S.kes+1);ses("pop");return}S.cek=true;this.kur(S,p.x)},
+  down(p,S){if(S.locked||S.an||p.y<218||p.y>318)return;ipucuKapat();S.msg=null;if(p.x<50){if(!S.kes){soyle(S,"Testere cetvelin başında.");return}S.kes--;ses("pop");return}if(p.x>330){if(S.kes>=S.f.max){soyle(S,"Cetvel burada bitiyor.");return}S.kes++;ses("pop");return}S.cek=true;this.kur(S,p.x)},
   move(p,S){if(S.cek)this.kur(S,p.x)},up(p,S){S.cek=false},
   zemin(x,W,H){manzara(x,W,H,{ufuk:176,gok:["#9fd4f2","#eaf6ea"],tepe:["#a9cf86","#8fbf6a"],tb:30,yer:["#a5cf72","#7fb552"],leke:"rgba(60,100,40,.2)"});
     x.fillStyle="rgba(40,60,20,.25)";[this.LX,this.RX].forEach(c=>{x.beginPath();x.ellipse(c,this.GY+1,58,6,0,0,PI2);x.fill()});
@@ -84643,7 +84643,7 @@ yap("dinoterazi",{sinif:3,gorev:"İki kefeyi çarpmayla eşitle",ad:["Yumurta Te
   bos:()=>({n:0,i:0}),
   hazir:(f,c)=>!c.n||!c.i?"Önce kutu sayısını ve kutudaki yumurtayı seç.":null,
   bak(f,c){const t=c.n*c.i+(f.sag||0),kural=(!f.yas||!(c.n===f.yas[0]&&c.i===f.yas[1]))&&(!f.cok||c.n<=f.cok)&&(!f.icc||c.i<=f.icc),ok=t===f.top&&kural;if(ok)f.ansTxt=f.sol.map(t=>t[0]+" × "+t[1]).join(" + ")+" = "+(f.sag?f.sag+" + ":"")+c.n+" × "+c.i;return{ok,sure:ok?70:94,yan:t===f.top?"Kefeler eşit ama levhadaki kural tutmadı.":"Kefeler sallandı, eşit olmadı."}},
-  down(p,S,f,c){for(const b of this.D)if(hit(p,b,2)){c[b.k]=clamp(c[b.k]+b.d,0,b.k==="n"?10:12);ses("pop");return}},
+  down(p,S,f,c){for(const b of this.D)if(hit(p,b,2)){const v=c[b.k]+b.d,u=b.k==="n"?10:12;if(v<0||v>u){soyle(S,v<0?"Daha azı olmaz.":b.k==="n"?"Kefeye en çok "+u+" kutu sığar.":"Bir kutuya en çok "+u+" yumurta sığar.");return}c[b.k]=v;ses("pop");return}},
   yon:(f,c)=>!c.n?"Kaç kutu koyacaksın?":!c.i?"Her kutuda kaç yumurta olsun?":"Sol kefeyle aynı mı? Hesapla.",
   zemin(x,W,H){manzara(x,W,H,{ufuk:196,gok:["#a5d8f0","#eef8ea"],tepe:["#b4d595","#98c676"],tb:34,yer:["#a5cf72","#83b956"],leke:"rgba(60,100,40,.2)"});x.fillStyle="#8a5526";x.beginPath();x.roundRect(4,240,372,72,12);x.fill();x.fillStyle="#b87c42";x.beginPath();x.roundRect(7,240,366,68,10);x.fill();x.strokeStyle="rgba(90,50,20,.4)";x.lineWidth=2;x.beginPath();x.moveTo(190,246);x.lineTo(190,304);x.stroke()},
   ciz(x,S,f,c,D){const a=D.a,an=D.an,ok=D.ok,T=this;bulutlar(x,S,a,46,2);const ac=an?(an.ok?Math.sin(D.el/6)*.06*Math.max(0,1-D.el/50):Math.sin(D.el/5)*.07*(D.el>78?0:1)):0;
