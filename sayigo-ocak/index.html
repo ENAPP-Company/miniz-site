@@ -50647,7 +50647,7 @@ if(!K._FT){K._FT=1;const P=CanvasRenderingContext2D.prototype,o=P.fillText;P.fil
 // yeni deneme sayılıyor ve kilit yeniden kapanıyordu. Kilitliyken tuval dokunuşu yalnız kilidi açar (KILIT_SECIM.md: "karta dokunuş seçim yapmasın").
 K.TUVAL_AC=K.TUVAL_AC||[];
 if(!K._TA){K._TA=1;let yut=false,yT=0;const dur=e=>{e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()};
-  addEventListener("pointerdown",e=>{try{if(!K.ay()||!game||!game.kilit||!K.TUVAL_AC.includes(K.cur()))return;const area=document.getElementById("area");
+  addEventListener("pointerdown",e=>{try{if(yut&&!(game&&game.kilit)){yut=false;clearTimeout(yT)}if(!K.ay()||!game||!game.kilit||!K.TUVAL_AC.includes(K.cur()))return;const area=document.getElementById("area");
     if(!area||!area.contains(e.target)||e.target.tagName!=="CANVAS")return;dur(e);yut=true;clearTimeout(yT);yT=setTimeout(()=>{yut=false},600);
     if(typeof tkltAc==="function")tkltAc();else game.kilit=false;try{beep(660,.06,"triangle",.05)}catch(_){}}catch(_){}},true);
   ["pointerup","pointercancel","mousedown","mouseup","touchstart","touchend","click"].forEach(t=>addEventListener(t,e=>{if(yut){dur(e);if(t==="click"){clearTimeout(yT);yut=false}}},{capture:true,passive:false}))}
@@ -85645,6 +85645,21 @@ if(typeof dailyFacts2==="function"){const _d=dailyFacts2;dailyFacts2=function(g,
   out[4]={q:u.baglam+" "+u.asama[0].soru,a:"zb2fin-0",t:"Sözel problem",lvl:"F",fin:true,hint:u.asama[0].yardim[0],ansTxt:u.ozet,_zb2fin:u,celebMs:2600}}catch(e){console.error("FIN2 kanca",e)}return out}}
 }catch(e){console.error("FIN2",e)}})();
 </script><script id="fin2-gecen">try{for(const id of [])delete zb2.FIN2[id]}catch(e){console.error("fin2 gecen",e)}</script><script id="son-ana">/* bütün katmanlar yüklendikten sonra ana ekran kartı güncel ad ve görevle yeniden çizilir */(function(){try{const h=document.getElementById("screen-home");if(typeof renderHome==="function"&&(!h||!h.hidden))renderHome()}catch(e){console.error("ana ekran",e)}})();</script>
+<script id="kucuk-ocak">/* Ocak küçük düzeltmeler: beş yanlıştan sonra çıkan "Cevap" yazısı çocuğa ne yapacağını söyler */
+;(function(){try{
+const REN={yesil:"yeşil",sari:"sarı",mavi:"mavi",mor:"mor",kirmizi:"kırmızı",turuncu:"turuncu",beyaz:"beyaz",pembe:"pembe"},L=(a,b)=>a.length?b+": "+a.join(", "):"";
+const anlat=f=>{
+ if(f.kb&&f.kb[0]&&f.kb[0].yz)return f.kb.every(q=>REN[q.r])?f.kb.map(q=>REN[q.r]+" kabuk "+q.yz).join(", "):"";
+ if(f.edges&&f.cards&&/^bbal/.test(f.a))return"oklar boyunca büyükten küçüğe koy: "+f.cards.slice().sort((a,b)=>b.v-a.v).map(q=>q.t).join(", ");
+ if(/^agla-/.test(f.a)&&f.inci){const m=/-(\d+)\.(\d+)$/.exec(f.a);if(!m)return"";const v=f.inci.filter(n=>(+m[1]?n>+m[1]:true)&&(+m[2]?n<+m[2]:true)).sort((a,b)=>a-b);return v.length?"ağa giren balıkların incileri "+v.join(", "):""}
+ if(/^ag-/.test(f.a)&&f.reg&&f.nums){const g=k=>f.nums.filter((n,i)=>f.reg[i]===k);if(f.sets.length<2)return[L(g(1),"ağa girenler"),L(g(0),"dışarıda kalanlar")].filter(Boolean).join(". ");return[L(g(1),"yalnız mavi ağa"),L(g(2),"yalnız turuncu ağa"),L(g(3),"ortaya"),L(g(0),"dışarıya")].filter(Boolean).join(". ")}
+ if(f.sol&&f.grid&&f.ansTxt==="Sudoku tamamlandı"){let e=null;f.grid.forEach((r,i)=>{const n=r.filter(q=>q==null).length;if(n&&(!e||n<e.n))e={i,n}});if(!e)return"";return `yukarıdan ${e.i+1}. sıraya bak`+(e.n===1?", orada eksik olan canlıyı boş kutuya koy":", önce o sıradaki boş kutuları doldur")}
+ if(/^mtep-/.test(f.a))return"kartları sırayla uygula. Önce yeri kesin olan canlıyı koy, sonra ötekileri";
+ return""};
+window.SAYIGO_ANLAT=anlat;
+const eski=setMsg;setMsg=function(t,k){try{if(k==="hint"&&typeof t==="string"&&t.startsWith("Cevap: ")&&game&&game.facts&&String(game.date).slice(5,7)==="01"&&game.i<4){const y=anlat(game.facts[game.i]);if(y){const f=game.facts[game.i],B=q=>q.replace(/(^|[^\d]\. |\d\. (?=yalnız|ortaya|dışarıya|dışarıda))([a-zçğıöşü])/g,(m,x,c)=>x+c.toLocaleUpperCase("tr"));return eski.call(this,(/^mtep-/.test(f.a)||f.grid?"Birlikte yapalım: ":"Cevap: ")+B(y)+". Şimdi sen yap, devam edelim.",k)}}}catch(e){}return eski.apply(this,arguments)};
+}catch(e){console.error("KUCUK",e)}})();
+</script>
 <script id="kagit2">/* Sayıgo çalışma kâğıdı motoru (Barış abinin örneğine göre). Sayfa tek SVG: 744 × 1052 (A4). Önde 6 etkinlik, arkada veli sayfası.
    Sıra hep aynı: 1 say, 2 tamamla, 3 çizerek bul, 4 yanlışı düzelt, 5 problem çöz, 6 kendin kur.
    KAGIT2.S(sınıf, gün, "konu", [6 etkinlik], {h:[b1,b2,b34,b5,b6]})   etkinlik: {t:"yönerge", k:"bileşen", ...ayar, b:"Neye bakmalı?", c:"elle cevap"} */
