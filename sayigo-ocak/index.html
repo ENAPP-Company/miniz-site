@@ -9739,7 +9739,7 @@ S.dinodizi=()=>{let o="";o+=`<g filter="url(#sh${uid})"><rect x="40" y="20" widt
 S.dinoes=()=>{let o="";o+=card(70,40,96,44,"3 × 5",{s:20,hl:true})+`<path d="M120 40 H186" stroke="${C.green[1]}" stroke-width="3" stroke-dasharray="6 4"/>`+card(266,40,150,44,"5 + 5 + 5",{s:20,hl:true});
   for(let g=0;g<3;g++){const x=90+g*90;o+=`<circle cx="${x}" cy="124" r="38" fill="#fff" stroke="#efdcb8"/>`;for(let i=0;i<5;i++)o+=button(x-20+(i%3)*20,112+Math.floor(i/3)*22,8,"blue")}
   return {svg:svg(360,172,o),cap:"3 grup 5'er: 3 × 5 = 5 + 5 + 5."}};
-S.dinoyol=()=>{let o="";o+=tape(16,100,328,0,30,5,v=>v+" cm");for(let i=0;i<6;i++){const x1=24+i*52,x2=24+(i+1)*52;o+=hop(x1+3,x2-3,94,C.green[1],18,"5")}o+=T(24+6*52-4,70,"🐸",{s:28});
+S.dinoyol=()=>{let o="";o+=tape(16,100,328,0,30,5,v=>v+" cm");for(let i=0;i<6;i++){const x1=24+i*52,x2=24+(i+1)*52;o+=hop(x1+3,x2-3,94,C.green[1],18,"5")}o+=T(24+6*52+6,50,"🐸",{s:28});
   o+=box3(70,140,220,40,"6 × 5 = 30",{s:20,bg:"#fff1b8",st:"#f5d36a"});
   return {svg:svg(360,190,o),cap:"Zıplamaları say: kaç tane 5?"}};
 S.tablo=()=>{let o="";const V=[12,18,20,15,24,9,16,30,21],c=46,X=40;V.forEach((v,i)=>{const r=Math.floor(i/3),k=i%3,on=r===0;o+=`<rect x="${X+k*c}" y="${20+r*c}" width="${c}" height="${c}" fill="${on?C.green[0]:"#fff"}" stroke="#22314d" stroke-width="2"/>`+T(X+k*c+c/2,20+r*c+c/2+1,String(v),{s:18,c:on?C.green[2]:C.ink})});
