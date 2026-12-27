@@ -8511,7 +8511,7 @@ function sayigoLogo(el,fs){if(!el)return;const sc=0.66*fs/230;el.innerHTML=`<svg
       if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
     finally{clearTimeout(to)}}
   // ---- yedek içeriği ve birleştirme ----
-  const KEEP=["grade","days","daysG","badges","acc","homeDone","full","tts","ttsRate","sinif","gozlem","_mt"];
+  const KEEP=["olc","grade","days","daysG","badges","acc","homeDone","full","tts","ttsRate","sinif","gozlem","_mt"];
   function payload(){const o={v:1};KEEP.forEach(k=>{if(store[k]!==undefined)o[k]=store[k]});return o}
   function merge(a,b){ // a: yerel, b: bulut → birleşik (hiçbir oyun kaybolmaz)
     const out=Object.assign({},a);const newer=(b._mt||0)>(a._mt||0)?b:a;
@@ -8522,7 +8522,7 @@ function sayigoLogo(el,fs){if(!el)return;const sc=0.66*fs/230;el.innerHTML=`<svg
     const bg=Object.assign({},a.badges||{});Object.entries(b.badges||{}).forEach(([k,v])=>{if(!bg[k]||(v&&v<bg[k]))bg[k]=v});out.badges=bg;
     const ac=[...(a.acc||[])];(b.acc||[]).forEach(x=>{if(!ac.includes(x))ac.push(x)});out.acc=ac;
     const hd=Object.assign({},a.homeDone||{});Object.entries(b.homeDone||{}).forEach(([k,v])=>{if(v)hd[k]=true});out.homeDone=hd;
-    out._mt=Math.max(a._mt||0,b._mt||0);return out}
+    {const o=Object.assign({},a.olc||{});Object.entries(b.olc||{}).forEach(([k,v])=>{const x=o[k];if(v&&(!x||(v.z||0)<(x.z||0)))o[k]=v});if(Object.keys(o).length)out.olc=o}out._mt=Math.max(a._mt||0,b._mt||0);return out}
   function apply(o){KEEP.forEach(k=>{if(o[k]!==undefined)store[k]=o[k]});_save()}
   const hasProgress=()=>Object.keys(store.days||{}).length>0;
   // ---- eşitleme ----
@@ -87158,6 +87158,20 @@ const bul=k=>{const i=ID[k],a=i+"@"+k[0]+"@1",b=HOME[a]||HOME[i+"@"+k[0]]||HOME[
 {let b=bul("2/18");if(b)b.kesif="Toplama ile çıkarmanın birbirinin tersi olduğunu; çıkarmanın sonucunu toplamayla denetleyebileceğimizi.";b=bul("3/21");if(b)b.kesif="Bir yüzlüğün 10 onluğa eşit olduğunu; aynı sayının farklı gruplarla gösterilebildiğini.";b=bul("3/31");if(b)b.s=b.s.map(x=>x.replace(/400 − 300 ≈ 100/,"400 − 300, yaklaşık 100"))}
 const eski=window.homeVis;window.homeVis=function(id){const h=V[id];if(h){try{return`<div class="uz-vis"><svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" font-family="Nunito, sans-serif" role="img" aria-label="${h.cap}">${h.v()}</svg><div class="uz-cap"><span></span><i>${h.cap}</i><span></span></div></div>`}catch(e){console.error("EVDE",id,e);return""}}return eski?eski.apply(this,arguments):""};
 }catch(e){console.error("EVDE",e)}})();
+</script>
+<script id="olcme">/* Ölçme kaydı: her günün İLK oynanışı ayrıca saklanır (tekrar oynayınca silinmez), turda verilen yanlış cevaplar yazılır.
+   store.olc["sınıf|tarih"]={o:oyun, r:[{n:tur 0-4, t:konu, d:deneme, s:saniye, y:[yanlışlar]}], p:puan, k:kaç kez oynandı, z:zaman} */
+;(function(){try{
+if(window.SAYIGO_OLCME)return;window.SAYIGO_OLCME=1;
+const kisa=v=>{let s;try{s=typeof v==="string"?v:JSON.stringify(v)}catch(e){s=""}return String(s==null?"":s).slice(0,24)};
+const _j=judge;judge=function(v){const G=game,i=G&&G.i,n=G&&G.log?G.log.length:0;const r=_j.apply(this,arguments);
+  try{if(G&&!G.preview){const Y=G._yan||(G._yan={});if(G.log.length>n){const l=G.log[G.log.length-1];l.n=i;if(Y[i]&&Y[i].length)l.y=Y[i]}else{const a=Y[i]||(Y[i]=[]);if(a.length<3)a.push(kisa(v))}}}catch(e){}return r};
+const _f=finish;finish=function(){const G=game;
+  try{if(G&&G.g&&!G.preview&&!(typeof BOARD!=="undefined"&&BOARD.on)&&G.log.length){const O=store.olc||(store.olc={}),k=store.grade+"|"+G.date;
+    if(O[k])O[k].k=(O[k].k||1)+1;
+    else O[k]={o:G.g.id,r:G.log.map((l,i)=>{const q={n:l.n==null?i:l.n,t:l.t,d:l.tries,s:l.sec};if(l.y)q.y=l.y;return q}),p:G.score,k:1,z:Date.now()}}}catch(e){console.error("OLCME",e)}
+  return _f.apply(this,arguments)};
+}catch(e){console.error("OLCME",e)}})();
 </script>
 <style id="baslik-stil">#play-date{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important;line-height:1.2!important;border-radius:16px!important;min-width:0}#play-date+#btn-quit{flex:none;white-space:nowrap}</style>
 <script id="ocakliste">/* Ocak ayı inceleme çubuğu: her sınıf, her gün, oyun ve final */
