@@ -70207,13 +70207,13 @@ const DH={W:380,
     A.btn("Tamam",()=>{if(S.locked)return;const v=this.deger(S),T=f.cev;if(v===0){soyle(S,"Önce ＋ düğmeleriyle yuva ekle.");return}
       if(v===T){S.son={ok:1};S.okT=S.t;try{if(game._zbDefter.indexOf(f.ansTxt)<0)game._zbDefter.push(f.ansTxt)}catch(e){}A.done();return}
       // altınlar yuvalara girer: basamak basamak
-      const g=f.mod==="bol"?null:dhBas(T);
+      const g=f.mod==="bol"?null:dhBas(T),L9=!!this.L(f,A).yuva[100];
       if(f.mod==="bol"){const kul=v*f.x2;S.son=kul<f.x1?{bol:1,artan:f.x1-kul,t:S.t}:{bol:1,dolan:Math.floor(f.x1/v),t:S.t};soyle(S,kul<f.x1?"Kesede altın arttı. Torbalara daha çok koy.":"Altın yetmedi, son torbalar boş kaldı.")}
       else{const tur=S.c[2]!==g[2]?2:S.c[1]!==g[1]?1:0;S.son={tur,az:v<T,t:S.t};const ad=["Tablalara","Destelere","Tek altınlara"][tur];
-        soyle(S,(v<T?"Altınların bir kısmı dışarıda kaldı. ":"Sandıkta boş yuva kaldı. ")+ad+" yeniden bak.")}
+        const dolu9=v<T&&(S.c[2]===9&&g[2]!==9?1:L9&&S.c[1]===9&&g[1]!==9?10:0);if(dolu9){S.nab={u:dolu9*10,t:S.t};soyle(S,dolu9===1?"Altın dışarıda kaldı. 10 tek altın 1 deste eder, ＋10 ekle.":"Altın dışarıda kaldı. 10 deste 1 tabla eder, ＋100 ekle.")}else soyle(S,(v<T?"Altınların bir kısmı dışarıda kaldı. ":"Sandıkta boş yuva kaldı. ")+ad+" yeniden bak.")}
       S.yanT=S.t;A.fail()},"")},
   down(p,S,A){const f=S.f;if(S.locked)return;const L=this.L(f,A);if(S.son){S.son=null}
-    for(const b of L.arti){if(hit(p,b)){const i=DH_U.indexOf(b.u);if(S.c[i]>=9){soyle(S,b.u===1?"10 birlik bir onluk eder. Onluk yuva ekle.":b.u===10?"10 onluk bir yüzlük eder.":"En çok 9 yüzlük olur.");return}S.c[i]++;S.gec.push(i);ses("pop");return}}
+    for(const b of L.arti){if(hit(p,b)){const i=DH_U.indexOf(b.u);if(S.c[i]>=9){soyle(S,b.u===1?"Tek yeri doldu. 10 tek altın 1 deste eder, ＋10'a dokun.":b.u===10?(L.yuva[100]?"Deste yeri doldu. 10 deste 1 tabla eder, ＋100'e dokun.":"Deste yeri doldu."):"Tabla yeri doldu.");S.nab={u:b.u*10,t:S.t};ses("pop");return}S.c[i]++;S.gec.push(i);ses("pop");return}}
     // yuvaya dokun: o türden bir yuva çıkar
     for(const u of DH_U){const q=L.yuva[u];if(!q)continue;const i=DH_U.indexOf(u),n=S.c[i];if(!n)continue;const w=u===100?n*32:u===10?n*L.p10:Math.min(5,n)*26;if(hit(p,{x:q.x-4,y:q.cy-26,w:w+8,h:52})){S.c[i]--;const k=S.gec.lastIndexOf(i);if(k>=0)S.gec.splice(k,1);ses("pop");return}}},
   draw(x,S,A){const f=S.f,W=A.W,H=A.H,L=this.L(f,A),kil=kilitli(),p10=L.p10;
@@ -70221,7 +70221,7 @@ const DH={W:380,
     const son=S.son,ok=S.locked&&S.okT!=null,u=ok?clamp((S.t-S.okT)/90,0,1):0,yuk=ok?-(L.sy-52)*(1-Math.pow(1-u,2)):0;
     // su yüzeyi, tekne, dalgıç, halat
     x.save();x.fillStyle="rgba(255,255,255,.55)";x.beginPath();x.moveTo(0,42);for(let px=0;px<=W;px+=38)x.quadraticCurveTo(px+19,36+Math.sin(S.t/30+px)*2,px+38,42);x.lineTo(W,0);x.lineTo(0,0);x.closePath();x.fill();x.restore();
-    const tx=W-74;sprG(x,"e_1f6e5",tx,47+Math.sin(S.t/30)*1.2,62,{yon:"w"});dhKisi(x,f.sinif,tx-66,34+Math.sin(S.t/26+1)*1.5);
+    const tx=W-74;sprG(x,"e_1f6e5",tx,47+Math.sin(S.t/30)*1.2,52,{yon:"w"});dhKisi(x,f.sinif,tx-66,34+Math.sin(S.t/26+1)*1.5);
     x.strokeStyle="#8a6a3a";x.lineWidth=2.2;x.beginPath();x.moveTo(tx-6,46);x.lineTo(tx-6,L.sy+yuk);x.stroke();
     // üst satırlar: bulunan altınlar
     const ustAl=ok?Math.max(0,1-u*4):1;
@@ -70239,11 +70239,11 @@ const DH={W:380,
     if(f.mod==="bol"){spr(x,"hr_money_bag",W/2,L.sy-2,34)}
     else{x.fillStyle="#6b3f14";x.beginPath();x.roundRect(6,L.sy-9,W-12,14,[10,10,3,3]);x.fill();x.fillStyle="#f2c14e";[16,W-32].forEach(q=>{x.fillRect(q,L.sy-9,16,14);x.fillRect(q,L.sy+L.sh-7,16,7)});x.beginPath();x.roundRect(W/2-11,L.sy-7,22,18,5);x.fill();x.fillStyle="#5a3208";x.beginPath();x.arc(W/2,L.sy-1,3,0,PI2);x.fill();x.fillRect(W/2-1.4,L.sy-1,2.8,7)}
     DH_U.forEach((uu,i)=>{const q=L.yuva[uu];if(!q)return;const yy2=son&&!son.ok&&!son.bol,gg=yy2?clamp((S.t-son.t-14)/34,0,1):0,dolu=ok?[9,9,9]:yy2?[0,1,2].map(j=>Math.floor(gg*(S.c[j]-(!son.az&&j===son.tur?1:0)))):[0,0,0];if(son&&!son.ok&&!son.bol&&son.tur===i){x.save();x.strokeStyle="#ff9f1c";x.lineWidth=3;x.globalAlpha=.65+.35*Math.sin(S.t/8);x.beginPath();x.roundRect(q.x-5,q.cy-27,uu===10?9*p10+6:uu===1?5*26+8:300,54,9);x.stroke();x.restore()}dhSatir(x,[[uu,S.c[i]]],q.x,q.cy,p10,{yuva:1,dolu})});
-    if(!ok)L.arti.forEach(b=>{x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.roundRect(b.x+1,b.y+3,b.w,b.h,10);x.fill();x.fillStyle="#fff7e0";x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,10);x.fill();x.strokeStyle="#7c5cff";x.lineWidth=2;x.stroke();yaz(x,"＋"+b.u,b.x+b.w/2,b.y+b.h/2+1,b.u===100?12:14,"#5b3fd6","900")});
+    if(!ok)L.arti.forEach(b=>{x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.roundRect(b.x+1,b.y+3,b.w,b.h,10);x.fill();x.fillStyle="#fff7e0";x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,10);x.fill();const nb=S.nab&&S.nab.u===b.u&&S.t-S.nab.t<260;x.strokeStyle=nb?"#ff8a00":"#7c5cff";x.lineWidth=nb?3.5+1.5*Math.sin(S.t/7):2;x.stroke();yaz(x,"＋"+b.u,b.x+b.w/2,b.y+b.h/2+1,b.u===100?12:14,"#5b3fd6","900")});
     x.restore();
     // yanlışta uçan altınlar; az yuvada birkaçı kapağa çarpıp dışarıda kalır
     if(son&&!son.ok&&!son.bol){const el=S.t-son.t;for(let k=0;k<6;k++){const u2=clamp((el-k*6)/22,0,1);if(u2<=0||u2>=1)continue;const x0=70+k*34,y0=L.ust[0].cy,x1=80+k*38,y1=L.sy+18;spr(x,"hr_coin",x0+(x1-x0)*u2,y0+(y1-y0)*u2-Math.sin(u2*Math.PI)*22,22)}
-      if(son.az&&el>40)[0,1,2].forEach(k=>{const v=clamp((el-40-k*7)/26,0,1),zp=Math.abs(Math.sin(v*Math.PI*2))*(1-v)*26;if(v>0)spr(x,"hr_coin",W-104+k*24+(1-v)*-30,L.sy-18-zp,22)})}
+      if(son.az&&el>40){const e=dhBas(f.cev-this.deger(S)),B=[];[100,10,1].forEach((u,i)=>{for(let k=0;k<e[i];k++)B.push(u)});const gn=u=>u===100?33:u===10?16:23,top=B.reduce((s,u)=>s+gn(u),0),ol=Math.min(1,(W-24)/top);let X=W-12-top*ol;B.forEach((u,k)=>{const v=clamp((el-40-k*4)/26,0,1),zp=Math.abs(Math.sin(v*Math.PI*2))*(1-v)*22,cx=X+gn(u)*ol/2;X+=gn(u)*ol;if(v<=0)return;if(u===1)spr(x,"hr_coin",cx,L.sy-20-zp,22);else dhBirim(x,u,cx,L.sy-(u===10?32:25)-zp,false,{})})}}
     // defter: işlem en sonda özet olarak yazılır
     if(ok&&u>.75){const D=(game&&game._zbDefter)||[f.ansTxt],dw=176,dh=22+D.length*19,dx=(W-dw)/2-30,dy=L.sy+L.sh-dh+yuk+ (1-u)*0+Math.min(0,0);const yy=Math.max(52+L.sh+4,Math.min(52+L.sh+10,H-60-dh));x.save();x.globalAlpha=clamp((u-.75)*4,0,1);x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.roundRect(dx+3,yy+4,dw,dh,8);x.fill();x.fillStyle="#fffdf2";x.beginPath();x.roundRect(dx,yy,dw,dh,8);x.fill();x.strokeStyle="#c9b98a";x.lineWidth=1.5;x.stroke();
       spr(x,"hr_ledger",dx+16,yy+15,22);yaz(x,({2:"Dalgıcın",3:"Denizcinin",4:"Kaptanın"})[f.sinif]+" defteri",dx+dw/2+10,yy+12,11,"#7a6a45");D.forEach((t,i)=>yaz(x,t,dx+dw/2,yy+31+i*19,14,i===D.length-1?"#166534":"#22314d","900"));x.restore()}
