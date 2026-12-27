@@ -13161,7 +13161,7 @@ Object.assign(G,{
   dhata4:{id:"dhata4",name:"Kaptanın Defteri",ico:"🧭",task:"Defterdeki yanlış işlemleri bul"},
   dtahmin4:{id:"dtahmin4",name:"Kabarcık Tahmini",ico:"🫧",task:"Çarpımı yuvarlayarak tahmin et"},
   dboya4:{id:"dboya4",name:"Bölünebilme Boyama",ico:"🖍️",task:"Tam bölünen sayıları boya"},
-  dalan:{id:"dalan",name:"Mercan Bahçesi",ico:"🟩",task:"Çivilere lastik ger: istenen alan ya da çevre"},
+  dalan:{id:"dalan",name:"Mercanlık",ico:"🟩",task:"Çivilere lastik ger: istenen alan ya da çevre"},
   dkasa4:{id:"dkasa4",name:"Kaptanın Kasası",ico:"🔐",task:"İpuçlarını oku, kasadaki sayıyı bul"},
   dyunus4:{id:"dyunus4",name:"Yunus Bölme Yarışı",ico:"🐬",task:"Bölmeyi zihinden yap, yunus ilerlesin"}});
 
@@ -73388,9 +73388,9 @@ const LBT={W:380,H:372,cs:34,X0:20,Y0:57,NI:10,NJ:7,
   bek(){return{x:this.X0+4.5*this.cs,y:this.Y0+3.5*this.cs+5}},
   init(f,S,A){A.c.noTheme=true;delete f._h;S.msg=null;S.kb=[];S.okT=null;S.an=null;S.yol=[];S.ciz=false;S.fl=1;S.mes=0;S.kp=null;
     A.btn("↩ Sil",()=>{if(S.locked||S.an)return;S.yol=[];S.msg=null;ses("pop")});
-    A.btn("Tamam",()=>{if(S.locked||S.an)return;if(S.yol.length<2){soyle(S,"Önce bir bahçenin köşesine dokun, çevresini çiz.");return}if(!this.kapali(S)){soyle(S,"Çizgi başa dönmedi. Çevreyi dolaş, başa dön.");return}
+    A.btn("Tamam",()=>{if(S.locked||S.an)return;if(S.yol.length<2){soyle(S,"Önce bir mercanlığın köşesine dokun, çevresini çiz.");return}if(!this.kapali(S)){soyle(S,"Çizgi başa dönmedi. Çevreyi dolaş, başa dön.");return}
       const H=this.hazirla(f),E=S.yol.slice(1).map((n,i)=>kKey(S.yol[i],n)).sort().join(" "),b=H.B.findIndex(q=>q.E===E);
-      if(b>=0&&f.bah[b].sarili){soyle(S,"Bu bahçe zaten sarılı. Başka bir bahçe seç.");return}
+      if(b>=0&&f.bah[b].sarili){soyle(S,"Bu mercanlık zaten sarılı. Başka birini seç.");return}
       S.msg=null;S.ciz=false;S.an={t0:S.t,b,L:S.yol.length-1,n:Math.min(S.yol.length-1,f.ip),bitti:false}},"")},
   kapali(S){return S.yol.length>4&&String(S.yol[0])===String(S.yol[S.yol.length-1])},
   // çizgi uzar: ip sınırı YOK (ipin yetip yetmediği ancak Tamam'da, kaplumbağa ipi açınca görülür)
@@ -73429,7 +73429,7 @@ const LBT={W:380,H:372,cs:34,X0:20,Y0:57,NI:10,NJ:7,
       if(son&&neden==="artti")this.kangal(x,hed.x+(S.fl>0?-16:16),hed.y+10+Math.sin(S.t/5)*1.5,"#ff9a3c");
       if(!an.bitti&&tam&&t>T1+8){an.bitti=true;S.okT=S.t;S.lastOk=S.t;A.done()}
       // yanlış: sonuç kısa süre görünür, sonra ip toplanır, çizgi silinir (kilit süresince sayılacak bir şey kalmaz)
-      if(!an.bitti&&!tam&&t>T1+110){soyle(S,neden==="yetmedi"?"İp yetmedi, iki ucu birleşmedi.":neden==="artti"?"Bahçe sarıldı ama ip arttı.":"İp bir bahçenin tam kenarından dolaşmalı.");S.an=null;S.yol=[];A.fail()}}
+      if(!an.bitti&&!tam&&t>T1+110){soyle(S,neden==="yetmedi"?"İp yetmedi, iki ucu birleşmedi.":neden==="artti"?"Mercanlık sarıldı ama ip arttı.":"İp bir mercanlığın tam kenarından dolaşmalı.");S.an=null;S.yol=[];A.fail()}}
     // kaplumbağa (baştan beri sahnede) ve ipi
     S.kp=S.kp||{x:hed.x,y:hed.y};if(S.an)S.kp={x:hed.x,y:hed.y};else{S.kp.x+=(hed.x-S.kp.x)*.12;S.kp.y+=(hed.y-S.kp.y)*.12}
     if(!ok||z<60){const dy=ok?-Math.abs(Math.sin(z/7))*6*a:Math.sin(S.t/14)*1.8*a;if(kang)this.kangal(x,S.kp.x-20,S.kp.y+8,"#ffd43b");spr(x,"hr_turtle",S.kp.x+sars+(S.an?0:Math.sin(S.t/37)*3*a),S.kp.y-6+dy,32,{flip:S.fl>0,yon:"w"})}
@@ -73439,14 +73439,14 @@ const LBT={W:380,H:372,cs:34,X0:20,Y0:57,NI:10,NJ:7,
     // üstte ipin boyu: her parça 1 adım (sabit; çizerken azalmaz)
     {const n=f.ip,w=Math.min(18.5,284/n),X=80;kart(x,{x:6,y:6,w:W-12,h:32},"",12,{bg:ok?"#e6fff3":"rgba(255,255,255,.93)",line:ok?"#1f7a55":"#d6a94a",lw:ok?3:2});if(ok)yaz(x,f.ozet,W/2,23,f.ozet.length>26?18:22,"#1f7a55","900");else{yaz(x,n+" adım",43,22,14,"#7a4a00","900");for(let i=0;i<n;i++){const cx=X+i*w;x.save();x.strokeStyle="rgba(40,30,10,.5)";x.lineWidth=9;x.lineCap="round";x.beginPath();x.moveTo(cx+4,21);x.lineTo(cx+w-5,21);x.stroke();x.strokeStyle="#ffd43b";x.lineWidth=6;x.stroke();x.restore()}}}
     kabarcikCiz(x,S);kum(x,W,322,H-322);
-    serit0(x,W,H,{ow:52,h:50,soz:sozSec(S,ok,"İp tam yetti, bahçe korundu!",S.an&&!S.an.bitti?"Kaplumbağa ipi açıyor…":!S.yol.length?"Bir köşeye dokun, çevreyi parmağınla çiz.":"Çevreyi dolaş, başa dön."),mood:ok?"wow":"happy",hop:z})}};
+    serit0(x,W,H,{ow:52,h:50,soz:sozSec(S,ok,"İp tam yetti, mercanlık korundu!",S.an&&!S.an.bitti?"Kaplumbağa ipi açıyor…":!S.yol.length?"Bir köşeye dokun, çevreyi parmağınla çiz.":"Çevreyi dolaş, başa dön."),mood:ok?"wow":"happy",hop:z})}};
 // ekrandaki ad: sahnede labirent yok, mercan bahçeleri var (ana oturum kararı 25.12). Kimlik ve gün sırası değişmez
-if(typeof setFor==="function"){const _sfL=setFor;setFor=function(m,g){const L=_sfL.apply(this,arguments);try{if(+m===1&&+g===3&&Array.isArray(L)&&!Z.kapali.labirent)L.forEach(q=>{if(q&&q.id==="labirent")q.name="Mercan Bahçeleri"})}catch(e){}return L}}
+if(typeof setFor==="function"){const _sfL=setFor;setFor=function(m,g){const L=_sfL.apply(this,arguments);try{if(+m===1&&+g===3&&Array.isArray(L)&&!Z.kapali.labirent)L.forEach(q=>{if(q&&q.id==="labirent")q.name="Mercanlıklar"})}catch(e){}return L}}
 function lbSekil(ad){const d=(w,h,cik)=>{const L=[];for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!(cik||[]).some(q=>q[0]===i&&q[1]===j))L.push([i,j]);return{c:L,w,h}};const m=/^(\d)x(\d)$/.exec(ad);if(m)return d(+m[1],+m[2]);
   return{L:d(4,3,[[2,0],[3,0]]),J:d(4,3,[[0,2],[1,2]]),U:d(5,2,[[2,0]]),N:d(5,2,[[2,1]]),arti:d(3,3,[[0,0],[2,0],[0,2],[2,2]])}[ad]}
 const LB_YER=[[0,0,4],[5,0,5],[0,4,4],[5,4,5]]; // dört köşe: başlangıç sütunu, satırı, en
 function lbBahce(ad,yer,renk,o){const s=lbSekil(ad),Y=LB_YER[yer],dx=Y[2]-s.w,dy=3-s.h,kx=o&&o.kx!=null?Math.min(dx,o.kx):0,ky=o&&o.ky!=null?Math.min(dy,o.ky):0;return Object.assign({c:s.c.map(z=>[z[0]+Y[0]+kx,z[1]+Y[1]+ky]),renk},o&&o.ek)}
-function lbTurYap(bah,ip,o){const c=bah.map(b=>Object.keys(lbSinir(b.c)).length),hed=c.findIndex((n,i)=>n===ip&&!bah[i].sarili),ken=lbTur(bah[hed].c).ken.map(e=>e.n);return Object.assign({bah,ip,hed,cevre:c,a:"ip-"+ip+"-"+bah.map(b=>b.c.map(z=>z.join("")).join("")).join("/"),ansTxt:"bu bahçenin çevresi "+ip+" adım",ozet:ken.join(" + ")+" = "+ip,t:"Çevre",celebMs:3800},o)}
+function lbTurYap(bah,ip,o){const c=bah.map(b=>Object.keys(lbSinir(b.c)).length),hed=c.findIndex((n,i)=>n===ip&&!bah[i].sarili),ken=lbTur(bah[hed].c).ken.map(e=>e.n);return Object.assign({bah,ip,hed,cevre:c,a:"ip-"+ip+"-"+bah.map(b=>b.c.map(z=>z.join("")).join("")).join("/"),ansTxt:"bu mercanlığın çevresi "+ip+" adım",ozet:ken.join(" + ")+" = "+ip,t:"Çevre",celebMs:3800},o)}
 OYUN.labirent={sinif:3,spec:F=>Object.assign({},LBT),denet(f){const u=f.cevre.filter((n,i)=>n===f.ip&&!f.bah[i].sarili).length;if(u!==1)return"çözüm "+u;const T={};let c=null;f.bah.forEach((b,k)=>b.c.forEach(([i,j])=>{if(i<0||j<0||i>9||j>6)c="taşma";for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const v=T[(i+di)+","+(j+dj)];if(v!=null&&v!==k&&(di===0||dj===0))c="bahçeler bitişik"}T[i+","+j]=k}));return c||(f.bah.filter(b=>!b.sarili).length!==3?"aday sayısı":null)},uret(r){
   const sol=karis(r,[0,2]),sag=karis(r,[1,3]),kx=()=>ri(r,0,1),R=karis(r,[0,1,2,3]);
   const s1=sec(r,["3x2","4x1"]),s2="4x3",y2=sol[0],kucuk="2x2",orta=sec(r,["4x2","5x1","3x3"]);
@@ -73455,12 +73455,12 @@ OYUN.labirent={sinif:3,spec:F=>Object.assign({},LBT),denet(f){const u=f.cevre.fi
   const bE=lbBahce("5x2",sag[0],R[0],{ky:kx()}),bF=lbBahce("5x3",sag[1],R[3]),bG=lbBahce(sec(r,["3x3","4x2"]),sol[1],R[1],{kx:0,ky:0});
   const bH=lbBahce(sec(r,["U","N"]),sag[1],R[3],{ky:kx()}),bI=lbBahce("arti",sol[1],R[1],{kx:kx()}),bJ=lbBahce(sec(r,["L","J"]),sol[0],R[2]);
   return[
-    lbTurYap([bA,bB,bC],10,{q:"Kaplumbağanın 10 adımlık ipi var. İp hangi mercan bahçesinin çevresini tam sarar? Çevresini parmağınla çiz.",hint:"Bahçenin dört kenarını say ve topla. Hangisi 10 ediyor?"}),
-    lbTurYap([sar(bA),bB,bC,bD],14,{q:"Yeni ip 14 adım. Bu ip hangi bahçeyi tam sarar? Bir köşesinden başla, çevresini çiz.",hint:"Karşılıklı kenarlar eşittir. İki komşu kenarı topla, iki kez al."}),
-    lbTurYap([sar(bC),bE,bG,bF],14,{q:"Bir ip daha: yine 14 adım. Şekli farklı ama çevresi 14 olan bahçeyi bul, çevresini çiz.",hint:"Sarılı bahçe 4 ve 3 adımlık. Toplamı yine 7 olan başka iki kenar ara."}),
-    lbTurYap([bI,sar(bE),bJ,bH],16,{q:"Yeni bahçeler girintili. 16 adımlık ip hangisinin çevresini tam dolaşır? Adımları say.",hint:"Girintinin içindeki adımları da say."}),
-    lbTurYap([lbBahce("3x3",0,0),lbBahce("5x3",1,1),lbBahce("2x2",2,2)],12,{q:"12 adımlık ip hangi bahçeyi tam sarar?",hint:"Kenarları topla."})]}};
-GOREV.labirent="İpin boyuna uyan mercan bahçesini bul, çevresini çiz";
+    lbTurYap([bA,bB,bC],10,{q:"Kaplumbağanın 10 adımlık ipi var. İp hangi mercanlığın çevresini tam sarar? Çevresini parmağınla çiz.",hint:"Mercanlığın dört kenarını say ve topla. Hangisi 10 ediyor?"}),
+    lbTurYap([sar(bA),bB,bC,bD],14,{q:"Yeni ip 14 adım. Bu ip hangi mercanlığı tam sarar? Bir köşesinden başla, çevresini çiz.",hint:"Karşılıklı kenarlar eşittir. İki komşu kenarı topla, iki kez al."}),
+    lbTurYap([sar(bC),bE,bG,bF],14,{q:"Bir ip daha: yine 14 adım. Şekli farklı ama çevresi 14 olan mercanlığı bul, çevresini çiz.",hint:"Sarılı mercanlık 4 ve 3 adımlık. Toplamı yine 7 olan başka iki kenar ara."}),
+    lbTurYap([bI,sar(bE),bJ,bH],16,{q:"Yeni mercanlıklar girintili. 16 adımlık ip hangisinin çevresini tam dolaşır? Adımları say.",hint:"Girintinin içindeki adımları da say."}),
+    lbTurYap([lbBahce("3x3",0,0),lbBahce("5x3",1,1),lbBahce("2x2",2,2)],12,{q:"12 adımlık ip hangi mercanlığı tam sarar?",hint:"Kenarları topla."})]}};
+GOREV.labirent="İpin boyuna uyan mercanlığı bul, çevresini çiz";
 /*labirent]*/
 
 /*[denizalti*/
@@ -74115,7 +74115,7 @@ const DA={W:380,H:372,X0:12,Y0:24,C:44,NX:6,NY:6,
   mrYer(i){return{x:307+(i%3)*26,y:190+Math.floor(i/3)*25}},
   init(f,S,A){A.c.noTheme=true;S.msg=null;S.k0=S.k1=null;S.cek=false;S.ilk=null;S.kur=null;S.okT=null;S.kb=[];S.yx=40;S.yy=296;
     A.btn("↩ Sil",()=>{if(S.locked||(S.kur&&!S.kur.bitti))return;S.k0=S.k1=S.ilk=null;S.kur=null;S.msg=null});
-    A.btn("Tamam",()=>{if(S.locked||(S.kur&&!S.kur.bitti))return;const d=this.dik(S);if(!d||(d.w===1&&d.h===1)){soyle(S,"Önce karelerin üstünde bir bahçe çiz.");return}
+    A.btn("Tamam",()=>{if(S.locked||(S.kur&&!S.kur.bitti))return;const d=this.dik(S);if(!d||(d.w===1&&d.h===1)){soyle(S,"Önce karelerin üstünde bir mercanlık çiz.");return}
       S.ilk=null;S.msg=null;S.kur={t0:S.t,d,e:2*(d.w+d.h),k:d.w*d.h,bitti:false};S.kur.t1=Math.min(f.ip,S.kur.e)*3+16;S.kur.t2=S.kur.t1+Math.min(f.mr,S.kur.k)*3+18},"")},
   down(p,S){if(S.locked||(S.kur&&!S.kur.bitti))return;const h=this.hucre(p);if(!h)return;const d=this.dik(S);S.kur=null;S.msg=null;
     if(S.ilk){S.k0=S.ilk;S.k1=h;S.ilk=null}
@@ -74158,16 +74158,16 @@ const DA={W:380,H:372,X0:12,Y0:24,C:44,NX:6,NY:6,
     if(ok){const gx=X+(d.c0+d.w/2)*C,gy=Y+d.r0*C;["mavi","sari","mor"].forEach((c,i)=>{const u=yum((S.t-S.okT-i*8)/40),q=(S.t-S.okT)/42+i*2.1;spr(x,"hr_fish",ara(W+30,gx+Math.cos(q)*d.w*C*.42,u),ara(20+i*30,gy+d.h*C/2+Math.sin(q)*d.h*C*.34,u),26,{renk:c,flip:u>=1&&Math.sin(q)<0})})}
     if(ok)hap(x,"çevre "+[d.w,d.h,d.w,d.h].join(" + ")+" = "+f.ip+",  alan "+d.w+" × "+d.h+" = "+f.mr,W/2,303,14,"#1f7a55","#fff");
     kabarcikCiz(x,S);
-    serit(x,W,H,{h:54,ow:56,soz:sozSec(S,ok,"İp tam yetti, her mercan yerinde!",kr&&!kr.bitti?(el<kr.t1?"İpi kenarlara diziyorum…":"Mercanları karelere dikiyorum…"):d?(d.w===1&&d.h===1?"Şimdi parmağını kaydır ya da karşı köşeye dokun.":"İp yeter mi, mercanlar sığar mı?"):"Parmağını karelerde kaydır, bahçeyi çiz."),mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
+    serit(x,W,H,{h:54,ow:56,soz:sozSec(S,ok,"İp tam yetti, her mercan yerinde!",kr&&!kr.bitti?(el<kr.t1?"İpi kenarlara diziyorum…":"Mercanları karelere dikiyorum…"):d?(d.w===1&&d.h===1?"Şimdi parmağını kaydır ya da karşı köşeye dokun.":"İp yeter mi, mercanlar sığar mı?"):"Parmağını karelerde kaydır, mercanlığı çiz."),mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
 OYUN.dalan={sinif:4,uret(r){const T=(ip,mr,o)=>{let en=0,boy=0;for(let h=1;h*h<=mr;h++)if(mr%h===0&&2*(h+mr/h)===ip){boy=h;en=mr/h}return Object.assign({ip,mr,en,boy,t:"Çevre ve alan",a:"bahce-"+ip+"-"+mr,ansTxt:"Çevre "+ip+", alan "+en+" × "+boy+" = "+mr,celebMs:2900},o)};
     const L=r()<.5?[[12,8],[12,9],[14,12],[16,12]]:[[10,4],[10,6],[14,12],[16,12]];
-    return[T(L[0][0],L[0][1],{q:"Dikdörtgen bir bahçe çiz: ipin hepsi kenarlara, mercanların hepsi karelere birer birer yerleşsin.",hint:"Çevre, dört kenarın toplamı kadar ip ister."}),
-      T(L[1][0],L[1][1],{q:(L[1][1]-L[0][1]===1?"Bir":"İki")+" mercan daha geldi ama ip aynı kaldı. Bahçenin şeklini değiştir, hepsi sığsın.",hint:"Aynı iple kısa kenarı uzat, uzun kenarı kısalt."}),
-      T(L[2][0],L[2][1],{q:"Yeni ip parçaları ve mercanlar geldi. Hiçbiri artmasın, bahçede boş kare de kalmasın.",hint:"Hangi iki kenarın çarpımı "+L[2][1]+" eder? Sonra çevresine bak."}),
-      T(L[3][0],L[3][1],{q:"Mercan sayısı aynı, ip iki parça uzadı. İpin hepsini kullanan yeni bahçeyi çiz.",hint:"Bahçe incelip uzadıkça aynı kareler daha çok ip ister."}),
-      T(14,10,{q:"İpin ve mercanların hepsini kullanan bahçeyi çiz.",hint:"Çevre, dört kenarın toplamıdır."})]},
+    return[T(L[0][0],L[0][1],{q:"Dikdörtgen bir mercanlık çiz: ipin hepsi kenarlara, mercanların hepsi karelere birer birer yerleşsin.",hint:"Çevre, dört kenarın toplamı kadar ip ister."}),
+      T(L[1][0],L[1][1],{q:(L[1][1]-L[0][1]===1?"Bir":"İki")+" mercan daha geldi ama ip aynı kaldı. Mercanlığın şeklini değiştir, hepsi sığsın.",hint:"Aynı iple kısa kenarı uzat, uzun kenarı kısalt."}),
+      T(L[2][0],L[2][1],{q:"Yeni ip parçaları ve mercanlar geldi. Hiçbiri artmasın, mercanlıkta boş kare de kalmasın.",hint:"Hangi iki kenarın çarpımı "+L[2][1]+" eder? Sonra çevresine bak."}),
+      T(L[3][0],L[3][1],{q:"Mercan sayısı aynı, ip iki parça uzadı. İpin hepsini kullanan yeni mercanlığı çiz.",hint:"Mercanlık incelip uzadıkça aynı kareler daha çok ip ister."}),
+      T(14,10,{q:"İpin ve mercanların hepsini kullanan mercanlığı çiz.",hint:"Çevre, dört kenarın toplamıdır."})]},
   spec:F=>Object.assign({},DA,{bg:denizBg})};
-gorev("dalan","İpi ve mercanları tam kullanan bahçeyi çiz","🦀");
+gorev("dalan","İpi ve mercanları tam kullanan mercanlığı çiz","🦀");
 
 // =====================================================================================
 // 4) HAZİNE HARİTASI (hazinek, 19 Ocak): ritmik sayma ve katlar.
@@ -87027,9 +87027,9 @@ S(3,22,"çevre uzunluğu",[
 {t:"Şekillerin çevresinde kaç kenar çizgisi var? Birim birim say.",k:"sekiller",L:[D(4,3),[[0,0],[0,1],[0,2],[1,2],[2,2]],[[0,0],[1,0],[2,0],[1,1]],D(6,1)],b:"İçteki çizgiler sayılmaz. Bir köşeye nokta koyup oraya dönene dek saysın."},
 {t:"Boş kutuları doldur.",k:"satir",C:2,L:[["Kenarları 5 m ve 3 m olan dikdörtgenin çevresi kaç m?",16],["Bir kenarı 6 m olan karenin çevresi kaç m?",24],["Çevre 20 m, uzun kenar 7 m. Kısa kenar kaç m?",3],["Çevresi 36 m olan karenin bir kenarı kaç m?",9]],b:"Üçüncü soruda bir uzun, bir kısa kenar çevrenin yarısı, yani 10 metredir."},
 {t:"Çevresi 14 birim, bir kenarı 3 birim olan dikdörtgeni çiz.",k:"resim",alt:"Öbür kenar kaç birim?",kw:52,ciz:R=>KAGIT2.B.noktali({kare:1,u:21},{x:R.x+18,y:R.y,w:R.w-36,h:R.h}).s,cev:"3 birime 4 birim",b:"3 ile 3 karşılıklı kenarlar, 6 eder. Kalan 8 birim iki kenara bölünür."},
-{t:"Çevresi yanlış yazılmış bahçeyi bul, doğrusunu yaz.",k:"yanlis",C:2,yanda:1,fs:15,L:[[D(3,2),"Çevre 10"],[D(5,2),"Çevre 14"],[D(4,3),"Çevre 12"],[D(2,2),"Çevre 8"]].map(([q,y])=>({y,c:R=>KAGIT2.RES.sekil({K:q,u:15},{x:R.x-8,y:R.y,w:R.w+16,h:R.h})})),yan:2,dogru:14,b:"İçindeki kareleri saymış, o 12 karedir. Çevre dıştaki kenarlardır."},
-{t:"Kaplumbağanın bahçesi 8 adım uzunluğunda, 5 adım genişliğinde. Çevresine ip çekilecek.",k:"problem",r:{k:"z",c:R=>{const w=150,h=58,x=R.x+(R.w-w)/2-8,y=R.y+4;return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e6f5e3" stroke="${INK}" stroke-width="2.4"/>`+N("kaplumbaga",x+w/2,y+h/2,46,3)+Y("8 adım",x+w/2,y+h+13,16)+Y("5 adım",x+w+32,y+h/2,16)}},S:[["Kaç adım ip gerekir?",26],["30 adımlık ipten kaç adım artar?",4]],b:"Yalnız 8 ile 5'i toplarsa iki kenar eksik kalır. Dört kenarı da saydırın."},
-{t:"Kareli alana bir bahçe çiz. Arkadaşın çevresini bulsun.",k:"kurciz",izgara:1,et:["Çevresi:"],b:"Bahçenin kenarları çizgilerin üstünden geçmeli. Girintili de olabilir."}],{h:[172,138,242,154,100]});
+{t:"Çevresi yanlış yazılmış kartı bul, doğrusunu yaz.",k:"yanlis",C:2,yanda:1,fs:15,L:[[D(3,2),"Çevre 10"],[D(5,2),"Çevre 14"],[D(4,3),"Çevre 12"],[D(2,2),"Çevre 8"]].map(([q,y])=>({y,c:R=>KAGIT2.RES.sekil({K:q,u:15},{x:R.x-8,y:R.y,w:R.w+16,h:R.h})})),yan:2,dogru:14,b:"İçindeki kareleri saymış, o 12 karedir. Çevre dıştaki kenarlardır."},
+{t:"Kaplumbağanın mercanlığı 8 adım uzunluğunda, 5 adım genişliğinde. Çevresine ip çekilecek.",k:"problem",r:{k:"z",c:R=>{const w=150,h=58,x=R.x+(R.w-w)/2-8,y=R.y+4;return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e6f5e3" stroke="${INK}" stroke-width="2.4"/>`+N("kaplumbaga",x+w/2,y+h/2,46,3)+Y("8 adım",x+w/2,y+h+13,16)+Y("5 adım",x+w+32,y+h/2,16)}},S:[["Kaç adım ip gerekir?",26],["30 adımlık ipten kaç adım artar?",4]],b:"Yalnız 8 ile 5'i toplarsa iki kenar eksik kalır. Dört kenarı da saydırın."},
+{t:"Kareli alana bir şekil çiz. Arkadaşın çevresini bulsun.",k:"kurciz",izgara:1,et:["Çevresi:"],b:"Şeklin kenarları çizgilerin üstünden geçmeli. Girintili de olabilir."}],{h:[172,138,242,154,100]});
 S(3,23,"çarpma ve bölmeyle sepet doldurma",[
 {t:"Balıkları altışar say. Her kutuya o ana kadar olan toplamı yaz.",k:"grup",n:6,her:6,ver:1,res:"balik",b:"Kutuda 6 değil toplam yazar: 6, 12, 18. Takılırsa parmağıyla sepet sepet ilerlesin."},
 {t:"Terazinin iki kefesi eşit. Eksik sayıları bul.",k:"teraziler",L:[["6 × 4","? × 3"],["? ÷ 6","9"],["54 ÷ 9","2 × ?"]],b:"Önce tam olan kefeyi hesaplasın: 6 × 4 = 24. Sonra hangi sayının 3 katı 24 diye sorun."},
@@ -87222,7 +87222,7 @@ S(4,17,"çevre ve alan",[
 {t:"Çevreyi ve içindeki kareleri say. Alan, kare sayısıdır.",k:"sekiller",ne:["Çevre","Alan"],L:[D(5,2),D(4,4),[[0,0],[0,1],[1,1],[2,1]],D(3,3)],b:"Çevrede dış kenarlar, alanda içteki kareler sayılır. İkisini karıştırıyor mu?"},
 {t:"Dikdörtgenlerin eksik ölçülerini bul.",k:"cizelge",ad:["Uzun kenar","Kısa kenar","Çevre","Alan"],L:[[6,8,7,9],[3,2,5,4],[18,20,24,26],[18,16,35,36]],bos:[[3,0],[2,1],[3,1],[1,2],[2,3]],b:"Üçüncü sütunda alan 35, uzun kenar 7. 7 ile kaç çarpılınca 35 eder diye sorun."},
 {t:"Çevresi 16 birim, alanı 12 kare olan dikdörtgeni çiz.",k:"resim",alt:"Kenarları:",kw:92,ciz:R=>KAGIT2.B.noktali({kare:1,u:21},{x:R.x+10,y:R.y,w:R.w-20,h:R.h}).s,cev:"6 birim ve 2 birim",b:"İki kenarın toplamı 8 olmalı. Çarpımı 12 olan 6 ile 2'dir, 4 ile 4 olmaz."},
-{t:"Alanı yanlış yazılmış bahçeyi bul, doğrusunu yaz.",k:"yanlis",C:2,yanda:1,fs:15,L:[{c:sek(D(5,2)),y:"Alan 10"},{c:sek(D(3,3)),y:"Alan 9"},{c:sek(D(4,3)),y:"Alan 14"},{c:sek(D(6,1)),y:"Alan 6"}],yan:2,dogru:12,b:"14 çevresidir. Alanı 4 × 3 = 12 karedir."},
+{t:"Alanı yanlış yazılmış kartı bul, doğrusunu yaz.",k:"yanlis",C:2,yanda:1,fs:15,L:[{c:sek(D(5,2)),y:"Alan 10"},{c:sek(D(3,3)),y:"Alan 9"},{c:sek(D(4,3)),y:"Alan 14"},{c:sek(D(6,1)),y:"Alan 6"}],yan:2,dogru:12,b:"14 çevresidir. Alanı 4 × 3 = 12 karedir."},
 {t:"Oyun alanı eş karelerden oluşuyor. Her karenin kenarı 5 metre.",k:"problem",r:{k:"sekil",K:D(4,2),u:36},S:[["Alanın uzun kenarı kaç metre?",20],["Çevresine kaç metre ip gerekir?",60]],b:"Uzun kenar 4 × 5, kısa kenar 2 × 5 metre. İpte dört kenar da toplanır."},
 {t:"Kareli alana bir dikdörtgen çiz. Arkadaşın çevresini ve alanını bulsun.",k:"kurciz",izgara:1,et:["Çevresi:","Alanı:"],b:"Aynı çevreyle başka alan çıkar mı diye birlikte deneyin."}],{h:[190,140,240,136,100]});
 S(4,18,"küpleri sayma ve kutuyu doldurma",[
