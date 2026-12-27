@@ -70472,7 +70472,7 @@ const KS={W:380,H:346,
       if(ilk<0){S.okT=S.t;A.done();return}S.sel=ilk;soyle(S,"Kilit açılmadı. Sallanan sayının sürüsünü yeniden say.");A.fail()},"")},
   down(p,S,A){const f=S.f;if(S.locked)return;for(let i=0;i<f.ip.length;i++){const b=this.cark(f,i);if(!hit(p,b))continue;const u=(p.x-b.x)/b.w;
       if(S.sel!==i){S.sel=i;ses("pop");if(u>.3&&u<.7)return}if(f.ip[i].hazir){soyle(S,"Bu sayı önceki kilitten geldi, değişmez.");return}
-      if(u<=.34){if(S.v[i]>0){S.v[i]--;S.dog[i]=0;ses("pop")}}else if(u>=.66){if(S.v[i]<9){S.v[i]++;S.dog[i]=0;ses("pop")}}return}},
+      if(u<=.34){if(S.v[i]>0){S.v[i]--;S.dog[i]=0;ses("pop")}else soyle(S,"En küçük sayı 0.")}else if(u>=.66){if(S.v[i]<9){S.v[i]++;S.dog[i]=0;ses("pop")}else soyle(S,"En büyük sayı 9.")}return}},
   suru(x,q,t,W){ // sürü: miktar gözle görülür
     let X0=24;const Y0=52,PH=160;let PW=W-48;if(q.tip==="pay"){PW-=60;for(let k=0;k<q.sepet;k++){const sh=Math.min(34,PH/q.sepet-2);spr(x,"hr_basket",W-50,Y0+PH/2+(k-(q.sepet-1)/2)*(sh+2),sh)}}const n=q.n,nokta=q.nokta,cols=q.cols,rows=Math.ceil(n/cols),pit=nokta?Math.min(22,Math.floor(PW/cols),Math.floor(PH/rows)):Math.min(n<=10?46:34,Math.floor(PW/(cols+(q.bosluk?1:0))),Math.floor(PH/rows)),gw=cols*pit+(q.bosluk?pit*.6:0),gh=rows*pit,ox=X0+(PW-gw)/2+pit/2,oy=Y0+(PH-gh)/2+pit/2;
     for(let i=0;i<n;i++){const c=i%cols,r_=Math.floor(i/cols),giden=i>=n-q.giden,ikinci=!giden&&i>=n-q.giden-q.ikinci;let cx=ox+c*pit+(q.bosluk&&c>=q.bosluk?pit*.6:0),cy=oy+r_*pit;
@@ -71388,7 +71388,7 @@ const IS={W:380,H:372,X0:34,X1:346,
       if(tah){for(let q=0;q<k;q++)if(u(q)>=1)yay(Math.floor(q/f.per),q%f.per,"#c68a4e",4)}else for(let i=0;i<dikili;i++)if(i+1<dikili||dikili===f.n)yay(i,0,"#c68a4e",9);
       if(an&&an.bitti&&!ok&&an.n<f.cev&&Math.floor(S.t/14)%2){const b=tah?Math.floor(gk/f.per):Math.max(0,dikili-1);for(let i=b;i<G;i++)yay(i,0,"#ffb020",3)}
       for(let i=0;i<(tah?f.n:dikili);i++)this.direk(x,this.dP(f,i),1);
-      if(!tah){const p0=this.dP(f,0),p1=this.dP(f,1);if(!dikili){this.direk(x,p0,1);x.save();x.globalAlpha=.5;this.direk(x,p1,1);x.restore()}hap(x,"çevre "+f.L+" m",CX,103,13,"#fff7e0","#22314d");hap(x,"her "+f.d+" m",CX,127,12,"#fff7e0","#22314d")}}
+      if(!tah){const p0=this.dP(f,0),p1=this.dP(f,1);if(!dikili){this.direk(x,p0,1);x.save();x.globalAlpha=.5;this.direk(x,p1,1);x.restore()}const dar=f.R0<66;hap(x,(dar?"havuzun çevresi ":"çevre ")+f.L+" m",dar?92:CX,dar?24:103,13,"#fff7e0","#22314d");hap(x,dar?"her "+f.d+" m'de 1 direk":"her "+f.d+" m",dar?92:CX,dar?50:127,dar?13:12,"#fff7e0","#22314d")}}
     else{ // yandan görünüş: düz iskele
       x.fillStyle="rgba(8,40,80,.25)";x.fillRect(0,170,W,34);
       for(let i=0;i<(tah?f.n:dikili);i++)this.direk(x,this.dP(f,i));
