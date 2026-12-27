@@ -87105,6 +87105,52 @@ M("4/21",g=>({t:"Bölünebilme Avı",konu:"3'e ve 4'e kalansız bölünen sayıl
 
 M("3/22",g=>({t:"İple Çevre",konu:"Çevre uzunluğu",mat:"Kareli kâğıt, kalem, ip",s:["Kareli kâğıda 5 kareye 3 karelik bir dikdörtgen çizin.","İpi dikdörtgenin çevresine tam bir tur sarıp kesin.","İpi düz açıp kareler boyunca ölçün: 16 kare kenarı uzunluğunda. Sonra çevresi yine 16 olan başka bir dikdörtgen çizin."],q:"5 + 3 + 5 + 3 neden ipin boyuna eşit?",kesif:"Çevrenin, şeklin etrafındaki bütün kenarların toplamı olduğunu.",dikkat:"İçindeki kareleri sayıp 15 diyebilir. Çevreyi dış kenarda parmağıyla dolaşarak saysın.",cap:"5 + 3 + 5 + 3 = 16",v:()=>tab(5,3,32,100,36,()=>"")+`<rect x="100" y="36" width="160" height="96" fill="none" stroke="#e0651f" stroke-width="5"/>`+T("5",180,20,18)+T("5",180,150,18)+T("3",84,84,18)+T("3",276,84,18)}));
 
+const NOT={
+"2/4":["Bir ipucunun yalnız sırayı, ötekinin yalnız sütunu söylediğini; ikisi birleşince yerin bulunduğunu.","İpucunun yalnız ilk yarısına uyabilir. Oyuncağı koyunca ipucunu yeniden okuyun, ikisi de tutuyor mu baksın."],
+"3/4":["“Değil” diyen ipucunun da işe yaradığını; olamayacak yerleri eleyince doğru yerin kaldığını.","“Köşede değil” sözünü atlayabilir. Olamayacak karelere küçük bir çarpı koysun."],
+"4/4":["Birkaç ipucunu birlikte düşünerek tek uygun dizilişe ulaşılabildiğini.","Tahmin edip bozabilir. Koymadan önce “Bunun başka yeri olabilir mi?” diye sorun."],
+"2/5":["Aradaki kulenin iki yanındaki kulelere de uyması gerektiğini.","Çıkarken doğru düşünüp inerken 1 blok kuralını unutabilir. Yolu geri dönerek de denesin."],
+"3/5":["Yan yana iki boşluğun birlikte planlandığını; birinin boyu değişince ötekinin de değişebildiğini.","İlk boşluğu doldurup ikincide takılabilir. Önce iki boyu da kâğıda yazsın."],
+"4/5":["Aynı yolun birden çok doğru çözümü olabildiğini ve hepsini sırayla aramayı.","Bir çözüm bulunca durabilir. Bulduklarını listelesin, başka kalıp kalmadığını denetlesin."],
+"2/6":["İkişer sayarken her adımda 2 arttığını; komşu kutunun buna göre bulunduğunu.","10'un yanına 11 arayabilir. Her adımda “2 fazlası kaç?” diye sorun."],
+"3/6":["Üçer saymanın 3'ün çarpım tablosu olduğunu: 3, 6, 9…","18'den sonra takılabilir. Son sayıya 3 ekleyerek ilerlesin."],
+"4/6":["Yüzer sayarken yalnız yüzler basamağının değiştiğini.","Köşe ve ortadan başlamayı düşünmeyebilir. 100'ü kenarın ortasına koyup denesin, yol neden tıkanıyor konuşun."],
+"2/9":["Harfin sütunu, sayının satırı gösterdiğini.","Satırları yukarıdan saymaya başlayabilir. 1'in altta olduğunu birlikte okuyun."],
+"3/8":["Satırların onar onar arttığını, yine de iki bilginin yeri buldurduğunu.","C20 yerine 20C diyebilir. Önce harf, sonra sayı söylemeyi alışkanlık edinsin."],
+"4/9":["Satırların ellişer arttığını ve haritalarda da yerin böyle iki bilgiyle bulunduğunu.","Yanlış tahminleri unutup yineleyebilir. Baktığı kareleri işaretlesin."],
+"2/10":["62 ile 74'ün hem çift hem 50'den büyük olduğu için ortaya girdiğini.","24'ü çift diye ortaya koyabilir. “50'den büyük mü?” sorusunu da sordurun."],
+"3/9":["Hem çift hem 3'ün katı olan sayıların 6'nın da katı olduğunu: 12, 18.","9'u ortaya koyabilir. Önce çift mi diye baksın."],
+"4/10":["Hem 4'e hem 6'ya bölünen sayıların 12'nin katı olduğunu: 24, 36.","Yalnız çift olmasına bakabilir. Her sayıyı 4'e ve 6'ya bölüp kalana baksın."],
+"2/11":["En üsttekini alınca yeni bir ipin en üste geçtiğini.","Ucu üstte görünen ipi seçebilir. İpi baştan sona parmağıyla izlesin."],
+"3/10":["Bütün sıranın, ikişer ikişer karşılaştırarak bulunabildiğini.","Sırayı yazarken iki ipi karıştırabilir. “Hangisi hangisinin üstünden geçiyor?” diye sorun."],
+"4/11":["A ipi B'nin, B ipi C'nin üstündeyse sıranın A, B, C olduğunu.","Birbirine değmeyen iki ipte takılabilir. Arada ikisine de değen bir ip arasın."],
+"2/13":["Toplama ve çıkarmanın sonucunun bir harfe dönüştüğünü; kelimenin sonucu denetlediğini.","20 − 9'u 12 bulabilir. Kelime bozulursa o işlemi toplamayla denetlesin: 11 + 9 = 20."],
+"3/12":["Çarpım tablosunu kullanarak şifre çözüldüğünü.","4 × 8 ile 4 × 6'yı karıştırabilir. Bilmediği çarpımı yakınındaki çarpımdan bulsun."],
+"4/13":["Bölmenin sonucunu çarpmayla denetleyebileceğimizi: 14 × 6 = 84.","İki basamaklı bölümde onluğu atlayabilir. 84 ÷ 6'da önce 60'ı, sonra 24'ü bölsün."],
+"2/7":["İki eş sayının toplamı 24 ise birinin 24'ün yarısı olduğunu.","İki yıldıza farklı sayı verebilir. Aynı resmin aynı sayı demek olduğunu hatırlatın."],
+"3/15":["Çarpmada bilinmeyen sayının bölmeyle bulunduğunu: 28 ÷ 4 = 7.","28'den 4 çıkarabilir. “4 tane yıldız birlikte 28” diye okusun."],
+"4/7":["Sayıyı bulmak için önce 5'i çıkarıp sonra 3'e böldüğümüzü."],
+"2/15":["İki katını almanın sayıyı 10 eklemekten daha hızlı büyütebildiğini.","Yalnız “10 ekle” derse 5'ten 45'e gider, 40'ı atlar. İki kuralı da denesin."],
+"3/14":["Önce ekleyip sonra çarpmanın, önce çarpıp sonra eklemekten farklı sonuç verdiğini.","4'ten yalnız çarparak giderse 36'dan 108'e atlar. Araya “10 ekle” koymayı denesin."],
+"4/15":["Hedeften geriye gidince yolun kolaylaştığını: 800'ün yarısı 400.","150'den yalnız 100 ekleyerek 800'e varılmaz. Hedefin yarısını düşünmesini isteyin."],
+"2/20":[null,"Yuvarlakta başladığı direği iki kez sayabilir. İlk direğe bir işaret koyun."],
+"3/20":["Önce aralık sayısını, sonra bir aralıktaki kürdanı bulup çarptığımızı: 4 × 2 = 8.","5 × 2 = 10 diyebilir. Direkleri değil aralıkları saydığını hatırlatın."],
+"4/20":[null,"24 ÷ 4 = 6'yı direk sayısı sanabilir. Baştaki direği de saysın."],
+"2/19":["Arkada kalan küpleri, üstlerindeki küpe bakarak bulabileceğimizi.","Arkadaki sütunun altını unutabilir. Yapıyı çevirip bir de öteki yandan saysın."],
+"3/18":["Her sütunun boyunu yazıp toplayınca küp sayısının çıktığını: 3 + 2 + 2 + 1 = 8.","Bir sütunu iki kez sayabilir. Saydığı sütunun boyunu kâğıda yazsın."],
+"4/18":["Kutunun küp sayısının en, boy ve katla bulunduğunu: 3 × 2 × 3 = 18.","Eksik küpleri gözle tahmin edebilir. Önce dolu kutuyu hesaplayıp yapıdakini çıkarsın."],
+"2/24":[null,"54'e 20 daha ekleyebilir. “20 eklemeden önce sayı daha mı küçüktü?” diye sorun."],
+"4/23":["Bölmenin çarpmayla, toplamanın çıkarmayla geri alındığını.","80'i önce 2 ile çarpabilir. En son 30 eklendiği için önce 30 çıkarılacağını söyletin."],
+"2/30":["3 uzun ışığın 3 onluk, 2 kısa ışığın 2 birlik, hepsinin 32 olduğunu.","32 yerine 23 diyebilir. Önce uzunları onar onar, sonra kısaları birer birer saysın."],
+"3/11":["Arka arkaya yapılan dönüşlerin birleştiğini: iki kez sağa dönünce arkamıza baktığımızı.","İkinci dönüşte kapıya göre sağa dönebilir. Sağın, o an baktığı yöne göre değiştiğini gösterin."],
+"3/13":["6'nın bir çubuğu taşınınca 0 olduğunu; bir sayıya 0 eklenince sayının değişmediğini.","Toplama işaretini bozabilir. Yalnız rakamların çubuğuna dokunabileceğini söyleyin."],
+"4/14":["Çıkarmayı toplamayla denetleyip doğru rakamı bulabileceğimizi: 3 + 3 = 6.","Rastgele çubuk oynatabilir. Önce “Hangi sayı olsaydı doğru olurdu?” diye düşünsün."],
+"3/25":["Yüzlük, onluk ve birlik ipuçlarının birleşince tek bir sayı verdiğini."],
+"4/8":["Bölünen büyük olsa da sonucun küçük olabildiğini: 84 ÷ 6 = 14, 72 ÷ 3 = 24.","84'ü 72'den büyük diye öne koyabilir. Önce bölmeyi yapıp sonucu yazsın."],
+"4/29":["Beş basamaklı bir sayının parçalarını toplayınca sayının yeniden çıktığını."],
+"4/26":["Çarpmadan önce yuvarlayınca sonucun yaklaşık kaç olacağının görüldüğünü.","Yuvarladığı sayıyı gerçek fiyat sanabilir. Her üründe 2 TL fazla saydığını konuşun."],
+"4/28":["Her hareketin bir üst basamakta 10 kat değerli olduğunu: 1, 10, 100, 1000."]};
+for(const k in NOT){if(!E[k])continue;if(NOT[k][0])E[k].kesif=NOT[k][0];if(NOT[k][1])E[k].dikkat=NOT[k][1]}
 const ID={"1/1": "kabarcik", "1/2": "dkatla", "1/3": "mtep1", "1/4": "omer1", "1/5": "aile1", "1/6": "bbal1", "1/7": "bhar1", "1/8": "agla1", "1/9": "halat1", "1/10": "ypus1", "1/11": "ksif1", "1/12": "denge", "1/13": "boy", "1/14": "dboya", "1/15": "mask1", "1/16": "olcu", "1/17": "dsudoku", "1/18": "dyaris", "1/19": "balikagi", "1/20": "pbal1", "1/21": "dboy", "1/22": "dterazi", "1/23": "iskel1", "1/24": "toca1cubuk", "1/25": "toca1geri", "1/26": "kgemi1", "1/27": "tdal1", "1/28": "dhazine", "1/29": "fkod1", "1/30": "balikboy", "1/31": "esles", "2/1": "dhata", "2/2": "ddalga", "2/3": "dyunus2", "2/4": "mtep2", "2/5": "omer2", "2/6": "aile2", "2/7": "mask2", "2/8": "bbal2", "2/9": "bhar2", "2/10": "agla2", "2/11": "halat2", "2/12": "ypus2", "2/13": "ksif2", "2/14": "scub2", "2/15": "pbal2", "2/16": "dcetvel", "2/17": "dsaat", "2/18": "aile", "2/19": "kgemi2", "2/20": "iskel2", "2/21": "incikutu", "2/22": "inci", "2/23": "dalgic", "2/24": "tdal2", "2/25": "yunus", "2/26": "yengec", "2/27": "dhafiza", "2/28": "yunustf", "2/29": "dsandik", "2/30": "fkod2", "2/31": "araba", "3/1": "dizi", "3/2": "dyunus3", "3/3": "dhata3", "3/4": "mtep3", "3/5": "omer3", "3/6": "aile3", "3/7": "bbal3", "3/8": "bhar3", "3/9": "agla3", "3/10": "halat3", "3/11": "ypus3", "3/12": "ksif3", "3/13": "scub3", "3/14": "pbal3", "3/15": "mask3", "3/16": "tdal3", "3/17": "akvaryum", "3/18": "kgemi3", "3/19": "dcboya", "3/20": "iskel3", "3/21": "blok", "3/22": "labirent", "3/23": "balinatf", "3/24": "dcozum", "3/25": "dkasa", "3/26": "denizalti", "3/27": "dtahmin", "3/28": "fkod3", "3/29": "mercanes", "3/30": "veral", "3/31": "sonar", "4/1": "mercankesir", "4/2": "dhata4", "4/3": "dyunus4", "4/4": "mtep4", "4/5": "omer4", "4/6": "aile4", "4/7": "mask4", "4/8": "bbal4", "4/9": "bhar4", "4/10": "agla4", "4/11": "halat4", "4/12": "ypus4", "4/13": "ksif4", "4/14": "scub4", "4/15": "pbal4", "4/16": "dkesir", "4/17": "dalan", "4/18": "kgemi4", "4/19": "hazinek", "4/20": "iskel4", "4/21": "dboya4", "4/22": "dkasa4", "4/23": "tdal4", "4/24": "esit", "4/25": "balikci", "4/26": "dtahmin4", "4/27": "fenertf", "4/28": "fkod4", "4/29": "dcozum4", "4/30": "sagla", "4/31": "kalan"};window.SAYIGO_EVDE1=E;const V={};
 for(const k in E){const h=E[k],a=ID[k]+"@"+k[0]+"@1";HOME[a]={t:h.t,konu:h.konu,mat:h.mat,s:h.s,q:h.q,kesif:h.kesif,dikkat:h.dikkat};V[a]=h}
 {const a=ID["1/30"]+"@1@1",b=HOME[a]||HOME[ID["1/30"]+"@1"]||HOME[ID["1/30"]];if(b&&/sayının büyüdükçe/.test(b.kesif||""))b.kesif="Aynı ataşla ölçünce sayısı büyük olan oyuncağın daha uzun olduğunu."}
@@ -87113,6 +87159,7 @@ const bul=k=>{const i=ID[k],a=i+"@"+k[0]+"@1",b=HOME[a]||HOME[i+"@"+k[0]]||HOME[
 const eski=window.homeVis;window.homeVis=function(id){const h=V[id];if(h){try{return`<div class="uz-vis"><svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" font-family="Nunito, sans-serif" role="img" aria-label="${h.cap}">${h.v()}</svg><div class="uz-cap"><span></span><i>${h.cap}</i><span></span></div></div>`}catch(e){console.error("EVDE",id,e);return""}}return eski?eski.apply(this,arguments):""};
 }catch(e){console.error("EVDE",e)}})();
 </script>
+<style id="baslik-stil">#play-date{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important;line-height:1.2!important;border-radius:16px!important;min-width:0}#play-date+#btn-quit{flex:none;white-space:nowrap}</style>
 <script id="finliste">/* ?final : Ocak ve Şubat finallerini doğrudan açan inceleme çubuğu (yalnız önizleme) */
 ;(function(){try{if(/[?&](oyun|ornek)/.test(location.search))return;
 try{const _s=Storage.prototype.setItem;Storage.prototype.setItem=function(){if(this===window.localStorage)return;return _s.apply(this,arguments)}}catch(e){} // inceleme, cihazdaki kaydı değiştirmez
