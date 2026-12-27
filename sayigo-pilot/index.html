@@ -26054,8 +26054,8 @@ Object.keys(DEFE4C).forEach(b=>{const id=b+4,eski=DEFE4C[b][3];if(!GFACT[id])ret
 // Tuval ekrana sığsın diye daraldığında yanlarda beyaz boşluk kalıyordu ("yapıştırılmış resim" görüntüsü): boşluğu tuvalin kenar renkleriyle doldur.
 setInterval(()=>{try{const c=document.querySelector("#area canvas");if(!c)return;const a=c.parentElement,dar=c.getBoundingClientRect().width<a.getBoundingClientRect().width-6;
   if(!dar){if(a._kr){a.style.background="";a._kr=0}return}
-  const x=c.getContext("2d"),h=c.height,st=[];for(let i=0;i<=8;i++){const y=Math.min(h-2,Math.max(1,Math.round(h*i/8))),d=x.getImageData(2,y,1,1).data;st.push(`rgb(${d[0]},${d[1]},${d[2]}) ${Math.round(i*12.5)}%`)}
-  const cr=c.getBoundingClientRect(),ar=a.getBoundingClientRect();a.style.background=`linear-gradient(${st.join(",")}) 0 ${Math.round(cr.top-ar.top)}px / 100% ${Math.round(cr.height)}px no-repeat`;a._kr=1}catch(e){}},700);
+  const x=c.getContext("2d"),h=c.height,st=[],sg=[],N=64,kol=(X,L)=>{const ad=X<9?"_sl":"_sg",D=(c[ad]||(c[ad]=[])).filter(q=>q.length===h*4);D.push(x.getImageData(X,0,1,h).data);while(D.length>5)D.shift();c[ad]=D;for(let i=0;i<=N;i++){const y=4*Math.min(h-2,Math.max(1,Math.round(h*i/N))),o=q=>D.map(d=>d[y+q]).sort((a,b)=>a-b)[D.length>>1];L.push(`rgb(${o(0)},${o(1)},${o(2)}) ${(i*100/N).toFixed(2)}%`)}};kol(2,st);kol(c.width-3,sg);
+  const cr=c.getBoundingClientRect(),ar=a.getBoundingClientRect();a.style.background=[[st,"left"],[sg,"right"]].map(q=>`linear-gradient(${q[0].join(",")}) ${q[1]} ${Math.round(cr.top-ar.top)}px / 50.2% ${Math.round(cr.height)}px no-repeat`).join(",");a._kr=1}catch(e){}},700);
 
 }catch(e){console.error("EYLUL HATA eylul_son",e)}}
 
@@ -73878,12 +73878,12 @@ function yeniRes(k,renk){try{const zb=window.ZBALIK;if(!zb||zb.kapali||!zb.IM)re
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,s,l]}
 function hsl2rgb(h,s,l){if(s===0){const v=Math.round(l*255);return[v,v,v]}const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;const f=t=>{if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)]}
 // renk adı → boya (tek ana renk). Pembe ile kırmızı aynı oyunda yan yana kullanılmaz.
-const BOYA={kirmizi:{h:2},turuncu:{h:26},sari:{h:50,lm:.74,la:.2},yesil:{h:128},turkuaz:{h:181},mavi:{h:216},mor:{h:272},pembe:{h:318,lm:.72,la:.25},gri:{h:0,gri:1}};
+const BOYA={kirmizi:{h:2},turuncu:{h:26},sari:{h:50,lm:.74,la:.2},yesil:{h:128},turkuaz:{h:181},mavi:{h:216},mor:{h:272},pembe:{h:318,lm:.72,la:.25},gri:{h:0,gri:1},soluk:{h:14,soluk:1}};
 const BC={};
 function boyali(k,ad){const key=k+"|"+ad;if(BC[key])return BC[key];const im=IM(k),T=BOYA[ad];if(!im||!T)return null;
   try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const D=x.getImageData(0,0,c.width,c.height),d=D.data;
     for(let i=0;i<d.length;i+=4){if(d[i+3]<6)continue;const q=rgb2hsl(d[i],d[i+1],d[i+2]);let v;
-      if(T.gri)v=hsl2rgb(0,0,clamp(q[2]*.5+.42,0,1));else v=hsl2rgb(T.h/360,q[1]>.12?clamp(q[1]*1.15+.1,0,1):q[1],clamp(q[2]*(T.lm||.92)+(T.la||.03),0,1));
+      if(T.gri)v=hsl2rgb(0,0,clamp(q[2]*.5+.42,0,1));else if(T.soluk)v=hsl2rgb(T.h/360,.34,clamp(q[2]*.5+.44,0,1));else v=hsl2rgb(T.h/360,q[1]>.12?clamp(q[1]*1.15+.1,0,1):q[1],clamp(q[2]*(T.lm||.92)+(T.la||.03),0,1));
       d[i]=v[0];d[i+1]=v[1];d[i+2]=v[2]}
     x.putImageData(D,0,0);return BC[key]=c}catch(e){zbErr("boya "+key,e);return null}}
 const VB={};
@@ -73941,7 +73941,7 @@ const yazK=(x,t,cx,cy,fs,col,kon,kal)=>{x.save();x.font="900 "+fs+"px Nunito, sa
 // özet şeridi: kesirler alt alta yazılır. L: ["=", [6,8], "+", ...]
 function ozetKesir(x,L,cx,cy){const fs=19,W=L.map(q=>Array.isArray(q)?Math.max(yazW(x,q[0],fs,"900"),yazW(x,q[1],fs,"900"))+10:yazW(x,q,fs,"900")+14),top=W.reduce((s,v)=>s+v,0)+24;x.save();x.fillStyle="#1f7a55";x.beginPath();x.roundRect(cx-top/2,cy-27,top,54,16);x.fill();x.restore();let X=cx-top/2+12;L.forEach((q,i)=>{if(Array.isArray(q))kesirCiz(x,q[0],q[1],X+W[i]/2,cy,fs,"#fff");else yaz(x,q,X+W[i]/2,cy+1,fs,"#fff","900");X+=W[i]})}
 // tahta tabela: direk zemine iner
-function tabela(x,bx,by,bw,bh,gy){x.save();x.fillStyle="#7a4a22";x.fillRect(bx+bw/2-4,by+bh-4,8,gy-by-bh+4);x.fillStyle="#5d3616";x.fillRect(bx+bw/2+1,by+bh-4,3,gy-by-bh+4);x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.roundRect(bx+2,by+3,bw,bh,9);x.fill();x.fillStyle="#e7b878";x.beginPath();x.roundRect(bx,by,bw,bh,9);x.fill();x.strokeStyle="#8a5526";x.lineWidth=2.5;x.stroke();x.strokeStyle="rgba(138,85,38,.35)";x.lineWidth=1.2;for(let i=1;i<3;i++){x.beginPath();x.moveTo(bx+6,by+bh*i/3);x.lineTo(bx+bw-6,by+bh*i/3);x.stroke()}x.fillStyle="#8a5526";[[7,7],[bw-7,7],[7,bh-7],[bw-7,bh-7]].forEach(q=>{x.beginPath();x.arc(bx+q[0],by+q[1],1.8,0,PI2);x.fill()});x.restore()}
+function tabela(x,bx,by,bw,bh,gy){x.save();x.fillStyle="#7a4a22";x.fillRect(bx+bw/2-4,by+bh-4,8,gy-by-bh+4);x.fillStyle="#5d3616";x.fillRect(bx+bw/2+1,by+bh-4,3,gy-by-bh+4);x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.roundRect(bx+2,by+3,bw,bh,9);x.fill();x.fillStyle="#e7b878";x.beginPath();x.roundRect(bx,by,bw,bh,9);x.fill();x.strokeStyle="#8a5526";x.lineWidth=2.5;x.stroke();x.fillStyle="#8a5526";[[7,7],[bw-7,7],[7,bh-7],[bw-7,bh-7]].forEach(q=>{x.beginPath();x.arc(bx+q[0],by+q[1],1.8,0,PI2);x.fill()});x.restore()}
 // deniz dibine vuran ışık çizgileri (üstten bakışta su altında olduğumuz belli olsun)
 function isikCiz(x,W,y0,y1,t){const a=azHareket()?.2:1;x.save();x.strokeStyle="rgba(255,255,255,.3)";x.lineWidth=2.2;x.lineCap="round";for(let i=0;i<7;i++){const y=y0+(y1-y0)*(i+.5)/7;x.beginPath();for(let px=-20;px<=W+20;px+=20){const v=y+Math.sin(px/34+t/40*a+i*1.7)*5;px<0?x.moveTo(px,v):x.lineTo(px,v)}x.stroke()}x.fillStyle="rgba(120,220,255,.07)";x.fillRect(0,y0,W,y1-y0);x.restore()}
 // yanlış gösterisi: kilit açılana kadar durur (5. denemeden sonra kilit yoksa kısa süre); sonra sahne çocuğun kurduğu hâle döner
@@ -73978,18 +73978,18 @@ const gorev=(id,t,ico)=>{try{if(G[id]){G[id].task=t;if(ico)G[id].ico=ico}}catch(
 //    Turlar bağlı: 8 mercanın birim kesri → aynı bahçenin çoğu → bahçeye 4 mercan daha → 3 mercan daha.
 // =====================================================================================
 const MK={W:380,H:372,GY:204,RY:248,
-  cw(f){return Math.min(41,336/f.n)},x0(f){return 190-f.n*this.cw(f)/2},cx(f,i){return this.x0(f)+(i+.5)*this.cw(f)},boy(f){return Math.min(38,this.cw(f)-2)},
+  cw(f){return Math.min(41,336/f.n)},x0(f){return 190-f.n*this.cw(f)/2},cx(f,i){return this.x0(f)+(i+.5)*this.cw(f)},boy(f){return Math.min(33,this.cw(f)-3)},
   grup(f,S){const L=[];for(let i=0;i<f.n;i+=S.k)L.push({i0:i,i1:Math.min(f.n,i+S.k),tam:i+S.k<=f.n});return L},
   kutu(f,g){const c=this.cw(f),s=this.boy(f);return{x:this.x0(f)+g.i0*c+1.5,y:this.GY-s-14,w:(g.i1-g.i0)*c-3,h:s+24}},
   boyali(f,S){const L=[];this.grup(f,S).forEach((g,i)=>{if(S.on[i])for(let k=g.i0;k<g.i1;k++)L.push(k)});return L},
   init(f,S,A){A.c.noTheme=true;S.msg=null;S.k=f.n;S.on={};S.gel=null;S.okT=null;S.tut=false;S.kb=[];S.bas=S.t;
     A.btn("↩ Sıfırla",()=>{if(S.locked||(S.gel&&!S.gel.bitti))return;S.k=f.n;S.on={};S.gel=null});
-    A.btn("Tamam",()=>{if(S.locked||(S.gel&&!S.gel.bitti))return;const B=this.boyali(f,S);if(!B.length){soyle(S,S.k===f.n?"Önce ağı daralt, sonra bir gruba renk ver.":"Önce bir gruba dokun, renk ver.");return}const G2=this.grup(f,S);S.gel={t0:S.t,B,bitti:false,neden:G2.length!==f.payda||G2.some(g=>!g.tam)?"ag":B.length!==f.cev?"renk":null}},"")},
+    A.btn("Tamam",()=>{if(S.locked||(S.gel&&!S.gel.bitti))return;const B=this.boyali(f,S);if(!B.length){soyle(S,S.k===f.n?"Önce ağı daralt, sonra bir gruba renk ver.":"Önce bir gruba dokun, renk ver.");return}const G2=this.grup(f,S);S.gel={t0:S.t,B,bitti:false,neden:B.length===f.cev&&G2.every(g=>g.tam)?null:G2.length!==f.payda||G2.some(g=>!g.tam)?"ag":"renk"}},"")},
   cek(p,S){const f=S.f,k=clamp(Math.round((p.x-this.x0(f))/this.cw(f)),1,f.n);if(k!==S.k){S.k=k;S.on={};S.gel=null;S.msg=null;ses("pop")}},
   down(p,S){const f=S.f;if(S.locked||(S.gel&&!S.gel.bitti))return;
     if(p.y>this.GY+16&&p.y<this.GY+92){S.tut=true;this.cek(p,S);return}
     const L=this.grup(f,S);for(let i=0;i<L.length;i++){if(!hit(p,this.kutu(f,L[i]),2))continue;S.gel=null;
-      if(S.k===f.n&&f.n>1){soyle(S,"Bu bütün bahçe. Can simidini sola çek.");return}
+      if(S.k===f.n&&f.n>1){soyle(S,"Burada bütün mercanlar var. Can simidini sola çek.");return}
       if(!L[i].tam){soyle(S,"Bu grup eksik kaldı. Ağı yeniden ayarla.");return}
       S.on[i]=!S.on[i];S.msg=null;S.dok={i,t:S.t};ses("pop");return}},
   move(p,S){if(S.tut)this.cek(p,S)},up(p,S){S.tut=false},
@@ -73997,9 +73997,9 @@ const MK={W:380,H:372,GY:204,RY:248,
     if(gosteriBitti(S,gl)){S.gel=null;S.msg=null;return this.draw(x,S,A)}
     if(gl&&!gl.bitti&&S.t-gl.t0>52+(gl.neden?12:gl.B.length*3)){gl.bitti=true;const fk=gl.neden;
       if(!fk){S.okT=S.t;for(let i=0;i<gl.B.length;i++)kabarcik(S,this.cx(f,gl.B[i]),GY-s-8,2);A.done()}
-      else{soyle(S,fk==="ag"?"Ağ bahçeyi tabeladaki alt sayı kadar eş gruba bölmedi.":"Renklenen gruplar tabeladaki üst sayıya uymuyor.");A.fail()}}
+      else{soyle(S,fk==="ag"?"Ağ, mercanları alt sayı kadar eş gruba bölmedi.":"Renklenen gruplar tabeladaki üst sayıya uymuyor.");A.fail()}}
     kum(x,W,GY-16,H-GY+16-40);
-    tabela(x,20,12,64,82,GY-20);kesirCiz(x,f.pay,f.payda,52,53,27);
+    tabela(x,20,12,64,82,GY-2);x.fillStyle="#ead29a";x.beginPath();x.ellipse(52,GY-1,17,5,0,0,PI2);x.fill();kesirCiz(x,f.pay,f.payda,52,53,27);
     // yuva arayan balık ve düşündüğü şey
     if(!gl){const px=292+Math.sin(S.t/46)*34*a,sag=Math.cos(S.t/46)>0;[[196,74,3.5],[206,66,5]].forEach(q=>{x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.arc(q[0]+34,q[1],q[2],0,PI2);x.fill()});
       x.fillStyle="rgba(255,255,255,.92)";x.beginPath();x.roundRect(150,20,74,46,22);x.fill();spr(x,"hr_coral",187,43,30);spr(x,"hr_fish",px,74+Math.sin(S.t/17)*3*a,34,{renk:"mavi",flip:sag})}
@@ -74007,7 +74007,7 @@ const MK={W:380,H:372,GY:204,RY:248,
     L.forEach((g,i)=>{const b=this.kutu(f,g);x.save();x.fillStyle=S.on[i]?"rgba(255,226,120,.42)":g.tam?"rgba(255,255,255,.16)":"rgba(255,146,43,.16)";x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,Math.min(12,b.w/3));x.fill();x.restore()});
     const kot=gl&&gl.neden&&S.t-gl.t0>40?gl.neden:null;
     for(let i=0;i<f.n;i++){const gi=Math.floor(i/S.k),renkli=!!S.on[gi],yeni=f.eski&&i>=f.eski?yum((S.t-S.bas-12-(i-f.eski)*7)/22):1,vur=S.dok&&S.dok.i===gi?Math.max(0,1-(S.t-S.dok.t)/16):0,zp=ok&&renkli?-Math.abs(Math.sin((S.t-S.okT)/8+i*.7))*4*a:0;
-      if(yeni<=0)continue;sprG(x,"hr_coral",this.cx(f,i),GY+(i%2)*3+zp,s*yeni*(1+vur*.16),{yon:"w",renk:renkli?undefined:"gri",al:renkli?1:.92,rot:Math.sin(S.t/33+i*1.1)*(renkli?.06:.05)*a});}
+      if(yeni<=0)continue;sprG(x,"hr_coral",this.cx(f,i),GY+(i%2)*3+zp,s*yeni*(1+vur*.16),{yon:"w",renk:renkli?undefined:"soluk",al:1,rot:Math.sin(S.t/33+i*1.1)*(renkli?.06:.05)*a});}
     L.forEach((g,i)=>{const b=this.kutu(f,g),kt=kot==="ag"||kot==="renk"&&S.on[i];x.save();if(kt)x.translate(Math.sin((S.t-gl.t0)*.8)*Math.max(0,3-(S.t-gl.t0-40)*.05),0);x.strokeStyle=kt?"#ff6b00":S.on[i]?"#ffd43b":g.tam?"#fffbe6":"#ff922b";x.lineWidth=i?2.4:3.4;if(!g.tam)x.setLineDash([5,5]);x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,Math.min(12,b.w/3));x.stroke();x.restore()});
     // can simidi: ağın çekme ucu
     if(!ok){const kx=x0+S.k*c,RY=this.RY;x.save();x.strokeStyle="#a9743c";x.lineWidth=4;x.lineCap="round";x.beginPath();x.moveTo(x0,RY);x.lineTo(kx,RY);x.stroke();x.strokeStyle="rgba(120,80,40,.35)";x.lineWidth=2;x.setLineDash([3,6]);x.beginPath();x.moveTo(kx,RY);x.lineTo(x0+f.n*c,RY);x.stroke();x.setLineDash([]);
@@ -74015,23 +74015,23 @@ const MK={W:380,H:372,GY:204,RY:248,
       x.fillStyle="#8a5526";for(let i=1;i<=f.n;i++){x.beginPath();x.arc(x0+i*c,RY,i===S.k?0:1.7,0,PI2);x.fill()}x.restore();
       const sal=!S.tut&&S.k===f.n?Math.sin(S.t/12)*3*a:0;spr(x,"e_1f6df",kx+sal-(S.k===f.n?3:0),RY,36);
       if(S.k===f.n&&!S.tut){yaz(x,"◀",kx-32+sal,RY+1,17,"#7a4a1c","900")}
-      hap(x,"bahçede "+f.n+" mercan",190,286,14,"#fff7e0","#5b3fd6")}
+      hap(x,f.n+" mercan",190,286,14,"#fff7e0","#5b3fd6")}
     else hap(x,f.ozet,W/2,264,16,"#1f7a55","#fff");
     // balıklar: kesir kadar balık gelir, renkli mercanlara yerleşir
     if(gl){const B=gl.neden?[]:gl.B,fs=Math.min(32,c-1);for(let i=0;i<(gl.neden?3:f.cev);i++){const u=yum((S.t-gl.t0-i*3)/40),ev=i<B.length,hx=ev?this.cx(f,B[i]):130+i*62,hy=ev?GY-s-29:104,sx=W+30+i*6,sy=50+(i%4)*16;
         const px=ara(sx,hx,u),py=ara(sy,hy,u)-Math.sin(u*Math.PI)*18+Math.sin(S.t/13+i)*(ev?1.6:3)*a;spr(x,"hr_fish",px+(ok?Math.sin((S.t-S.okT)/9+i)*2:0),py,ev?fs:28,{renk:"mavi",flip:!ev&&gl.bitti&&Math.sin(S.t/20+i)>0});
         if(!ev&&gl.bitti)yaz(x,"?",px,py-24,22,"#ffe066","900")}}
     kabarcikCiz(x,S);
-    serit(x,W,H,{h:54,ow:56,soz:sozSec(S,ok,"Bütün balıklar yuvasında!",gl&&!gl.bitti?"Balıklar yuvasını arıyor…":S.k===f.n?"Can simidini çek, ağ bahçeyi bölsün.":"Gruplara dokun, mercanlara renk ver."),mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
+    serit(x,W,H,{h:54,ow:56,soz:sozSec(S,ok,"Bütün balıklar yuvasında!",gl&&!gl.bitti?"Balıklar yuvasını arıyor…":S.k===f.n?"Can simidini çek, ağ mercanları bölsün.":"Gruplara dokun, mercanlara renk ver."),mood:ok?"wow":"happy",hop:ok?S.t-S.okT:0})}};
 function mkTur(n,pay,payda,eski,o){const g=n/payda,cev=g*pay;return Object.assign({n,pay,payda,cev,eski,a:"mercan-"+n+"-"+pay+"-"+payda,ozet:n+" ÷ "+payda+" = "+g+(pay>1?",  "+pay+" × "+g+" = "+cev:"")+" mercan",ansTxt:ek(n,"in")+" "+kesirEk(pay,payda)+" "+cev+" mercan",celebMs:2800},o)}
 OYUN.mercankesir={sinif:4,uret(r){const d1=sec(r,[4,2]),d3=sec(r,[[2,3],[5,6]]),d4=sec(r,[[3,5],[4,5]]);
-    return[mkTur(8,1,d1,0,{t:"Çokluğun birim kesri",q:"Fırtına mercanları soldurdu. Tabeladaki kesir kadarına renk ver, balıklar yuvasına dönsün.",hint:"Kesrin alt sayısı, bahçenin kaç eş gruba bölüneceğini söyler."}),
-      mkTur(8,3,4,0,{t:"Çokluğun kesri",q:"Aynı bahçeye yeni tabela kondu. Ağla eş gruplara böl, tabeladaki kadar mercanı renklendir.",hint:"Alt sayı kaç eş grup, üst sayı kaç grubun renkleneceğini söyler."}),
-      mkTur(12,d3[0],d3[1],8,{t:"Çokluğun kesri",q:"Bahçeye 4 mercan daha dikildi. Şimdi tabeladaki kesir kadarına renk ver.",hint:"12 mercanı, kesrin alt sayısı kadar eş gruba böl."}),
-      mkTur(15,d4[0],d4[1],12,{t:"Çokluğun kesri",q:"Bahçe daha da büyüdü. Kaç mercan renklenmeli? Tabelaya bak, ağı ayarla.",hint:"15 mercan "+d4[1]+" eş gruba bölününce her grupta kaç mercan olur?"}),
+    return[mkTur(8,1,d1,0,{t:"Çokluğun birim kesri",q:"Fırtına mercanları soldurdu. Tabeladaki kesir kadarına renk ver, balıklar yuvasına dönsün.",hint:"Kesrin alt sayısı, mercanların kaç eş gruba ayrılacağını söyler."}),
+      mkTur(8,3,4,0,{t:"Çokluğun kesri",q:"Aynı mercanlara yeni tabela kondu. Ağla eş gruplara böl, tabeladaki kadar mercanı renklendir.",hint:"Alt sayı kaç eş grup, üst sayı kaç grubun renkleneceğini söyler."}),
+      mkTur(12,d3[0],d3[1],8,{t:"Çokluğun kesri",q:"4 mercan daha geldi. Şimdi tabeladaki kesir kadarına renk ver.",hint:"12 mercanı, kesrin alt sayısı kadar eş gruba böl."}),
+      mkTur(15,d4[0],d4[1],12,{t:"Çokluğun kesri",q:"Mercanlar daha da çoğaldı. Kaç mercan renklenmeli? Tabelaya bak, ağı ayarla.",hint:"15 mercan "+d4[1]+" eş gruba bölününce her grupta kaç mercan olur?"}),
       mkTur(12,3,4,0,{t:"Çokluğun kesri",q:"Tabeladaki kesir kadar mercana renk ver.",hint:"Önce alt sayı kadar eş gruba böl."})]},
   spec:F=>Object.assign({},MK,{bg:denizBg})};
-gorev("mercankesir","Bahçeyi eş gruplara böl, kesir kadarına renk ver");
+gorev("mercankesir","Mercanları eş gruplara böl, kesir kadarına renk ver");
 
 // =====================================================================================
 // 2) DENİZ KESİR TERAZİSİ (dkesir, 16 Ocak): denk kesirler.
