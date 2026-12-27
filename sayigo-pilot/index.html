@@ -8511,7 +8511,7 @@ function sayigoLogo(el,fs){if(!el)return;const sc=0.66*fs/230;el.innerHTML=`<svg
       if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
     finally{clearTimeout(to)}}
   // ---- yedek içeriği ve birleştirme ----
-  const KEEP=["olc","grade","days","daysG","badges","acc","homeDone","full","tts","ttsRate","sinif","gozlem","_mt"];
+  const KEEP=["pek","olc","grade","days","daysG","badges","acc","homeDone","full","tts","ttsRate","sinif","gozlem","_mt"];
   function payload(){const o={v:1};KEEP.forEach(k=>{if(store[k]!==undefined)o[k]=store[k]});return o}
   function merge(a,b){ // a: yerel, b: bulut → birleşik (hiçbir oyun kaybolmaz)
     const out=Object.assign({},a);const newer=(b._mt||0)>(a._mt||0)?b:a;
@@ -8522,7 +8522,7 @@ function sayigoLogo(el,fs){if(!el)return;const sc=0.66*fs/230;el.innerHTML=`<svg
     const bg=Object.assign({},a.badges||{});Object.entries(b.badges||{}).forEach(([k,v])=>{if(!bg[k]||(v&&v<bg[k]))bg[k]=v});out.badges=bg;
     const ac=[...(a.acc||[])];(b.acc||[]).forEach(x=>{if(!ac.includes(x))ac.push(x)});out.acc=ac;
     const hd=Object.assign({},a.homeDone||{});Object.entries(b.homeDone||{}).forEach(([k,v])=>{if(v)hd[k]=true});out.homeDone=hd;
-    {const o=Object.assign({},a.olc||{});Object.entries(b.olc||{}).forEach(([k,v])=>{const x=o[k];if(v&&(!x||(v.z||0)<(x.z||0)))o[k]=v});if(Object.keys(o).length)out.olc=o}out._mt=Math.max(a._mt||0,b._mt||0);return out}
+    {const o=Object.assign({},a.olc||{});Object.entries(b.olc||{}).forEach(([k,v])=>{const x=o[k];if(v&&(!x||(v.z||0)<(x.z||0)))o[k]=v});if(Object.keys(o).length)out.olc=o}{const o=Object.assign({},a.pek||{});Object.entries(b.pek||{}).forEach(([k,v])=>{const x=o[k];if(v)o[k]=x?{k:Math.max(x.k||0,v.k||0),en:Math.max(x.en||0,v.en||0),son:(v.z||0)>(x.z||0)?v.son:x.son,z:Math.max(x.z||0,v.z||0)}:v});if(Object.keys(o).length)out.pek=o}out._mt=Math.max(a._mt||0,b._mt||0);return out}
   function apply(o){KEEP.forEach(k=>{if(o[k]!==undefined)store[k]=o[k]});_save()}
   const hasProgress=()=>Object.keys(store.days||{}).length>0;
   // ---- eşitleme ----
@@ -87172,6 +87172,279 @@ const _f=finish;finish=function(){const G=game;
     else O[k]={o:G.g.id,r:G.log.map((l,i)=>{const q={n:l.n==null?i:l.n,t:l.t,d:l.tries,s:l.sec};if(l.y)q.y=l.y;return q}),p:G.score,k:1,z:Date.now()}}}catch(e){console.error("OLCME",e)}
   return _f.apply(this,arguments)};
 }catch(e){console.error("OLCME",e)}})();
+</script>
+<script id="veli-rapor">/* Pekiştirme soruları: SAYIGO_SORU[tür][sınıf] = 10 kalıp. Tür: r rakamsal, g görsel, y yazısal, b bilişsel. Kalıp(R) → {q,v,a,y,i} */
+;(function(){"use strict";
+const {Y,kut,cz,saat,kesSek,st,INK,RK,IK}=KAGIT2.y,F=KAGIT2.F,P=window.SAYIGO_SORU={};
+const EK={gen:{1:"in",2:"nin",3:"ün",4:"ün",5:"in",6:"nın",7:"nin",8:"in",9:"un",10:"un",20:"nin",30:"un",40:"ın",50:"nin",60:"ın",70:"in",80:"in",90:"ın",100:"ün",1000:"in"},den:{1:"den",2:"den",3:"ten",4:"ten",5:"ten",6:"dan",7:"den",8:"den",9:"dan",10:"dan",20:"den",30:"dan",40:"tan",50:"den",60:"tan",70:"ten",80:"den",90:"dan",100:"den",1000:"den"},e:{1:"e",2:"ye",3:"e",4:"e",5:"e",6:"ya",7:"ye",8:"e",9:"a",10:"a",20:"ye",30:"a",40:"a",50:"ye",60:"a",70:"e",80:"e",90:"a",100:"e",1000:"e"},de:{1:"de",2:"de",3:"te",4:"te",5:"te",6:"da",7:"de",8:"de",9:"da",10:"da",11:"de",12:"de"}};
+const sonu=n=>n%10||(n%100?n%100:n%1000?100:1000),ek=(n,t)=>fm(n)+"'"+EK[t][sonu(n)];
+const fm=n=>typeof n==="number"&&n>=10000?String(n).replace(/(\d)(?=(\d{3})$)/,"$1 "):String(n);
+/* sayı cevabı: yanlışlar verilen farklardan ilk uygun ikisi */
+const S=(q,a,d,i,v,mx)=>{const y=[];d.concat([1,-1,2,-2,3,10]).forEach(k=>{const x=a+k;if(y.length<2&&x>=0&&x!==a&&!y.includes(x)&&(!mx||x<=mx))y.push(x)});return{q,a:fm(a),y:y.map(fm),i,v}};
+const T=(q,a,y,i,v)=>({q,a:String(a),y:y.map(String).slice(0,2),i,v});
+const kar=(R,L)=>{L=L.slice();for(let i=L.length-1;i>0;i--){const j=R(0,i);[L[i],L[j]]=[L[j],L[i]]}return L},sec=(R,L)=>L[R(0,L.length-1)];
+const ik=(ad,x,y,s,r)=>`<g transform="translate(${x} ${y}) scale(${s/40})">${IK[ad](RK[(r||0)%RK.length])}</g>`;
+const C=[["balik","balık"],["kabuk","kabuk"],["yildiz","yıldız"],["yengec","yengeç"],["kova","kova"],["tekne","tekne"]];
+const H="ABCDEF",AD=[["Ada","Ada'dan"],["Can","Can'dan"],["Elif","Elif'ten"],["Mert","Mert'ten"]];
+const ok=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return cz(x1,y1,x2,y2,{k:4,c:"#e0651f"})+`<path transform="translate(${x2} ${y2}) rotate(${a})" d="M6 0L-10-8V8Z" fill="#e0651f"/>`};
+const izg=(c,r,u,x,y,ya)=>{let s="";for(let j=0;j<r;j++)for(let i=0;i<c;i++)s+=kut(x+(i+.5)*u,y+(j+.5)*u,u,u,{r:0,k:1.6});if(ya){for(let i=0;i<c;i++)s+=Y(H[i],x+(i+.5)*u,y+r*u+13,15);for(let j=0;j<r;j++)s+=Y(ya[j],x-9-String(ya[j]).length*4,y+(r-j-.5)*u,14)}return s};
+const nok=(n,x,y,c,r,f)=>{let s="";for(let i=0;i<n;i++)s+=`<circle cx="${x+(i%c)*r*2.35}" cy="${y+Math.floor(i/c)*r*2.35}" r="${r}" ${st(f||"#ffc35c",1.3)}/>`;return s};
+const blok=(n,x)=>{const h=Math.floor(n/100),t=Math.floor(n%100/10),b=n%10;let s="";for(let i=0;i<h;i++){const X=x+i*62;s+=`<rect x="${X}" y="55" width="54" height="54" ${st("#ffe9bd",1.6)}/>`;for(let k=1;k<10;k++)s+=cz(X+k*5.4,55,X+k*5.4,109,{k:.6})+cz(X,55+k*5.4,X+54,55+k*5.4,{k:.6})}x+=h*62+(h?6:0);for(let i=0;i<t;i++){const X=x+i*13;s+=`<rect x="${X}" y="55" width="8" height="54" ${st("#8fd0f0",1.4)}/>`;for(let k=1;k<10;k++)s+=cz(X,55+k*5.4,X+8,55+k*5.4,{k:.7})}x+=t*13+(t?8:0);return s+nok(b,x+6,62,3,6,"#ff9e7a")};
+const blokW=n=>{const h=Math.floor(n/100),t=Math.floor(n%100/10),b=n%10;return h*62+(h?6:0)+t*13+(t?8:0)+Math.min(3,b)*14};
+const ip=(R,n)=>{const A=kar(R,[-38,-8,24,58]).slice(0,n),L=A.map((a,i)=>({a,h:""})),s0=[];L.map((q,i)=>i).sort((p,q)=>L[p].a-L[q].a).forEach((k,i)=>L[k].h=H[i]);let s="";L.forEach((q,i)=>{const c=Math.cos(q.a*Math.PI/180),d=Math.sin(q.a*Math.PI/180),l=Math.min(120,68/Math.max(.1,Math.abs(d))),kx=(i-(n-1)/2)*10;s+=`<g stroke-linecap="round"><path d="M${180+kx-c*l} ${86-d*l}L${180+kx+c*l} ${86+d*l}" stroke="${INK}" stroke-width="18"/><path d="M${180+kx-c*l} ${86-d*l}L${180+kx+c*l} ${86+d*l}" stroke="${RK[i]}" stroke-width="14"/></g>`+`<circle cx="${180+kx+c*l}" cy="${86+d*l}" r="11" ${st("#fff",1.6)}/>`+Y(q.h,180+kx+c*l,86+d*l,14)});return{s,L:L.map(q=>q.h).reverse()}};
+const kup=(R,c,r,m,mn,mx)=>{for(let k=0;k<400;k++){const h=[];for(let j=0;j<r;j++){h.push([]);for(let i=0;i<c;i++)h[j].push(R(j+i>2?0:1,Math.min(m,i?h[j][i-1]:m,j?h[j-1][i]:m)))}const n=F.kupSay(h);if(n>=mn&&n<=mx&&h[0][0]>1)return h}return[[2,1],[1,1]]};
+const grafik=(L,ad,b)=>{const m=Math.max(...L),u=108/Math.ceil(m/b);let s="";for(let k=0;k<=Math.ceil(m/b);k++)s+=cz(60,132-k*u,320,132-k*u,{k:k?.8:2.4,c:k?"#9aa3b5":INK})+Y(k*b,42,132-k*u,13);L.forEach((n,i)=>s+=`<rect x="${82+i*62}" y="${132-n/b*u}" width="36" height="${n/b*u}" ${st(RK[i],1.8)}/>`+Y(ad[i],100+i*62,149,14));return s};
+const cet=(a,b,n)=>F.cetvel(a,b,n)(180,86,330,120);
+const yolu=(R,g)=>0;
+
+P.r={
+1:[R=>{const n=R(8,18);return S(`${ek(n,"den")} sonra hangi sayı gelir?`,n+1,[-2,1],"Birer birer ileri say.",0,20)},
+ R=>{const n=R(9,20);return S(`${ek(n,"den")} önce hangi sayı gelir?`,n-1,[2,-1],"Birer birer geriye say.",0,20)},
+ R=>{const a=R(5,12),b=R(2,4);return S(`${ek(a,"gen")} ${b} fazlası kaçtır?`,a+b,[-1,1],`${ek(a,"den")} başla, ${b} adım ileri say.`)},
+ R=>{const a=R(9,18),b=R(2,4);return S(`${ek(a,"gen")} ${b} eksiği kaçtır?`,a-b,[1,-1],`${ek(a,"den")} başla, ${b} adım geri say.`)},
+ R=>{const a=R(1,5)*2;return S(`${a}, ${a+2}, ${a+4}, ? Sıradaki sayı kaç?`,a+6,[-1,2],"Her adımda kaç arttığına bak.")},
+ R=>S("5, 10, 15, ? Sıradaki sayı kaç?",20,[-4,-2],"Beşer beşer say.",0,20),
+ R=>{const b=R(2,9);return S(`1 onluk ${b} birlik hangi sayıdır?`,10+b,[-9,1],"1 onluk 10 eder. Birlikleri üstüne say.",0,20)},
+ R=>{const L=kar(R,[R(5,9),R(10,14),R(15,20)]);const m=Math.max(...L);return T("En büyük sayı hangisi?",m,L.filter(x=>x!==m),"Sayarken en son söylenen sayı en büyüktür.")},
+ R=>{const a=R(4,9),b=R(3,9);return S(`${a} ile ${b} birlikte kaç eder?`,a+b,[-1,1],"Büyük sayıdan başla, öbürü kadar ileri say.",0,20)},
+ R=>{const a=R(3,8);return S(`${ek(a,"e")} kaç eklersek 10 olur?`,10-a,[1,-1],`${ek(a,"den")} 10'a kadar say, adımlarını bul.`)}],
+2:[R=>{const a=R(2,5)*10+R(4,9),b=R(1,3)*10+R(6,9);return S(`${a} + ${b} = ?`,a+b,[-10,1],"Önce onlukları, sonra birlikleri topla.",0,100)},
+ R=>{const a=R(5,9)*10+R(1,4),b=R(1,3)*10+R(5,9);return S(`${a} − ${b} = ?`,a-b,[10,-1],"Önce onlukları çıkar, sonra birlikleri geri say.")},
+ R=>{const a=R(2,7)*10+R(1,9);return S(`${ek(a,"gen")} 20 fazlası kaçtır?`,a+20,[-10,-18],"Onar onar iki adım ileri say.",0,100)},
+ R=>{const o=R(3,8),b=R(1,2);return S(`${o} onluk ${b} birlik hangi sayıdır?`,o*10+b,[b*10+o-o*10-b,10],"Onlukları onar onar say.")},
+ R=>{const a=R(3,12)*5;return S(`${a}, ${a+5}, ${a+10}, ? Sıradaki sayı kaç?`,a+15,[-4,5],"Her adımda kaç arttığına bak.")},
+ R=>{const a=R(6,9)*10+R(1,9);return S(`${a}, ${a-10}, ${a-20}, ? Sıradaki sayı kaç?`,a-30,[10,-1],"Sayılar onar onar azalıyor.")},
+ R=>{const o=R(3,8)*10,e=R(2,8);return S(`${o-e} + ? = ${o}`,e,[1,-1],`${ek(o-e,"den")} ${ek(o,"e")} kadar say.`)},
+ R=>{const a=R(3,6);return S(`${a} + ${a} + ${a} + ${a} = ?`,4*a,[-a,a],`${a} sayısını dört kez ekle.`)},
+ R=>{const o=R(4,8),L=[o*10+2,o*10+8,(o-1)*10+9];return T("En büyük sayı hangisi?",L[1],kar(R,[L[0],L[2]]),"Önce onluklara, eşitse birliklere bak.")},
+ R=>{const a=R(12,30);return S(`${ek(a,"gen")} iki katı kaçtır?`,2*a,[-2,10],`${a} ile ${ek(a,"e")} topla.`.replace(/(\d+) ile (\S+) topla\./,"$1 sayısını kendisiyle topla."))}],
+3:[R=>{const a=R(2,5)*100+R(3,8)*10+R(5,9),b=R(1,3)*100+R(3,6)*10+R(5,9);return S(`${a} + ${b} = ?`,a+b,[-10,-100],"Birliklerden başla, eldeyi unutma.")},
+ R=>{const a=R(5,9)*100+R(1,4)*10+R(1,4),b=R(1,4)*100+R(5,8)*10+R(5,9);return S(`${a} − ${b} = ?`,a-b,[100,10],"Birliklerden başla, gerekirse onluk boz.")},
+ R=>{const a=R(6,9),b=R(3,8);return S(`${a} × ${b} = ?`,a*b,[a,-b],`${a} × ${b-1} işleminden yararlan.`)},
+ R=>{const a=R(3,9),b=R(4,9);return S(`${a*b} ÷ ${a} = ?`,b,[1,-1],`${a} ile hangi sayının çarpımı ${a*b} eder?`)},
+ R=>{const a=R(4,8),b=R(3,8),k=R(1,a-1);return S(`${a*b+k} ÷ ${a} işleminde kalan kaçtır?`,k,[1,a-k],`${ek(a,"gen")} katlarını say, ${ek(a*b+k,"e")} yaklaş.`)},
+ R=>{const y=R(2,8),o=y===7?5:7,b=R(1,6);return T(`${y*100+o*10+b} sayısında ${ek(o,"gen")} değeri kaçtır?`,o*10,[o,o*100],"Rakamın hangi basamakta olduğuna bak.")},
+ R=>{const o=R(12,88),b=sec(R,[2,3,4,6,7,8]),n=o*10+b,a=b<5?o*10:o*10+10;return S(`${n} hangi onluğa daha yakındır?`,a,[b<5?10:-10,b<5?-10:10],"Birler basamağı 5'ten küçükse alttaki onluğa yakındır.")},
+ R=>{const a=R(3,9),b=R(4,9);return S(`${a} × ? = ${a*b}`,b,[-1,1],`${a*b} sayısını ${ek(a,"e")} böl.`)},
+ R=>{const a=R(1,5)*100+50,d=R(1,3)*50;return S(`${a}, ${a+d}, ${a+2*d}, ? Sıradaki sayı kaç?`,a+3*d,[-50+(d===50?-50:0),-10],"İki komşu sayının farkını bul.")},
+ R=>{const y=R(2,8),b=R(2,9);return S(`${y} yüzlük ${b} birlik hangi sayıdır?`,y*100+b,[b*10-b,y*10+b-y*100-b],"Hiç onluk yoksa ortaya 0 yazılır.")}],
+4:[R=>{const a=R(23,48),b=R(12,18);return S(`${a} × ${b} = ?`,a*b,[-a,10],`Önce 10 ile, sonra ${b-10} ile çarp, topla.`)},
+ R=>{const b=R(3,8),c=R(24,96);return S(`${b*c} ÷ ${b} = ?`,c,[10,-1],"Bulduğun sonucu bölenle çarpıp denetle.")},
+ R=>{const n=R(3,8)*1000+R(1,8)*100+R(1,9)*10+R(1,9);return S(`${ek(n,"gen")} 1000 fazlası kaçtır?`,n+1000,[-900,-990],"Yalnız binler basamağı değişir.")},
+ R=>{const p=sec(R,[3,4,5,6]),k=R(3,9),a=R(2,p-1);return S(`${ek(p*k,"gen")} ${a}/${p}'${{3:"ü",4:"ü",5:"i",6:"sı"}[p]} kaçtır?`.replace(/'(ü|i|sı) kaçtır/,()=>"'"+PAY[a]+" kaçtır"),a*k,[k,-k],`Önce ${ek(p,"e")} böl, sonra ${a} ile çarp.`)},
+ R=>{const a=R(6,9),b=R(12,30),k=R(1,a-1);return S(`${a*b+k} ÷ ${a} işleminde kalan kaçtır?`,k,[1,a-k],"Bölümü bölenle çarp, sayıdan çıkar.")},
+ R=>{const on=R(1,8),bi=on===4?6:4,n=on*10000+bi*1000+R(1,3)*100+50+R(1,3);return T(`${fm(n)} sayısında ${ek(bi,"gen")} değeri kaçtır?`,bi*1000,[bi*100,bi],"Rakamın hangi basamakta olduğuna bak.")},
+ R=>{const o=R(3,8),b=sec(R,[8,9]),c=R(4,8);return S(`${o*10+b} × ${c} yaklaşık kaçtır? Önce onluğa yuvarla.`,(o+1)*10*c,[-10*c,100],`${o*10+b} yerine ${(o+1)*10} al.`)},
+ R=>{const p=sec(R,[7,8,9,11]),a=R(1,3),b=R(2,p-a-1);return T(`${a}/${p} + ${b}/${p} = ?`,`${a+b}/${p}`,[`${a+b}/${2*p}`,`${a+b+1}/${p}`],"Payda aynı kalır, paylar toplanır.")},
+ R=>{const a=R(3,6),x=R(7,12),c=R(4,9);return S(`${a} × ? + ${c} = ${a*x+c}`,x,[1,-1],`Önce ${c} çıkar, sonra ${ek(a,"e")} böl.`)},
+ R=>{const n=R(2,7)*1000,L=[n+905,n+950,n+590];return T("En büyük sayı hangisi?",L[1],kar(R,[L[0],L[2]]),"Soldaki basamaktan başlayarak karşılaştır.")}]};
+const PAY={1:"i",2:"si",3:"ü",4:"ü",5:"i",6:"sı",7:"si",8:"i",9:"u"};
+
+P.y={
+1:[R=>{const a=R(5,10),b=R(3,6);return S(`Ada'nın ${a} balonu var. ${b} balon daha aldı. Kaç balonu oldu?`,a+b,[-1,1],`${ek(a,"den")} başla, ${b} ileri say.`,0,20)},
+ R=>{const a=R(9,15),b=R(2,5);return S(`Can'ın ${a} cevizi vardı. ${b} tanesini yedi. Kaç ceviz kaldı?`,a-b,[1,-1],"Yenenleri geriye doğru say.")},
+ R=>{const a=R(4,8);return S(`Tabakta ${a} elma var. 10 olması için kaç elma gerekir?`,10-a,[1,-1],"10'a kadar say.")},
+ R=>{const a=R(9,14),b=R(4,7);return S(`Elif ${a}, Mert ${b} kabuk topladı. Elif kaç kabuk fazla topladı?`,a-b,[1,-1],"Birer birer eşleştir, artanı say.")},
+ R=>{const a=R(6,11),b=R(3,6);return S(`Otobüste ${a} kişi vardı. ${b} kişi bindi, kimse inmedi. Kaç kişi oldu?`,a+b,[-1,1],"Binenleri ekle.",0,20)},
+ R=>{const t=R(9,15),a=R(4,7);return S(`Sepette ${t} meyve var. ${a} tanesi armut, kalanı elma. Kaç elma var?`,t-a,[1,-1],"Armutları ayır, kalanı say.")},
+ R=>{const n=R(3,8);return S(`Bir bisikletin 2 tekerleği var. ${n} bisiklette kaç tekerlek olur?`,2*n,[-2,2],"İkişer ikişer say.",0,20)},
+ R=>{const a=R(8,12),b=R(2,5);return S(`Ada ${a} yaşında. Kardeşi ondan ${b} yaş küçük. Kardeşi kaç yaşında?`,a-b,[1,-1],"Küçük olan için geriye say.")},
+ R=>{const a=R(6,14);return S(`Kutuda ${a} kalem vardı. Can 3 kalem koydu, 1 kalem aldı. Kaç kalem oldu?`,a+2,[1,-1],"Önce konanı ekle, sonra alınanı çıkar.",0,20)},
+ R=>{const a=R(4,8),b=R(4,7);return S(`Masada ${a} tabak, ${b} bardak, 3 kaşık var. Tabaklar ve bardaklar birlikte kaç tane?`,a+b,[3,-1],"Kaşıkları sayma.",0,20)}],
+2:[R=>{const a=R(3,5)*10+R(4,9),b=R(1,3)*10+R(6,9);return S(`Limanda ${a} tekne vardı. ${b} tekne daha geldi. Kaç tekne oldu?`,a+b,[-10,1],"Gelenleri ekle.",0,100)},
+ R=>{const a=R(6,9)*10+R(1,4),b=R(1,3)*10+R(5,9);return S(`Kumbarada ${a} lira vardı. Can ${b} lira harcadı. Kaç lira kaldı?`,a-b,[10,-1],"Harcananı çıkar.")},
+ R=>{const a=R(5,8)*10+R(5,9),b=R(2,4)*10+R(1,4);return S(`Ada ${a}, Mert ${b} sayfa okudu. Ada kaç sayfa fazla okudu?`,a-b,[10,1],"Çok olandan az olanı çıkar.")},
+ R=>{const a=R(3,5)*10,b=R(11,19),c=R(5,9);return S(`Otobüste ${a} yolcu vardı. ${b} yolcu indi, ${c} yolcu bindi. Kaç yolcu oldu?`,a-b+c,[-c,1],"Önce ineni çıkar, sonra bineni ekle.")},
+ R=>{const n=R(3,9);return S(`${n} kutunun her birinde 5 kalem var. Hepsi kaç kalem?`,5*n,[-5,5],"Beşer beşer say.")},
+ R=>{const k=R(2,4),b=R(3,5);return S(`${k*b} simit ${k} çocuğa eşit paylaştırıldı. Bir çocuğa kaç simit düştü?`,b,[1,-1],"Birer birer dağıt.")},
+ R=>{const a=R(12,38);return S(`Elif'in ${a} boncuğu var. 50 boncuk istiyor. Kaç boncuk daha gerekir?`,50-a,[10,-1],"50'ye kadar say.")},
+ R=>{const h=R(2,7),k=R(2,3);return S(`Film saat ${ek(h,"de")} başladı, ${k} saat sürdü. Film saat kaçta bitti?`,h+k,[-1,1],"Saatleri ileri say.")},
+ R=>{const a=R(12,17),b=R(11,16);return S(`Sınıfta ${a} kız, ${b} erkek ve 1 öğretmen var. Kaç öğrenci var?`,a+b,[1,-1],"Öğretmen öğrenci değildir.")},
+ R=>{const b=R(12,28),c=R(15,40);return S(`Can ${b} kart verdi, ${c} kartı kaldı. Baştan kaç kartı vardı?`,b+c,[-10,1],"Verdiklerini geri ekle.")}],
+3:[R=>{const a=R(1,4)*100+R(3,8)*10+R(5,9),b=R(2,4)*100+R(3,8)*10+R(5,9);return S(`Müzeyi cumartesi ${a}, pazar ${b} kişi gezdi. İki günde kaç kişi gezdi?`,a+b,[-10,-100],"İki günü topla.")},
+ R=>{const a=R(5,9)*100+R(1,4)*10,b=R(1,4)*100+R(5,9)*10+5;return S(`Depoda ${a} koli vardı. ${b} koli gönderildi. Kaç koli kaldı?`,a-b,[100,10],"Gideni çıkar.")},
+ R=>{const a=R(6,9),n=R(4,9);return S(`Bir kolide ${a} şişe var. ${n} kolide kaç şişe olur?`,a*n,[-a,n],"Eşit gruplar için çarp.")},
+ R=>{const k=R(4,8),b=R(5,9);return S(`${k*b} kitap ${k} rafa eşit dizildi. Bir rafta kaç kitap var?`,b,[1,-1],"Eşit paylaşmak için böl.")},
+ R=>{const a=R(12,18),n=R(3,5);return S(`Ada tanesi ${a} liradan ${n} defter aldı, 100 lira verdi. Kaç lira para üstü alır?`,100-a*n,[10,-10],"Önce defterlerin tutarını bul.")},
+ R=>{const b=R(4,9),k=R(1,5);return S(`${6*b+k} yumurta 6'lı kutulara konuyor. Kaç yumurta açıkta kalır?`,k,[1,b],"Kutuları doldur, artanı bul.")},
+ R=>{const a=R(20,34)*10,b=R(12,19)*10;return S(`Yol 900 metre. Can ${a} metre, sonra ${b} metre yürüdü. Kaç metre kaldı?`,900-a-b,[b,100],"Yürüdüklerini topla, yoldan çıkar.")},
+ R=>{const a=R(14,30)*10,b=R(3,9)*10;return S(`Elif ${a} puan aldı. Mert ondan ${b} puan az aldı. İkisinin toplam puanı kaç?`,2*a-b,[-a,b],"Önce Mert'in puanını bul.")},
+ R=>{const b=R(5,9),k=R(1,3);return S(`${4*b+k} çocuk 4 kişilik teknelere binecek. Kimse kalmasın. Kaç tekne gerekir?`,b+1,[-1,1],"Artan çocuklara da bir tekne gerekir.")},
+ R=>{const n=R(4,9),a=R(6,9);return S(`Bahçede ${n} sıra ağaç var. Her sırada ${a} ağaç, aralarında 3 metre var. Kaç ağaç var?`,n*a,[3,-n],"Metreyi kullanmana gerek yok.")}],
+4:[R=>{const a=R(12,28)*10+5,n=R(6,9);return S(`Fabrika günde ${a} oyuncak üretiyor. ${n} günde kaç oyuncak üretir?`,a*n,[-a,100],"Günlük sayıyı gün sayısıyla çarp.")},
+ R=>{const k=R(5,9),b=R(32,48);return S(`${k*b} öğrenci ${k} otobüse eşit bindi. Bir otobüste kaç öğrenci var?`,b,[10,-1],"Eşit paylaşmak için böl.")},
+ R=>{const a=R(20,45)*10,b=R(12,28),n=R(3,6);return S(`Ada ${a} liraya çanta, tanesi ${b} liradan ${n} kalem aldı. Kaç lira ödedi?`,a+b*n,[-b,b-b*n],"Önce kalemlerin tutarını bul.")},
+ R=>{const k=R(18,45);return S(`Kitap ${4*k} sayfa. Elif kitabın 3/4'ünü okudu. Kaç sayfa okudu?`,3*k,[-2*k,k],"Önce 4'e böl, sonra 3 ile çarp.")},
+ R=>{const k=R(24,60);return S(`Depoda ${5*k} litre su vardı. Suyun 2/5'i kullanıldı. Kaç litre kaldı?`,3*k,[-k,k],"Önce kullanılanı bul, sonra çıkar.")},
+ R=>{const b=R(6,12),k=R(3,28);return S(`${30*b+k} balık 30'luk kasalara konacak. Hepsi için kaç kasa gerekir?`,b+1,[-1,1],"Artan balıklara da bir kasa gerekir.")},
+ R=>{const a=R(24,48),b=R(12,22);return S(`Bahçenin uzun kenarı ${a}, kısa kenarı ${b} metre. Çevresine kaç metre tel gerekir?`,2*(a+b),[-a-b,b],"Dört kenarı da topla.")},
+ R=>{const a=R(24,68)*100+50,b=R(12,48)*10,c=R(3,11)*10;return S(`Köyde ${a} kişi yaşıyordu. ${b} kişi geldi, ${c} kişi gitti. Kaç kişi oldu?`,a+b-c,[c,2*c],"Geleni ekle, gideni çıkar.")},
+ R=>{const n=R(6,15),b=R(11,23);return S(`${n} kutunun her birinde 24 elma var. ${b} elma çürük çıktı. Kaç sağlam elma var?`,24*n-b,[b,-24],"Önce bütün elmaları bul.")},
+ R=>{const m=R(35,90);return S(`Can'ın parası Mert'in parasının 3 katı. İkisinin toplam ${4*m} lirası var. Mert'in kaç lirası var?`,m,[2*m,10],"Toplam, Mert'in parasının 4 katıdır.")}]};
+
+const ucad=(R,n)=>kar(R,AD).slice(0,n);
+P.b={
+1:[R=>{const L=kar(R,C).slice(0,3),D=sec(R,[[0,1],[0,0,1],[0,1,1]]),n=R(5,6),s=[...Array(n)].map((_,i)=>D[i%D.length]),a=D[n%D.length];return T("Desen böyle sürüyor. Soru işaretine hangisi gelir?",L[a][1],[L[1-a][1],L[2][1]],"Deseni baştan sesli söyle.",s.map((k,i)=>ik(L[k][0],34+i*48,86,40,k)).join("")+kut(34+n*48,86,40,44)+Y("?",34+n*48,86,24))},
+ R=>{const a=R(1,3),o=[1,2,3].filter(x=>x!==a);return T(`İnci ${o[0]}. kutuda değil, ${o[1]}. kutuda da değil. Hangi kutuda?`,`${a}. kutuda`,o.map(x=>x+". kutuda"),"Olamayacak kutuları ele.",[1,2,3].map(i=>ik("sandik",80+i*50+(i-2)*30,80,56)+Y(i,80+i*50+(i-2)*30,128,18)).join(""))},
+ R=>{const u=ucad(R,3);return T(`${u[0][0]}, ${u[1][1]} uzun. ${u[1][0]}, ${u[2][1]} uzun. En uzun kim?`,u[0][0],[u[1][0],u[2][0]],"Üçünü kısadan uzuna sırala.")},
+ R=>{const t=R(8,15),g=R(3,6);return S(`Hepsi ${t} balık. ${g} balık görünüyor. Kaç balık saklı?`,t-g,[1,-1],"Görünenden başla, hepsine kadar say.")},
+ R=>{const n=R(4,8);return S(`Düz sırada ${n} direk var. Direklerin arasında kaç aralık olur?`,n-1,[1,-1],"Parmaklarını direk say, aralarına bak.")},
+ R=>{const b=R(3,9),k=R(2,5);return S(`${k} ileri gittim, ${ek(b+k,"e")} geldim. Hangi sayıdan başladım?`,b,[1,2*k],`${ek(b+k,"den")} ${k} geri git.`,0,20)},
+ R=>{const a=R(1,4)*2,L=[a,a+2,a+4,a+6],k=R(1,2),y=L[k]+1,G=L.slice();G[k]=y;return T(`İkişer sayılıyor: ${G.join(", ")}. Yanlış olan sayı hangisi?`,y,[G[0],G[3]],"Her adımda 2 artmalı.")},
+ R=>{const n=R(4,9);return S(`Can sırada baştan ${n}. kişi. Önünde kaç kişi var?`,n-1,[1,-1],"Can'ı sayma.")},
+ R=>{const a=R(6,9),b=a+R(3,4),d=R(a+1,b-1);return T(`Hangi sayı ${ek(a,"den")} büyük, ${ek(b,"den")} küçüktür?`,d,[a-1,b+1],"İki kurala da uymalı.")},
+ R=>{const b=R(2,6),k=R(2,5);return S(`Okti ${b}. basamakta. ${k} basamak daha çıkıyor. Kaçıncı basamağa varır?`,b+k,[-1,1],"Durduğu basamağı sayma.")}],
+2:[R=>{const L=kar(R,C).slice(0,3),D=sec(R,[[0,1,2],[0,0,1,2],[0,1,1,2]]),n=7,s=[...Array(n)].map((_,i)=>D[i%D.length]),a=D[n%D.length];return T("Desen böyle sürüyor. Soru işaretine hangisi gelir?",L[a][1],[0,1,2].filter(k=>k!==a).map(k=>L[k][1]),"Desenin nerede yeniden başladığını bul.",s.map((k,i)=>ik(L[k][0],26+i*44,86,36,k)).join("")+kut(26+n*44,86,36,40)+Y("?",26+n*44,86,22))},
+ R=>{const u=ucad(R,3);return T(`Üç çocuk yan yana. ${u[0][0]} en solda, ${u[1][0]} ortada değil. Ortada kim var?`,u[2][0],[u[0][0],u[1][0]],"Önce yeri belli olanı koy.")},
+ R=>{const u=ucad(R,3);return T(`${u[0][0]}, ${u[1][1]} kısa. ${u[2][0]}, ${u[1][1]} uzun. En uzun kim?`,u[2][0],[u[0][0],u[1][0]],"Üçünü kısadan uzuna sırala.")},
+ R=>{const a=R(6,25);return S(`★ + ★ = ${2*a}. ★ kaçtır?`,a,[a,1],"İki yıldız da aynı sayı.")},
+ R=>{const n=R(5,9);return S(`Yuvarlak havuzun çevresinde ${n} direk var. Direklerin arasında kaç aralık olur?`,n,[-1,1],"Yuvarlakta son direk ilk direğe komşudur.")},
+ R=>{const b=R(2,6)*10+R(1,9);return S(`Sayıma 20 ekledim, ${b+20} oldu. Sayım kaçtı?`,b,[10,-10],"Eklenen 20'yi geri çıkar.",0,100)},
+ R=>{const a=R(2,9)*5,L=[a,a+5,a+10,a+15],k=R(1,2),G=L.slice();G[k]+=2;return T(`Beşer sayılıyor: ${G.join(", ")}. Yanlış olan sayı hangisi?`,G[k],[G[0],G[3]],"Her adımda 5 artmalı.")},
+ R=>{const t=R(12,20),n=R(4,8);return S(`Sırada ${t} kişi var. Can baştan ${n}. kişi. Arkasında kaç kişi var?`,t-n,[1,-1],"Can'ı ve önündekileri çıkar.")},
+ R=>{const a=R(4,7)*10;return T(`Hangi sayı hem çift hem ${ek(a,"den")} büyüktür?`,a+6,[a+7,a-4],"İki kurala da uymalı.")},
+ R=>{const a=R(3,12);return S(`${a} sayısına 10 ekle, sonra iki katını al. Kaç olur?`,(a+10)*2,[-10,10],"Kuralları sırayla uygula.")}],
+3:[R=>{const L=kar(R,C).slice(0,3),n=R(8,14),a=(n-1)%3;return T(`Desen hep böyle sürüyor. ${n}. sırada ne olur?`,L[a][1],[0,1,2].filter(k=>k!==a).map(k=>L[k][1]),"Her 3 sırada bir desen yeniden başlar.",[0,1,2,0,1,2].map((k,i)=>ik(L[k][0],38+i*52,78,42,k)+Y(i+1+".",38+i*52,120,15)).join("")+Y("…",344,78,24))},
+ R=>{const u=ucad(R,4);return T(`Yarışta ${u[0][0]}, ${u[1][1]} önce; ${u[1][0]}, ${u[2][1]} önce geldi. ${u[3][0]} birinci oldu. İkinci kim?`,u[0][0],[u[1][0],u[2][0]],"Önce birinciyi yaz, sonra ötekileri sırala.")},
+ R=>{const u=ucad(R,3);return T(`${u[0][0]}, ${u[1][1]} ağır. ${u[2][0]}, ${u[1][1]} hafif. En hafif kim?`,u[2][0],[u[0][0],u[1][0]],"Üçünü hafiften ağıra sırala.")},
+ R=>{const a=R(4,9),b=R(3,9);return S(`★ × ${a} = ${a*b}. ★ kaçtır?`,b,[1,-1],`${a*b} sayısını ${ek(a,"e")} böl.`)},
+ R=>{const n=R(5,9),k=R(2,3);return S(`Düz yolda ${n} direk var. Her aralığa ${k} tahta konuyor. Kaç tahta gerekir?`,(n-1)*k,[k,-1],"Önce aralık sayısını bul.")},
+ R=>{const b=R(3,9),c=R(2,9);return S(`Sayımı 3 ile çarptım, ${c} ekledim, ${3*b+c} oldu. Sayım kaçtı?`,b,[c,1],"Sondan başla: önce ekleneni çıkar.")},
+ R=>{const d=R(3,8),a=d*R(2,4),k=R(1,2),G=[a,a+d,a+2*d,a+3*d];G[k]+=1;return T(`Kural aynı sayıyı eklemek: ${G.join(", ")}. Yanlış olan sayı hangisi?`,G[k],[G[0],G[3]],`Her adımda ${d} artmalı.`)},
+ R=>{const a=R(4,8),b=R(5,9);return S(`Can sırada baştan ${a}., sondan ${b}. kişi. Sırada kaç kişi var?`,a+b-1,[1,-1],"Can iki kez sayılmasın.")},
+ R=>{const k=R(3,6),n=6*k;return T(`Hangi sayı hem çift hem 3'ün katıdır?`,n,[n+2,n+3],"İki kurala da uymalı.")},
+ R=>{const a=R(2,4),b=R(3,5);return S(`${a} şapka ve ${b} atkı var. Bir şapkayla bir atkı kaç farklı biçimde seçilir?`,a*b,[a+b-a*b,1],"Her şapkayı bütün atkılarla eşleştir.")}],
+4:[R=>{const L=kar(R,C).slice(0,4),n=R(18,35),a=(n-1)%4;return T(`Desen hep böyle sürüyor. ${n}. sırada ne olur?`,L[a][1],[0,1,2,3].filter(k=>k!==a).map(k=>L[k][1]),`Desen 4'lü. ${ek(n,"e")} yakın 4'ün katını bul.`,[0,1,2,3,0,1].map((k,i)=>ik(L[k][0],38+i*52,78,42,k)+Y(i+1+".",38+i*52,120,15)).join("")+Y("…",344,78,24))},
+ R=>{const u=ucad(R,4);return T(`Dört çocuk yan yana. ${u[0][0]} en solda. ${u[1][0]}, ${u[0][0]} ile ${({Ada:"Ada'nın",Can:"Can'ın",Elif:"Elif'in",Mert:"Mert'in"})[u[2][0]]} arasında. ${u[3][0]} en sağda. Soldan üçüncü kim?`,u[2][0],[u[1][0],u[3][0]],"Dört yer çiz, belli olanları yaz.")},
+ R=>{const u=ucad(R,4);return T(`${u[0][0]}, ${u[1][1]} uzun. ${u[2][0]}, ${u[0][1]} uzun. ${u[3][0]}, ${u[1][1]} kısa. En kısa kim?`,u[3][0],[u[1][0],u[0][0]],"Dördünü kısadan uzuna sırala.")},
+ R=>{const a=R(3,6),b=R(6,12),c=R(3,9);return S(`${a} × ★ + ${c} = ${a*b+c}. ★ kaçtır?`,b,[1,c],`Önce ${c} çıkar, sonra ${ek(a,"e")} böl.`)},
+ R=>{const d=sec(R,[4,5,6,8]),n=R(6,11);return S(`${d*n} metrelik düz yola baştan sona ${d} metrede bir direk dikiliyor. Kaç direk gerekir?`,n+1,[-1,1],"Direk sayısı aralık sayısından 1 fazladır.")},
+ R=>{const b=R(12,40)*2,c=R(11,40);return S(`Sayımı 2'ye böldüm, ${c} ekledim, ${b/2+c} oldu. Sayım kaçtı?`,b,[-b/2,c],"Sondan başla: önce ekleneni çıkar.")},
+ R=>{const a=R(3,6),G=[a,2*a,4*a,8*a],k=R(1,2);G[k]+=2;return T(`Her sayı öncekinin iki katı olmalı: ${G.join(", ")}. Yanlış olan sayı hangisi?`,G[k],[G[0],G[3]],"Baştan ikiye katlayarak ilerle.")},
+ R=>{const a=R(12,28),n=R(12,25);return S(`Can kitabın ${a}. sayfasından ${a+n-1}. sayfasına kadar okudu. Bu iki sayfa dahil kaç sayfa okudu?`,n,[-1,1],"İlk sayfayı da say.")},
+ R=>{const k=R(4,9),n=12*k;return T(`Hangi sayı hem 3'e hem 4'e kalansız bölünür?`,n,[n+3+(k%4===3?0:0),n+4],"İki kurala da uymalı.")},
+ R=>{const Yn=["kuzey","doğu","güney","batı"],s=R(0,3),d=sec(R,[1,2]),e=3-d,a=(s+3)%4;return T(`${["Kuzeye","Doğuya","Güneye","Batıya"][s]} bakıyorsun. Saat yönünde ${d*90}, sonra ${e*90} derece dön. Hangi yöne bakarsın?`,Yn[a],[Yn[(a+2)%4],Yn[s]],"Her 90 derece bir çeyrek dönüştür.")}]};
+
+const yer=(R,c,r,u,ya,q)=>{const L=kar(R,C).slice(0,3),K=kar(R,[...Array(c*r).keys()]).slice(0,3),x=180-c*u/2+8,y=8,ad=k=>H[k%c]+ya[Math.floor(k/c)],a=ad(K[0]),z=[...new Set([H[Math.floor(K[0]/c)%c]+ya[K[0]%c%r],ad(K[1]),ad(K[2])])].filter(t=>t!==a);const e={"yıldız":"Yıldız","balık":"Balık","kabuk":"Kabuk","yengeç":"Yengeç",kova:"Kova",tekne:"Tekne"}[L[0][1]];return T(`${e} hangi karede?`,a,z,"Önce alttaki harfe, sonra yandaki sayıya bak.",izg(c,r,u,x,y,ya)+K.map((k,i)=>ik(L[i][0],x+(k%c+.5)*u,y+(r-Math.floor(k/c)-.5)*u,u*.8,i)).join(""))};
+const kupS=(R,c,r,m,a,b)=>{const h=kup(R,c,r,m,a,b),n=F.kupSay(h);return S("Bu yapıda kaç küp var?",n,[-1,1],"Üstteki küpün altında da küp vardır.",F.kup(h,30)(180,85,300,160))};
+const kutuE=(R,c,r,m)=>{const T0=c*r*m,h=kup(R,c,r,m,T0-6,T0-2),n=T0-F.kupSay(h);return S(`${T0} küplük dolu bir kutu için kaç küp daha gerekir?`,n,[1,-1],"Önce var olan küpleri say.",F.kup(h,30)(180,85,300,160))};
+const ipS=(R,n,sira)=>{const p=ip(R,n);return sira?T("En üstteki ip alınıyor. Sonra hangi ip en üstte kalır?",p.L[1],[p.L[0],p.L[2]],"İplerin kesiştiği yere bak.",p.s):T("En üstteki ip hangisi?",p.L[0],p.L.slice(1,3),"Üstünden başka ip geçmeyeni bul.",p.s)};
+const cub=(R,L,yaz)=>L.map((n,i)=>{const y=34+i*50;let s=Y(H[i],24,y,20);for(let k=0;k<n;k++)s+=`<rect x="${46+k*22}" y="${y-13}" width="22" height="26" ${st(RK[i],1.6)}/>`;return s}).join("");
+const grfS=(R,b,mx)=>{const ad=["Pzt","Sal","Çar","Per"],L=kar(R,[...Array(mx).keys()].map(x=>x+1)).slice(0,4).map(x=>x*b),i=R(0,3);let j=R(0,3);if(j===i)j=(j+1)%4;const[p,q]=L[i]>L[j]?[i,j]:[j,i],U={Pzt:["pazartesi","pazartesiden"],Sal:["salı","salıdan"],Çar:["çarşamba","çarşambadan"],Per:["perşembe","perşembeden"]},B=t=>t[0].toLocaleUpperCase("tr")+t.slice(1);return S(`${B(U[ad[p]][0])} günü, ${U[ad[q]][1]} kaç simit fazla satıldı?`,L[p]-L[q],[b,-b],"İki sütunun boyunu oku, farkını bul.",grafik(L,ad,b))};
+const saatS=(R,m)=>{const d=sec(R,m);let h=R(1,11);if(d===15&&(h===2||h===3)||d===45&&(h===8||h===9))h=h>5?h-3:h+3;const ad=(x,k)=>k===0?`saat ${x}`:k===30?`${x} buçuk`:k===15?`${EK2[x]} çeyrek geçiyor`:`${EK3[x+1]} çeyrek var`;const L=[0,15,30,45];return T("Saat kaçı gösteriyor?",ad(h,d),[ad(h+1>11?1:h+1,d),ad(h,d===0?30:d===30?0:60-d)],"Kısa kol saati, uzun kol dakikayı gösterir.",saat(180,85,78,h,d))};
+const EK2={1:"1'i",2:"2'yi",3:"3'ü",4:"4'ü",5:"5'i",6:"6'yı",7:"7'yi",8:"8'i",9:"9'u",10:"10'u",11:"11'i",12:"12'yi"},EK3={1:"1'e",2:"2'ye",3:"3'e",4:"4'e",5:"5'e",6:"6'ya",7:"7'ye",8:"8'e",9:"9'a",10:"10'a",11:"11'e",12:"12'ye"};
+const dik=(c,r,u)=>{const x=180-c*u/2,y=82-r*u/2;return izg(c,r,u,x,y)+`<rect x="${x}" y="${y}" width="${c*u}" height="${r*u}" fill="none" stroke="#e0651f" stroke-width="4"/>`};
+const dogru=(R,a,b,k,p)=>{let s=cz(24,96,336,96,{k:3});for(let i=0;i<=10;i++)s+=cz(30+i*30,i%10?90:84,30+i*30,i%10?102:108,{k:2});return s+Y(a,30,124,16)+Y(b,330,124,16)+ik("balik",30+p*30,58,30)+cz(30+p*30,72,30+p*30,86,{k:2.4,c:"#e0651f"})};
+P.g={
+1:[R=>{const n=R(11,18),q=sec(R,C.slice(0,3));return S(`Resimde kaç ${q[1]} var?`,n,[-1,1],"Saydığına parmağınla dokun.",[...Array(n)].map((_,i)=>ik(q[0],54+(i%6)*50,34+Math.floor(i/6)*50,36,0)).join(""),20)},
+ R=>yer(R,4,3,44,[1,2,3]),
+ R=>{const L=kar(R,[R(4,6),R(7,9),R(10,12)]),m=Math.max(...L);return T("En uzun çubuk hangisi?",H[L.indexOf(m)],[0,1,2].filter(i=>L[i]!==m).map(i=>H[i]),"Kareleri say ya da uçlarına bak.",cub(R,L))},
+ R=>kupS(R,2,2,2,4,7),
+ R=>{const e=sec(R,[1,-1]),L=kar(R,C).slice(0,2),a=e>0?0:1,y=[76+(e>0?20:-20),76+(e>0?-20:20)];return T("Hangisi daha ağır?",L[a][1],[L[1-a][1],"İkisi eşit"],"Ağır olan kefe aşağı iner.",`<path d="M180 88L156 150H204Z" ${st("#e3b27a")}/>`+cz(70,y[0]+12,290,y[1]+12,{k:7,c:"#8a5526"})+ik(L[0][0],82,y[0]-14,46,0)+ik(L[1][0],278,y[1]-14,46,1))},
+ R=>ipS(R,3),
+ R=>{const n=R(3,8);return S("Çerçevede kaç kare boş?",10-n,[1,-1],"Dolu kareleri değil, boşları say.",izg(5,2,56,40,28)+[...Array(n)].map((_,i)=>ik("inci",40+(i%5+.5)*56,28+(Math.floor(i/5)+.5)*56,40)).join(""))},
+ R=>{const n=R(6,12);let s="";for(let k=0;k<n;k++)s+=`<rect x="${180-n*13+k*26}" y="70" width="26" height="30" ${st(RK[1],1.8)}/>`;return S("Çubuk kaç kare boyunda?",n,[-1,1],"Kareleri baştan sona say.",s)},
+ R=>{const L=kar(R,C).slice(0,3),sg=R(0,1),IY={"balık":"Balığın","kabuk":"Kabuğun","yıldız":"Yıldızın","yengeç":"Yengecin",kova:"Kovanın",tekne:"Teknenin"};return T(`${IY[L[1][1]]} ${sg?"sağında":"solunda"} hangisi var?`,L[sg?2:0][1],[L[sg?0:2][1],L[1][1]],"Resme bakarken kendi sağını ve solunu düşün.",L.map((q,i)=>ik(q[0],80+i*100,85,64,i)).join(""))},
+ R=>{const L=kar(R,[R(4,5),R(6,7),R(8,9)]),m=Math.max(...L);return T("En çok balık hangi grupta?",H[L.indexOf(m)],[0,1,2].filter(i=>L[i]!==m).map(i=>H[i]),"Grupları tek tek say.",L.map((n,i)=>kut(62+i*118,72,110,116,{r:12,k:1.8})+[...Array(n)].map((_,k)=>ik("balik",30+i*118+(k%3)*32,36+Math.floor(k/3)*36,28,i)).join("")+Y(H[i],62+i*118,150,18)).join(""))}],
+2:[R=>{const n=R(2,5)*10+R(2,8);return S("Resimdeki sayı kaç? Bir çubuk 10 eder.",n,[-10,1],"Önce çubukları onar onar say.",blok(n,180-blokW(n)/2))},
+ R=>yer(R,5,4,34,[1,2,3,4]),
+ R=>{const n=R(4,9);return S("Balığın boyu kaç santimetre?",n,[1,-1],"0'dan balığın bittiği yere kadar oku.",cet(0,n,10))},
+ R=>kupS(R,2,2,3,6,10),
+ R=>saatS(R,[0,30]),
+ R=>ipS(R,4),
+ R=>{const g=R(3,4),n=R(3,5);return S("Hepsi kaç inci?",g*n,[-n,n],"Bir gruptakini say, grup sayısı kadar topla.",[...Array(g)].map((_,i)=>{const x=180+(i-(g-1)/2)*84;return`<ellipse cx="${x}" cy="85" rx="38" ry="46" ${st("#eef8fd",1.8)}/>`+[...Array(n)].map((_,k)=>ik("inci",x+(k%2?13:-13)*(k===n-1&&n%2?0:1),60+Math.floor(k/2)*25,24)).join("")}).join(""))},
+ R=>{const a=R(2,4),n=R(3,6);return S("Balığın boyu kaç santimetre?",n,[a,1],`Balık ${ek(a,"den")} başlıyor. Aradaki aralıkları say.`,cet(a,a+n,10))},
+ R=>{const Yn=["yukarı","sağa","aşağı","sola"],s=R(0,3),sg=sec(R,[1,3]),a=(s+sg)%4,D=[[0,-1],[1,0],[0,1],[-1,0]][s];return T(`Ok ${sg===1?"sağına":"soluna"} dönerse nereye bakar?`,Yn[a],[Yn[(a+2)%4],Yn[s]],"Kâğıdı okun baktığı yöne çevirip dene.",ok(180-D[0]*50,85-D[1]*50,180+D[0]*50,85+D[1]*50))},
+ R=>{const a=R(3,5),b=R(1,3),u=36,x=72,y=12;return S("Balık sandığa kaç kare gidiyor?",a+b,[1,-1],"Durduğu kareyi sayma.",izg(6,4,u,x,y)+cz(x+u/2,y+3.5*u,x+(a+.5)*u,y+3.5*u,{k:4,c:"#e0651f"})+cz(x+(a+.5)*u,y+3.5*u,x+(a+.5)*u,y+(3.5-b)*u,{k:4,c:"#e0651f"})+ik("balik",x+u/2,y+3.5*u,30)+ik("sandik",x+(a+.5)*u,y+(3.5-b)*u,28))}],
+3:[R=>{const n=R(1,2)*100+R(1,5)*10+R(2,8);return S("Resimdeki sayı kaç? Büyük kare 100, çubuk 10 eder.",n,[-10,10],"Önce yüzlükleri, sonra onlukları say.",blok(n,180-blokW(n)/2))},
+ R=>yer(R,5,4,34,[10,20,30,40]),
+ R=>{const r=R(3,5),c=R(6,9),w=13;return S("Noktaların hepsi kaç?",r*c,[-c,r],"Bir sıradakini say, sıra sayısıyla çarp.",nok(r*c,180-(c-1)*w*1.175,85-(r-1)*w*1.175,c,w))},
+ R=>kupS(R,3,2,3,8,13),R=>kutuE(R,2,2,3),R=>ipS(R,3,1),
+ R=>{const c=R(4,8),r=R(2,4);return S("Her karenin kenarı 1 birim. Şeklin çevresi kaç birim?",2*(c+r),[-c-r,c*r-2*(c+r)||3],"Turuncu çizgiyi birim birim say.",dik(c,r,30))},
+ R=>{const p=R(2,8);return S("Balık hangi sayının üstünde?",p*10,[10,p-p*10],"0 ile 100 arasında 10 aralık var.",dogru(R,0,100,10,p))},
+ R=>saatS(R,[15,45]),R=>grfS(R,10,7)],
+4:[R=>{const q=sec(R,[5,6,8,10]),p=R(2,q-2);return T("Boyalı kısım bütünün kaçta kaçı?",`${p}/${q}`,[`${p}/${q-p}`,`${q-p}/${q}`,`${p+1}/${q}`,`${p-1}/${q}`].filter((x,i,L)=>x!==`${p}/${q}`&&L.indexOf(x)===i),"Bütün parçaları alta, boyalıları üste yaz.",kesSek(180,85,300,70,p,q,"",0))},
+ R=>{const q=sec(R,[4,5,6,8]),p=R(2,q-1),L=kar(R,[p,p-1,p+1>q?p-2:p+1]),i=L.indexOf(p);return T(`Hangi şeridin ${p}/${q}'${PAY[p]} boyalı?`,H[i],[0,1,2].filter(k=>k!==i).map(k=>H[k]),"Boyalı parçaları say.",L.map((n,k)=>Y(H[k],30,32+k*54,20)+kesSek(200,32+k*54,280,38,n,q,"",k)).join(""))},
+ R=>{const c=R(5,9),r=R(3,5);return S("Şeklin alanı kaç karedir?",c*r,[-c,2*(c+r)-c*r||c],"Bir sıradaki kareyi sıra sayısıyla çarp.",dik(c,r,28))},
+ R=>{const c=R(4,8),r=R(3,5);return S("Her karenin kenarı 5 metre. Şeklin çevresi kaç metre?",10*(c+r),[-8*(c+r),-5*(c+r)],"Önce kaç birim olduğunu bul.",dik(c,r,28))},
+ R=>kupS(R,3,3,3,12,19),R=>kutuE(R,3,2,3),
+ R=>{const t=R(0,2),d=[R(3,6)*10,90,R(11,15)*10][t],a=d*Math.PI/180;return T("Bu açı hangi tür açıdır?",["dar açı","dik açı","geniş açı"][t],[0,1,2].filter(k=>k!==t).map(k=>["dar açı","dik açı","geniş açı"][k]),"Kâğıdın köşesiyle karşılaştır. Köşe dik açıdır.",cz(150,140,290,140,{k:5})+cz(150,140,150+Math.cos(a)*(d>90?130:125),140-Math.sin(a)*125,{k:5}))},
+ R=>grfS(R,50,7),
+ R=>{const p=R(2,8);return S("Balık hangi sayının üstünde?",p*100,[100,-100],"0 ile 1000 arasında 10 aralık var.",dogru(R,0,1000,100,p))},
+ R=>yer(R,6,4,34,[50,100,150,200])]};
+P.uret=(t,g,tohum)=>{let h=2166136261;for(const c of t+g+"|"+tohum)h=Math.imul(h^c.charCodeAt(0),16777619);const rnd=()=>{h=Math.imul(h^h>>>15,2246822519)+0x9e3779b9|0;let x=h;x=Math.imul(x^x>>>13,3266489909);return((x^x>>>16)>>>0)/4294967296};rnd();const R=(a,b)=>b<a?a:a+Math.floor(rnd()*(b-a+1));
+ return P[t][g].map(f=>{const s=f(R);s.s=kar(R,[s.a].concat(s.y.slice(0,2)));return s})};
+})();
+
+/* Ay sonu veli raporu + 10 pekiştirme sorusu (ekranda ve kâğıtta). Kaynak: store.olc (ilk oynanış), yoksa store.days. */
+;(function(){"use strict";try{
+if(window.SAYIGO_RAPOR)return;const Q=window.SAYIGO_SORU,AY=1,AYAD="Ocak",YIL="2027",GUN=31;
+const TUR={r:{ad:"Rakamsal",ac:"Sayılar ve işlemler",ev:"Alışverişte ve oyunda kısa hesaplar yaptırın. Cevabı söylemeden önce nasıl bulduğunu sorun."},g:{ad:"Görsel",ac:"Şekil, yer, ölçme ve resimden sayma",ev:"Blokla yapı kurun, basit harita çizin, eşyaları birlikte ölçün."},y:{ad:"Yazısal",ac:"Okuyup anlayarak problem çözme",ev:"Problemi iki kez okuyun. Çocuğunuz ne sorulduğunu önce kendi sözleriyle anlatsın."},b:{ad:"Bilişsel",ac:"Düşünme, sıralama ve plan yapma",ev:"İpuçlu bulmaca ve sıra oyunları oynayın. Hamleden önce planını anlatmasını isteyin."}},SIRA=["r","g","y","b"];
+/* oyunun ilk dört turunun türü, sınıf ve güne göre 2027 dizilişinden; final hep yazısal */
+const GID={"1": ["kabarcik", "dkatla", "mtep1", "omer1", "aile1", "bbal1", "bhar1", "agla1", "halat1", "ypus1", "ksif1", "denge", "boy", "dboya", "mask1", "olcu", "dsudoku", "dyaris", "balikagi", "pbal1", "dboy", "dterazi", "iskel1", "toca1cubuk", "toca1geri", "kgemi1", "tdal1", "dhazine", "fkod1", "balikboy", "esles"], "2": ["dhata", "ddalga", "dyunus2", "mtep2", "omer2", "aile2", "mask2", "bbal2", "bhar2", "agla2", "halat2", "ypus2", "ksif2", "scub2", "pbal2", "dcetvel", "dsaat", "aile", "kgemi2", "iskel2", "incikutu", "inci", "dalgic", "tdal2", "yunus", "yengec", "dhafiza", "yunustf", "dsandik", "fkod2", "araba"], "3": ["dizi", "dyunus3", "dhata3", "mtep3", "omer3", "aile3", "bbal3", "bhar3", "agla3", "halat3", "ypus3", "ksif3", "scub3", "pbal3", "mask3", "tdal3", "akvaryum", "kgemi3", "dcboya", "iskel3", "blok", "labirent", "balinatf", "dcozum", "dkasa", "denizalti", "dtahmin", "fkod3", "mercanes", "veral", "sonar"], "4": ["mercankesir", "dhata4", "dyunus4", "mtep4", "omer4", "aile4", "mask4", "bbal4", "bhar4", "agla4", "halat4", "ypus4", "ksif4", "scub4", "pbal4", "dkesir", "dalan", "kgemi4", "hazinek", "iskel4", "dboya4", "dkasa4", "tdal4", "esit", "balikci", "dtahmin4", "fenertf", "fkod4", "dcozum4", "sagla", "kalan"]},TG={1:"rgbbbrgbggrggrbgbrrrgrbgrgbrrgr",2:"rrrbbbbrgbggrbbggrgbrrrbrrrrbrr",3:"rrrbbbbrgbggrbbbrgrbggrrbrrrrrr".split("").map((c,i)=>i===5?"b":i===6?"r":i===7?"g":i===8?"b":i===9?"g":i===10?"g":i===11?"r":i===12?"b":i===13?"b":i===14?"b":i===15?"b":i===16?"r":i===17?"g":c).join(""),4:"grrbbbbrgbggrbbgggrbrbbrrrrrrrr"};
+const turu={};for(let g=1;g<5;g++)for(let d=1;d<=GUN;d++)turu[g+"|"+GID[g][d-1]]=[TG[g][d-1],d];
+const puan=d=>d<=1?1:d===2?.5:0,yz=x=>Math.round(x*100),hukum=p=>p>=80?["Rahat yapıyor","#1f8a55","#e4f6ec"]:p>=55?["Pekiştirmeli","#a86200","#fff1d6"]:["Destek gerekli","#b5322c","#fde8e6"];
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function veri(g,ornek){if(ornek)return ornek;const L=[];for(let d=1;d<=GUN;d++){const ds=YIL+"-01-"+String(d).padStart(2,"0"),o=(store.olc||{})[g+"|"+ds];let r=null,id="";
+  if(o){r=o.r;id=o.o}else{const D=((store.daysG||{})[g]||{})[ds]||(g===+store.grade?store.days[ds]:null);if(D&&D.rounds&&D.rounds.length&&(D.grade==null||+D.grade===g)){r=D.rounds.map((q,i)=>({n:i,d:q.tries,s:q.sec}));id=GID[g][d-1]}}
+  if(r&&r.length)L.push({d,id,r})}return L}
+function hesap(g,L){const T={};SIRA.forEach(k=>T[k]={n:0,p:0,konu:{}});const H=[[1,7],[8,14],[15,21],[22,31]].map(h=>({h,n:0,p:0,o:0}));let n=0,ilk=0,sn=0;
+  L.forEach(o=>{const t=turu[g+"|"+o.id]||[TG[g][o.d-1],o.d],w=H.find(q=>o.d>=q.h[0]&&o.d<=q.h[1]);w.o++;o.r.forEach((q,i)=>{const k=(q.n==null?i:q.n)===4?"y":t[0],p=puan(q.d);T[k].n++;T[k].p+=p;const K=T[k].konu[t[1]]||(T[k].konu[t[1]]={n:0,p:0});K.n++;K.p+=p;n++;w.n++;if(q.d<=1){ilk++;w.p++}sn+=q.s||0})});
+  const konuAd=d=>{try{return KAGIT2.L[g][d].konu}catch(e){return""}};
+  SIRA.forEach(k=>{const t=T[k];t.yz=t.n?yz(t.p/t.n):0;t.yeter=t.n>=6;t.zor=Object.entries(t.konu).map(([d,q])=>({ad:konuAd(d),o:q.p/q.n,n:q.n})).filter(q=>q.ad&&q.o<.8).sort((a,b)=>a.o-b.o).slice(0,3).map(q=>q.ad)});
+  const y=SIRA.filter(k=>T[k].yeter),top=y.length?Math.round(y.reduce((s,k)=>s+T[k].yz,0)/y.length):0,zayif=y.filter(k=>T[k].yz<80).sort((a,b)=>T[a].yz-T[b].yz).slice(0,2);
+  return{T,H,gun:L.length,n,ilk:n?yz(ilk/n):0,top,zayif,yeter:L.length>=8}}
+/* ---- grafikler ---- */
+function egri(H){const X=i=>62+i*82,Yy=p=>136-p*1.08,P=H.map((w,i)=>w.o>=2?{x:X(i),y:Yy(yz(w.p/w.n)),p:yz(w.p/w.n)}:null);let s="";[0,50,100].forEach(v=>s+=`<line x1="40" x2="336" y1="${Yy(v)}" y2="${Yy(v)}" stroke="#c9cedb" stroke-width="1" ${v?'stroke-dasharray="3 4"':""}/><text x="34" y="${Yy(v)+4}" text-anchor="end" font-size="12" fill="#5a6277">${v}</text>`);
+  for(let i=1;i<4;i++)if(P[i]&&P[i-1])s+=`<line x1="${P[i-1].x}" y1="${P[i-1].y}" x2="${P[i].x}" y2="${P[i].y}" stroke="#6b3fe0" stroke-width="3.500" stroke-linecap="round"/>`;
+  P.forEach((q,i)=>{s+=`<text x="${X(i)}" y="156" text-anchor="middle" font-size="12.500" fill="#3a4157">${H[i].h[0]}-${H[i].h[1]} ${AYAD}</text>`;if(q)s+=`<circle cx="${q.x}" cy="${q.y}" r="6" fill="#fff" stroke="#6b3fe0" stroke-width="3.500"/><text x="${q.x}" y="${q.y<34?q.y+23:q.y-12}" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2a4a" stroke="#fff" stroke-width="4" paint-order="stroke">%${q.p}</text>`;else s+=`<text x="${X(i)}" y="112" text-anchor="middle" font-size="12" fill="#5a6277">az oyun</text>`});
+  return`<svg viewBox="0 0 356 164" role="img" aria-label="Haftalık gelişim: ${P.map((q,i)=>(i+1)+". hafta "+(q?"yüzde "+q.p:"az oyun")).join(", ")}" font-family="Nunito,sans-serif">${s}</svg>`}
+const cubuk=R=>SIRA.map(k=>{const t=R.T[k],h=hukum(t.yz);return`<div class="ry-c"><div class="ry-cb"><b>${TUR[k].ad}</b><span>${TUR[k].ac}</span></div>${t.yeter?`<div class="ry-yol"><i style="width:${Math.max(3,t.yz)}%;background:${h[1]}"></i></div><div class="ry-cs"><b>%${t.yz}</b><em style="color:${h[1]};background:${h[2]}">${h[0]}</em></div>`:`<div class="ry-cs"><span>Henüz yeterli soru yok</span></div>`}</div>`}).join("");
+const gelisim=H=>{const P=H.filter(w=>w.o>=2).map(w=>yz(w.p/w.n));if(P.length<2)return"Eğri, iki haftada yeterli oyun olunca çizilir.";const f=P[P.length-1]-P[0];if(Math.abs(f)<8&&Math.max(...P)-Math.min(...P)>=15)return"Ay içinde iniş çıkışlar oldu, ay sonunda başladığı düzeye döndü.";return f>=8?`İlk haftaya göre ${f} puan yükseldi.`:f<=-8?`İlk haftaya göre ${-f} puan düştü. Oyunlar her gün başka konudan geldiği için tek başına gerileme anlamına gelmez.`:"Ay boyunca benzer bir düzeyde kaldı."};
+function govde(g,R,ornek){const h=hukum(R.top);return`<div class="ry-bas"><div><b>${ornek?"Örnek çocuk":"Çocuğunuz"}</b>, ${g}. sınıf</div><div>${R.gun} gün oynadı, ${R.n} soru</div></div>
+ <div class="ry-ust"><div class="ry-puan"><strong>${R.top}</strong><span>100 üzerinden</span></div><div><em style="color:${h[1]};background:${h[2]}">${h[0]}</em><p>Soruların %${R.ilk} kadarını ilk denemede buldu.</p></div></div>
+ <h4>Gelişim eğrisi</h4><p class="ry-k">Her hafta ilk denemede bulduğu soruların yüzdesi.</p>${egri(R.H)}<p>${gelisim(R.H)}</p>
+ <h4>Hangi tür sorularda rahat?</h4>${cubuk(R)}
+ <h4>${R.zayif.length?"Destek önerisi":"Destek gereken alan görünmüyor"}</h4>${R.zayif.length?R.zayif.map(k=>`<div class="ry-o"><b>${TUR[k].ad} destek</b>${R.T[k].zor.length?`<p>En çok zorlandığı konular: ${esc(R.T[k].zor.join("; "))}.</p>`:""}<p>${TUR[k].ev}</p></div>`).join(""):`<p>Bütün türlerde rahat. İsterseniz yine 10 soruyla tekrar yapabilirsiniz.</p>`}`}
+const NOT="Bu sonuç yalnız Sayıgo oyunlarındaki cevaplara dayanır. Bir test ya da tanı değildir. Kaygınız varsa öğretmenine danışın.";
+/* ---- pencere ---- */
+const css=document.createElement("style");css.textContent=`#ry{position:fixed;inset:0;z-index:100001;background:#f4f2fb;color:#1b2a4a;overflow:auto;-webkit-overflow-scrolling:touch;font:600 16px/1.45 Nunito,system-ui,sans-serif}
+#ry .ry-ic{max-width:560px;margin:0 auto;padding:12px 14px 40px}#ry .ry-tp{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}#ry h3{margin:0;font-size:21px;color:#1b2a4a}.ry-ka{background:#fff;color:#1b2a4a;border-radius:18px;padding:16px;box-shadow:0 1px 6px rgba(40,30,90,.12);margin-bottom:12px}
+#ry button,.ry-kart button{font:800 16px Nunito,system-ui,sans-serif;min-height:46px;border-radius:14px;border:2px solid #6b3fe0;background:#6b3fe0;color:#fff;padding:8px 14px;cursor:pointer;box-shadow:none;margin:0}#ry button.ik,.ry-kart button.ik{background:#fff;color:#5a2fd0}#ry .ry-dg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#ry .ry-dg button{flex:1 1 150px}
+.ry-r h4{margin:16px 0 4px;font-size:17px;color:#1b2a4a}.ry-r p{margin:4px 0;font-size:15px;color:#1b2a4a}.ry-r .ry-k{color:#5a6277;font-size:14px}.ry-r svg{width:100%;height:auto;display:block}.ry-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:15px}.ry-ust{display:flex;gap:14px;align-items:center;margin-top:10px}.ry-puan{background:#efeafd;border-radius:16px;padding:8px 14px;text-align:center;min-width:104px}.ry-puan strong{display:block;font-size:38px;line-height:1.1;color:#5a2fd0}.ry-puan span{font-size:13px;color:#3a4157}.ry-r em{font-style:normal;font-weight:800;border-radius:10px;padding:3px 10px;display:inline-block}
+.ry-c{margin:10px 0}.ry-cb{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.ry-cb span{font-size:14px;color:#5a6277}.ry-yol{height:16px;border-radius:9px;background:#e6e3f1;overflow:hidden;margin:4px 0}.ry-yol i{display:block;height:100%;border-radius:9px}.ry-cs{display:flex;justify-content:space-between;align-items:center;font-size:15px}.ry-o{border-left:5px solid #6b3fe0;background:#f7f5fe;border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}.ry-n{font-size:13.500px!important;color:#5a6277!important}
+#ry .ry-ib{height:10px;border-radius:6px;background:#ddd8ee;overflow:hidden;margin-bottom:12px}#ry .ry-ib i{display:block;height:100%;background:#6b3fe0}#ry .ry-s{font-size:20px;font-weight:800;line-height:1.35;margin:0 0 8px}#ry .ry-sk{display:grid;gap:10px;margin-top:12px}#ry .ry-sk button{background:#fff;color:#1b2a4a;border-color:#a99be6;font-size:20px;min-height:54px}#ry .ry-sk button.dog{background:#d9f3e3;border-color:#1f8a55}#ry .ry-sk button.yan{background:#fde8e6;border-color:#b5322c;opacity:.75}#ry .ry-ip{min-height:26px;font-size:16px;margin:12px 0 0}
+#ry-print{display:none}@media print{body.ry-bas-p>*{display:none!important}body.ry-bas-p>#ry-print{display:block!important;background:#fff;color:#1b2a4a;font:600 14.500px/1.38 Nunito,sans-serif}body.ry-bas-p{background:#fff!important;margin:0!important;padding:0!important}@page{size:A4;margin:11mm}#ry-print .sy{break-after:page}#ry-print .sy:last-child{break-after:auto}#ry-print h2{font-size:20px;margin:0 0 6px}#ry-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#ry-print .bl{display:flex;justify-content:space-between;border-bottom:2px solid #1b2a4a;padding-bottom:4px;margin-bottom:8px;font-size:14px}#ry-print .iz{display:grid;grid-template-columns:1fr 1fr;gap:3mm}#ry-print .kt{border:1.500px solid #a99be6;border-radius:10px;padding:2.500mm 3mm;break-inside:avoid;display:flex;flex-direction:column;box-sizing:border-box}#ry-print .kt b{font-size:17px;line-height:1.3}#ry-print .kt svg{width:100%;max-height:44mm;margin:1mm 0}#ry-print .ck{display:flex;justify-content:space-between;gap:6px;margin-top:auto;font-size:18px;font-weight:800}#ry-print .ck span{border:1.500px solid #1b2a4a;border-radius:8px;padding:2px 8px;flex:1;text-align:center}#ry-print .ry-r svg{max-width:125mm;margin:0 auto}#ry-print .ry-r h4{margin:9px 0 2px}#ry-print .ry-c{margin:6px 0}}`;document.head.appendChild(css);
+let kut=null;const kapat=()=>{if(kut){kut.remove();kut=null}try{speechSynthesis.cancel()}catch(e){}document.documentElement.style.overflow=""};
+function pencere(bas,ic,geri){if(!kut){kut=document.createElement("div");kut.id="ry";kut.setAttribute("role","dialog");kut.setAttribute("aria-modal","true");document.body.appendChild(kut);document.documentElement.style.overflow="hidden"}kut.innerHTML=`<div class="ry-ic"><div class="ry-tp"><h3>${bas}</h3><button class="ik" data-k>${geri?"Geri":"Kapat"}</button></div>${ic}</div>`;kut.scrollTop=0;kut.querySelector("[data-k]").onclick=geri||kapat;return kut}
+function yazdir(html){let p=document.getElementById("ry-print");if(p)p.remove();p=document.createElement("div");p.id="ry-print";p.innerHTML=html;document.body.appendChild(p);document.body.classList.add("ry-bas-p");const son=()=>{document.body.classList.remove("ry-bas-p");removeEventListener("afterprint",son)};addEventListener("afterprint",son);setTimeout(()=>window.print(),60)}
+const raporK=(g,R,o)=>`<div class="sy"><h2>Sayıgo ${AYAD} raporu</h2><div class="ry-r">${govde(g,R,o)}</div><p class="ry-n">${NOT}</p></div>`;
+const svg=v=>v?`<svg viewBox="0 0 360 170" font-family="Nunito,sans-serif" aria-hidden="true">${v}</svg>`:"";
+function kagit(t,g,th){const L=Q.uret(t,g,th),bir=a=>`<div class="iz">${a.map(([s,i])=>`<div class="kt" style="min-height:${L.some(q=>q.v)?"76mm":"44mm"}"><b>${i+1}. ${esc(s.q)}</b>${svg(s.v)}<div class="ck">${s.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")}</div>`,N=L.map((s,i)=>[s,i]),bas=`<h2>Sayıgo, 10 soruyla pekiştir</h2><div class="bl"><span>${g}. sınıf, ${TUR[t].ad.toLocaleLowerCase("tr")} sorular</span><span>Adım: ______________________</span></div><p>Doğru cevabı yuvarlak içine al.</p>`,grs=t==="g";
+ return(grs?`<div class="sy">${bas}${bir(N.slice(0,6))}</div><div class="sy">${bir(N.slice(6))}</div>`:t==="b"&&L.some(q=>q.v)?`<div class="sy">${bas}<div class="iz">${N.map(([s,i])=>`<div class="kt" style="min-height:42mm"><b>${i+1}. ${esc(s.q)}</b>${svg(s.v).replace("<svg","<svg style='max-height:30mm'")}<div class="ck">${s.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></div>`:`<div class="sy">${bas}${bir(N)}</div>`)+`<div class="sy"><h2>Veli için cevaplar</h2><p>Her doğru 1 puan. Önce ipucunu okuyun, sonra yeniden denesin. 8 ve üstü doğruysa konu pekişmiştir.</p>${L.map((s,i)=>`<p><b>${i+1}. ${esc(s.q)}</b><br>Cevap: <b>${esc(s.a)}</b>. İpucu: ${esc(s.i)}</p>`).join("")}</div>`}
+/* ---- ekranda 10 soru ---- */
+const okut=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/★/g,"yıldız").replace(/×/g," çarpı ").replace(/÷/g," bölü ").replace(/−/g," eksi ").replace(/=/g," eşittir ").replace(/\?$/,""));u.lang="tr-TR";const v=speechSynthesis.getVoices().find(q=>/^tr/i.test(q.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+let sayac=0;const tohumla=()=>Date.now()%1e7+(++sayac);
+function coz(t,g,th,geri,ornek){const L=Q.uret(t,g,th);let i=0,p=0;const sor=()=>{const s=L[i];let dn=0,bt=false;pencere(`${TUR[t].ad} sorular`,`<div class="ry-ib"><i style="width:${i*10}%"></i></div><div class="ry-ka"><p class="ry-k" style="margin:0 0 4px">Soru ${i+1} / 10</p><p class="ry-s">${esc(s.q)}</p>${window.speechSynthesis?`<button class="ik" data-o style="min-height:40px;font-size:15px">🔊 Dinle</button>`:""}${svg(s.v)}<div class="ry-sk">${s.s.map(x=>`<button>${esc(x)}</button>`).join("")}</div><p class="ry-ip" role="status"></p></div>`,geri);
+  const ip=kut.querySelector(".ry-ip"),B=[...kut.querySelectorAll(".ry-sk button")],o=kut.querySelector("[data-o]");if(o)o.onclick=()=>okut(s.q);const ilr=()=>{bt=true;B.forEach(b=>b.disabled=true);const d=document.createElement("button");d.textContent=i<9?"Sonraki soru":"Sonucu gör";d.style.cssText="width:100%;margin-top:12px";d.onclick=()=>{i++;i<10?sor():son()};ip.after(d);d.scrollIntoView({block:"nearest"})};
+  B.forEach((b,k)=>b.onclick=()=>{if(bt||b.classList.contains("yan"))return;dn++;if(s.s[k]===s.a){b.classList.add("dog");p+=dn===1?1:.5;ip.textContent=dn===1?"Doğru, ilk denemede buldun!":"Doğru, bu kez buldun.";try{sfx.good&&sfx.good()}catch(e){}ilr()}else{b.classList.add("yan");if(dn===1)ip.textContent="İpucu: "+s.i;else{B[s.s.indexOf(s.a)].classList.add("dog");ip.textContent="Doğru cevap: "+s.a+". "+s.i;ilr()}}})};
+ const son=()=>{const tam=p>=8,Pk=String(p).replace(".",",");if(!ornek){const k=YIL+"-01|"+g+"|"+t,O=store.pek||(store.pek={}),e=O[k]||{k:0,en:0};O[k]={k:e.k+1,son:p,en:Math.max(e.en,p),z:Date.now()};save()}
+  pencere("Sonuç",`<div class="ry-ka ry-r" style="text-align:center"><p style="font-size:44px;font-weight:800;margin:6px 0">${Pk} / 10</p><p style="font-size:20px;font-weight:800">${tam?"Pekiştirdi! 🌟":"Biraz daha çalışalım"}</p><p>${tam?`${TUR[t].ad} soruları artık daha rahat yapıyor.`:"Yarın yeni 10 soruyla tekrar deneyin. Sorular her seferinde değişir."}</p><p class="ry-k">İlk denemede doğru 1 puan, ikinci denemede yarım puan.</p></div><div class="ry-dg"><button data-y>Yeni 10 soru</button><button class="ik" data-b>Yeni kâğıt bas</button></div>`,geri);kut.querySelector("[data-y]").onclick=()=>coz(t,g,tohumla(),geri,ornek);kut.querySelector("[data-b]").onclick=()=>yazdir(kagit(t,g,tohumla()))};sor()}
+/* ---- örnek veri: hocalar ve henüz oynamayan veliler için ---- */
+function ornekV(g){const zy=["y","b","g","r"][g-1],iki=["r","y","b","g"][g-1],L=[];let h=g*7919;const r=()=>{h=(h*48271)%2147483647;return h/2147483647};for(let d=1;d<=GUN;d++){if(r()<.16)continue;const tp=TG[g][d-1];L.push({d,id:GID[g][d-1],r:[0,1,2,3,4].map(n=>{const k=n===4?"y":tp,z=(k===zy?.42:k===iki?.62:.86)+(d-16)*.008,x=r();return{n,d:x<z?1:x<z+(1-z)*.55?2:3,s:20}})})}return L}
+function ac(g,ornek){const L=ornek?ornekV(g):veri(g),R=hesap(g,L),don=()=>ac(g,ornek);
+ if(!R.yeter&&!ornek){pencere(AYAD+" raporu",`<div class="ry-ka ry-r"><p><b>Henüz yeterli oyun yok.</b></p><p>Rapor, ${AYAD} ayında en az 8 gün oynanınca açılır. Şimdiye kadar ${R.gun} gün oynandı.</p></div><div class="ry-dg"><button class="ik" data-e>Örnek raporu gör</button></div>`);kut.querySelector("[data-e]").onclick=()=>ac(g,1);return}
+ const hed=ornek?SIRA:(R.zayif.length?R.zayif:SIRA.filter(k=>R.T[k].yeter).sort((a,b)=>R.T[a].yz-R.T[b].yz).slice(0,1));
+ pencere(ornek?"Örnek veli raporu":AYAD+" raporu",`${ornek?`<div class="ry-ka ry-r"><p><b>Bu bir örnektir.</b> Sonuçlar uydurmadır, gerçek bir çocuğa ait değildir.</p></div>`:""}<div class="ry-ka ry-r">${govde(g,R,ornek)}<p class="ry-n" style="margin-top:12px">${NOT}</p><div class="ry-dg"><button class="ik" data-p>Raporu yazdır</button></div></div><div class="ry-ka ry-r"><h4 style="margin-top:0">10 soruyla pekiştir</h4><p>${ornek?"Veli burada yalnız çocuğunun zorlandığı türü görür. İnceleme için dördü de açık.":"Sorular, desteğe en çok ihtiyaç duyduğu türden gelir ve her seferinde değişir."}</p>${hed.map(k=>{const e=(store.pek||{})[YIL+"-01|"+g+"|"+k];return`<p style="margin-top:12px"><b>${TUR[k].ad} sorular</b>${e&&!ornek?`, en iyi sonuç ${String(e.en).replace(".",",")} / 10${e.en>=8?", pekiştirdi":""}`:""}</p><div class="ry-dg" style="margin-top:4px"><button data-c="${k}">Ekranda çöz</button><button class="ik" data-y="${k}">Kâğıda bas</button></div>`}).join("")}</div>`);
+ kut.querySelector("[data-p]").onclick=()=>yazdir(raporK(g,R,ornek));kut.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>coz(b.dataset.c,g,tohumla(),don,ornek));kut.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>yazdir(kagit(b.dataset.y,g,tohumla())))}
+window.SAYIGO_RAPOR={ac,hesap,veri,ornekV,kagit,raporK,coz,kapat,TG,GID,yazdir};
+/* ---- veli sekmesi kartı ---- */
+const vs=document.getElementById("tab-veli");if(vs){const k=document.createElement("div");k.className="card stack ry-kart";k.id="rapor-card";const ciz=()=>{const g=+store.grade||1,R=hesap(g,veri(g));k.innerHTML=`<h3>📈 ${AYAD} raporu</h3><p class="muted">${R.yeter?`${R.gun} gün oynandı. Gelişim eğrisi, güçlü yanlar ve destek önerisi hazır.`:`En az 8 gün oynanınca açılır. Şimdiye kadar ${R.gun} gün oynandı.`}</p><button data-a>${R.yeter?"Raporu aç":"Örnek raporu gör"}</button>`;k.querySelector("[data-a]").onclick=()=>ac(+store.grade||1,R.yeter?0:1)};
+ const ilk=vs.firstElementChild;ilk?ilk.after(k):vs.appendChild(k);ciz();if(typeof showTab==="function"){const _s=showTab;showTab=function(t){const r=_s.apply(this,arguments);if(t==="veli")try{ciz()}catch(e){}return r}}}
+/* ---- hocaların inceleme çubuğu ---- */
+const cub=b=>{if(b.querySelector("[data-ry]"))return;const d=document.createElement("div"),n=document.createElement("button");n.type="button";n.dataset.ry=1;n.textContent="Örnek veli raporu ve 10 soru";n.onclick=()=>{const on=b.querySelector("div button.on"),g=on?parseInt(on.textContent):1;ac(g,1)};d.appendChild(n);b.appendChild(d)};
+const bak=()=>{const b=document.getElementById("ocakbar");if(b){cub(b);new MutationObserver(()=>cub(b)).observe(b,{childList:true})}};if(document.readyState==="complete")setTimeout(bak,200);else addEventListener("load",()=>setTimeout(bak,200));
+}catch(e){console.error("RAPOR",e)}})();
 </script>
 <style id="baslik-stil">#play-date{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important;line-height:1.2!important;border-radius:16px!important;min-width:0}#play-date+#btn-quit{flex:none;white-space:nowrap}</style>
 </body></html>
