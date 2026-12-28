@@ -26,7 +26,7 @@ const IK={
  kova:r=>`<g ${st(r)}><path d="M-13-8Q0-27 13-8" fill="none"/><path d="M-14-8H14L10 17H-10Z"/></g>`,
  sandik:r=>`<g ${st("#e3b27a")}><path d="M-18-2V-8Q-18-15-10-15H10Q18-15 18-8V-2Z"/><path d="M-18-2H18V16H-18Z"/><path d="M-4-4H4V5H-4Z" fill="#fff"/></g>`,
  yengec:r=>`<g ${st(r)}><path d="M-11 6L-18 12M-9 10L-14 17M11 6L18 12M9 10L14 17M-10 0L-15-6M10 0L15-6" fill="none"/><circle cx="-15" cy="-10" r="5"/><circle cx="15" cy="-10" r="5"/><ellipse cx="0" cy="5" rx="13" ry="9"/></g><circle cx="-4" cy="2" r="1.700" fill="${INK}"/><circle cx="4" cy="2" r="1.700" fill="${INK}"/>`,
- simit:r=>`<circle r="17" ${st(r)}/><g stroke="${INK}" stroke-width="1.500"><path d="M-12-12L-6-6M12-12L6-6M-12 12L-6 6M12 12L6 6"/></g><circle r="7.500" ${st("#fff")}/>`,
+ simit:r=>`<circle r="17" ${st("#d99a55")}/><circle r="7" ${st("#fff")}/><g fill="#fff3d6">${[0,40,80,120,160,200,240,280,320].map((a,i)=>{const q=a*Math.PI/180,m=i%2?10.300:13.600;return`<circle cx="${(m*Math.cos(q)).toFixed(1)}" cy="${(m*Math.sin(q)).toFixed(1)}" r="1.300"/>`}).join("")}</g>`,
  kaya:r=>`<path d="M-19 15Q-21-2-7-7Q2-18 12-8Q21 0 19 15Z" ${st("#dfe4ec")}/>`,
  capa:r=>`<g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><circle cy="-14" r="4" stroke-width="2.200"/><path d="M0-10V16M-8-4H8M-15 5Q-13 16 0 16Q13 16 15 5"/></g>`,
  mercan:r=>`<path d="M0 17V-4M0 6Q-11 4-11-8M0 2Q11 0 11-12M-11-1Q-16-4-16-10M11-5Q16-7 17-13M0-4Q-3-10-2-17" fill="none" stroke="${INK}" stroke-width="7.500" stroke-linecap="round"/><path d="M0 17V-4M0 6Q-11 4-11-8M0 2Q11 0 11-12M-11-1Q-16-4-16-10M11-5Q16-7 17-13M0-4Q-3-10-2-17" fill="none" stroke="${r}" stroke-width="4" stroke-linecap="round"/>`,
@@ -147,7 +147,7 @@ const RES={yok:()=>"",esya:(o,R)=>{const n=o.L.length,h=R.h/(o.yan?1:n),w=R.w/(o
 K2.RES=RES;
 B.problem=(o,R)=>{const g=o.gen==null?(o.r?.46:0):o.gen,W=R.w*g;let s=o.r?RES[o.r.k](o.r,{x:R.x+4,y:R.y+2,w:W-12,h:R.h-6}):"";const x=R.x+W+(g?10:4),w=R.w-W-(g?14:8),n=o.S.length,h=R.h/n,kw=o.kw||66;o.S.forEach(([q,c],i)=>{const y=R.y+h*(i+.5),L=sar(q,16.5,w-kw-14);if(L.length*20>h+4)hata("problem sorusu sığmadı: "+q);L.forEach((t,j)=>s+=Y(t,x,y+(j-(L.length-1)/2)*20,16.5,{a:"start"}));s+=kut(x+w-kw/2-2,y,kw,Math.min(40,h-6))});return{s,c:o.S.map(q=>q[1]).join(", sonra ")}};
 // ---------- 6 KENDİN KUR ----------
-B.kur=(o,R)=>{let s="",X=R.x+8;const y=R.y+(o.sat2?R.h*.3:R.h/2),kw=o.kw||60,kh=Math.min(42,R.h-4);if(o.den){const D=den(o.den,0,0,24,kw);s+=`<g transform="translate(${X} ${y})">${D.s}</g>`;X+=D.w+16}else for(let i=0;i<(o.n||0);i++){s+=kut(X+kw/2,y,kw,kh);X+=kw+(o.ara||12)}if(o.et){s+=Y(o.et,X+4,y,17,{a:"start"});X+=en(o.et,17)+12;if(R.x+R.w-X-10<70)hata("kur: yazı alanı dar");s+=nk(X,y+10,R.x+R.w-X-10)}if(o.sat2){if(R.h<84)hata("sat2 için 6. kutu en az 134 olmalı");const z=R.y+R.h*.76;s+=Y(o.sat2,R.x+8,z,17,{a:"start"});const x2=R.x+16+en(o.sat2,17);s+=nk(x2,z+8,R.x+R.w-x2-10)}return{s,c:o.c||"Kurala uyan her cevap doğrudur."}};
+B.kur=(o,R)=>{let s="",X=R.x+8;const y=R.y+(o.sat2?R.h*.3:R.h/2)-(o.yaz?6:0),kw=o.kw||60,kh=Math.min(o.yaz?33:42,R.h-4);if(o.den){const D=den(o.den,0,0,24,kw);s+=`<g transform="translate(${X} ${y})">${D.s}</g>`;X+=D.w+16}else for(let i=0;i<(o.n||0);i++){s+=kut(X+kw/2,y,kw,kh)+(o.yaz?Y(o.yaz[i],X+kw/2,y+kh/2+11,14):"");X+=kw+(o.ara||12)}if(o.et){s+=Y(o.et,X+4,y,17,{a:"start"});X+=en(o.et,17)+12;if(R.x+R.w-X-10<70)hata("kur: yazı alanı dar");s+=nk(X,y+10,R.x+R.w-X-10)}if(o.sat2){if(R.h<84)hata("sat2 için 6. kutu en az 134 olmalı");const z=R.y+R.h*.76;s+=Y(o.sat2,R.x+8,z,17,{a:"start"});const x2=R.x+16+en(o.sat2,17);s+=nk(x2,z+8,R.x+R.w-x2-10)}return{s,c:o.c||"Kurala uyan her cevap doğrudur."}};
 B.kurciz=(o,R)=>{const w=o.w||R.w*.52;let s=kut(R.x+w/2+4,R.y+R.h/2,w,R.h-2,{d:"6 5",k:1.8,c:"#7d8aa5"});if(o.izgara){const u=o.u||18,C=Math.floor((w-8)/u),Q=Math.floor((R.h-8)/u),x=R.x+4+(w-C*u)/2,y=R.y+(R.h-Q*u)/2;for(let i=0;i<=C;i++)s+=cz(x+i*u,y,x+i*u,y+Q*u,{k:.7,c:"#9aa6bd"});for(let i=0;i<=Q;i++)s+=cz(x,y+i*u,x+C*u,y+i*u,{k:.7,c:"#9aa6bd"})}const x=R.x+w+18;(o.et||[]).forEach((t,i)=>{const y=R.y+R.h*(i+.5)/o.et.length;s+=Y(t,x,y,17,{a:"start"})+nk(x+en(t,17)+8,y+9,R.x+R.w-x-en(t,17)-16)});return{s,c:o.c||"Kurala uyan her çizim doğrudur."}};
 // ---------- sayfa ----------
 const tum=e=>[e.t].concat(e.S?e.S.map(q=>q[0]):[],(JSON.stringify([e.L||0,e.K||0]).match(/"[^"]* [^"]*"/g)||[])).join(" ");
@@ -156,7 +156,7 @@ const blok1=(e,i,x,y,w,h,kim)=>{const yar=w<500,fs=yar?16.5:18,L=sar(e.t,fs,w-66
 const okti=(x,y,s)=>{try{if(typeof OKTI_SVG!=="undefined"&&OKTI_SVG.happy)return`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 410 420">${OKTI_SVG.happy}</svg>`}catch(e){}return N("ahtapot",x+s/2,y+s/2,s,4)};
 K2.y={Y,YL,sar,en,kut,cz,nk,N,diz,den,kes,st,saat,kesSek,cocuk,kav,oge,hes,coz,hata,INK,MOR,RK,IK};
 K2.say=(g,d)=>K2.L[g]&&K2.L[g][d];
-K2.gun=ds=>{const m=+String(ds).slice(5,7),d=+String(ds).slice(8,10);return m>1?m*100+d:d};K2.g=0;K2.akt=1;K2.son=[];K2.kur=(g,d)=>{K2.g=g;K2.akt=d>100?Math.floor(d/100):1;const S=K2.say(g,d);if(!S)return null;if(S.e.length!==6)hata("6 etkinlik olmalı");if(new Set(S.e.map(e=>e.k)).size<6)hata("aynı soru tipi iki kez: "+S.e.map(e=>e.k));const H=S.o.h||[162,146,254,146,100],G=10;if(H.reduce((a,b)=>a+b,0)>814)hata("sayfa taştı: "+H);let y=103,s=Y("Sayıgo",42,48,34,{a:"start",f:MOR,w:900})+Y(`${g}. sınıf, ${S.konu}`,42,78,16.5,{a:"start"})+Y("Adım:",430,78,16.5,{a:"start"})+cz(482,86,702,86,{k:1.4})+cz(42,94,702,94,{k:3.2,c:MOR});if(en(`${g}. sınıf, ${S.konu}`,16.5)>375)hata("konu uzun");const c=[],kat=(i,x,yy,w,h)=>{let r;try{r=blok(S.e[i],i,x,yy,w,h)}catch(e){throw Error(`${g}/${d} etkinlik ${i+1}: ${e.message}`)}s+=r.s;K2.son[i]=r.s;c.push(r.c);if(!r.c)hata(`${g}/${d} etkinlik ${i+1}: cevap boş`)};kat(0,42,y,660,H[0]);y+=H[0]+G;kat(1,42,y,660,H[1]);y+=H[1]+G;const sol=S.o.sol||325;kat(2,42,y,sol,H[2]);kat(3,42+sol+G,y,660-sol-G,H[2]);y+=H[2]+G;kat(4,42,y,660,H[3]);y+=H[3]+G;kat(5,42,y,660,H[4]);y+=H[4];
+K2.gun=ds=>{const m=+String(ds).slice(5,7),d=+String(ds).slice(8,10);return m>1?m*100+d:d};K2.g=0;K2.akt=1;K2.son=[];K2.kur=(g,d)=>{K2.g=g;K2.akt=d>100?Math.floor(d/100):1;const S=K2.say(g,d);if(!S)return null;if(S.e.length!==6)hata("6 etkinlik olmalı");if(new Set(S.e.map(e=>e.k)).size<6)hata("aynı soru tipi iki kez: "+S.e.map(e=>e.k));const H=(S.o.h||[162,146,254,146,100]).slice(),G=10;{let bos=814-H.reduce((a,b)=>a+b,0);[0,1].forEach(i=>{const e=S.e[i],n=e.L&&(e.k==="sozcuk"?e.L.length:e.k==="satir"?Math.ceil(e.L.length/(e.C||1)):0);if(n>2&&bos>0){const ek=Math.min(bos,Math.max(0,Math.ceil(n*(e.k==="sozcuk"?42:40)+44-H[i])));H[i]+=ek;bos-=ek}})}if(H.reduce((a,b)=>a+b,0)>814)hata("sayfa taştı: "+H);let y=103,s=Y("Sayıgo",42,48,34,{a:"start",f:MOR,w:900})+Y(`${g}. sınıf, ${S.konu}`,42,78,16.5,{a:"start"})+Y("Adım:",430,78,16.5,{a:"start"})+cz(482,86,702,86,{k:1.4})+cz(42,94,702,94,{k:3.2,c:MOR});if(en(`${g}. sınıf, ${S.konu}`,16.5)>375)hata("konu uzun");const c=[],kat=(i,x,yy,w,h)=>{let r;try{r=blok(S.e[i],i,x,yy,w,h)}catch(e){throw Error(`${g}/${d} etkinlik ${i+1}: ${e.message}`)}s+=r.s;K2.son[i]=r.s;c.push(r.c);if(!r.c)hata(`${g}/${d} etkinlik ${i+1}: cevap boş`)};kat(0,42,y,660,H[0]);y+=H[0]+G;kat(1,42,y,660,H[1]);y+=H[1]+G;const sol=S.o.sol||325;kat(2,42,y,sol,H[2]);kat(3,42+sol+G,y,660-sol-G,H[2]);y+=H[2]+G;kat(4,42,y,660,H[3]);y+=H[3]+G;kat(5,42,y,660,H[4]);y+=H[4];
  s+=Y("Bugün en çok hangi soruyu sevdin? Numarasını yaz:",42,1008,14.5,{a:"start"})+cz(42+en("Bugün en çok hangi soruyu sevdin? Numarasını yaz:",14.5)+8,1015,42+en("Bugün en çok hangi soruyu sevdin? Numarasını yaz:",14.5)+48,1015,{k:1.4})+okti(642,978,60);
  let v=Y("Veli için",42,48,32,{a:"start",f:MOR,w:900})+Y(`${S.konu[0].toLocaleUpperCase("tr")+S.konu.slice(1)}${/[?!]$/.test(S.konu)?" Cevaplar":", cevaplar"}`,42,78,16.5,{a:"start"})+cz(42,94,702,94,{k:3.2,c:MOR})+Y("Cevap",84,120,16.5,{a:"start",f:MOR})+Y("Neye bakmalı?",318,120,16.5,{a:"start",f:MOR});let vy=138;S.e.forEach((e,i)=>{if(!e.b)hata(`${g}/${d} etkinlik ${i+1}: "Neye bakmalı" yok`);const A=YL(c[i],84,vy+22,15.5,216,{w:800}),Q=YL(e.b,318,vy+22,15.5,380,{w:600});v+=cz(42,vy+4,702,vy+4,{k:1,c:"#cfcadf"})+Y(i+1,54,vy+22,16.5)+A.s+Q.s;vy+=Math.max(A.h,Q.h)+22});v+=cz(42,vy+4,702,vy+4,{k:1,c:"#cfcadf"})+okti(642,978,60);if(vy>960)hata("veli sayfası taştı");
  const tam=q=>`<svg class="k2svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 1052" font-family="Nunito, sans-serif"><rect width="744" height="1052" fill="#fff"/>${q}</svg>`;return{on:tam(s),arka:tam(v),c,konu:S.konu}};
@@ -247,7 +247,7 @@ F.don=(y,t)=>(x,V,w,h)=>{const s=Math.min(h,36);return bal(x-34,V,s,ACI[y])+ok(x
 B.cizili=(o,R)=>{const w=R.w/o.L.length;return{s:o.L.map(([n,c],i)=>{const C=5,r=Math.ceil(n/C),s=Math.min((w-24)/C,(R.h-44)/r),X=R.x+w*(i+.5)-s*C/2;let q="";for(let k=0;k<n;k++){const a=X+(k%C+.5)*s,b=R.y+(Math.floor(k/C)+.5)*s;q+=N("balik",a,b,s*.88,i)+(k>=n-c?cz(a-s*.34,b-s*.34,a+s*.34,b+s*.34,{k:3,c:"#c0392b"}):"")}return q+kut(R.x+w*(i+.5),R.y+R.h-18,54,35)}).join(""),c:o.L.map(q=>q[0]-q[1]).join(", ")}};
 B.cubukislem=(o,R)=>{const h=R.h/o.L.length;return{s:o.L.map(([t,n],i)=>Y(t+" =",R.x+R.w*.36,R.y+h*(i+.5),30)+F.bosrakam(n)(R.x+R.w*.76,R.y+h*(i+.5),80,h-10)).join(""),c:o.L.map(q=>q[1]).join(", ")}};
 B.hedef=(o,R)=>{const h=R.h/o.L.length;return{s:o.L.map(([b,u,k],i)=>{const V=R.y+h*(i+.5);let X=R.x+90,s=N("balik",R.x+18,V,30,i)+Y(b,R.x+58,V,20);for(let j=0;j<u+k;j++){const w=j<u?74:26;s+=`<path d="M${X} ${V+9}Q${X+w/2} ${V-(j<u?24:14)} ${X+w} ${V+9}" fill="none" stroke="#e0651f" stroke-width="2.400"/>`+Y(j<u?"10":"1",X+w/2,V+(j<u?1:-9),j<u?14:12);X+=w}return s+cz(R.x+84,V+10,X+6,V+10,{k:2})+kut(R.x+R.w-50,V,64,Math.min(36,h-4))}).join(""),c:o.L.map(([b,u,k])=>b+u*10+k).join(", ")}};
-F.cetvel=(a,b,n)=>(x,y,w,h)=>{const u=(w-20)/n,X=x-w/2+10,V=y+h*.08;let s=`<rect x="${X-8}" y="${V}" width="${w-4}" height="26" rx="4" ${st("#fff1d6",1.7)}/>`;for(let i=0;i<=n;i++)s+=cz(X+i*u,V,X+i*u,V+7,{k:1.4})+Y(i,X+i*u,V+16,11.5);return s+F.balikboy(b-a,u,a)(X+(a+b)/2*u,V-13)+cz(X+a*u,V-24,X+a*u,V,{k:1.1,d:"2 3"})+cz(X+b*u,V-24,X+b*u,V,{k:1.1,d:"2 3"})};
+F.cetvel=(a,b,n)=>(x,y,w,h)=>{const u=(w-26)/n,X=x-w/2+11,V=y+h*.08;let s=`<rect x="${X-8}" y="${V}" width="${w-4}" height="26" rx="4" ${st("#fff1d6",1.7)}/>`;for(let i=0;i<=n;i++)s+=cz(X+i*u,V,X+i*u,V+7,{k:1.4})+Y(i,X+i*u,V+16,11.5);return s+F.balikboy(b-a,u,a)(X+(a+b)/2*u,V-13)+cz(X+a*u,V-24,X+a*u,V,{k:1.1,d:"2 3"})+cz(X+b*u,V-24,X+b*u,V,{k:1.1,d:"2 3"})};
 B.cetveller=(o,R)=>{const w=R.w/o.L.length;return{s:o.L.map(([a,b],i)=>F.cetvel(a,b,10)(R.x+w*(i+.5),R.y+(R.h-42)/2,w-12,R.h-46)+kut(R.x+w*(i+.5)-10,R.y+R.h-19,54,36)+Y("cm",R.x+w*(i+.5)+36,R.y+R.h-19,17)).join(""),c:o.L.map(([a,b])=>b-a+" cm").join(", ")}};
 })();
 ;(function(){const K=KAGIT2,B=K.B12,F=K.F,{Y,en,kut,cz,N,diz,st,hata,INK,RK,kav}=K.y;
@@ -281,7 +281,7 @@ B.resim=(o,R)=>({s:o.alt?o.ciz({x:R.x,y:R.y,w:R.w,h:R.h-42})+Z.alt(R,o.alt,o.kw)
 B.resim2=B.resim3=B.resim4=B.resim;
 // üstte resim, altta cümleler; biri yanlış
 B.kartyan=(o,R)=>{const al=o.alt===false?0:42,fs=o.fs||15.5,M=o.L.map(t=>sar(t,fs,R.w-28)),lh=M.reduce((a,m)=>a+m.length*fs*1.2+9,0);if(!o.ciz&&R.h-al-lh-2>=6)R=Object.assign({},R,{y:R.y+6,h:R.h-6});const ch=R.h-al-lh-2;if(ch<(o.ciz?40:0))hata("kartyan yer kalmadı "+ch);const ya=o.yay?Math.min(16,ch/M.length):0;let s=o.ciz?o.ciz({x:R.x+4,y:R.y,w:R.w-8,h:ch-4}):"",y=R.y+(o.yay?(ch-ya*M.length)/2:ch);M.forEach(m=>{const h=m.length*fs*1.2+5+ya;s+=kut(R.x+R.w/2,y+h/2,R.w-6,h,{k:1.4,r:7,f:"#f7f9fc"});m.forEach((t,j)=>s+=Y(t,R.x+14,y+h/2+(j-(m.length-1)/2)*fs*1.2,fs,{a:"start"}));y+=h+4});if(al)s+=Z.alt(R,o.alt||"Doğrusu ne?",o.kw||76);return{s,c:o.cev||`${o.L[o.yan]}${/[.!?]$/.test(o.L[o.yan])?"":"."} Bu yanlış, doğrusu ${o.dogru}.`}};
-B.satir=(o,R)=>{const C=o.C||1,r=Math.ceil(o.L.length/C),w=R.w/C,h=R.h/r,fs=o.fs||17,kw=o.kw||60;let s="";o.L.forEach(([t],i)=>{const x=R.x+w*(i%C)+6,y=R.y+h*(Math.floor(i/C)+.5),L=sar(t,fs,w-kw-26);if(L.length*fs*1.2>h+3)hata("satır sığmadı: "+t);L.forEach((q,j)=>s+=Y(q,x,y+(j-(L.length-1)/2)*fs*1.2,fs,{a:"start"}));s+=kut(x+w-kw/2-14,y,kw,Math.min(36,h-6))});return{s,c:o.L.map(q=>q[1]).join(", ")}};
+B.satir=(o,R)=>{const C=o.C||1,r=Math.ceil(o.L.length/C),w=R.w/C,h=R.h/r,fs=o.fs||17,kw=o.kw||60;let s="";o.L.forEach(([t],i)=>{const x=R.x+w*(i%C)+6,y=R.y+h*(Math.floor(i/C)+.5),L=sar(t,fs,w-kw-26);if(L.length*fs*1.2>h+3)hata("satır sığmadı: "+t);L.forEach((q,j)=>s+=Y(q,x,y+(j-(L.length-1)/2)*fs*1.2,fs,{a:"start"}));s+=kut(x+w-kw/2-14,y,kw,Math.min(36,h-4))});return{s,c:o.L.map(q=>q[1]).join(", ")}};
 B.yanlis=(o,R)=>{const C=o.C||2,r=Math.ceil(o.L.length/C),al=o.alt===false?0:44,w=R.w/C,h=(R.h-al)/r;let s="";o.L.forEach((q,i)=>{const x=R.x+w*(i%C),y=R.y+h*Math.floor(i/C),lh=q.y?26:0;s+=`<rect x="${x+3}" y="${y+2}" width="${w-6}" height="${h-5}" rx="10" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`+(o.yanda?q.c({x:x+8,y:y+5,w:w*.46,h:h-11})+sig(q.y,x+w*.74,y+h/2,o.fs||17,w*.46):q.c({x:x+10,y:y+7,w:w-20,h:h-15-lh})+(q.y?sig(q.y,x+w/2,y+h-18,o.fs||17,w-16):""))});if(al){const t=o.alt||"Doğrusu kaç?",kw=o.kw||70,T=en(t,17)+kw+10;s+=Y(t,R.x+R.w/2-T/2,R.y+R.h-18,17,{a:"start"})+kut(R.x+R.w/2+T/2-kw/2,R.y+R.h-18,kw,34)}return{s,c:o.cev||`${o.yan+1}. kart yanlış, ${o.dogru} olmalı.`}};
 // ---------- ışık kodu: [baklava,] yıldız, çubuk, nokta ----------
 const isr=(t,x,y,s)=>t===3?`<path d="M${x} ${y-s*.46}L${x+s*.36} ${y}L${x} ${y+s*.46}L${x-s*.36} ${y}Z" ${st("#ff9e7a",1.7)}/>`:t===2?N("yildiz",x,y,s,0):t===1?`<rect x="${x-s*.13}" y="${y-s*.45}" width="${s*.26}" height="${s*.9}" rx="${s*.12}" ${st("#8fd0f0",1.6)}/>`:`<circle cx="${x}" cy="${y}" r="${s*.2}" fill="${INK}"/>`;
@@ -494,7 +494,7 @@ S(1,10,"yön ve konum",[
 {t:"Balık için iki adımlık bir yol yaz. Arkadaşın çizsin.",k:"kur",n:0,et:"Yolum:",b:"Yolunda hem sayı hem yön var mı?"}]);
 
 S(1,11,"sayma, birleştirme ve ayırma",[
-{t:"Sürüdeki hayvanları say. Şifreyi kutulara yaz.",k:"karisik",cizgi:false,u:40,sw:170,G:[["balik","yengec","balik","kaplumbaga","balik","yengec","balik"],["kaplumbaga","balik","yengec","balik","yengec","balik","kaplumbaga"],["yengec","balik","kaplumbaga","balik","yengec","yengec","balik"]],sor:["balik","yengec","kaplumbaga"],renk:{balik:1,yengec:2,kaplumbaga:3},ad:{balik:"balık",yengec:"yengeç",kaplumbaga:"kaplumbağa"},b:"Bir türü bitirmeden ötekine geçmesin."},
+{t:"Sürüdeki hayvanları say. Sayılarını kutulara yaz.",k:"karisik",cizgi:false,u:40,sw:170,G:[["balik","yengec","balik","kaplumbaga","balik","yengec","balik"],["kaplumbaga","balik","yengec","balik","yengec","balik","kaplumbaga"],["yengec","balik","kaplumbaga","balik","yengec","yengec","balik"]],sor:["balik","yengec","kaplumbaga"],renk:{balik:1,yengec:2,kaplumbaga:3},ad:{balik:"balık",yengec:"yengeç",kaplumbaga:"kaplumbağa"},b:"Bir türü bitirmeden ötekine geçmesin."},
 {t:"Alttaki iki sayı birleşince üstteki çıkıyor. Boşları yaz.",k:"ucgen",L:[["?",5,3],["?",9,4],["?",7,3],["?",8,6]],b:"Büyük sayıdan başlayıp üstüne sayıyor mu?"},
 {t:"Birlikte kaç eder? Çizgiyle birleştir.",k:"esle",w:118,sol:["5 ile 4","3 ile 8","6 ile 6","10 ile 5"],sag:["11","15","9","12"],es:[2,0,3,1],b:"Parmakla saymak serbest. Sonucu yanına yazabilir."},
 {t:"Yanlış cümleyi bul, doğru sayıyı yaz.",k:"bozukislem",L:["6 ile 2 birlikte 8 eder","9'dan 4 gidince 6 kalır","5 ile 5 birlikte 10 eder","7'den 3 gidince 4 kalır"],yan:1,dogru:5,c:"9'dan 4 gidince 6 kalır (yanlış). 5 kalır.",b:"Geri sayarken 9'u da saymış olabilir."},
@@ -565,7 +565,7 @@ S(1,19,"istenen kadar sayma",[
 {t:"Balıkçının istediği sayıya ulaş. Kaç balık daha gerekir?",k:"ag",L:[[6,9],[8,12],[7,13]],b:"6'dan sonra 7, 8, 9 diye üstüne saysın."},
 {t:"Tam 13 balık boya.",k:"ciz",P:Array.from({length:20},(q,i)=>["balik",12+(i%5)*19,13+Math.floor(i/5)*25,46,"#fff"]),c:"13 balık boyanır, 7 balık boş kalır",b:"13'e gelince duruyor mu? Boş kalanı da saydırın."},
 {t:"Sayısı yanlış yazılan balık grubunu bul.",k:"bozukresim",C:2,L:[{o:{n:7,res:"balik",C:4},y:"7"},{o:{n:10,res:"balik",C:5},y:"10"},{o:{n:9,res:"balik",C:5},y:"8"},{o:{n:12,res:"balik",C:5},y:"12"}],yan:2,dogru:9,c:"3. grup yanlış, 9 olmalı.",b:"Balıkların üstüne nokta koyarak saysın."},
-{t:"Ağda 15 balık var. Balıkçı ağda 11 balık kalsın istiyor.",k:"problem",r:{k:"esya",L:[{res:"balik",n:15,C:5,r:1}],s:32},S:[["Kaç balık bırakmalı?",4],["Sonra 2 balık daha gelirse kaç balık olur?",13]],b:"15'ten geriye 14, 13, 12, 11 diye saysın."},
+{t:"Ağda 15 balık var. Balıkçı ağda 11 balık kalsın istiyor.",k:"problem",r:{k:"esya",L:[{res:"balik",n:15,C:5,r:1}],s:32},S:[["Kaç balığı denize bırakmalı?",4],["Sonra 2 balık daha gelirse kaç balık olur?",13]],b:"15'ten geriye 14, 13, 12, 11 diye saysın."},
 {t:"Bir sayı yaz. Arkadaşın o kadar balık çizsin.",k:"kurciz",w:430,et:["Sayım:"],b:"Çizilen balık sayısı yazılan sayıyla aynı mı?"}]);
 
 S(1,20,"aynısını ekleme ve 1 fazlası",[
@@ -573,13 +573,13 @@ S(1,20,"aynısını ekleme ve 1 fazlası",[
 {t:"Boş kareleri doldur.",k:"ikisatir",ad:["Sayı","Aynısını ekle"],lw:140,A:[1,2,4,5,7,8],D:[2,4,8,10,14,16],bos:[[1,1],[1,2],[0,3],[1,4],[0,5]],b:"10'un yarısı kaç diye sorun: 5 ile 5."},
 {t:"Öbür yana da aynı sayıda yıldız çiz.",k:"ciz",C:[[2,3,96,44],[2,53,96,44]],Z:[[50,3,50,47],[50,53,50,97]],P:[["yildiz",12,15,30,0],["yildiz",26,15,30,0],["yildiz",38,15,30,0],["yildiz",19,35,30,0],["yildiz",33,35,30,0],["yildiz",10,64,30,1],["yildiz",20,64,30,1],["yildiz",30,64,30,1],["yildiz",40,64,30,1],["yildiz",12,85,30,1],["yildiz",25,85,30,1],["yildiz",38,85,30,1]],c:"Üste 5, alta 7 yıldız",b:"Çizdikten sonra iki yanı da saydırın."},
 {t:"Yanlış cümleyi bul, doğru sayıyı yaz.",k:"bozukislem",L:["2 ile 2 birlikte 4 eder","6 ile 6 birlikte 12 eder","7 ile 7 birlikte 15 eder","9'un 1 fazlası 10 eder"],yan:2,dogru:14,c:"7 ile 7 birlikte 15 değil, 14 eder.",b:"6 ile 6 on iki ise 7 ile 7 iki fazlasıdır."},
-{t:"Balon balığı 4 kabarcık yuttu. Sonra yuttuğu kadar daha yuttu.",k:"problem",r:{k:"sahne",P:[["balik",20,50,78,0],["inci",52,30,28],["inci",66,30,28],["inci",52,68,28],["inci",66,68,28]]},S:[["Kaç kabarcık yuttu?",8],["1 kabarcık daha yutarsa kaç olur?",9]],b:"\"Yuttuğu kadar daha\" ne demek, kendi sözüyle anlatsın."},
+{t:"Balon balığı 4 kabarcık yuttu. Sonra yuttuğu kadar daha yuttu.",k:"problem",r:{k:"sahne",P:[["balik",20,50,78,0],["inci",52,30,28],["inci",66,30,28],["inci",52,68,28],["inci",66,68,28]]},S:[["Toplam kaç kabarcık yuttu?",8],["1 kabarcık daha yutarsa kaç olur?",9]],b:"\"Yuttuğu kadar daha\" ne demek, kendi sözüyle anlatsın."},
 {t:"Bir sayı seç, aynısını ekle. Arkadaşına sor.",k:"kur",den:"? ile ? birlikte ? eder",kw:56,b:"İlk iki kutuda aynı sayı var mı?"}]);
 
 S(1,21,"küple boy ölçme",[
 {t:"Yosunların boyu kaç küp? Say, yaz.",k:"yosun",L:[4,7,5,8],b:"Küpleri alttan başlayarak saysın."},
 {t:"Küpleri karşılaştır, boşları yaz.",k:"islem",C:1,fs:20,L:["6 küplük yosun, 4 küplük yosundan ? küp uzun","5 küplük yosun, 8 küplük yosundan ? küp kısa"],cev:[2,3],b:"İki kuleyi parmağıyla yan yana hayal etsin, artanı saysın."},
-{t:"Yan yana iki kule boya. Biri 3, biri 6 küp olsun.",k:"noktali",kare:1,u:26,cev:"3 ve 6 karelik iki kule",b:"İki kule de aynı çizgiden başlıyor mu?"},
+{t:"Yan yana iki kule boya. Biri 3, biri 6 küp olsun.",k:"noktali",kare:1,u:22,cev:"3 ve 6 karelik iki kule",b:"İki kule de aynı çizgiden başlıyor mu?"},
 {t:"Boyu yanlış yazılan yosunu bul.",k:"bozukresim",C:2,L:[{o:{f:F.yosun(5,5,11)},y:"5 küp"},{o:{f:F.yosun(3,3,11)},y:"3 küp"},{o:{f:F.yosun(4,4,11)},y:"4 küp"},{o:{f:F.yosun(5,5,11)},y:"6 küp"}],yan:3,dogru:"5 küp",c:"4. yosun yanlış, 5 küp olmalı.",b:"Küplere tek tek dokunsun."},
 {t:"Yosun dün 6 küp boyundaydı. Bugün 9 küp oldu.",k:"problem",r:{k:"f",f:(x,y,w,h)=>F.yosun(6,6,9)(x-w*.24,y,w,h)+F.yosun(9,9,9)(x+w*.2,y,w,h)},S:[["Kaç küp uzadı?",3],["2 küp daha uzarsa kaç küp olur?",11]],b:"Uzun yosunda fazla olan küpleri göstersin."},
 {t:"Bir yosun çiz, boyunu yaz. Arkadaşın 2 küp uzununu çizsin.",k:"kurciz",izgara:1,u:16,w:400,et:["Boyu:"],b:"Arkadaşının yosunu 2 küp uzun mu?"}],{h:[180,122,236,150,122]});
@@ -602,7 +602,7 @@ S(1,23,"direkler ve aralıklar",[
 
 S(1,24,"rakamları tanıma",[
 {t:"Bu rakamlar çubuktan yapıldı. Her birinde kaç çubuk var?",k:"cubuk",L:[4,5,2,6,8],b:"Çubuklara dokunarak saysın."},
-{t:"Çubuk sayılar sırada. Eksik sayıları yaz.",k:"cubuksira",L:[3,4,5,6,7,8,9],bos:[2,4],b:"Çubuk rakamları normal rakam gibi okuyabiliyor mu?"},
+{t:"Çubuktan sayılar sırayla dizildi. Eksik sayıları yaz.",k:"cubuksira",L:[3,4,5,6,7,8,9],bos:[2,4],b:"Çubuk rakamları normal rakam gibi okuyabiliyor mu?"},
 {t:"Kabukları say. Sayıyı boş çubukları boyayarak yaz.",k:"cubukciz",L:[[9,"kabuk"],[5,"kabuk"]],c:"9 ve 5",b:"9'da 6, 5'te 5 çubuk boyanır."},
 {t:"Adı yanlış yazılan rakamı bul.",k:"bozukresim",C:2,L:[{o:{f:F.rakam(6)},y:"altı"},{o:{f:F.rakam(3)},y:"üç"},{o:{f:F.rakam(9)},y:"altı"},{o:{f:F.rakam(2)},y:"iki"}],yan:2,dogru:"dokuz",c:"3. rakam yanlış, dokuz olmalı.",b:"6 ile 9 birbirinin tersi gibi durur, sık karışır."},
 {t:"1 yazmak için 2 çubuk, 7 yazmak için 3 çubuk gerekir.",k:"problem",r:{k:"f",f:(x,y,w,h)=>F.rakam(1)(x-w*.2,y,w,h)+F.rakam(7)(x+w*.2,y,w,h)},S:[["17 yazmak için kaç çubuk gerekir?",5],["11 yazmak için kaç çubuk gerekir?",4]],b:"Kürdanlarla yaparak bulabilir."},
@@ -625,12 +625,12 @@ S(1,26,"konteyner sayma",[
 {t:"Üç sütunlu bir gemi çiz. Arkadaşın konteynerlerini saysın.",k:"kurciz",w:400,et:["Hepsi:"],b:"Sütunlar birbirinden ayrı görünüyor mu?"}],{h:[180,136,246,146,104]});
 
 S(1,27,"geriye düşünme",[
-{t:"Okti'nin iniş adımlarını say, yaz.",k:"zipla",a:2,son:14,L:[[8,13,"ahtapot"],[3,9,"ahtapot"]],c:"5 adım, 6 adım",b:"Sayılar aşağı doğru büyür: Okti indikçe düğümün sayısı artar."},
+{t:"Okti kaç adım attı? Say, yaz.",k:"zipla",a:2,son:14,L:[[8,13,"ahtapot"],[3,9,"ahtapot"]],c:"5 adım, 6 adım",b:"Sayılar aşağı doğru büyür: Okti indikçe düğümün sayısı artar."},
 {t:"Okti hangi sayıdan başladı? Boş kutuya yaz.",k:"makine",C:2,L:[["?","3 geri",7],["?","2 ileri",9],["?","5 geri",6],["?","4 ileri",12]],cev:[10,7,11,8],b:"Oku tersine çevirsin: 3 geri gittiyse, dönmek için 3 ileri."},
 {t:"Okti'nin geldiği yolu geriye çiz. Başladığı sayıyı yuvarlak içine al.",k:"dogruciz",a:0,son:12,L:[["4 geri gitti, 5'e vardı.",9],["6 ileri gitti, 8'e vardı.",2]],b:"Vardığı sayıdan başlayıp ters yöne gitsin."},
 {t:"Başlangıcı yanlış yazılan cümleyi bul.",k:"bozukislem",L:["8'den 2 ileri gitti: 10","9'dan 3 geri gitti: 6","7'den 4 ileri gitti: 12","5'ten 1 geri gitti: 4"],yan:2,soru:"Hangi sayıdan başladı?",kw:54,c:"7'den 4 ileri 12 değil 11 eder. 12'ye varmak için 8'den başlamalı.",b:"Varılan sayıdan 4 geri sayarak bulsun."},
-{t:"Okti 4 düğüm indi, sonra 2 düğüm daha indi. 9. düğüme vardı.",k:"problem",r:{k:"sahne",P:[["ahtapot",50,50,84,4]]},S:[["Toplam kaç düğüm indi?",6],["Hangi düğümden başladı?",3]],b:"İndikçe sayı büyüdü. 9'dan 6 düğüm geri saysın."},
-{t:"Bir sayı tut, adımını söyle. Arkadaşın tuttuğunu bulsun.",k:"kur",n:0,et:"Kaç adım gitti:",sat2:"Nereye vardı:",c:"Varılan sayıdan ters yöne gidilince bulunur.",b:"Tuttuğu sayıyı kâğıdın arkasına yazıp saklasın."}],{h:[184,138,226,126,134]});
+{t:"Düğümler yukarıdan aşağıya numaralı. Okti önce 4, sonra 2 düğüm indi ve 9. düğüme vardı.",k:"problem",r:{k:"sahne",P:[["ahtapot",50,48,72,4]]},S:[["Toplam kaç düğüm indi?",6],["Hangi düğümden başladı?",3]],b:"İndikçe sayı büyüdü. 9'dan 6 düğüm geri saysın."},
+{t:"Bir sayı tut, ondan adım at. Arkadaşın tuttuğun sayıyı bulsun.",k:"kur",n:0,et:"Kaç adım gitti:",sat2:"Nereye vardı:",c:"Varılan sayıdan ters yöne gidilince bulunur.",b:"Tuttuğu sayıyı kâğıdın arkasına yazıp saklasın."}],{h:[176,130,220,150,134]});
 
 S(1,28,"onluk, birlik ve komşu sayılar",[
 {t:"Bir dizide 10 boncuk var. Sayıları yaz.",k:"onluk",L:[13,17,11,20],b:"Dolu diziyi tek tek saymadan 10 diyor mu?"},
@@ -657,11 +657,11 @@ S(1,30,"uzunluk karşılaştırma",[
 {t:"Üç balığın boyunu yaz. Arkadaşın kısadan uzuna dizsin.",k:"kur",n:3,et:"Sıralı:",b:"Üç sayı birbirinden farklı mı?"}]);
 
 S(1,31,"çiftler, fazlası ve eksiği",[
-{t:"Eşleştir. Eşi olmayan kaç balık var? Say, yaz.",k:"ciftler",L:[[6,4,"balik","kabuk"],[7,6,"balik","kabuk"],[8,3,"balik","kabuk"]],b:"Her balığı altındaki kabukla çizgiyle eşlesin."},
+{t:"Balıkları kabuklarla eşleştir. Kaç balık eşsiz kaldı?",k:"ciftler",L:[[6,4,"balik","kabuk"],[7,6,"balik","kabuk"],[8,3,"balik","kabuk"]],b:"Her balığı altındaki kabukla çizgiyle eşlesin."},
 {t:"Boş kutulara yaz.",k:"islem",C:2,fs:20,L:["6'nın 2 fazlası ?","9'un 3 eksiği ?","8'in 4 fazlası ?","12'nin 1 eksiği ?"],cev:[8,6,12,11],b:"Fazlası ileri, eksiği geri saymaktır."},
 {t:"Eşit olanları çizgiyle birleştir.",k:"esle",w:114,sol:["5'in 1 fazlası","4 ile 4","10'un 1 eksiği","7'nin 3 fazlası"],sag:["9","10","6","8"],es:[2,3,0,1],b:"Önce kolay olanları eşlesin, kalan kendiliğinden bulunur."},
 {t:"Yanlış cümleyi bul, doğru sayıyı yaz.",k:"bozukislem",L:["7'nin 1 fazlası 8","10'un 2 eksiği 8","6'nın 3 fazlası 3","5'in 5 fazlası 10"],yan:2,dogru:9,c:"6'nın 3 fazlası 3 değil, 9 eder.",b:"Fazlası yerine eksiğini bulmuş."},
-{t:"Kalede 5 kabuk var. Elif aynısı kadar daha koydu.",k:"problem",r:{k:"esya",L:[{res:"kabuk",n:5,C:5,r:0},{res:"kabuk",n:5,C:5,r:1}],s:36},S:[["Kalede kaç kabuk oldu?",10],["Yengeç 3 kabuk aldı. Kaç kabuk kaldı?",7]],b:"Kabukları ikişer ikişer eşleyerek de sayabilir."},
+{t:"Kalede 5 kabuk var. Elif bir o kadar daha koydu.",k:"problem",r:{k:"esya",L:[{res:"kabuk",n:5,C:5,r:0},{res:"kabuk",n:5,C:5,r:1}],s:36},S:[["Kalede kaç kabuk oldu?",10],["Yengeç 3 kabuk aldı. Kaç kabuk kaldı?",7]],b:"Kabukları ikişer ikişer eşleyerek de sayabilir."},
 {t:"Bir sayı yaz, fazlasını ya da eksiğini sor.",k:"kur",n:1,et:"Sorum:",b:"Sorusunda \"fazlası\" ya da \"eksiği\" geçiyor mu?"}]);
 })();
 
@@ -672,7 +672,7 @@ S(2,1,"toplama ve çıkarma",[
 {t:"İşlemleri tamamla.",k:"islem",C:3,L:["28 + 35 = ?","46 + 27 = ?","53 + 19 = ?","72 − 38 = ?","85 − 11 = ?","64 − 26 = ?"],b:"Eldeyi ya da bozduğu onluğu yanına yazıyor mu?"},
 {t:"Her işlemi sonucuyla birleştir.",k:"esle",w:112,sol:["25 + 23","60 − 25","37 + 15","90 − 21"],sag:["52","35","69","48"],es:[3,1,0,2],b:"Önce onlukları toplayıp yaklaşık sonucu söylesin."},
 {t:"Yanlış yapılan işlemi bul, doğrusunu yaz.",k:"bozukislem",L:["34 + 28 = 62","51 − 17 = 34","47 + 36 = 73","80 − 45 = 35"],b:"Eldeyi eklemeyi unutmuş. 7 ile 6 on üç eder."},
-{t:"Dalgıç sandığa 46 altın koydu. Sonra 27 altın daha buldu.",k:"problem",r:{k:"serit",par:[["46",46],["27",27]],ust:"?"},S:[["Sandıkta kaç altın oldu?",73],["15 altını arkadaşına verirse kaç altın kalır?",58]],b:"İkinci soruda 73'ten başlamalı."},
+{t:"Dalgıç sandığa önce 46, sonra 27 altın koydu.",k:"problem",r:{k:"serit",par:[["46",46],["27",27]],ust:"?"},S:[["Sandıkta kaç altın oldu?",73],["15 altını arkadaşına verirse kaç altın kalır?",58]],b:"İkinci soruda 73'ten başlamalı."},
 {t:"Sonucu 50 olan bir toplama yaz. Sorusunu da kur.",k:"kur",den:"? + ? = 50",et:"Sorum:",b:"Sayılar 20 ve 30'dan farklıysa daha çok düşünmüştür."}]);
 
 S(2,2,"ikişer, beşer ve onar örüntüler",[
@@ -689,7 +689,7 @@ S(2,3,"onluk ekleme, onluğa tamamlama",[
 {t:"47'den 87'ye git. Onar onar zıplamaları çiz.",k:"dogruciz",a:37,son:97,adim:10,L:[["Kaç zıplama yaptın?","4 zıplama: 57, 67, 77, 87",1]],b:"47'nin kendisini zıplama saymasın."},
 {t:"Yanlış yapılan işlemi bul, doğrusunu yaz.",k:"bozukislem",L:["63 + 7 = 70","58 + 30 = 88","72 − 20 = 52","46 + 4 = 60"],b:"46'yı onluğa tamamlayınca 50 olur, 60 değil."},
 {t:"Yunus 36. metrede. 40. metrede bir halka var.",k:"problem",r:{k:"sahne",P:[["balik",22,52,78,1],["simit",76,50,66,0]]},S:[["Halkaya kaç metre kaldı?",4],["Halkadan sonra 30 metre daha yüzerse kaçıncı metrede olur?",70]],kw:58,b:"Önce onluğa tamamlayıp sonra onluk eklemek kolaydır."},
-{t:"Onluğa tamamlanan bir sayı seç. Arkadaşın eksiği bulsun.",k:"kur",den:"? + ? = ?",et:"Sorum:",b:"Sonucun birler basamağı 0 mı?"}],{h:[150,150,240,146,110]});
+{t:"Bir sayı yaz. Arkadaşın onu bir sonraki onluğa tamamlasın.",k:"kur",den:"? + ? = ?",et:"Sorum:",b:"Sonucun birler basamağı 0 mı?"}],{h:[150,150,240,146,110]});
 
 S(2,4,"ipuçlarıyla yer bulma",[
 {t:"Tepsideki canlıları say, sayılarını yaz.",k:"karisik",sw:170,G:[["yengec","balik","kabuk","yildiz","balik","yengec","kabuk"],["balik","yildiz",0,"yengec","kabuk","balik","yildiz"],["kabuk","balik","yengec",0,"yildiz","yengec","balik"]],sor:["balik","yengec","kabuk","yildiz"],renk:{balik:1,yengec:2,kabuk:0,yildiz:3},ad:{balik:"balık",yengec:"yengeç",kabuk:"kabuk",yildiz:"yıldız"},b:"Saydığını işaretlerse atlamaz."},
@@ -719,8 +719,8 @@ S(2,7,"görünmeyen sayıyı bulma",[
 {t:"Görünen incileri say. Kayanın arkasında kaç inci var?",k:"sakli",L:[[12,7,"inci"],[15,6,"inci"],[11,8,"inci"],[14,9,"inci"]],b:"Hepsi sayısından görüneni çıkarabilir ya da üstüne sayabilir."},
 {t:"Aynı resimlerin altında aynı sayı saklı. Boşları yaz.",k:"kabukislem",L:[["kabuk","kabuk",16],["yildiz","yildiz",40],["kova","kova",60]],b:"İki eşit parça arıyor: 8 ile 8, 16."},
 {t:"Her kutuyu saklı sayısıyla birleştir.",k:"esle",w:114,sol:["? + 7 = 15","20 + ? = 50","? + ? = 18","45 − ? = 40"],sag:["9","5","8","30"],es:[2,3,0,1],b:"Üçüncüde iki soru işareti aynı sayıdır."},
-{t:"Saklı sayısı yanlış bulunan işlemi bul.",k:"bozukislem",L:["9 + 4 = 13","30 + 30 = 60","8 + 5 = 14","7 + 7 = 14"],soru:"Saklı sayı kaç olmalı?",kw:60,c:"8 + 5 = 14 yanlış. 8 + 6 = 14 olmalı.",b:"8'den 14'e kadar üstüne saysın: 6 adım."},
-{t:"İki kabukta eşit inci, bir balıkta 4 inci var. Hepsi 20 inci.",k:"problem",r:{k:"sahne",P:[["kabuk",18,50,62,0],["kabuk",50,50,62,0],["balik",82,50,62,1]]},S:[["İki kabukta birlikte kaç inci var?",16],["Bir kabukta kaç inci var?",8]],b:"Önce balığın incilerini ayırsın, kalanı ikiye bölsün."},
+{t:"Her satırda ikinci sayı saklıydı. Yanlış bulunanı bul.",k:"bozukislem",L:["9 + 4 = 13","30 + 30 = 60","8 + 5 = 14","7 + 7 = 14"],soru:"Saklı sayı kaç olmalı?",kw:60,c:"8 + 5 = 14 yanlış. 8 + 6 = 14 olmalı.",b:"8'den 14'e kadar üstüne saysın: 6 adım."},
+{t:"İki kabukta eşit inci, bir balıkta 4 inci var. Toplam 20 inci var.",k:"problem",r:{k:"sahne",P:[["kabuk",18,50,62,0],["kabuk",50,50,62,0],["balik",82,50,62,1]]},S:[["İki kabukta birlikte kaç inci var?",16],["Bir kabukta kaç inci var?",8]],b:"Önce balığın incilerini ayırsın, kalanı ikiye bölsün."},
 {t:"Bir sayı sakla. Arkadaşın bulsun.",k:"kur",den:"? + ? = ?",et:"Saklı sayım:",b:"Sorunun yalnız bir cevabı var mı?"}]);
 
 S(2,8,"büyük ve küçük sayılar",[
@@ -728,8 +728,8 @@ S(2,8,"büyük ve küçük sayılar",[
 {t:"Sayıları büyükten küçüğe yaz.",k:"sirayaz",L:[[62,26,66],[89,98,90],[71,17,70]],b:"62 ile 26'nın farkını kendi sözüyle anlatsın."},
 {t:"58'den büyük, 75'ten küçük sayıları boya.",k:"boya",C:3,L:[57,60,85,72,58,69,47,74,76],dog:q=>q>58&&q<75,b:"58 boyanmaz, çünkü 58 kendisinden büyük değildir."},
 {t:"Yanlış cümleyi bul. Doğru kelimeyi yaz.",k:"bozukislem",L:["45, 54'ten küçük","80, 79'dan büyük","36, 63'ten büyük","97, 100'den küçük"],yan:2,soru:"Doğru kelime:",kw:90,c:"36, 63'ten büyük (yanlış). Doğrusu: küçük",b:"Birliklere bakıp karar vermiş olabilir. Onluk önce gelir."},
-{t:"Büyük balık 82 kilo. Orta balık 78, küçük balık 28 kilo.",k:"problem",r:{k:"sahne",P:[["balik",22,50,92,1],["balik",56,54,66,0],["balik",85,58,42,2]]},S:[["Büyük balık ortancadan kaç kilo ağır?",4],["Ortanca balık küçükten kaç kilo ağır?",50]],b:"Yakın sayılarda üstüne saymak kolaydır: 79, 80, 81, 82."},
-{t:"4 ve 7 rakamıyla iki sayı yaz. Büyüğünü yuvarlak içine al.",k:"kur",n:2,et:"Nasıl anladın:",c:"47 ve 74. Büyük olan 74.",b:"Rakamın yeri değişince değeri de değişir."}]);
+{t:"Büyük balık 82 kilo. Ortanca balık 78, küçük balık 28 kilo.",k:"problem",r:{k:"sahne",P:[["balik",22,50,92,1],["balik",56,54,66,0],["balik",85,58,42,2]]},S:[["Büyük balık ortancadan kaç kilo ağır?",4],["Ortanca balık küçükten kaç kilo ağır?",50]],b:"Yakın sayılarda üstüne saymak kolaydır: 79, 80, 81, 82."},
+{t:"4 ve 7'yi birer kez kullan, iki sayı yaz. Büyüğünü yuvarlak içine al.",k:"kur",n:2,et:"Nasıl anladın:",c:"47 ve 74. Büyük olan 74.",b:"Rakamın yeri değişince değeri de değişir."}]);
 
 S(2,9,"haritada yer bulma",[
 {t:"Önce harfi, sonra sayıyı bul. Yerlerini yaz.",k:"harita",C:6,R:4,P:[[4,3,"tekne",1],[1,0,"sandik",0],[5,1,"yengec",2],[0,2,"kabuk",0],[3,1,"yildiz",3],[2,3,"balik",1]],c:"Tekne E4, sandık B1, yengeç F2, kabuk A3, yıldız D2, balık C4",b:"Önce harf, sonra sayı. Tersini yazarsa haritaya birlikte bakın."},
@@ -744,7 +744,7 @@ S(2,10,"kurala göre ayırma",[
 {t:"Sayıları doğru ağa yaz.",k:"ayir",L:[42,55,38,61,29,74,50,17],K:["50'den küçük","50 ve daha büyük"],kural:q=>q<50?0:1,b:"50'yi nereye koydu? Cümlede \"50 ve daha büyük\" yazıyor."},
 {t:"Hem çift hem 30'dan büyük sayıları boya.",k:"boya",res:"tas",C:3,L:[28,34,41,56,30,12,48,37,62],dog:q=>q%2===0&&q>30,b:"İki kurala da uymalı. 28 çift ama küçük, 41 büyük ama tek."},
 {t:"Kural: birler basamağı 5 olmalı. Yanlış balığı bul.",k:"bozuk",res:"balik",L:[25,85,45,52,95,15],yan:3,dogru:"",soru:"Yanlış sayı:",c:"52 yanlış. 5'i onlar basamağında.",b:"52'de 5 var ama onlar basamağında."},
-{t:"Okti 20 balığı ayırdı. 8'i yalnız çizgili, 7'si yalnız büyük.",k:"problem",r:{k:"kart",L:["8","7","?"]},S:[["Kalan balıklar iki kurala da uyuyor. Kaç balık?",5],["Çizgili olan bütün balıklar kaç tane?",13]],b:"İki kurala uyanlar da çizgilidir: 8 ile 5."},
+{t:"Okti 20 balığı ayırdı. 8'i yalnız çizgili, 7'si yalnız büyük.",k:"problem",r:{k:"kart",L:["8","7","?"]},S:[["Kalanlar hem çizgili hem büyük. Kaç balık?",5],["Çizgili olan bütün balıklar kaç tane?",13]],b:"İki kurala uyanlar da çizgilidir: 8 ile 5."},
 {t:"Gizli bir kural seç, uyan dört sayı yaz. Arkadaşın bulsun.",k:"kur",n:4,et:"Kural:",b:"Örnek: onlar basamağı 3 olan sayılar."}]);
 
 S(2,11,"üstte, altta ve sıralama",[
@@ -757,11 +757,11 @@ S(2,11,"üstte, altta ve sıralama",[
 
 S(2,12,"sağa ve sola dönme",[
 {t:"Kaç kez sağa, kaç kez sola dönülmüş? Okları say.",k:"oksay",L:[["R","L","R","R","L"],["L","L","R","L","R","L"]],b:"Oku parmağıyla çizerek yönü söylesin."},
-{t:"Balık bir kez döndü. Şimdi hangi yöne bakıyor? Oku çiz.",k:"donus",L:[["Y","R"],["D","R"],["B","L"],["A","L"]],b:"Kâğıdı balığın baktığı yöne çevirirse kolay bulur."},
+{t:"Balık bir kez döndü. Şimdi hangi yöne bakıyor? Kutuya ok çiz.",k:"donus",L:[["Y","R"],["D","R"],["B","L"],["A","L"]],b:"Kâğıdı balığın baktığı yöne çevirirse kolay bulur."},
 {t:"Balığın yolunu çiz: 2 kare git, sağa dön, 2 kare daha git.",k:"izgara",C:5,R:4,koy:[{x:1,y:3,res:"balikyukari",r:1}],cev:"2 kare yukarı, sonra 2 kare sağa. Soldan 4., alttan 3. karede biter.",b:"Yukarı bakarken sağa dönünce yüzü sağa bakar."},
 {t:"Resme uymayan cümleyi bul.",k:"bozuksatir",kw:80,soru:"Doğrusu:",L:[{f:F.don("Y","R"),y:"Balık sağa döndü."},{f:F.don("Y","L"),y:"Balık sağa döndü."},{f:F.don("D","R"),y:"Balık sağa döndü."}],yan:1,dogru:"sola",c:"2. cümle yanlış. Balık sola döndü.",b:"Üçüncüde balık sağa bakıyordu, sağa dönünce aşağı bakar."},
 {t:"Can yukarı bakıyor. İki kez sağa dönüyor.",k:"problem",r:{k:"sahne",P:[["erkek",50,50,84]]},kw:92,S:[["Şimdi hangi yöne bakıyor?","aşağı"],["Yukarı bakmak için kaç kez sola dönmeli?",2]],b:"Ayağa kalkıp dönerek denesin."},
-{t:"Üç dönüş yaz. Arkadaşın son yönü bulsun.",k:"kur",n:3,et:"Son yön:",b:"Kutulara \"sağ\" ya da \"sol\" yazsın. Başta yukarı baksın."}]);
+{t:"Yukarı bakarak başla, üç dönüş yaz. Arkadaşın son yönü bulsun.",k:"kur",n:3,et:"Son yön:",b:"Kutulara \"sağ\" ya da \"sol\" yazsın. Başta yukarı baksın."}]);
 
 S(2,13,"çıkarma",[
 {t:"Mağaraya giren balıkların üstü çizili. Kalanları say.",k:"cizili",L:[[12,5],[14,6],[15,8]],b:"Çizili olanları hiç saymadan kalanları saysın."},
@@ -780,7 +780,7 @@ S(2,14,"20 içinde toplama ve çıkarma",[
 {t:"Sonucu 15 olan iki işlem yaz: bir toplama, bir çıkarma.",k:"kur",n:0,et:"Toplama:",sat2:"Çıkarma:",c:"Sonucu 15 olan her işlem doğrudur.",b:"Örnek: 8 + 7 ve 20 − 5."}],{h:[156,136,242,142,134]});
 
 S(2,15,"hedef sayıya ulaşma",[
-{t:"Balık hedefe onar ve birer gidiyor. Zıplamaları say, yaz.",k:"hedef",L:[[24,2,3],[35,3,1],[41,1,4]],b:"Uzun zıplama 10, kısa zıplama 1 demek."},
+{t:"Balık uzun yayda 10, kısa yayda 1 ilerliyor. Vardığı sayıyı yaz.",k:"hedef",L:[[24,2,3],[35,3,1],[41,1,4]],b:"Uzun zıplama 10, kısa zıplama 1 demek."},
 {t:"Balığın vardığı sayıyı bul. Boş kutulara yaz.",k:"makine",C:1,L:[[26,"10 ekle","?","2 ekle","?","10 ekle","?"],[7,"iki katı","?","1 ekle","?","5 ekle","?"]],cev:["36, 38, 48","14, 15, 20"],b:"Her kutunun sonucunu bir sonrakine taşısın."},
 {t:"Hedefi 30 olan yolları boya.",k:"boya",res:"kutu",C:2,L:["15 + 15","20 + 5","28 + 2","19 + 10","25 + 5","40 − 10"],dog:q=>KAGIT2.y.hes(q)===30,b:"Hedefe birden çok yolla gidilebilir."},
 {t:"Hedefe varamayan yolu bul. Hedef 50.",k:"bozukislem",L:["45 + 5 = 50","25 + 25 = 50","30 + 10 = 50","48 + 2 = 50"],soru:"Kaç eklenmeli?",kw:60,c:"30 + 10 = 50 yanlış. 30 + 20 = 50 olmalı.",b:"30 + 10 = 40 eder. Hedefe 10 daha gerekir."},
@@ -792,7 +792,7 @@ S(2,16,"santimetreyle ölçme",[
 {t:"Uzunlukları bul, kutulara yaz.",k:"islem",C:2,fs:20,L:["7 cm + 6 cm = ? cm","20 cm − 9 cm = ? cm","8 cm + ? cm = 12 cm","? cm + 10 cm = 25 cm"],cev:[13,11,4,15],kw:42,b:"Cevaba \"cm\" yazmayı unutmasın."},
 {t:"Bir kare 1 cm olsun. 4 cm ve 9 cm çizgi çiz.",k:"noktali",kare:1,u:26,cev:"4 kare ve 9 kare uzunluğunda iki çizgi",b:"Kareleri sayıyor mu, çizgileri mi? Kareleri saymalı."},
 {t:"Boyu yanlış yazılan balığı bul.",k:"bozukresim",C:1,L:[{o:{f:F.cetvel(0,5,10)},y:"5 cm"},{o:{f:F.cetvel(3,9,10)},y:"9 cm"}],yan:1,dogru:"6 cm",c:"2. balık yanlış, 6 cm olmalı.",b:"Balık 3'ten başlıyor. 9'dan 3 çıkarılır."},
-{t:"Yengecin yolu 12 cm. Yolu iki kez 5 cm uzatıyoruz.",k:"problem",r:{k:"serit",par:[["12",12],["5",5],["5",5]],ust:"?"},S:[["Yol kaç cm oldu?",22],["30 cm olması için kaç cm gerekir?",8]],b:"12 + 5 + 5. Önce iki 5'i toplamak kolaydır."},
+{t:"Yengecin yolu 12 cm. Yolu iki kez 5 cm uzatıyoruz.",k:"problem",r:{k:"serit",par:[["12",12],["5",5],["5",5]],ust:"?"},S:[["Yol kaç cm oldu?",22],["30 cm olması için kaç cm daha gerekir?",8]],b:"12 + 5 + 5. Önce iki 5'i toplamak kolaydır."},
 {t:"Bir eşyanın boyunu tahmin et, sonra cetvelle ölç.",k:"kur",n:0,et:"Tahminim:",sat2:"Ölçtüm:",c:"Eşyaya göre değişir.",b:"Cetvelin 0 çizgisinden başlıyor mu?"}],{h:[180,130,228,138,134]});
 })();
 
@@ -843,7 +843,7 @@ S(2,22,"eldeli toplama, onluk bozma",[
 {t:"Alt alta işlemleri yap.",k:"altalta",L:[[47,"+",36],[82,"−",45],[59,"+",27],[70,"−",34],[38,"+",38]],b:"Eldeyi ve bozduğu onluğu üste küçük yazsın."},
 {t:"Eldeli toplamaları boya.",k:"boya",res:"kutu",C:2,L:["23 + 14","38 + 25","41 + 36","56 + 17","29 + 44","62 + 25"],dog:q=>{const[a,b]=q.split(" + ");return a%10+b%10>9},b:"Yalnız birlikleri toplasın. 10 ya da fazlaysa elde var."},
 {t:"Yanlış yapılan işlemi bul, doğrusunu yaz.",k:"bozukislem",L:["45 + 28 = 73","82 − 45 = 43","91 − 36 = 55","67 + 19 = 86"],b:"2'den 5 çıkmayınca 5'ten 2'yi çıkarmış. Onluk bozmalıydı."},
-{t:"Kavanozlarda ve dışarıda 54 inci var. Bir günde 28 inci daha geldi.",k:"problem",r:{k:"kav",on:5,bir:4},S:[["Hepsi kaç inci oldu?",82],["35 inciyle kolye yapıldı. Kaç inci kaldı?",47]],b:"İkinci soruya 82'den başlamalı."},
+{t:"Kavanozlarda ve dışarıda 54 inci var. Bir günde 28 inci daha geldi.",k:"problem",r:{k:"kav",on:5,bir:4},S:[["Toplam kaç inci oldu?",82],["35 inciyle kolye yapıldı. Kaç inci kaldı?",47]],b:"İkinci soruya 82'den başlamalı."},
 {t:"Eldeli bir toplama kur. Arkadaşın çözsün.",k:"kur",den:"? + ? = ?",et:"Sorum:",b:"Birliklerin toplamı 10 ya da fazla mı?"}],{h:[156,166,238,144,104]});
 
 S(2,23,"onlukla ileri ve geri sayma",[
@@ -871,7 +871,7 @@ S(2,25,"zihinden toplama ve çıkarma",[
 {t:"9 ekleyerek bir işlem kur. Kolay yolunu anlat.",k:"kur",den:"? + 9 = ?",et:"Kolay yolu:",c:"10 ekleyip 1 çıkarmak kolay yoldur.",b:"Yolunu sesli anlatsın."}]);
 
 S(2,26,"onluk, birlik ve çıkarma",[
-{t:"Her kasada 10 inci var. Hepsini say, etiketi yaz.",k:"kavlar",L:[34,52,27],b:"Kasaları onar onar, tekleri üstüne saysın."},
+{t:"Her kasada 10 inci var. Toplam kaç inci var? Say, yaz.",k:"kavlar",L:[34,52,27],b:"Kasaları onar onar, tekleri üstüne saysın."},
 {t:"Sayıları onluklarına ve birliklerine ayır. Boşları doldur.",k:"basamak",L:[91,46,60],gizle:[1],b:"60'ta kaç birlik var? 0 yazmalı."},
 {t:"Onlar basamağı, birler basamağından büyük olan sayıları boya.",k:"boya",res:"tas",C:3,L:[39,72,18,64,55,81,27,90,46],dog:q=>Math.floor(q/10)>q%10,b:"55'te ikisi eşit, boyanmaz."},
 {t:"Yanlış satırı bul, doğrusunu yaz.",k:"bozukislem",L:["64: 6 onluk 4 birlik","82: 2 onluk 8 birlik","70: 7 onluk 0 birlik","35: 3 onluk 5 birlik"],yan:1,soru:"Doğrusu:",kw:160,c:"82: 2 onluk 8 birlik yanlış. Doğrusu 8 onluk 2 birlik.",b:"Rakamların yerini değiştirmiş."},
@@ -883,7 +883,7 @@ S(2,27,"toplamayla eşit gruplar",[
 {t:"Her sürüde 3 balık var. Boşları yaz.",k:"ikisatir",ad:["Sürü","Balık"],lw:100,A:[1,2,3,4,5,6],D:[3,6,9,12,15,18],bos:[[1,1],[1,2],[0,3],[1,4],[1,5]],b:"Her sütunda 3 artıyor."},
 {t:"Resmi toplamasıyla birleştir.",k:"esle",w:114,sol:[{f:F.gruplar(3,2,"inci",15),ad:"3 grup 2'şer"},{f:F.gruplar(2,4,"inci",13),ad:"2 grup 4'er"},{f:F.gruplar(3,4,"inci",12),ad:"3 grup 4'er"}],sag:["4 + 4 + 4","2 + 2 + 2","4 + 4"],es:[1,2,0],b:"Kaç grup varsa o kadar sayı yazılır."},
 {t:"Toplaması yanlış yazılan resmi bul.",k:"bozukresim",C:2,L:[{o:{f:F.gruplar(2,3,"inci",15)},y:"3 + 3"},{o:{f:F.gruplar(3,3,"inci",13)},y:"3 + 3 + 3"},{o:{f:F.gruplar(3,2,"inci",15)},y:"3 + 3"},{o:{f:F.gruplar(2,5,"inci",13)},y:"5 + 5"}],yan:2,dogru:"2 + 2 + 2",c:"3. resim yanlış, 2 + 2 + 2 olmalı.",b:"3 grup var ama her grupta 2 inci var."},
-{t:"5 sürü balık var. Her sürüde 3 balık yüzüyor.",k:"problem",r:{k:"f",f:F.gruplar(5,3,"balik",18)},S:[["Hepsi kaç balık?",15],["Bir sürü gitti. Kaç balık kaldı?",12]],b:"Giden 1 balık değil, 1 sürü. Yani 3 balık."},
+{t:"5 sürü balık var. Her sürüde 3 balık yüzüyor.",k:"problem",r:{k:"f",f:F.gruplar(5,3,"balik",18)},S:[["Toplam kaç balık var?",15],["Bir sürü gitti. Kaç balık kaldı?",12]],b:"Giden 1 balık değil, 1 sürü. Yani 3 balık."},
 {t:"Aynı sayıyı üç kez topla. Arkadaşın resmini çizsin.",k:"kur",den:"? + ? + ? = ?",et:"Resmi:",b:"Üç kutuda da aynı sayı var mı?"}],{h:[158,134,250,146,110]});
 
 S(2,28,"sayıları sıralama",[
@@ -1014,7 +1014,7 @@ S(3,13,"çubuklarla toplama ve çıkarma",[
 {t:"Her işlemde bir çubuk yanlış yerde. Taşı, doğru işlemi altına yaz.",k:"cubuk34",L:["65 − 28 = 57","62 + 13 = 74"],b:"Önce verilen işlemi yapıp sonuçla karşılaştırsın. Kürdanla kurup denemek kolaylaştırır."},
 {t:"Hesabı yanlış olan satırı bul, doğrusunu yaz.",k:"bozukislem",L:["47 + 35 = 82","64 − 28 = 36","53 + 29 = 72","90 − 46 = 44"],b:"3 ile 9 birlik 12 eder, onluğa 1 elde gider. Elde unutulmuş."},
 {t:"Ada'nın 50 çubuğu var. 4 çubukla bir kare yapıyor, 8 kare yaptı.",k:"problem",r:{k:"z",c:R=>{let s="";const u=26;for(let i=0;i<8;i++){const x=R.x+22+(i%4)*64,y=R.y+12+Math.floor(i/4)*42;s+=[[0,0,u,0],[u,0,u,u],[u,u,0,u],[0,u,0,0]].map(q=>cz(x+q[0],y+q[1],x+q[2],y+q[3],{k:5})+cz(x+q[0],y+q[1],x+q[2],y+q[3],{k:2.4,c:"#ffd9a0"})).join("")}return s}},S:[["Kaç çubuk kullandı?",32],["Elinde kaç çubuk kaldı?",18]],b:"Karelerin çubukları ortak değil, her kare 4 yeni çubuk ister: 8 × 4."},
-{t:"Çubuklarla doğru bir işlem kur, bir çubuğu taşı. Arkadaşın düzeltsin.",k:"kur",den:"? + ? = ?",et:"Bozuk hali:",b:"Taşımadan önce işlem doğru muydu? Gerçek kürdanla kurdurmak daha kolay olur."}],{h:[150,130,280,146,100]});
+{t:"Çubuklarla doğru bir işlem kur, bir çubuğu taşı. Arkadaşın düzeltsin.",k:"kur",den:"? + ? = ?",et:"Bozuk hâli:",b:"Taşımadan önce işlem doğru muydu? Gerçek kürdanla kurdurmak daha kolay olur."}],{h:[150,130,280,146,100]});
 S(3,14,"hedef sayıya ulaşma",[
 {t:"Balık atlayışlarla ilerliyor. Durduğu sayıları yaz.",k:"dogru",a:0,son:50,adim:5,bos:[15,25,45],zip:[[5,15,"+10"],[15,25,"+10"],[25,45,"+20"]],b:"Çizgideki her aralık 5'tir. Aralıkları parmağıyla saysın."},
 {t:"Kartları soldan sağa uygula, boş kutuları doldur.",k:"zincir",L:[["8","+ 10","18","× 2","36","+ 4","40"],["54","÷ 2","27","− 7","20","× 3","60"]],bos:[[2,4,6],[2,3,6]],b:"İkinci yolda bir kart eksik: 27'den 20'ye nasıl inilir diye sorun."},
@@ -1023,7 +1023,7 @@ S(3,14,"hedef sayıya ulaşma",[
 {t:"Teknede 9 yolcu var. İlk durakta yolcu sayısı iki katına çıkıyor, ikinci durakta 14 kişi biniyor.",k:"problem",r:{k:"z",c:R=>N("tekne",R.x+R.w*.3,R.y+R.h/2,72,1)+Z.ok(R.x+R.w*.5,R.y+R.h/2,R.x+R.w*.72,R.y+R.h/2,0,0)+N("iskele",R.x+R.w*.85,R.y+R.h/2,66,2)},S:[["Teknede şimdi kaç yolcu var?",32],["Son durakta 25 yolcu kalması için kaç kişi inmeli?",7]],b:"Önce 18, sonra 32 bulunur. İkinci soru 32 ile 25'in farkıdır."},
 {t:"Başlangıç sayısı ve üç kart seç. Arkadaşın vardığı sayıyı bulsun.",k:"kur",n:4,kw:74,et:"Vardığı sayı:",b:"İlk kutuda sayı, öbürlerinde + 5 ya da × 2 gibi kartlar olmalı."}],{h:[150,140,254,162,100]});
 S(3,15,"verilmeyen çarpan",[
-{t:"Bir istiridyede kaç inci var? Hepsi eş. Tepsiyi say, bul.",k:"resim",ciz:R=>[[3,4],[4,5],[2,6]].map(([n,m],i)=>{const w=R.w/3,x=R.x+w*i;return Z.istler({x:x+6,y:R.y,w:w*.42,h:R.h-40},n,{C:2,s:40})+kut(x+w*.72,R.y+(R.h-40)/2,w*.5,R.h-42,{f:"#f7f9fc",k:1.5})+diz(n*m,"inci",{x:x+w*.48,y:R.y+4,w:w*.48,h:R.h-50},{C:m,s:19})+Y(n+" ×",x+w*.28,R.y+R.h-17,20)+B(x+w*.5,R.y+R.h-17,46,32)+Y("= "+n*m,x+w*.75,R.y+R.h-17,20)}).join(""),cev:"4, 5, 6",b:"Tepside kaç sıra varsa o kadar istiridye var. Bir sıra, bir istiridyenin incisidir."},
+{t:"İstiridyelerde eşit sayıda inci var. Tepsideki incileri say, birinde kaç inci olduğunu bul.",k:"resim",ciz:R=>[[3,4],[4,5],[2,6]].map(([n,m],i)=>{const w=R.w/3,x=R.x+w*i;return Z.istler({x:x+6,y:R.y,w:w*.42,h:R.h-40},n,{C:2,s:40})+kut(x+w*.72,R.y+(R.h-40)/2,w*.5,R.h-42,{f:"#f7f9fc",k:1.5})+diz(n*m,"inci",{x:x+w*.48,y:R.y+4,w:w*.48,h:R.h-50},{C:m,s:19})+Y(n+" ×",x+w*.28,R.y+R.h-17,20)+B(x+w*.5,R.y+R.h-17,46,32)+Y("= "+n*m,x+w*.75,R.y+R.h-17,20)}).join(""),cev:"4, 5, 6",b:"Tepside kaç sıra varsa o kadar istiridye var. Bir sıra, bir istiridyenin incisidir."},
 {t:"Eksik çarpanı yaz.",k:"islem",C:3,L:["4 × ? = 36","? × 9 = 54","9 × ? = 63","? × 7 = 56","6 × ? = 42","? × 8 = 64"],b:"9'u kaç kez alınca 63 olur diye sorun. Bilmiyorsa dokuzar saydırın."},
 {t:"Her kartı, eksik sayısına çizgiyle bağla.",k:"esle",w:112,sol:["5 × ? = 45","? × 6 = 48","7 × ? = 49","? × 9 = 27"],sag:["3","8","9","7"],es:[2,1,3,0],b:"Bağladığı sayıyı kutuya koyup çarpmayı sesli okusun."},
 {t:"Bu tepsilerden biri tam dolmuyor. Bul, istiridyede kaç inci olmalı, yaz.",k:"yanlis",C:1,L:[[3,8,24],[5,6,30],[4,7,32],[6,9,54]].map(([n,m,t])=>({c:R=>Z.yaz(`${n} istiridye, ${m}'${{8:"er",6:"şar",7:"şer",9:"ar"}[m]} inci, tepsi ${t}`,R,16.5)})),yan:2,dogru:8,alt:"Kaç inci olmalı?",kw:52,b:"4 × 7 = 28, tepsi ise 32. 4 ile kaç çarpılınca 32 eder diye sorun."},
@@ -1068,7 +1068,7 @@ S(3,20,"direkler ve aralıklar",[
 {t:"İki uçtaki direk hazır. İşaretlerin hepsine direk çiz, aralıklara ikişer tahta koy.",k:"resim",alt:"Toplam tahta:",ciz:R=>{const n=7,w=(R.w-24)/(n-1),y=R.y+R.h*.55;let s=cz(R.x+12,y+30,R.x+R.w-12,y+30,{k:3});for(let i=0;i<n;i++)s+=i%6===0?`<rect x="${R.x+12+i*w-5}" y="${y-34}" width="10" height="64" rx="2" fill="#e3b27a" stroke="${INK}" stroke-width="1.9"/>`:cz(R.x+12+i*w,y+22,R.x+12+i*w,y+38,{k:2.4});return s},cev:"5 direk çizilir, 6 aralık olur: 6 × 2 = 12 tahta",b:"Tahtalar direklere değil aralıklara konur. 7 direk, 6 aralık olmalı."},
 {t:"Yanlış satırı bul, doğru aralık sayısını yaz.",k:"bozukislem",L:["Düz yolda 6 direk: 5 aralık","Yuvarlakta 8 direk: 8 aralık","Düz yolda 9 direk: 9 aralık","Yuvarlakta 5 direk: 5 aralık"],yan:2,dogru:"8 aralık",soru:"Kaç aralık olmalı?",kw:52,b:"Düz iskelede baştan ve sondan direk vardır, aralık direkten 1 eksik olur."},
 {t:"Yuvarlak havuzun çevresinde 9 direk var. Her aralığa 3 tahta çakılacak.",k:"problem",r:{k:"z",c:R=>Z.cem({x:R.x,y:R.y-6,w:R.w,h:R.h+12},9)},S:[["Kaç tahta gerekir?",27],["Kapı için bir aralık boş kalırsa kaç tahta gerekir?",24]],b:"Yuvarlakta 9 direk 9 aralık yapar. Kapı 1 aralığın tahtasını eksiltir."},
-{t:"Direk ve tahta sayısı seç. Arkadaşın toplam tahtayı bulsun.",k:"kur",n:2,et:"Düz mü, yuvarlak mı:",b:"Şekli yazmazsa soru çözülemez, çünkü aralık sayısı değişir."}],{h:[164,130,262,150,100]});
+{t:"Kaç direk, her aralıkta kaç tahta var? Yaz. Arkadaşın toplamı bulsun.",k:"kur",n:2,et:"Düz mü, yuvarlak mı:",b:"Şekli yazmazsa soru çözülemez, çünkü aralık sayısı değişir."}],{h:[164,130,262,150,100]});
 S(3,21,"sayıları farklı ayırma",[
 {t:"Blokları say. Çubuk 10, büyük kare 100 eder. Sayıyı yaz.",k:"paketler",L:[[1,2,14],[0,13,6],[1,12,5]],b:"14 birlik 1 çubuk daha yapar, 12 çubuk 1 büyük kare daha yapar. On taneyi halkaya aldırın."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,fs:17,kw:46,L:["235 = 1 yüzlük ? onluk 5 birlik","312 = 2 yüzlük ? onluk 2 birlik","146 = ? onluk 6 birlik","253 = 2 yüzlük 4 onluk ? birlik"],cev:[13,11,14,13],b:"Bir yüzlük açılırsa 10 onluk olur. 235'te 3 onluk, açılan yüzlükle 13 onluk eder."},
@@ -1170,16 +1170,16 @@ S(4,3,"bölme tablosu, onlukları bölme",[
 {t:"240 yolcu iskelelere eşit dağılıyor. Çizelgeyi tamamla.",k:"cizelge",ad:["İskele sayısı","Birindeki yolcu"],L:[[2,3,4,6,8],[120,80,60,40,30]],bos:[[1,1],[1,2],[0,3],[1,4]],b:"24 ÷ 3 = 8 ise 240 ÷ 3 = 80 olur. Küçük bölmeden yararlansın."},
 {t:"Sonucu 70 olan taşları boya.",k:"boya",res:"tas",C:3,L:["280 ÷ 4","420 ÷ 7","350 ÷ 5","540 ÷ 9","490 ÷ 7","560 ÷ 8","640 ÷ 8","210 ÷ 3","360 ÷ 6"],dog:q=>KAGIT2.y.hes(q)===70,b:"Beş taş boyanır. Sıfırı bir an unutup 28 ÷ 4 = 7 diye düşünsün."},
 {t:"Yanlış bölmeyi bul, doğrusunu yaz.",k:"bozukislem",L:["150 ÷ 3 = 50","360 ÷ 6 = 60","400 ÷ 8 = 5","720 ÷ 9 = 80"],b:"40 onluğu 8'e bölünce 5 onluk olur, bu da 50'dir. 8 × 5 = 40 diye denetlesin."},
-{t:"Vapur 4 iskeleden eşit sayıda yolcu aldı. Şimdi 320 yolcu var.",k:"problem",r:{k:"z",c:R=>N("tekne",R.x+R.w*.2,R.y+R.h/2,78,1)+[0,1,2,3].map(i=>N("iskele",R.x+R.w*(.48+.15*i),R.y+R.h/2,34,i)).join("")},S:[["Her iskeleden kaç yolcu bindi?",80],["Beşinci iskelede de o kadar yolcu binerse kaç yolcu olur?",400]],b:"32 ÷ 4 = 8, demek 320 ÷ 4 = 80. Sonra 320'nin üstüne bir iskele daha ekler."},
+{t:"Boş vapur 4 iskeleden eşit sayıda yolcu aldı. Şimdi 320 yolcu var.",k:"problem",r:{k:"z",c:R=>N("tekne",R.x+R.w*.2,R.y+R.h/2,78,1)+[0,1,2,3].map(i=>N("iskele",R.x+R.w*(.48+.15*i),R.y+R.h/2,34,i)).join("")},S:[["Her iskeleden kaç yolcu bindi?",80],["Beşinci iskelede de o kadar yolcu binerse kaç yolcu olur?",400]],b:"32 ÷ 4 = 8, demek 320 ÷ 4 = 80. Sonra 320'nin üstüne bir iskele daha ekler."},
 {t:"Sonu sıfırla biten bir bölme yaz. Arkadaşın sıfırları silip yazsın.",k:"kur",den:"? ÷ ? = ?",et:"Küçük bölme:",kw:70,b:"240 ÷ 6 = 40 yazdıysa küçük bölme 24 ÷ 6 = 4 olur."}],{h:[158,130,254,160,100]});
 const yer=(R,ver,o)=>Z.tep(R,Object.assign({R:3,C:3,can:[{a:"y",res:"yengec",r:2},{a:"b",res:"balik",r:1},{a:"k",res:"kabuk",r:0},{a:"z",res:"yildiz",r:0},{a:"t",res:"kaplumbaga",r:3}]},o||{}),ver);
 S(4,4,"kesin yer söylemeyen ipuçları",[
 {t:"Balık, kartta yazan yere girecek. Bu karta uyan kaç boş kare var?",k:"resim",ciz:R=>[["Köşede",{}],["Orta sütunda",{}],["Yengeçle aynı sırada",{y:[1,1]}]].map(([t,v],i)=>{const x=R.x+R.w*i/3;return yer({x:x+2,y:R.y,w:R.h-2,h:R.h-2},v)+YL(t,x+R.h+4,R.y+12,14.5,R.w/3-R.h-8).s+B(x+R.h+34,R.y+R.h-17,52,32)}).join(""),cev:"4, 3, 2",b:"Dolu kareye balık konamaz. Uyan her kareye nokta koyup saysın."},
-{t:"Yengeç 4. bölmede. Balık girebilirse ✓, giremezse ✗ koy.",k:"tik",bas:"bölme",sut:["kenarda değil","yengecin yanında"],kw0:80,sat:["1","2","3","5"],f:[q=>q!=="1"&&q!=="5",q=>q==="3"||q==="5"],c:"1: ✗ ✗, 2: ✓ ✗, 3: ✓ ✓, 5: ✗ ✓. Balık 3. bölmede.",b:"Tepside 5 bölme var. İki kartta da ✓ alan tek bölme balığın yeridir."},
+{t:"Yan yana 5 bölme var, yengeç 4. bölmede. İpucu bölmeye uyuyorsa ✓, uymuyorsa ✗ koy.",k:"tik",bas:"bölme",sut:["kenarda değil","yengecin yanında"],kw0:80,sat:["1","2","3","5"],f:[q=>q!=="1"&&q!=="5",q=>q==="3"||q==="5"],c:"1: ✗ ✗, 2: ✓ ✗, 3: ✓ ✓, 5: ✗ ✓. Balık 3. bölmede.",b:"Tepside 5 bölme var. İki kartta da ✓ alan tek bölme balığın yeridir."},
 {t:"Altı canlıyı kartlara göre yerleştir. Hiçbir kart kesin yer söylemiyor, kartları birleştir.",k:"tepsi",R:2,C:3,can:[["balık","balik",1],["yengeç","yengec",2],["yıldız","yildiz",0],["denizatı","denizati",4],["kabuk","kabuk",3],["tosbağa","kaplumbaga",3]].map(([a,res,r])=>({a,res,r})),pay:.54,ip:[{t:"Balık yengecin hemen üstünde.",f:p=>p["balık"][1]===p["yengeç"][1]&&p["balık"][0]===0},{t:"Yıldız balığın hemen solunda.",f:p=>p["yıldız"][0]===p["balık"][0]&&p["yıldız"][1]===p["balık"][1]-1},{t:"Kabuk yıldızın hemen altında.",f:p=>p.kabuk[1]===p["yıldız"][1]&&p.kabuk[0]===1},{t:"Denizatı kabuğun hemen solunda.",f:p=>p["denizatı"][0]===p.kabuk[0]&&p["denizatı"][1]===p.kabuk[1]-1}],b:"Kartları birleştirince üç sütun birbirine bağlanır. Kâğıt parçalarıyla kaydırarak denesin."},
 {t:"Resme uymayan kartı bul, doğru sözü yaz.",k:"kartyan",ciz:R=>yer(R,{b:[0,0],y:[0,2],z:[1,1],k:[2,1],t:[1,2]}),L:["Balık köşede.","Kabuk yıldızın altında.","Yengeç sol sütunda."],yan:2,dogru:"sağ",alt:"Doğru söz:",kw:72,b:"Yengeç üst sırada, sağ sütunda. Sütunu parmağıyla yukarıdan aşağı göstersin."},
 {t:"Balık, yengeç, kabuk üç bölmede. Yengeç en solda değil. Kabuk yengecin hemen sağında.",k:"problem",kw:96,r:{k:"z",c:R=>Z.tep(R,{R:1,C:3,can:[],u:68},{})},S:[["Ortada kim var?","yengeç"],["En solda kim var?","balık"]],b:"Kabuk sağına geleceği için yengeç en sağda da olamaz. Geriye orta kalır."},
-{t:"Üç canlı diz. Kesin yer söylemeyen iki ipucu yaz, arkadaşın bulsun.",k:"kurciz",w:200,et:["1. ipucu:","2. ipucu:"],b:"İki farklı diziliş uyuyorsa bir ipucu daha gerekir."}],{h:[132,156,280,136,106],sol:408});
+{t:"Üç canlı diz. Kesin yer söylemeyen iki ipucu yaz, arkadaşın bulsun.",k:"kurciz",w:200,et:["1. ipucu:","2. ipucu:"],b:"İki farklı diziliş uyuyorsa bir ipucu daha gerekir."}],{h:[132,172,276,130,104],sol:408});
 S(4,5,"parçalarla boşluk doldurma",[
 {t:"Her parçada kaç kare var? Say, yaz.",k:"parcasay",u:13,P:[["xxxx","x..x"],["xxx","xxx",".x."],["x...","xx..","xxx.","xxxx"],["xxxxx","xxxxx"],["xxx","x.x","xxx"]],b:"Sıra sıra toplasın: 1, 2, 3, 4 karelik sıralar 10 eder."},
 {t:"Tahtalar yan yana dizildi. Soru işaretli tahta kaç karelik? Kutuya yaz.",k:"delik",L:[[24,[9,7,"?"],8],[23,[5,5,5,5,"?"],3],[31,[8,"?",11],12],[18,["?","?","?"],6,"Üç tahta eşit."]],b:"Bildiği tahtaları toplasın, bütünden çıkarsın. Son resimde 18'i 3'e böler."},
@@ -1238,7 +1238,7 @@ S(4,12,"pusula ve dönüşler",[
 {t:"Tekne güneye bakıyor. Önce saat yönünde 90°, sonra 180° dönüyor.",k:"problem",kw:88,r:{k:"z",c:R=>Z.pus({x:R.x+20,y:R.y,w:R.w-40,h:R.h},2)},S:[["İlk dönüşten sonra hangi yöne bakar?","batı"],["Sonunda hangi yöne bakar?","doğu"]],b:"180 derece tam karşı yöndür. Batının karşısı doğudur."},
 {t:"Bir başlangıç yönü ve iki dönüş yaz. Arkadaşın son yönü bulsun.",k:"kur",n:3,kw:104,et:"Son yön:",b:"Dönüşte hem derece hem yön yazılmalı. 180 derecede yön yazmaya gerek yok."}],{h:[160,176,232,140,98]});
 S(4,13,"iki işlemli problemler",[
-{t:"Akvaryumların hepsinde eşit balık var. Say, soruları cevapla.",k:"resim",ciz:R=>Z.kaplar({x:R.x,y:R.y,w:R.w*.44,h:R.h},[4,4,4,4,4,4],{C:2})+diz(5,"balik",{x:R.x+R.w*.45,y:R.y,w:58,h:R.h},{C:2,s:28,r:2})+["Akvaryumlarda kaç balık?","Dışarıda kaç balık var?","Hepsi kaç balık?"].map((t,i)=>{const Q=R.y+R.h*(i+.5)/3;return Y(t,R.x+R.w*.56,Q,16.5,{a:"start"})+B(R.x+R.w-34,Q,56,27)}).join(""),cev:"24, 5, 29",b:"Akvaryumları tek tek saymak yerine 6 × 4 yapıp 5 ekleyebilir."},
+{t:"Akvaryumların hepsinde eşit balık var. Say, soruları cevapla.",k:"resim",ciz:R=>Z.kaplar({x:R.x,y:R.y,w:R.w*.44,h:R.h},[4,4,4,4,4,4],{C:2})+diz(5,"balik",{x:R.x+R.w*.45,y:R.y,w:58,h:R.h},{C:2,s:28,r:2})+["Akvaryumlarda kaç balık?","Dışarıda kaç balık var?","Toplam kaç balık var?"].map((t,i)=>{const Q=R.y+R.h*(i+.5)/3;return Y(t,R.x+R.w*.56,Q,16.5,{a:"start"})+B(R.x+R.w-34,Q,56,27)}).join(""),cev:"24, 5, 29",b:"Akvaryumları tek tek saymak yerine 6 × 4 yapıp 5 ekleyebilir."},
 {t:"Her problemde iki işlem var. Sonucu yaz.",k:"satir",C:1,fs:15.5,L:[["48 balığın 12'si gitti, kalanı 4 kovaya eşit kondu. Birinde kaç balık var?",9],["6 sepette 9'ar balık vardı, 14 balık gitti. Kaç balık kaldı?",40],["5 kovada 8'er balık, dışarıda 7 balık var. Toplam kaç balık var?",47],["72 balık 8 kovaya eşit kondu. İki kovada toplam kaç balık var?",18]],b:"İlk işlemin sonucunu kenara yazsın, ikinci işleme oradan başlasın."},
 {t:"Her durumu, ona uyan işleme bağla.",k:"esyazi",sol:["6 kovada 7'şer balık var, 5 balık gitti.","6 kovada 7'şer balık var, 5 balık daha geldi.","42 balık 6 kovaya kondu. Birine 5 balık eklendi.","42 balık 6 kovaya kondu. Birinden 5 balık alındı."],sag:["42 ÷ 6 + 5","6 × 7 − 5","42 ÷ 6 − 5","6 × 7 + 5"],es:[1,3,0,2],b:"Son iki durumda soru bir kovayla ilgilidir. Önce hangi işlem yapılır diye sorun."},
 {t:"Sonucu yanlış kartı bul, doğrusunu yaz.",k:"yanlis",C:1,L:[["40 balığın 8'i gitti, kalan","4 kovaya bölündü. Birinde 8"],["60 balığın 12'si gitti, kalan","6 kovaya bölündü. Birinde 10"],["7 kovada 6'şar balık var,","8 balık dışarıda. Hepsi 50"]].map(q=>({c:R=>q.map((t,i)=>Y(t,R.x+R.w/2,R.y+R.h/2+(i-.5)*18,14.5)).join("")})),yan:1,dogru:8,alt:"Doğrusu kaç?",kw:52,b:"Gidenleri çıkarmadan 60'ı 6'ya bölmüş. Önce 48 bulunmalı."},
@@ -1250,7 +1250,7 @@ S(4,14,"çubuklarla toplama ve çıkarma",[
 {t:"Her işlemde bir çubuk yanlış yerde. Taşı, doğru işlemi altına yaz.",k:"cubuk34",L:["91 − 18 = 43","90 + 17 = 91"],b:"İlkinde çubuk aynı rakamın içinde, ikincide başka bir rakama geçer. Kürdanla deneyin."},
 {t:"Hesabı yanlış olan satırı bul, doğrusunu yaz.",k:"bozukislem",L:["348 + 275 = 623","602 − 148 = 454","436 + 187 = 613","700 − 263 = 437"],b:"6 ile 7, 13 eder, 1 elde. Onlukta 3 + 8 + 1 = 12 olmalıydı, elde unutulmuş."},
 {t:"Ada'nın 140 çubuğu var. 3 çubukla bir üçgen yapıyor, 45 üçgen yaptı.",k:"problem",r:{k:"z",c:R=>[0,1,2,3].map(i=>{const x=R.x+26+i*62,y=R.y+20,p=[[x+22,y],[x+44,y+40],[x,y+40]];return p.map((a,j)=>{const c=p[(j+1)%3];return cz(a[0],a[1],c[0],c[1],{k:6})+cz(a[0],a[1],c[0],c[1],{k:3.2,c:"#ffd9a0"})}).join("")}).join("")},S:[["Kaç çubuk kullandı?",135],["Kalan çubuklarla kaç üçgen daha yapar?",1]],b:"45 × 3 = 135. Kalan 5 çubukla 1 üçgen olur, 2 çubuk artar."},
-{t:"Doğru bir çıkarma kur, bir çubuğunu taşı. Arkadaşın düzeltsin.",k:"kur",den:"? − ? = ?",et:"Bozuk hali:",kw:66,b:"Önce doğru işlemi kutulara yazsın. Çözümün başka yolu var mı, birlikte bakın."}],{h:[140,134,290,146,100]});
+{t:"Doğru bir çıkarma kur, bir çubuğunu taşı. Arkadaşın düzeltsin.",k:"kur",den:"? − ? = ?",et:"Bozuk hâli:",kw:66,b:"Önce doğru işlemi kutulara yazsın. Çözümün başka yolu var mı, birlikte bakın."}],{h:[140,134,290,146,100]});
 S(4,15,"hedef sayıya ulaşma",[
 {t:"Balık bir ileri, bir geri atlıyor. Durduğu sayıları yaz.",k:"dogru",a:100,son:600,adim:50,bos:[300,400,550],zip:[[150,400,"+250"],[400,300,"−100"],[300,550,"+250"]],b:"Her aralık 50'dir. 150'den beş aralık ilerleyince 400 olur."},
 {t:"Kartları soldan sağa uygula, boş yerleri doldur.",k:"zincir",ow:58,L:[["45","× 2","90","+ 30","120","÷ 4","30"],["250","− 50","200","× 3","600","+ 250","850"]],bos:[[2,3,6],[2,4,5]],b:"Eksik kartta iki yanına baksın: 90'dan 120'ye nasıl çıkılır?"},
@@ -1363,7 +1363,7 @@ S(4,29,"büyük sayıları ayırma",[
 {t:"Depoda 3 kasa, 12 koli ve 4 tek şişe var. Kasa 1000, koli 100 şişe alıyor.",k:"problem",kw:74,r:{k:"z",c:R=>N("kasa",R.x+R.w*.2,R.y+R.h*.42,64,0)+Y("1000",R.x+R.w*.2,R.y+R.h*.9,16)+N("kasa",R.x+R.w*.54,R.y+R.h*.42,42,1)+Y("100",R.x+R.w*.54,R.y+R.h*.9,16)+N("sise",R.x+R.w*.82,R.y+R.h*.42,40,1)+Y("1",R.x+R.w*.82,R.y+R.h*.9,16)},S:[["Kolilerde kaç şişe var?",1200],["Depoda toplam kaç şişe var?",4204]],b:"12 koli 1 kasa ile 2 koli kadardır. 3124 yazıyorsa kolileri ayrıca saydırın."},
 {t:"Dört basamaklı bir sayı seç. İki farklı biçimde parçalara ayır.",k:"kur",n:1,kw:84,et:"Birinci yol:",sat2:"İkinci yol:",b:"İkinci yolda bir parça iki basamağı birden taşıyabilir: 1500 gibi."}],{h:[164,128,234,150,134],sol:360});
 S(4,30,"bölmenin sağlaması",[
-{t:"İnciler dörderli sütunlara dizildi. Say, soruları cevapla.",k:"resim",ciz:R=>{const u=Math.min(24,(R.h-4)/4);let s="";for(let i=0;i<23;i++)s+=N("inci",R.x+30+Math.floor(i/4)*(u+16)+u/2,R.y+2+(3-i%4+.5)*u,u*.92);return s+liste(R,["Kaç sütun tam doldu?","Kaç inci arttı?","Hepsi kaç inci?"],.52)},cev:"5, 3, 23",b:"5 × 4 = 20, 3 daha 23. Son sütun tam değildir, sütun sayılmaz."},
+{t:"İnciler dörderli sütunlara dizildi. Say, soruları cevapla.",k:"resim",ciz:R=>{const u=Math.min(24,(R.h-4)/4);let s="";for(let i=0;i<23;i++)s+=N("inci",R.x+30+Math.floor(i/4)*(u+16)+u/2,R.y+2+(3-i%4+.5)*u,u*.92);return s+liste(R,["Kaç sütun tam doldu?","Kaç inci arttı?","Toplam kaç inci var?"],.52)},cev:"5, 3, 23",b:"5 × 4 = 20, 3 daha 23. Son sütun tam değildir, sütun sayılmaz."},
 {t:"Sağlamalardaki eksik sayıları bul.",k:"islem",C:2,L:["4 × 5 + 3 = ?","7 × ? + 4 = 46","? × 6 + 2 = 56","8 × 7 + ? = 61"],b:"Önce artanı çıkarsın: 46 − 4 = 42, sonra 42 ÷ 7."},
 {t:"Her bölmeyi sağlamasına çizgiyle bağla.",k:"esle",w:108,sol:["47 ÷ 5","50 ÷ 6","38 ÷ 4","65 ÷ 9"],sag:["8 × 6 + 2","7 × 9 + 2","9 × 4 + 2","9 × 5 + 2"],es:[3,0,2,1],b:"Bölüm ile böleni çarpıp kalanı eklesin: 9 × 5 + 2 = 47."},
 {t:"Yanlış bölmeyi sağlamasıyla bul, doğru kalanı yaz.",k:"bozukislem",L:["37 ÷ 5: 7, kalan 2","58 ÷ 7: 8, kalan 2","44 ÷ 6: 7, kalan 3","75 ÷ 8: 9, kalan 3"],yan:2,dogru:"kalan 2",soru:"Doğru kalan:",kw:52,b:"7 × 6 + 3 = 45 eder, 44 değil. Kalan 2 olmalı."},
@@ -1443,7 +1443,7 @@ B.hikaye=(o,R)=>{const n=o.sol.length,h=R.h/n,wl=R.w*(o.wl||.47),wr=R.w*(o.wr||.
 B.bozukkes=(o,R)=>{const C=o.C||1,r=Math.ceil(o.L.length/C),w=R.w/C,h=(R.h-44)/r,fs=o.fs||17;let s="";o.L.forEach((t,i)=>{const x=R.x+w*(i%C+.5),y=R.y+h*(Math.floor(i/C)+.5),D=den(t,0,0,fs,40);if(D.w>w-14)hata("bozukkes sığmadı: "+t+" "+Math.round(D.w)+">"+Math.round(w-14));s+=kut(x,y,w-6,h-6,{k:1.5,r:9,f:"#f7f9fc"})+eq(t,x,y,fs)});return{s:s+Z.alt(R,o.soru||"Doğrusu kaç?",o.kw||70),c:o.L[o.yan]+" yanlış, "+o.dogru+" olmalı."}};
 // ---------- kesir sayı doğrusu ----------
 Z.kd=(x,y,W,son,q,o)=>{o=o||{};const n=son*q,u=W/n;let s=cz(x-6,y,x+W+6,y,{k:2.6});for(let i=0;i<=n;i++){const b=i%q===0;s+=cz(x+i*u,y-(b?9:6),x+i*u,y+(b?9:6),{k:b?2.6:1.7});if(b&&o.yan)s+=Y(i/q,x+(i?W+15:-13),y,16);else if(b)s+=Y(i/q,x+i*u,y+21,17)}if(o.p!=null)s+=N(o.res||"dino",x+o.p*u,y-(o.bs||30)/2-9,o.bs||30,o.r||0)+`<path d="M${x+o.p*u} ${y-1}l-4.500-8h9Z" fill="#e0651f"/>`;return s};
-B.kdoku=(o,R)=>{const w=R.w/o.L.length;return{s:o.L.map((q,i)=>Z.kd(R.x+w*i+20,R.y+(R.h-54)*.6,w-40,q.son||1,q.q,{p:q.p,r:i,res:o.res})+eq("?/?",R.x+w*(i+.5),R.y+R.h-23,21)).join(""),c:o.L.map(q=>(o.kalan?(q.son||1)*q.q-q.p:q.p)+"/"+q.q).join(", ")}};
+B.kdoku=(o,R)=>{const w=R.w/o.L.length;return{s:o.L.map((q,i)=>Z.kd(R.x+w*i+20,R.y+(R.h-54)*.6+5,w-40,q.son||1,q.q,{p:q.p,r:i,res:o.res})+eq("?/?",R.x+w*(i+.5),R.y+R.h-23,21)).join(""),c:o.L.map(q=>(o.kalan?(q.son||1)*q.q-q.p:q.p)+"/"+q.q).join(", ")}};
 B.kdkoy=(o,R)=>{const h=R.h/o.L.length,c=[];let s="";o.L.forEach((q,i)=>{const y=R.y+h*i,n=q.P.length;q.P.forEach((t,j)=>{s+=eq((o.on||"")+t,R.x+40,y+h*(j+.5)/n,15);const v=o.kalan?(q.son||1)-dg(t):dg(t),k=v*q.q;if(Math.abs(k-Math.round(k))>1e-9||k<0||k>(q.son||1)*q.q)hata("kdkoy: çizgiye denk gelmiyor "+t);c.push(t+": "+Math.round(k)+". çizgi")});s+=Z.kd(R.x+98,y+h*.5,R.w-112,q.son||1,q.q);if(i)s+=cz(R.x+4,y,R.x+R.w-4,y,{k:1,c:"#cfcadf"})});return{s,c:c.join(", ")+". 0'dan sonra sayılır."}};
 // sıralama: üstte kartlar, altta < ile ayrılmış kutular
 B.sirala=(o,R)=>{const w=R.w/o.L.length,c=[];let s="";o.L.forEach((q,i)=>{const x=R.x+w*i,n=q.length,u=(w-14)/n;q.forEach((t,j)=>{s+=eq(t,x+7+u*(j+.5),R.y+21,19);s+=kut(x+7+u*(j+.5),R.y+R.h-23,u-20,44);if(j<n-1)s+=Y("<",x+7+u*(j+1),R.y+R.h-23,18)});c.push([...q].sort((a,b)=>dg(a)-dg(b)).join(" < "))});return{s,c:c.join("; ")}};
@@ -1491,12 +1491,12 @@ B.kirkes=(o,R)=>{const h=R.h/o.L.length;return{s:o.L.map(([L,k,t],i)=>{const T=L
 /* 1. sınıf Şubat kâğıtları 1-14 */
 ;(function(){const K=KAGIT2;K.ay=2;const S=K.S,F=K.F,T=q=>q.split(" + ").reduce((a,b)=>a+ +b,0);
 S(1,1,"iki adımı toplama",[
-{t:"Dino önce ve sonra adım attı. İzleri birlikte say, yaz.",k:"ikiz",L:[[5,2,"ayakizi"],[4,6,"ayakizi"],[7,2,"ayakizi"],[8,5,"ayakizi"]],b:"Soldakileri sayınca baştan başlamadan sağdakilerle devam ediyor mu?"},
+{t:"Dino önce soldaki, sonra sağdaki adımları attı. İzleri birlikte say.",k:"ikiz",L:[[5,2,"ayakizi"],[4,6,"ayakizi"],[7,2,"ayakizi"],[8,5,"ayakizi"]],b:"Soldakileri sayınca baştan başlamadan sağdakilerle devam ediyor mu?"},
 {t:"Toplamaları tamamla.",k:"islem",C:3,L:["6 + 3 = ?","4 + ? = 10","8 + 5 = ?","? + 7 = 10","9 + 4 = ?","6 + ? = 10"],b:"8 + 5 için 8'e 2 ekleyip 10 yapsın, sonra kalan 3'ü eklesin."},
 {t:"Toplamayı sonucuyla çizerek birleştir.",k:"esle",sol:["5 + 4","7 + 5","8 + 2","9 + 6"],sag:["10","15","9","12"],es:[2,3,0,1],b:"Önce kolay olanı bulsun: 8 + 2 on eder."},
 {t:"Sonucu yanlış olan satırı bul.",k:"bozukislem",L:["6 + 2 = 8","7 + 4 = 11","9 + 5 = 13","3 + 7 = 10"],b:"9 + 5'i sayarken ilk sayıyı da saymış olabilir."},
-{t:"Yavru dino önce 8 adım, sonra 4 adım attı.",k:"problem",r:{k:"esya",L:[{res:"ayakizi",n:8,C:8},{res:"ayakizi",n:4,C:8}],s:30},S:[["Hepsi kaç adım attı?",12],["Yuvası 15 adım uzakta. Kaç adım kaldı?",3]],b:"İkinci soruda 12'den 15'e kadar üstüne saysın."},
-{t:"İki sayı seç, topla. Sonucu kapat, arkadaşın bulsun.",k:"kur",den:"? + ? = ?",et:"Hikâyem:",b:"Toplamı 20'yi geçmeyen sayılar seçsin."}]);
+{t:"Yavru dino önce 8 adım, sonra 4 adım attı.",k:"problem",r:{k:"esya",L:[{res:"ayakizi",n:8,C:8},{res:"ayakizi",n:4,C:8}],s:30},S:[["Toplam kaç adım attı?",12],["Yuvası 15 adım uzakta. Kaç adım kaldı?",3]],b:"İkinci soruda 12'den 15'e kadar üstüne saysın."},
+{t:"İki sayı seç, topla. Sonucu kapat, arkadaşın bulsun.",k:"kur",den:"? + ? = ?",et:"Bulduğu:",b:"Toplamı 20'yi geçmeyen sayılar seçsin."}]);
 
 S(1,2,"ikişer sayma",[
 {t:"Kemikler çift çift duruyor. İkişer say, kutulara yaz.",k:"grup",n:6,her:2,res:"kemik",b:"Tek tek sayıyorsa iki parmağıyla çiftleri göstersin."},
@@ -1511,7 +1511,7 @@ S(1,3,"sayıları ve toplamları karşılaştırma",[
 {t:"Sayıları azdan çoğa sırala.",k:"sirayaz",kucuk:1,L:[[13,9,16],[11,18,15],[7,17,12]],b:"Önce en küçüğü bulsun, üstünü çizsin, kalanlara baksın."},
 {t:"Toplamı 10'dan büyük olan taşları boya.",k:"boya",res:"tas",C:3,L:["7 + 2","6 + 6","9 + 4","5 + 3","8 + 5","4 + 4","3 + 6","7 + 7","5 + 2"],dog:q=>T(q)>10,b:"Her toplamı 10'la karşılaştırsın: 10'u geçti mi?"},
 {t:"Yanlış cümleyi bul, doğrusunu yaz.",k:"bozukislem",L:["14, 11'den çoktur.","9, 12'den çoktur.","17, 15'ten çoktur.","8, 10'dan azdır."],yan:1,soru:"Doğru söz:",kw:96,c:"9, 12'den azdır.",b:"9 tek başına büyük görünebilir. 12'de bir onluk var."},
-{t:"T-Rex önce 9, sonra 5 balık yedi. Arkadaşı 12 balık yedi.",k:"problem",r:{k:"sahne",P:[["trex",32,46,84,0],["balik",72,30,40,1],["balik",78,66,40,0]]},S:[["T-Rex hepsi kaç balık yedi?",14],["Arkadaşından kaç balık fazla yedi?",2]],b:"Önce toplamı bulmadan karşılaştıramaz."},
+{t:"T-Rex önce 9, sonra 5 balık yedi. Arkadaşı 12 balık yedi.",k:"problem",r:{k:"sahne",P:[["trex",32,46,84,0],["balik",72,30,40,1],["balik",78,66,40,0]]},S:[["T-Rex toplam kaç balık yedi?",14],["Arkadaşından kaç balık fazla yedi?",2]],b:"Önce toplamı bulmadan karşılaştıramaz."},
 {t:"Arkadaşınla ikişer sayı seçip toplayın. Büyük toplamı yuvarlak içine alın.",k:"kur",n:0,et:"Benim toplamım:",sat2:"Arkadaşımın:",c:"Toplamı büyük olan yuvarlak içinde olmalı.",b:"İki toplamı da birlikte kontrol edin."}],{h:[162,122,238,132,158]});
 
 S(1,4,"toplayarak boy sıralama",[
@@ -1519,7 +1519,7 @@ S(1,4,"toplayarak boy sıralama",[
 {t:"İki çubuk üst üste kondu. Dinonun boyunu yukarı yaz.",k:"ucgen",L:[["?",6,3],["?",7,5],["?",4,4],["?",9,2]],b:"Büyük sayıdan başlayıp küçüğü üstüne saysın."},
 {t:"Her dinoya boyu kadar üst üste küp çiz.",k:"ciz",P:[["dino",18,93,38,0],["dino",50,93,38,1],["dino",82,93,38,4]],Z:[[4,83,96,83]],T:[["3 + 2",18,5,18],["1 + 3",50,5,18],["4 + 2",82,5,18]],c:"5, 4 ve 6 küp çizilir. En uzunu sağdaki.",b:"Önce boyu toplayıp bulsun, sonra çizsin."},
 {t:"Resme uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.cubuk2(5,3,0),y:"Üstteki çubuk daha uzun."},{f:F.cubuk2(4,6,1),y:"Alttaki çubuk daha kısa."},{f:F.cubuk2(6,6,3),y:"İki çubuk aynı boyda."}],yan:1,dogru:"uzun",b:"Çubukların baş tarafı aynı hizada, uçlarına baksın."},
-{t:"Mavi dinonun boyu 7 ile 4 küp. Mor dinonun boyu 9 ile 3 küp.",k:"problem",r:{k:"sahne",P:[["dino",28,48,80,1],["dino",74,48,80,4]]},S:[["Mavi dinonun boyu kaç küp?",11],["Mor dino maviden kaç küp uzun?",1]],b:"İkinci soru için mor dinonun boyunu da bulmalı: 12."},
+{t:"Mavi dinoyu 7 ve 4 küple, mor dinoyu 9 ve 3 küple yaptık.",k:"problem",r:{k:"sahne",P:[["dino",28,48,80,1],["dino",74,48,80,4]]},S:[["Mavi dinonun boyu kaç küp?",11],["Mor dino maviden kaç küp uzun?",1]],b:"İkinci soru için mor dinonun boyunu da bulmalı: 12."},
 {t:"Üç dino çiz, boylarını toplamayla yaz. Arkadaşın kısadan uzuna sıralasın.",k:"kurciz",w:400,et:["Sıra:"],b:"Üç dinonun boyu birbirinden farklı mı?"}],{h:[170,140,244,140,112]});
 
 S(1,5,"eksik işareti bulma",[
@@ -1532,7 +1532,7 @@ S(1,5,"eksik işareti bulma",[
 
 S(1,6,"nesne grafiği",[
 {t:"Dinoların yemeği karıştı. Her yemekten kaç tane var?",k:"karisik",sw:190,G:[["elma","yaprak",0,"yumurta","elma","yaprak"],["yaprak","elma","yumurta","elma",0,"yaprak"],["elma",0,"yaprak","elma","yumurta","elma"]],sor:["elma","yaprak","yumurta"],renk:{elma:2,yaprak:3,yumurta:0},ad:{elma:"elma",yaprak:"yaprak",yumurta:"yumurta"},b:"Saydığının üstüne küçük bir çizgi koysun."},
-{t:"Grafikte her elma bir dino demek. Soruları cevapla.",k:"grafoku",res:"elma",L:[["dino",3,6],["dino",4,4],["dino",0,8]],S:[["En çok olan kaç dino?",8],["En az olan kaç dino?",4],["İlk iki satır birlikte",10]],b:"Satırın uzunluğuna bakıp sonra sayarak kontrol etsin."},
+{t:"Grafikte her elma bir dino demek. Soruları cevapla.",k:"grafoku",res:"elma",L:[["dino",3,6],["dino",4,4],["dino",0,8]],S:[["Sarı dino kaç tane?",8],["Mor dino kaç tane?",4],["Yeşil ve mor toplam?",10]],b:"Satırın uzunluğuna bakıp sonra sayarak kontrol etsin."},
 {t:"İpucunu oku, her dino için bir kare boya.",k:"grafciz",L:[["dino",3,"Yeşil dinolar 6 tane.",6],["dino",4,"Morlar, yeşillerden 2 az.",4],["dino",0,"Sarılar, morlardan 3 fazla.",7]],b:"İpuçlarını sırayla çözmeli. Her satır bir öncekine bağlı."},
 {t:"Resme uymayan cümleyi bul.",k:"bozuksatir",pw:.5,L:[{f:F.graf([["elma",2,5],["yaprak",3,3]]),y:"Elma, yapraktan çok."},{f:F.graf([["yumurta",0,6],["elma",2,4]]),y:"Yumurta, elmadan az."},{f:F.graf([["yaprak",3,4],["yumurta",0,4]]),y:"İkisi eşit."}],yan:1,dogru:"çok",b:"Satırların uçlarını karşılaştırsın."},
 {t:"Pikniğe 7 yeşil, 5 mor dino geldi. Her dino bir elma yiyecek.",k:"problem",r:{k:"esya",L:[{res:"dino",n:7,C:7,r:3},{res:"dino",n:5,C:7,r:4}],s:38},S:[["Kaç elma gerekir?",12],["3 dino daha gelirse kaç elma gerekir?",15]],b:"İkinci soruda baştan saymadan 12'den devam edebilir."},
@@ -1551,7 +1551,7 @@ S(1,8,"iki yandaki yatakları toplama",[
 {t:"Solda ve üstte yatak sayısı yazıyor. Boş odalara toplamı yaz.",k:"tablo",op:"+",sut:[3,5,2],sat:[9,8,6],bos:[[0,0],[0,2],[1,1],[2,0],[2,1]],b:"Bir parmağını soldaki, ötekini üstteki sayıya koysun."},
 {t:"Her grubu tam sığdığı odayla birleştir.",k:"esle",sol:["13 yavru","9 yavru","15 yavru","11 yavru"],sag:["7 + 4","5 + 4","9 + 6","8 + 5"],es:[3,1,2,0],b:"Önce odaların kaç yataklı olduğunu yanlarına yazabilir."},
 {t:"Yatakları yanlış toplanan odayı bul.",k:"bozukislem",L:["9 + 3 = 12","6 + 5 = 11","8 + 6 = 13","7 + 7 = 14"],b:"8 + 6 için önce 10 yapsın: 8, 2 daha 10, 4 daha 14."},
-{t:"Odanın solunda 9, sağında 6 yatak var. Odada 12 yavru uyuyor.",k:"problem",r:{k:"esya",L:[{res:"yatak",n:9,C:5,r:1},{res:"yatak",n:6,C:3,r:3}],yan:1,s:30},S:[["Hepsi kaç yatak var?",15],["Kaç yatak boş kaldı?",3]],b:"12'den 15'e kadar sayarak boş yatakları bulabilir."},
+{t:"Odanın solunda 9, sağında 6 yatak var. Odada 12 yavru uyuyor.",k:"problem",r:{k:"esya",L:[{res:"yatak",n:9,C:5,r:1},{res:"yatak",n:6,C:3,r:3}],yan:1,s:30},S:[["Toplam kaç yatak var?",15],["Kaç yatak boş kaldı?",3]],b:"12'den 15'e kadar sayarak boş yatakları bulabilir."},
 {t:"Bir oda çiz, iki yanına yatak koy. Arkadaşın yatakları saysın.",k:"kurciz",w:400,et:["Hepsi:"],b:"Yatakları kutu olarak çizmesi yeterli."}],{h:[146,170,236,134,118]});
 
 S(1,9,"ipucuyla sayı bulma",[
@@ -1559,12 +1559,12 @@ S(1,9,"ipucuyla sayı bulma",[
 {t:"İşlemleri yap, sonuçları yaz.",k:"islem",C:3,L:["13 − 5 = ?","8 + 6 = ?","15 − 7 = ?","9 + 9 = ?","16 − 8 = ?","7 + 4 = ?"],b:"Toplama ile çıkarmayı karıştırıyorsa önce işareti yuvarlak içine alsın."},
 {t:"Beşer sayarken söylediğin sayıları boya.",k:"boya",res:"tas",C:3,L:[5,8,10,12,15,3,20,14,18],dog:q=>q%5===0,b:"Bu sayıların sonu hep 0 ya da 5'tir."},
 {t:"Yanlış cümleyi bul, doğrusunu yaz.",k:"bozukislem",L:["12, 10'dan büyüktür.","9, 11'den küçüktür.","6, 4'ten küçüktür.","8, 5'ten büyüktür."],yan:2,soru:"Doğru söz:",kw:100,c:"6, 4'ten büyüktür.",b:"Sayı sırasında hangisi önce geliyor diye sorun."},
-{t:"Yıldızlı dinonun sayısı 8'den büyük, 5 + 5'ten küçük.",k:"problem",r:{k:"sahne",P:[["dino",50,52,86,1],["yildiz",20,24,30,0]]},S:[["Bu dinonun sayısı kaç?",9],["Annesinin sayısı 4 fazla. Kaç?",13]],b:"Önce 5 + 5'i bulmalı. 8 ile 10 arasında tek sayı var."},
+{t:"Yıldızlı dinonun sayısı 8'den büyük, 5 + 5'ten küçük.",k:"problem",r:{k:"sahne",P:[["dino",50,52,86,1],["yildiz",20,24,30,0]]},S:[["Bu dinonun sayısı kaç?",9],["Annesinin sayısı 4 fazla. Annesininki kaç?",13]],b:"Önce 5 + 5'i bulmalı. 8 ile 10 arasında tek sayı var."},
 {t:"Gizli bir sayı seç, iki ipucu yaz. Arkadaşın sayıyı bulsun.",k:"kur",n:0,et:"1. ipucu:",sat2:"2. ipucu:",c:"İki ipucu yalnız bir sayıya uymalı.",b:"İpuçları iki sayıya uyuyorsa bir ipucu daha eklesin."}],{h:[158,136,238,136,136]});
 
 S(1,10,"iki rafı birlikte sayma",[
 {t:"Her vitrinde kaç fosil var? Say, yaz.",k:"say",L:[{res:"fosil",n:8,C:5},{res:"fosil",n:13,C:5},{res:"fosil",n:11,C:5},{res:"fosil",n:16,C:5}],b:"Dolu bir sıra 5 eder. 5, 10 deyip üstüne saysın."},
-{t:"Yukarıda iki rafın toplamı yazıyor. Boş rafın sayısını bul.",k:"ucgen",L:[[15,8,"?"],[12,"?",5],["?",6,7],[18,9,"?"]],b:"8'den 15'e kadar kaç tane saydığını sorun."},
+{t:"Yukarıya iki rafın toplamı yazılır. Boş kutuları doldur.",k:"ucgen",L:[[15,8,"?"],[12,"?",5],["?",6,7],[18,9,"?"]],b:"8'den 15'e kadar kaç tane saydığını sorun."},
 {t:"Her vitrinde 10 yumurta olsun. Eksik yumurtaları çiz.",k:"oncerceve",res:"yumurta",L:[7,4,9],b:"Boş kareleri saymadan söyleyebiliyor mu?"},
 {t:"İki rafın toplamı yanlış yazılan vitrini bul.",k:"bozukresim",C:2,L:[{o:{f:F.graf([["dino",1,4],["dino",2,5]],"fosil",15)},y:"9"},{o:{f:F.graf([["dino",3,3],["dino",4,6]],"fosil",15)},y:"8"},{o:{f:F.graf([["dino",0,5],["dino",1,5]],"fosil",15)},y:"10"},{o:{f:F.graf([["dino",2,2],["dino",3,6]],"fosil",15)},y:"8"}],yan:1,dogru:9,c:"2. vitrin yanlış, 9 olmalı.",b:"Soldaki dino rafın sahibi, sayılmaz."},
 {t:"14 lamba, 6 yumurta var. Her lambaya bir yumurta gerek.",k:"problem",r:{k:"esya",L:[{res:"yumurta",n:6,C:3}],s:44},S:[["Kaç yumurta daha gerekir?",8],["2 lamba sönerse kaç lamba yanar?",12]],b:"6'dan 14'e kadar üstüne sayabilir."},
@@ -1583,7 +1583,7 @@ S(1,12,"iki yanı eşit yapma",[
 {t:"Terazi dengede. Boş kutuya hangi sayı gelir?",k:"teraziler",L:[["6 + 7","? + 9"],["5 + 8","10 + ?"],["? + 6","14"]],b:"Önce iki sayısı da belli olan yanı toplasın."},
 {t:"Toplamları eşit olan taşları birleştir.",k:"esle",sol:["9 + 4","6 + 6","7 + 8","5 + 5"],sag:["8 + 4","10 + 5","7 + 3","10 + 3"],es:[3,0,1,2],b:"Toplamları yanlarına küçük yazarsa kolay eşleştirir."},
 {t:"İki yanı eşit olmayan satırı bul.",k:"bozukislem",L:["6 + 3 = 5 + 4","8 + 2 = 7 + 3","9 + 5 = 8 + 7","4 + 4 = 6 + 2"],yan:2,dogru:6,soru:"Son sayı kaç olmalı?",kw:56,c:"9 + 5 = 8 + 6 olmalı, son sayı 6.",b:"Eşittir işareti \"iki yan aynı\" demektir."},
-{t:"Sol kulede 12 ve 6 boyunda taşlar, sağda 10 boyunda taş var.",k:"problem",r:{k:"serit",par:[["12",12],["6",6]]},S:[["Sol kulenin boyu kaç?",18],["Sağ kuleye kaç boyunda taş gerekir?",8]],b:"İki kule eşit olmalı: 10'dan 18'e kaç var?"},
+{t:"Kuleler eşit boyda olacak. Solda 12 ve 6 boyunda taşlar, sağda 10 boyunda taş var.",k:"problem",r:{k:"serit",par:[["12",12],["6",6]]},S:[["Sol kulenin boyu kaç?",18],["Sağa kaç boyunda taş eklenmeli?",8]],b:"İki kule eşit olmalı: 10'dan 18'e kaç var?"},
 {t:"İki yanı eşit bir satır yaz. Bir sayıyı kapat, arkadaşın bulsun.",k:"kur",den:"? + ? = ? + ?",et:"Kapattığım:",b:"İki yanı da toplayıp aynı olduğunu göstersin."}],{h:[172,150,240,144,98]});
 
 S(1,13,"toplamı verilen iki sayıyı bulma",[
@@ -1591,7 +1591,7 @@ S(1,13,"toplamı verilen iki sayıyı bulma",[
 {t:"Eksik kartı bul, yaz.",k:"islem",C:3,L:["11 = 5 + ?","13 = ? + 9","16 = 8 + ?","12 = ? + 3","14 = 7 + ?","17 = ? + 8"],b:"Eşittir başta da olabilir: 11, 5 ile kaçın toplamı?"},
 {t:"Toplamı 13 eden iki kartı birleştir.",k:"esle",sol:["9","6","5","11"],sag:["8","4","2","7"],es:[1,3,0,2],b:"9'dan 13'e kaç var? O sayıyı sağda arasın."},
 {t:"Toplamı tutmayan satırı bul.",k:"bozukislem",L:["15 = 9 + 6","12 = 7 + 5","14 = 8 + 5","11 = 3 + 8"],yan:2,dogru:6,soru:"Son sayı kaç olmalı?",kw:56,c:"14 = 8 + 6 olmalı, son sayı 6.",b:"8 + 5 kaç eder? 14'e bir eksik."},
-{t:"Müze kutusunun sayısı 15. Elimizde 10, 4, 9, 5 ve 6 kartları var.",k:"problem",kw:90,r:{k:"sahne",C:[[4,8,26,36],[37,8,26,36],[70,8,26,36],[20,56,26,36],[54,56,26,36]],T:[["10",17,26,22],["4",50,26,22],["9",83,26,22],["5",33,74,22],["6",67,74,22]]},S:[["10 kartıyla hangi kart gider?",5],["Başka hangi iki kart 15 eder?","9 ve 6"]],b:"En büyük karttan başlayıp denemek kolaydır."},
+{t:"Müze kutusunun sayısı 15. Elimizde 10, 4, 9, 5 ve 6 kartları var.",k:"problem",kw:90,r:{k:"sahne",C:[[4,8,26,36],[37,8,26,36],[70,8,26,36],[20,56,26,36],[54,56,26,36]],T:[["10",17,26,22],["4",50,26,22],["9",83,26,22],["5",33,74,22],["6",67,74,22]]},S:[["10 ile hangi kart 15 eder?",5],["Başka hangi iki kart 15 eder?","9 ve 6"]],b:"En büyük karttan başlayıp denemek kolaydır."},
 {t:"Bir toplam seç, iki kartla yaz. Arkadaşın başka iki kart bulsun.",k:"kur",den:"? = ? + ?",et:"Arkadaşım:",b:"Toplamı 10'dan büyük seçerse daha çok yol çıkar."}],{h:[176,136,240,140,104]});
 
 S(1,14,"ikişer gruplama",[
@@ -1610,7 +1610,7 @@ S(1,15,"tekrar eden adımlar",[
 {t:"Sıra hep aynı tekrar ediyor. Boş kutulara gelen resmi çiz.",k:"oruntu",ad:{ayakizi:"ayak izi",yaprak:"yaprak",tas:"taş",yumurta:"yumurta"},L:[{s:[A,Y1,A,Y1,A,Y1,A],bos:[4,5]},{s:[T,T,U,T,T,U,T,T],bos:[4,5]}],b:"Tekrar eden parçayı sesli söylesin: taş, taş, yumurta."},
 {t:"Kartlardaki adımları sırayla çiz. Dino hangi kareye varır?",k:"izgara",C:6,R:4,harf:1,kart:["2 sağ","1 yukarı","2 sağ","1 yukarı"],koy:[{x:0,y:3,res:"dino",r:3}],cev:"E3",b:"Her kartı bitirince üstünü çizsin."},
 {t:"Vagonlarda 1, 2 diye tekrar ediyor. Sırayı bozan vagonu bul.",k:"bozuk",res:"vagon",L:[1,2,1,1,1,2],yan:3,dogru:2,b:"Baştan \"bir, iki, bir, iki\" diye okuyun."},
-{t:"Yavru dino hep aynı yürüyor: 2 adım sağa, 1 adım yukarı.",k:"problem",r:{k:"sahne",P:[["dino",24,60,70,3],["ayakizi",56,72,30,3],["ayakizi",72,72,30,3],["ayakizi",84,36,30,3]]},S:[["3 kez tekrarlarsa kaç adım sağa gider?",6],["3 tekrarda hepsi kaç adım atar?",9]],b:"Bir tekrar kaç adım? Onu üç kez toplasın."},
+{t:"Yavru dino hep aynı yürüyor: 2 adım sağa, 1 adım yukarı.",k:"problem",r:{k:"sahne",P:[["dino",24,60,70,3],["ayakizi",56,72,30,3],["ayakizi",72,72,30,3],["ayakizi",84,36,30,3]]},S:[["3 kez tekrarlarsa kaç adım sağa gider?",6],["3 tekrarda toplam kaç adım atar?",9]],b:"Bir tekrar kaç adım? Onu üç kez toplasın."},
 {t:"Tekrar eden bir sıra çiz, sonunu boş bırak. Arkadaşın tamamlasın.",k:"kurciz",w:400,et:["Sıradaki:"],b:"En az iki kez tekrar etmiş mi?"}],{h:[166,140,250,136,112]});
 
 S(1,16,"toplamı aynı olan dominolar",[
@@ -1618,7 +1618,7 @@ S(1,16,"toplamı aynı olan dominolar",[
 {t:"İki yan eşit olsun. Boş kutuya yaz.",k:"islem",C:2,L:["5 + 3 = 6 + ?","7 + 2 = ? + 4","9 + 1 = 5 + ?","4 + 4 = ? + 1"],b:"Önce tamamı belli olan yanı toplasın."},
 {t:"Boş yarıya eksik noktaları çiz.",k:"dominociz",L:[[4,9],[6,10],[5,7]],b:"4'ten 9'a kadar üstüne sayarak çizsin."},
 {t:"Toplamı yanlış yazılan dominoyu bul.",k:"bozukresim",C:2,L:[{o:{f:F.domino(3,5,42)},y:"8"},{o:{f:F.domino(6,4,42)},y:"10"},{o:{f:F.domino(5,6,42)},y:"12"},{o:{f:F.domino(2,6,42)},y:"8"}],yan:2,dogru:11,c:"3. domino yanlış, 11 olmalı.",b:"6 + 6 ile 5 + 6'yı karıştırmış."},
-{t:"Bu dominonun yarısında 6, öbür yarısında 5 nokta var.",k:"problem",r:{k:"f",f:F.domino(6,5,70)},S:[["Hepsi kaç nokta?",11],["8 noktaya kaç eklersen aynı sayı olur?",3]],b:"8'den 11'e kadar üstüne saysın."},
+{t:"Bu dominonun yarısında 6, öbür yarısında 5 nokta var.",k:"problem",r:{k:"f",f:F.domino(6,5,70)},S:[["Toplam kaç nokta var?",11],["8 noktaya kaç eklersen aynı sayı olur?",3]],b:"8'den 11'e kadar üstüne saysın."},
 {t:"Toplamı aynı, noktaları farklı iki domino çiz. Arkadaşın kontrol etsin.",k:"kurciz",w:400,et:["Toplam:"],b:"4 ile 3 ve 5 ile 2 gibi: ikisi de 7."}],{h:[158,142,246,146,112]});
 
 S(1,17,"eksik sayıyı bulma",[
@@ -1630,10 +1630,10 @@ S(1,17,"eksik sayıyı bulma",[
 {t:"Bir toplama yaz, bir sayıyı kapat. Arkadaşın eksik sayıyı bulsun.",k:"kur",den:"? + ? = ?",et:"Eksik sayı:",b:"Kapattığı sayıyı kendisi de bulabiliyor mu?"}],{h:[164,138,258,140,102]});
 
 S(1,18,"bütün sürüyü bulma",[
-{t:"Ağacın solundaki ve sağındaki dinoları birlikte say, yaz.",k:"ikiz",L:[[4,5,"dino"],[7,3,"dino"],[6,6,"dino"],[8,4,"dino"]],b:"Sol yandaki sayıdan sonra devam ederek saysın."},
+{t:"Çizginin solundaki ve sağındaki dinoları birlikte say, yaz.",k:"ikiz",L:[[4,5,"dino"],[7,3,"dino"],[6,6,"dino"],[8,4,"dino"]],b:"Sol yandaki sayıdan sonra devam ederek saysın."},
 {t:"Altta görünen ve saklanan dinolar yazıyor. Bütün sürüyü üste yaz.",k:"ucgen",L:[["?",8,4],["?",6,7],["?",9,9],["?",5,8]],b:"6 + 7 için 6 + 6'yı biliyorsa bir fazlasını söylesin."},
 {t:"Her sürüyü toplamıyla birleştir.",k:"esle",w:128,ws:62,sol:["8 ve 3 saklı","6 ve 4 saklı","9 ve 6 saklı","7 ve 6 saklı"],sag:["13","11","15","10"],es:[1,3,2,0],b:"\"Saklı\" olanlar da sürüden sayılır."},
-{t:"Yanlış toplanan sürüyü bul.",k:"bozukislem",L:["7 dino, 2 saklı: hepsi 9","5 dino, 5 saklı: hepsi 10","9 dino, 4 saklı: hepsi 14","8 dino, 4 saklı: hepsi 12"],yan:2,dogru:13,soru:"Hepsi kaç olmalı?",kw:56,c:"9 ile 4 toplanınca 13 eder.",b:"9'a 1 ekleyip 10 yapsın, sonra 3 daha."},
+{t:"Yanlış toplanan sürüyü bul.",k:"bozukislem",L:["7 dino, 2 saklı: hepsi 9","5 dino, 5 saklı: hepsi 10","9 dino, 4 saklı: hepsi 14","8 dino, 4 saklı: hepsi 12"],yan:2,dogru:13,soru:"Toplam kaç olmalı?",kw:56,c:"9 ile 4 toplanınca 13 eder.",b:"9'a 1 ekleyip 10 yapsın, sonra 3 daha."},
 {t:"Ağacın önünde 9 dino var. Arkasında 4 dino saklı.",k:"problem",r:{k:"sahne",P:[["agac",82,50,86],...[0,1,2,3,4,5,6,7,8].map(i=>["dino",8+(i%5)*13,30+Math.floor(i/5)*44,34,3])]},S:[["Bütün sürü kaç dino?",13],["5 dino uyumaya gitti. Kaç dino kaldı?",8]],b:"İkinci soruya 9'dan değil, 13'ten başlamalı."},
 {t:"Dinolar çiz, saklananların sayısını yaz. Arkadaşın hepsini bulsun.",k:"kurciz",w:380,et:["Saklı:","Hepsi:"],b:"Dinoları yuvarlak olarak çizmesi yeterli."}],{h:[152,146,236,140,122]});
 
@@ -1670,7 +1670,7 @@ S(1,22,"ileri ve geri gitme",[
 {t:"Bir taş seç, iki yürüyüş yaz. Arkadaşın son taşı bulsun.",k:"kur",n:0,et:"İlk taş:",sat2:"Yürüyüşler:",c:"Yürüyüşler sırayla yapılınca son taş bulunur.",b:"Biri ileri, biri geri olursa daha güzel olur."}],{h:[154,134,244,136,136]});
 
 S(1,23,"üstüne sayma",[
-{t:"Örtünün üstünde, altındaki yumurtaların sayısı yazıyor. Hepsi kaç yumurta?",k:"ortu",L:[[6,3],[9,4],[12,2]],b:"1'den başlamasın: 6, sonra 7, 8, 9."},
+{t:"Örtünün üstünde, altındaki yumurtaların sayısı yazıyor. Toplam kaç yumurta var?",k:"ortu",L:[[6,3],[9,4],[12,2]],b:"1'den başlamasın: 6, sonra 7, 8, 9."},
 {t:"Saymayı sürdür, boş kutulara yaz.",k:"dogru",a:5,son:15,adim:1,bos:[8,11,14],b:"Bir önceki sayıya bakıp devam etsin."},
 {t:"Saymanın bittiği sayıyla birleştir.",k:"esle",w:132,ws:62,sol:["7'nin üstüne 3","12'nin üstüne 4","9'un üstüne 2","5'in üstüne 4"],sag:["11","9","16","10"],es:[3,2,0,1],b:"Parmaklarını 8, 9, 10 diye açsın."},
 {t:"Örtünün altında 7 yumurta var. Numarası yanlış yumurtayı bul.",k:"bozuk",res:"yumurta",L:[8,9,10,12,12,13],yan:3,dogru:11,b:"Aynı numara iki kez yazılmış. İlki mi, ikincisi mi yanlış?"},
@@ -1725,7 +1725,7 @@ S(2,1,"eşit sıralarla çarpma",[
 {t:"Soldaki sayıyla üstteki sayıyı çarp, boşlara yaz.",k:"tablo",op:"×",sut:[2,3,5],sat:[2,4],bos:[[0,0],[0,2],[1,1],[1,2]],b:"4 × 5 için 5, 10, 15, 20 diye dört kez saysın."},
 {t:"Yumurtaları çarpmasıyla birleştir.",k:"esle",sol:[{f:F.dizi(2,4,"yumurta"),ad:"2 sıra 4 yumurta"},{f:F.dizi(3,3,"yumurta",1),ad:"3 sıra 3 yumurta"},{f:F.dizi(2,5,"yumurta",2),ad:"2 sıra 5 yumurta"}],sag:["2 × 5","2 × 4","3 × 3"],es:[1,2,0],b:"Önce sıra sayısını söylesin: 2 sıra."},
 {t:"Çarpması yanlış yazılan resmi bul.",k:"bozukresim",C:2,L:[{o:{f:F.dizi(2,3,"yumurta")},y:"2 × 3 = 6"},{o:{f:F.dizi(3,4,"yumurta")},y:"3 × 4 = 10"},{o:{f:F.dizi(2,2,"yumurta")},y:"2 × 2 = 4"},{o:{f:F.dizi(3,5,"yumurta")},y:"3 × 5 = 15"}],yan:1,dogru:12,c:"2. resim yanlış, 3 × 4 = 12 olmalı.",b:"4, 8, 12 diye sıra sıra saysın."},
-{t:"Anne dino 4 sıra yuva açtı. Her sırada 5 yuva var.",k:"problem",r:{k:"f",f:F.dizi(4,5,"bosyuva")},S:[["Hepsi kaç yuva?",20],["3 yuva boş kaldı. Kaç yuva dolu?",17]],b:"5, 10, 15, 20 diye sayabilir."},
+{t:"Anne dino 4 sıra yuva açtı. Her sırada 5 yuva var.",k:"problem",r:{k:"f",f:F.dizi(4,5,"bosyuva")},S:[["Toplam kaç yuva var?",20],["3 yuva boş kaldı. Kaç yuva dolu?",17]],b:"5, 10, 15, 20 diye sayabilir."},
 {t:"Eşit sıralar hâlinde yumurta çiz. Arkadaşın çarpmasını yazsın.",k:"kurciz",w:400,et:["Çarpma:"],b:"Her sırada aynı sayıda yumurta var mı?"}],{h:[158,138,254,146,108]});
 
 S(2,2,"çarpımları karşılaştırma",[
@@ -1739,8 +1739,8 @@ S(2,2,"çarpımları karşılaştırma",[
 S(2,3,"çarpmayla uzunluk bulma",[
 {t:"Dinoların boyunu say. Her bölme 1 metre.",k:"boylar",L:[8,12,6],bir:"m",b:"İkişer ikişer saymayı denesin."},
 {t:"Çubuklar uç uca eklendi. Uzunluğu bul, yaz.",k:"islem",C:2,kw:70,L:["2 × 4 m = ?","5 × 3 m = ?","3 × 3 m = ?","4 × 4 m = ?"],cev:["8 m","15 m","9 m","16 m"],b:"5 × 3 m: her biri 3 metre olan 5 çubuk."},
-{t:"Her dinoyu boyuyla birleştir.",k:"esle",w:142,ws:70,sol:["3 çubuk, 5 m","6 çubuk, 2 m","4 çubuk, 5 m","2 çubuk, 5 m"],sag:["20 m","15 m","10 m","12 m"],es:[1,3,0,2],b:"Çubuk sayısıyla bir çubuğun boyunu çarpsın."},
-{t:"Boyu yanlış yazılan dinoyu bul.",k:"bozukislem",L:["3 çubuk, 4 m: 12 m","5 çubuk, 2 m: 10 m","4 çubuk, 4 m: 8 m","6 çubuk, 3 m: 18 m"],yan:2,dogru:16,soru:"Doğrusu kaç metre?",kw:56,c:"4 × 4 = 16 metre olmalı.",b:"Çarpmak yerine toplamış: 4 + 4."},
+{t:"Kaç çubuk, her çubuk kaç metre? Her dinoyu boyuyla birleştir.",k:"esle",w:142,ws:70,sol:["3 çubuk, 5'er m","6 çubuk, 2'şer m","4 çubuk, 5'er m","2 çubuk, 5'er m"],sag:["20 m","15 m","10 m","12 m"],es:[1,3,0,2],b:"Çubuk sayısıyla bir çubuğun boyunu çarpsın."},
+{t:"Boyu yanlış yazılan dinoyu bul.",k:"bozukislem",L:["3 çubuk, 4'er m: 12 m","5 çubuk, 2'şer m: 10 m","4 çubuk, 4'er m: 8 m","6 çubuk, 3'er m: 18 m"],yan:2,dogru:16,soru:"Doğrusu kaç metre?",kw:56,c:"4 × 4 = 16 metre olmalı.",b:"Çarpmak yerine toplamış: 4 + 4."},
 {t:"Yeşil dino üç tane 5 metrelik çubuk boyunda. Mavi dino 12 metre.",k:"problem",r:{k:"serit",par:[["5",5],["5",5],["5",5]],ust:"?"},S:[["Yeşil dino kaç metre?",15],["Yeşil dino kaç metre daha uzun?",3]],b:"5, 10, 15 diye çubukları saysın."},
 {t:"Eş çubuklarla bir dino boyu kur. Arkadaşın uzunluğunu bulsun.",k:"kur",den:"? × ? m = ?",et:"Dinom:",b:"İkinci sayı bir çubuğun boyudur."}],{h:[164,140,240,150,102]});
 
@@ -1757,19 +1757,19 @@ S(2,5,"sıra ve yatak çarpması",[
 {t:"Solda sıra, üstte sıradaki yatak sayısı var. Boş odaları doldur.",k:"tablo",op:"×",sut:[4,2,5],sat:[2,3,4],bos:[[0,2],[1,0],[1,1],[2,0],[2,2]],b:"Bildiği odadan yararlansın: 2 × 4 = 8 ise 4 × 4 bunun iki katı."},
 {t:"Her grubu tam sığdığı odayla birleştir.",k:"esle",sol:["12 yavru","10 yavru","15 yavru","8 yavru"],sag:["5 × 3","4 × 2","3 × 4","2 × 5"],es:[2,3,0,1],b:"Önce odaların sonuçlarını küçük yazabilir."},
 {t:"Yatak sayısı yanlış olan odayı bul.",k:"bozukislem",L:["4 × 4 = 16","3 × 5 = 15","5 × 4 = 25","2 × 3 = 6"],b:"5 × 5 ile karıştırmış. Beş kez 4 saysın."},
-{t:"Odada 4 sıra yatak var, her sırada 5 yatak. 17 yavru uyuyor.",k:"problem",r:{k:"f",f:F.dizi(4,5,"yatak",1)},S:[["Hepsi kaç yatak?",20],["Kaç yatak boş?",3]],b:"17'den 20'ye kaç var?"},
-{t:"Bir oda yaz. Arkadaşın aynı sonucu veren başka oda bulsun.",k:"kur",den:"? × ? = ?",et:"Başka oda:",b:"12, 16 ya da 20 yataklı odalar için birkaç yol vardır."}],{h:[164,162,238,138,98]});
+{t:"Odada 4 sıra yatak var, her sırada 5 yatak. 17 yavru uyuyor.",k:"problem",r:{k:"f",f:F.dizi(4,5,"yatak",1)},S:[["Toplam kaç yatak var?",20],["Kaç yatak boş?",3]],b:"17'den 20'ye kaç var?"},
+{t:"Bir çarpma yaz. Arkadaşın aynı sonucu veren başka çarpma bulsun.",k:"kur",den:"? × ? = ?",et:"Onunki:",b:"12, 16 ya da 20 yataklı odalar için birkaç yol vardır."}],{h:[164,162,238,138,98]});
 
 S(2,6,"ritmik sayma ve ipuçları",[
 {t:"Her dalda 4 yaprak var. Dörder say, kutulara yaz.",k:"grup",n:5,her:4,res:"yaprak",ver:1,b:"4, 8, 12, 16, 20 diye sesli saysın."},
 {t:"Dino beşer adım atlıyor. Boş taşlara sayıları yaz.",k:"yol",L:[15,20,25,30,35,40,45],bos:[1,4,5],b:"Sayıların sonu hep 0 ya da 5 olur."},
 {t:"4'er sayarken söylediğin sayıları boya.",k:"boya",res:"tas",C:3,L:[8,10,12,20,18,24,15,28,6],dog:q=>q%4===0,b:"4'ten başlayıp 28'e kadar dörder saysın."},
 {t:"Sayması bozuk olan satırı bul.",k:"bozukislem",L:["5'er: 10, 15, 20","3'er: 9, 12, 15","4'er: 12, 16, 18","2'şer: 14, 16, 18"],yan:2,dogru:20,soru:"Son sayı kaç olmalı?",kw:56,c:"4'er: 12, 16, 20 olmalı.",b:"16'nın üstüne 4 eklesin."},
-{t:"Yıldızlı dinonun sayısı 5'er sayınca söylenir. 20'den büyük, 30'dan küçük.",k:"problem",r:{k:"sahne",P:[["dino",50,52,86,2],["yildiz",20,24,30,0]]},S:[["Bu dinonun sayısı kaç?",25],["Annesinin sayısı bunun 2 katı. Kaç?",50]],b:"5'er sayınca 20'den sonra ne gelir?"},
+{t:"Yıldızlı dinonun sayısı 5'er sayınca söylenir. 20'den büyük, 30'dan küçük.",k:"problem",r:{k:"sahne",P:[["dino",50,52,86,2],["yildiz",20,24,30,0]]},S:[["Bu dinonun sayısı kaç?",25],["Annesinin sayısı bunun 2 katı. Annesininki kaç?",50]],b:"5'er sayınca 20'den sonra ne gelir?"},
 {t:"Gizli bir sayı seç, iki ipucu yaz. Arkadaşın sayıyı bulsun.",k:"kur",n:0,et:"1. ipucu:",sat2:"2. ipucu:",c:"İki ipucu yalnız bir sayıya uymalı.",b:"Bir ipucunda \"kaçar sayınca söylenir\" desin."}],{h:[156,132,234,150,136]});
 
 S(2,7,"sayı örüntüleri",[
-{t:"Trende 20 yumurta vardı. Her vagon 5 yumurta daha getiriyor. Kutulara yaz.",k:"grup",n:5,her:5,bas:25,res:"yumurta",ver:1,b:"İlk vagonla 25 oldu. Üstüne beşer eklesin."},
+{t:"Trende 20 yumurta vardı. Her vagon 5 yumurta daha getiriyor. Yeni toplamları yaz.",k:"grup",n:5,her:5,bas:25,res:"yumurta",ver:1,b:"İlk vagonla 25 oldu. Üstüne beşer eklesin."},
 {t:"Dörder dörder geriye say, boş taşlara yaz.",k:"yol",L:[40,36,32,28,24,20,16],bos:[2,3,5],b:"36'dan 4 geri: 32. Takılırsa parmaklarını kullansın."},
 {t:"12'den başla, üçer say, noktaları birleştir. Ne çıktı?",k:"nokta",sek:"yanardag",L:[12,15,18,21,24,27,30,33,36],faz:[20,25],b:"12, 15, 18 diye her adımda 3 eklesin."},
 {t:"Trende sayılar dörder artıyor. Kuralı bozan vagonu bul.",k:"bozuk",res:"vagon",L:[12,16,20,25,28,32],yan:3,dogru:24,b:"20'nin 4 fazlası kaç diye sorun."},
@@ -1789,7 +1789,7 @@ S(2,9,"çarpımı iki parçaya ayırma",[
 {t:"İki yan eşit olsun. Eksik kartı yaz.",k:"islem",C:2,L:["4 × 5 = 12 + ?","3 × 5 = 9 + ?","5 × 5 = ? + 11","6 × 3 = ? + 10"],b:"Önce çarpımı bulup üstüne yazsın."},
 {t:"Toplamı 4 × 5 eden iki kartı birleştir.",k:"esle",sol:["12","5","14","9"],sag:["11","6","15","8"],es:[3,2,1,0],b:"4 × 5 = 20. 12'den 20'ye kaç var?"},
 {t:"İki yanı eşit olmayan satırı bul.",k:"bozukislem",L:["4 × 4 = 10 + 6","3 × 5 = 7 + 8","5 × 4 = 11 + 8","2 × 5 = 4 + 6"],yan:2,dogru:9,soru:"Son sayı kaç olmalı?",kw:56,c:"5 × 4 = 11 + 9 olmalı, son sayı 9.",b:"11'den 20'ye kadar üstüne saysın."},
-{t:"Müze kutusunda 5 × 5 yazıyor. Elimizde 14, 9, 11, 16 ve 20 kartları var.",k:"problem",kw:94,r:{k:"sahne",C:[[4,8,26,36],[37,8,26,36],[70,8,26,36],[20,56,26,36],[54,56,26,36]],T:[["14",17,26,22],["9",50,26,22],["11",83,26,22],["16",33,74,22],["20",67,74,22]]},S:[["14 ile hangi kart gider?",11],["Başka hangi iki kart gider?","9 ve 16"]],b:"5 × 5 = 25. İki kart birlikte 25 etmeli."},
+{t:"Müze kutusunda 5 × 5 yazıyor. Elimizde 14, 9, 11, 16 ve 20 kartları var.",k:"problem",kw:94,r:{k:"sahne",C:[[4,8,26,36],[37,8,26,36],[70,8,26,36],[20,56,26,36],[54,56,26,36]],T:[["14",17,26,22],["9",50,26,22],["11",83,26,22],["16",33,74,22],["20",67,74,22]]},S:[["14 ile hangi kartın toplamı 5 × 5 eder?",11],["Başka hangi iki kartın toplamı 5 × 5 eder?","9 ve 16"]],b:"5 × 5 = 25. İki kart birlikte 25 etmeli."},
 {t:"Bir çarpma seç, sonucunu iki parçaya ayır. Arkadaşın denetlesin.",k:"kur",den:"? × ? = ? + ?",et:"Doğru mu:",b:"Başka iki parça da bulunabilir."}],{h:[168,136,236,152,100]});
 
 S(2,10,"tekrar eden adımlar",[
@@ -1797,7 +1797,7 @@ S(2,10,"tekrar eden adımlar",[
 {t:"Sıra hep aynı tekrar ediyor. Boş kutulara gelen resmi çiz.",k:"oruntu",ad:{ayakizi:"ayak izi",yaprak:"yaprak",tas:"taş",yumurta:"yumurta"},L:[{s:[A,A,Y1,A,A,Y1,A,A,Y1],bos:[4,5]},{s:[T,U,Y1,T,U,Y1,T,U,Y1],bos:[3,7]}],b:"Tekrar eden üçlüyü sesli söylesin."},
 {t:"Kartlardaki adımları çiz, sonra bir kez daha tekrarla. Dino hangi karede durur?",k:"izgara",C:6,R:5,harf:1,kart:["2 sağ","2 yukarı"],koy:[{x:0,y:4,res:"dino",r:3}],cev:"E5",b:"İkinci tekrar, ilkinin bittiği yerden başlar."},
 {t:"Vagonlarda 3, 1, 2 diye tekrar ediyor. Sırayı bozan vagonu bul.",k:"bozuk",res:"vagon",L:[3,1,2,3,2,2],yan:4,dogru:1,c:"5. vagon yanlış, 1 olmalı.",b:"Baştan üçer üçer okuyun: 3, 1, 2."},
-{t:"Dino hep aynı yürüyor: 3 adım sağa, 1 adım yukarı.",k:"problem",r:{k:"sahne",P:[["dino",24,58,72,3],["ayakizi",52,74,26,3],["ayakizi",65,74,26,3],["ayakizi",78,74,26,3],["ayakizi",90,40,26,3]]},S:[["4 kez tekrarlarsa kaç adım sağa gider?",12],["4 tekrarda hepsi kaç adım atar?",16]],b:"Bir tekrar 4 adım: 4, 8, 12, 16."},
+{t:"Dino hep aynı yürüyor: 3 adım sağa, 1 adım yukarı.",k:"problem",r:{k:"sahne",P:[["dino",24,58,72,3],["ayakizi",52,74,26,3],["ayakizi",65,74,26,3],["ayakizi",78,74,26,3],["ayakizi",90,40,26,3]]},S:[["4 kez tekrarlarsa kaç adım sağa gider?",12],["4 tekrarda toplam kaç adım atar?",16]],b:"Bir tekrar 4 adım: 4, 8, 12, 16."},
 {t:"Tekrar eden bir sıra çiz, sonunu boş bırak. Arkadaşın tamamlasın.",k:"kurciz",w:400,et:["Sıradaki:"],b:"Tekrar eden parça en az iki kez geçmeli."}],{h:[164,138,254,142,106]});
 
 S(2,11,"eşit gruplarla çarpma",[
@@ -1805,7 +1805,7 @@ S(2,11,"eşit gruplarla çarpma",[
 {t:"Eksik sayıları yaz.",k:"islem",C:3,L:["3 × 4 = ?","5 × 4 = ?","4 + 4 + 4 = ?","? × 5 = 15","4 × ? = 16","2 × 5 = ?"],b:"4 + 4 + 4, üç tane dört demektir: 3 × 4."},
 {t:"Yumurtaları beşer beşer halkaya al. Kaç kutu dolar?",k:"halka",n:15,her:5,res:"yumurta",C:5,kutu:"Kaç kutu?",s:46,b:"Her halkada tam 5 yumurta olmalı."},
 {t:"Sayısı yanlış yazılan yuvaları bul.",k:"bozukresim",C:2,L:[{o:{f:F.gruplar(2,4,"yumurta",15)},y:"8 yumurta"},{o:{f:F.gruplar(3,3,"yumurta",13)},y:"9 yumurta"},{o:{f:F.gruplar(3,4,"yumurta",13)},y:"10 yumurta"},{o:{f:F.gruplar(2,5,"yumurta",13)},y:"10 yumurta"}],yan:2,dogru:12,c:"3. resim yanlış, 3 × 4 = 12 olmalı.",b:"4, 8, 12 diye grup grup saysın."},
-{t:"4 yuvada 5'er yumurta var. Bir kutu 10 yumurta alıyor.",k:"problem",r:{k:"f",f:F.gruplar(4,5,"yumurta",18)},S:[["Hepsi kaç yumurta?",20],["Kaç kutu gerekir?",2]],b:"İkinci soruda 10, 20 diye kutuları saysın."},
+{t:"4 yuvada 5'er yumurta var. Bir kutu 10 yumurta alıyor.",k:"problem",r:{k:"f",f:F.gruplar(4,5,"yumurta",18)},S:[["Toplam kaç yumurta var?",20],["Kaç kutu gerekir?",2]],b:"İkinci soruda 10, 20 diye kutuları saysın."},
 {t:"Eşit gruplar çiz. Arkadaşın çarpmasını yazsın.",k:"kurciz",w:400,et:["Çarpma:"],b:"Kaç grup, her grupta kaç tane? Sırayla söylesin."}],{h:[178,134,246,134,108]});
 
 S(2,12,"takvimde gün ve hafta",[
@@ -1864,11 +1864,11 @@ S(2,18,"çarpma ve üstüne ekleme",[
 {t:"Önce çarp, sonra ekle ya da çıkar.",k:"islem",C:2,L:["2 × 5 + 4 = ?","3 × 4 + 5 = ?","4 × 2 + 10 = ?","5 × 5 − 3 = ?"],b:"Çarpımı işlemin üstüne küçük yazsın."},
 {t:"Kazı alanlarını fosil sayısıyla birleştir.",k:"esle",w:122,ws:70,sol:["3 × 5 + 2","2 × 5 + 4","4 × 4 + 3","5 × 2 + 1"],sag:["19","17","11","14"],es:[1,3,0,2],b:"Önce çarpma sonuçlarını bulsun."},
 {t:"Sonucu yanlış olan satırı bul.",k:"bozukislem",L:["2 × 4 + 2 = 10","3 × 3 + 3 = 12","4 × 5 + 1 = 20","2 × 5 + 5 = 15"],b:"Çarpımı bulmuş ama eklemeyi unutmuş."},
-{t:"Kumda 3 sıra fosil var, her sırada 5 tane. Kayada 6 fosil daha var.",k:"problem",r:{k:"f",f:F.dizi(3,5,"fosil",1)},S:[["Kumda kaç fosil var?",15],["Hepsi kaç fosil?",21]],b:"Resimde yalnız kumdaki fosiller var."},
+{t:"Kumda 3 sıra fosil var, her sırada 5 tane. Kayada 6 fosil daha var.",k:"problem",r:{k:"f",f:F.dizi(3,5,"fosil",1)},S:[["Kumda kaç fosil var?",15],["Toplam kaç fosil var?",21]],b:"Resimde yalnız kumdaki fosiller var."},
 {t:"Eşit sıralı bir alan ve yanına birkaç fosil düşün. İşlemini yaz.",k:"kur",den:"? × ? + ? = ?",et:"Doğru mu:",b:"Arkadaşı önce çarpmayı kontrol etsin."}],{h:[164,138,238,140,100]});
 
 S(2,19,"art arda işlemler",[
-{t:"Her yay 5 demek. Dinonun atladığı yayları say, yaz.",k:"zipla",a:0,son:50,adim:5,L:[[10,30,"dino"],[45,25,"dino"]],b:"Yayları saysın, sayıları değil."},
+{t:"Dino beşer beşer atladı. Kaç kez atladı? Yayları say, yaz.",k:"zipla",a:0,son:50,adim:5,L:[[10,30,"dino"],[45,25,"dino"]],b:"Yayları saysın, sayıları değil."},
 {t:"Köprülerden geç, boş kutulara yaz.",k:"makine",C:1,L:[[4,"3 ile çarp","?","6 çıkar","?"],[20,"2'ye böl","?","7 ekle","?"]],cev:["12 ve 6","10 ve 17"],b:"İkinci köprüye ilk sonuçla girmeli."},
 {t:"Her yolu vardığı sayıyla birleştir.",k:"esle",w:122,ws:70,sol:["6 × 3 − 8","5 × 4 + 5","16 ÷ 2 + 3","3 × 5 − 1"],sag:["11","14","10","25"],es:[2,3,0,1],b:"Çarpma ya da bölmeyi önce yapsın."},
 {t:"Sonucu yanlış olan satırı bul.",k:"bozukislem",L:["4 × 2 + 2 = 10","8 × 2 − 6 = 10","5 × 3 + 4 = 20","18 ÷ 2 − 4 = 5"],b:"5 × 3 = 15, sonra 4 eklenince kaç?"},
@@ -1877,7 +1877,7 @@ S(2,19,"art arda işlemler",[
 
 S(2,20,"şekil grafiği",[
 {t:"Pikniğin yiyecekleri karıştı. Her yiyecekten kaç tane var?",k:"karisik",sw:190,G:[["elma","yaprak","yumurta","elma","yaprak","elma","yumurta"],["yaprak","elma",0,"yaprak","elma","yumurta","yaprak"],["elma","yumurta","yaprak","elma",0,"yaprak","elma"]],sor:["elma","yaprak","yumurta"],renk:{elma:2,yaprak:3,yumurta:0},ad:{elma:"elma",yaprak:"yaprak",yumurta:"yumurta"},b:"Saydığının üstüne küçük bir çizgi koysun."},
-{t:"Grafikte her elma 2 dino demek. Soruları cevapla.",k:"grafoku",res:"elma",L:[["dino",3,5],["dino",4,3],["dino",0,6]],S:[["Yeşil dino kaç tane?",10],["Mor dino kaç tane?",6],["En çok olan kaç dino?",12]],b:"Elmaları ikişer saysın: 2, 4, 6."},
+{t:"Grafikte her elma 2 dino demek. Soruları cevapla.",k:"grafoku",res:"elma",L:[["dino",3,5],["dino",4,3],["dino",0,6]],S:[["Yeşil dino kaç tane?",10],["Mor dino kaç tane?",6],["Sarı dino kaç tane?",12]],b:"Elmaları ikişer saysın: 2, 4, 6."},
 {t:"Her kare 2 dino demek. İpucuna göre kareleri boya.",k:"grafciz",L:[["dino",3,"Yeşil dinolar 8 tane.",4],["dino",4,"Mor dinolar 14 tane.",7],["dino",0,"Sarı dinolar 10 tane.",5]],b:"8 dino için 8 kare boyuyorsa \"bir kare kaç dino?\" diye sorun."},
 {t:"Her elma 2 dino demek. Yanlış cümleyi bul.",k:"bozuksatir",pw:.56,L:[{f:F.graf([["dino",3,4]],"elma"),y:"8 dino var."},{f:F.graf([["dino",4,5]],"elma"),y:"10 dino var."},{f:F.graf([["dino",0,3]],"elma"),y:"5 dino var."}],yan:2,soru:"Kaç dino olmalı?",kw:56,dogru:"6",b:"Bu grafikte sonuç hep çift sayı çıkar."},
 {t:"Grafikte bir elma 2 dino demek. Kırmızı dinoların satırında 7 elma var.",k:"problem",r:{k:"f",f:F.graf([["dino",2,7]],"elma",28)},S:[["Kırmızı dino kaç tane?",14],["3 elma daha çizilirse kaç dino olur?",20]],b:"Yeni 3 elma 6 dino demek."},
@@ -1896,7 +1896,7 @@ S(2,22,"eşit raflar",[
 {t:"Eksik sayıyı yaz.",k:"islem",C:3,L:["4 × ? = 20","? × 3 = 15","5 × ? = 10","2 × ? = 8","? × 4 = 12","3 × ? = 9"],b:"\"4 rafta kaçar fosil 20 eder?\" diye sorun."},
 {t:"20 lamba var. Tam 20 fosil eden rafları boya.",k:"boya",res:"kutu",C:2,L:["4 × 5","5 × 3","10 × 2","6 × 3","5 × 4","7 × 3","8 × 2","4 × 4"],dog:q=>V(q)===20,b:"Üç tane doğru raf var."},
 {t:"Fosil sayısı yanlış yazılan vitrini bul.",k:"bozukresim",C:2,L:[{o:{f:F.dizi(2,4,"fosil",0)},y:"8"},{o:{f:F.dizi(3,4,"fosil",1)},y:"12"},{o:{f:F.dizi(3,5,"fosil",2)},y:"14"},{o:{f:F.dizi(2,5,"fosil",3)},y:"10"}],yan:2,dogru:15,c:"3. vitrin yanlış, 3 × 5 = 15 olmalı.",b:"5, 10, 15 diye raf raf saysın."},
-{t:"20 lamba, 4 raf var. Her rafa eşit sayıda fosil konacak.",k:"problem",r:{k:"sahne",Z:[[8,22,92,22],[8,46,92,46],[8,70,92,70],[8,94,92,94]],P:[["fosil",16,12,24,1],["fosil",28,12,24,1],["fosil",16,36,24,1],["fosil",28,36,24,1],["fosil",16,60,24,1],["fosil",28,60,24,1],["fosil",16,84,24,1],["fosil",28,84,24,1]]},S:[["Bir rafta kaç fosil olmalı?",5],["Her rafta 2 fosil hazır. Bir rafa kaç fosil daha gerekir?",3]],b:"20'yi 4'e bölsün, sonra hazır olanı çıkarsın."},
+{t:"20 fosil var. 4 rafın her birine eşit sayıda fosil konacak.",k:"problem",r:{k:"sahne",Z:[[8,22,92,22],[8,46,92,46],[8,70,92,70],[8,94,92,94]],P:[["fosil",16,12,24,1],["fosil",28,12,24,1],["fosil",16,36,24,1],["fosil",28,36,24,1],["fosil",16,60,24,1],["fosil",28,60,24,1],["fosil",16,84,24,1],["fosil",28,84,24,1]]},S:[["Bir rafta kaç fosil olmalı?",5],["Her rafta 2 fosil hazır. Bir rafa kaç fosil daha gerekir?",3]],b:"20'yi 4'e bölsün, sonra hazır olanı çıkarsın."},
 {t:"Sonucu 12 olan bir çarpma yaz. Arkadaşın başka çarpma bulsun.",k:"kur",den:"? × ? = 12",et:"Arkadaşım:",b:"3 × 4, 4 × 3, 6 × 2 ve 2 × 6 olur."}],{h:[158,138,248,144,98]});
 
 S(2,23,"ritmik sayma",[
@@ -1908,9 +1908,9 @@ S(2,23,"ritmik sayma",[
 {t:"Bir sayıdan başla, kurallı beş sayı yaz. Arkadaşın kuralı bulsun.",k:"kur",n:5,et:"Kural:",b:"İleri de geri de sayabilir."}],{h:[152,134,262,142,98]});
 
 S(2,24,"eşit atlayışlar",[
-{t:"Her yay 2 demek. Dinonun atladığı yayları say, yaz.",k:"zipla",a:0,son:24,adim:2,L:[[0,12,"dino"],[4,20,"dino"]],b:"Başladığı sayıyı atlayış saymasın."},
+{t:"Dino ikişer ikişer atladı. Kaç kez atladı? Yayları say, yaz.",k:"zipla",a:0,son:24,adim:2,L:[[0,12,"dino"],[4,20,"dino"]],b:"Başladığı sayıyı atlayış saymasın."},
 {t:"Dino 0'dan atlıyor. Nereye varır? Boş kutuya yaz.",k:"islem",C:2,L:["5'er 4 atlayış = ?","3'er 6 atlayış = ?","10'ar 5 atlayış = ?","4'er ? atlayış = 20"],cev:[20,18,50,5],b:"5'er 4 atlayış: 5, 10, 15, 20."},
-{t:"Dinonun atlayışlarını çiz. Vardığı sayıyı yuvarlak içine al.",k:"dogruciz",a:0,son:30,adim:5,L:[["0'dan 4 atlayış ileri",20],["30'dan 3 atlayış geri",15]],b:"Bu çizgide her atlayış 5 sayı ilerler."},
+{t:"Dino beşer atlıyor. Atlayışlarını çiz, vardığı sayıyı yuvarlak içine al.",k:"dogruciz",a:0,son:30,adim:5,L:[["0'dan 4 atlayış ileri",20],["30'dan 3 atlayış geri",15]],b:"Bu çizgide her atlayış 5 sayı ilerler."},
 {t:"Yanlış yere varan atlayışı bul.",k:"bozukislem",L:["2'şer 5 atlayış: 10","3'er 4 atlayış: 12","4'er 4 atlayış: 18","5'er 6 atlayış: 30"],yan:2,dogru:16,soru:"Kaça varmalı?",kw:56,c:"4'er 4 atlayış 16 eder.",b:"4, 8, 12, 16."},
 {t:"Dino 0'dan beşer atlıyor. Lav 12. karede, yaprak 30. karede.",k:"problem",kw:84,r:{k:"sahne",Z:[[4,80,96,80]],P:[["dino",10,50,50,3],["yanardag",42,52,48],["yaprak",90,54,40,3]],T:[["0",10,94,16],["12",42,94,16],["30",90,94,16]]},S:[["Yaprağa kaç atlayışta varır?",6],["Lava basar mı?","Hayır"]],b:"5, 10, 15 derken 12'ye basmadan geçer."},
 {t:"Atlayış boyu ve sayısı seç. Arkadaşın varılan sayıyı bulsun.",k:"kur",n:0,et:"Atlayışım:",sat2:"Vardığı sayı:",c:"Boy ile sayı çarpılınca varılan sayı bulunur.",b:"0'dan başlasınlar."}],{h:[176,130,224,140,136]});
@@ -1936,7 +1936,7 @@ S(2,27,"ileri ve geri ritmik sayma",[
 {t:"Üçer say, boş yapraklara sayıları yaz.",k:"yol",L:[6,9,12,15,18,21,24],bos:[1,2,5],b:"Bir önceki yaprağa 3 eklesin."},
 {t:"40'tan başla, dörder geri say, noktaları birleştir. Ne çıktı?",k:"nokta",sek:"yaprak",L:[40,36,32,28,24,20,16],faz:[30,22],b:"Bitince 16'yı 40 ile birleştirsin."},
 {t:"Yapraklarda üçer sayılıyor. Kuralı bozan yaprağı bul.",k:"bozuk",res:"yaprak",L:[9,12,15,19,21,24],yan:3,dogru:18,b:"15'ten 3 ileri kaç eder?"},
-{t:"Dinonun boynu 5. yaprakta. Elma 40. yaprakta, dino beşer uzanıyor.",k:"problem",r:{k:"sahne",P:[["dino",26,54,82,1],["elma",78,46,56]],T:[["40",78,86,18]]},S:[["4 kez uzanınca kaçıncı yaprakta olur?",25],["Elmaya kaç kez uzanınca varır?",7]],b:"10, 15, 20, 25, 30, 35, 40 diye saysın."},
+{t:"Dino 5. yaprakta, elma 40. yaprakta. Dino her uzanışta 5 yaprak ilerliyor.",k:"problem",r:{k:"sahne",P:[["dino",26,50,78,1],["elma",78,38,46]],T:[["40",78,88,18]]},S:[["4 kez uzanınca kaçıncı yaprakta olur?",25],["Elmaya kaç kez uzanınca varır?",7]],b:"10, 15, 20, 25, 30, 35, 40 diye saysın."},
 {t:"Geriye doğru kurallı beş sayı yaz. Arkadaşın kuralı bulsun.",k:"kur",n:5,et:"Kural:",b:"Sayılar aynı sayı kadar azalmalı."}],{h:[152,134,250,148,98]});
 
 S(2,28,"çarpma ve tekrarlı toplama",[
@@ -2005,7 +2005,7 @@ S(3,8,"iki yanı eşitleme",[
 {t:"İki yan eşit olsun. Boş kutulara yaz.",k:"islem",C:2,kw:62,L:["130 + 115 = 126 + ?","245 + 117 = ? + 142","362 = 3 × 40 + ?","400 − 150 = ? + 90"],b:"Önce tamamı belli olan yanı bulsun, sonra bilinen sayıyı çıkarsın."},
 {t:"Her kare 10 eder. Sütunlar eşit olsun diye sağa kare çiz, eksik sayıyı yaz.",k:"resim",ciz:R=>[[7,5,8],[6,6,9]].map(([a,b,c],i)=>{const w=R.w/2,x=R.x+w*i,u=Math.min(13.5,(R.h-46)/12),y0=R.y+R.h-44;let s=cz(x+14,y0,x+w-14,y0,{k:2.6});const q=(X,n,al,r)=>{for(let j=0;j<n;j++)s+=`<rect x="${X}" y="${y0-(al+j+1)*u}" width="34" height="${u}" fill="${RK[r]}" stroke="${INK}" stroke-width="1.4"/>`;s+=kut(X+17,y0-(al+n/2)*u,26,17,{r:4,k:1})+Y(n*10,X+17,y0-(al+n/2)*u,14)};q(x+24,a,0,0);q(x+24,b,a,1);q(x+w-60,c,0,3);return s+Y("eksik",x+10,R.y+R.h-18,16,{a:"start"})+B(x+w*.66,R.y+R.h-18,60)}).join(""),cev:"40 ve 30",b:"Solda 70 + 50 = 120. Sağda 80 var, 4 kare yani 40 eksik."},
 {t:"İki yanı eşit olmayan taşı bul, son sayıyı düzelt.",k:"bozukislem",L:["6 × 8 = 40 + 8","90 − 35 = 25 + 30","7 × 9 = 50 + 14","120 + 80 = 4 × 50"],yan:2,dogru:13,soru:"Son sayı kaç?",kw:60,c:"7 × 9 = 50 + 14 yanlış, 50 + 13 olmalı.",b:"7 × 9 = 63. 50'ye 13 eklenince 63 olur."},
-{t:"Sol sütunda 52 ve 36 santimetrelik iki taş var. Sağ sütun dört eş taştan olacak.",k:"problem",r:{k:"z",c:R=>{const u=(R.h-6)/88,y=R.y+R.h-3,b=(f,a,h,q,r)=>`<rect x="${R.x+R.w*f-40}" y="${y-(a+h)*u}" width="80" height="${h*u}" fill="${r}" stroke="${INK}" stroke-width="1.9"/>`+(q?Y(q,R.x+R.w*f,y-(a+h/2)*u,16):"");return b(.27,0,52,"52",RK[0])+b(.27,52,36,"36",RK[1])+[0,1,2,3].map(i=>b(.73,i*22,22,"","#fff")).join("")}},S:[["Sol sütun kaç santim?",88],["Eş taşlardan biri kaç?",22]],b:"52 + 36 = 88. 80 ÷ 4 = 20, 8 ÷ 4 = 2."},
+{t:"Solda 52 ve 36 santimetrelik iki taş var. Sağdaki sütun aynı boyda, dört eş taştan olacak.",k:"problem",r:{k:"z",c:R=>{const u=(R.h-6)/88,y=R.y+R.h-3,b=(f,a,h,q,r)=>`<rect x="${R.x+R.w*f-40}" y="${y-(a+h)*u}" width="80" height="${h*u}" fill="${r}" stroke="${INK}" stroke-width="1.9"/>`+(q?Y(q,R.x+R.w*f,y-(a+h/2)*u,16):"");return b(.27,0,52,"52",RK[0])+b(.27,52,36,"36",RK[1])+[0,1,2,3].map(i=>b(.73,i*22,22,"","#fff")).join("")}},S:[["Sol sütun kaç santim?",88],["Eş taşlardan biri kaç?",22]],b:"52 + 36 = 88. 80 ÷ 4 = 20, 8 ÷ 4 = 2."},
 {t:"İki yanı eşit bir toplama yaz. Arkadaşın iki yanı da hesaplasın.",k:"kur",den:"? + ? = ? + ?",et:"Toplam:",b:"İki yanda aynı sayıları kullanmasın."}],{h:[156,140,262,140,102]});
 S(3,9,"çarpımı verilen iki sayı",[
 {t:"Kemikleri say. Hangi iki sayının çarpımı olduğunu yaz.",k:"sirali",res:"kemik",L:[[4,8],[3,7],[5,6]],b:"İlk kutuya sıra sayısı, ikinciye bir sıradaki kemik gelir."},
@@ -2075,7 +2075,7 @@ S(3,17,"eşit parçalara bölme",[
 {t:"Taşın istenen parçasını bul.",k:"satir",C:2,L:[["92'nin yarısı",46],["96'nın üçte biri",32],["84'ün dörtte biri",21],["75'in beşte biri",15]],b:"Yarısı 2'ye, üçte biri 3'e, dörtte biri 4'e bölmek demektir."},
 {t:"Taşı iki yanı eşit olacak yerden kır. Kırılacak yere çizgi çek.",k:"kir",L:[[[12,9,14,7],2],[[7,11,16,20,14],3],[[25,9,6,10],1]],b:"Soldan toplayarak gitsin: 12, 21. İstenen sayıya gelince çizgiyi çeksin."},
 {t:"Eşit bölünmeyen taşı bul. Bir parça kaç olmalı?",k:"yanlis",C:1,L:[["42 fosil",[14,14,14]],["42 fosil",[21,21]],["64 fosil",[15,15,17,17]]].map(([y,q],i)=>({c:R=>Y(y,R.x+42,R.y+R.h/2,15)+Z.ser({x:R.x+88,y:R.y,w:R.w-88,h:R.h},q.map(v=>[String(v),Math.max(...q)]),0,{h:32})})),yan:2,dogru:16,alt:"Bir parça:",b:"Parçalar aynı sayıda olmalı. 64 ÷ 4 = 16."},
-{t:"Taşta 82 fosil var. İlk sandığa 5 × 8, ikinciye 4 × 6 fosil konacak. Kalanı üçüncü sandığa.",k:"problem",r:{k:"kart",L:["5 × 8","4 × 6","?"]},S:[["İlk iki sandığa kaç fosil konur?",64],["Üçüncü sandığa kaç fosil kalır?",18]],b:"40 + 24 = 64, 82 − 64 = 18."},
+{t:"Taşta 82 fosil var. İlk sandığa 5 × 8, ikinciye 4 × 6 fosil konacak. Kalanı üçüncü sandığa konacak.",k:"problem",r:{k:"kart",L:["5 × 8","4 × 6","?"]},S:[["İlk iki sandığa kaç fosil konur?",64],["Üçüncü sandığa kaç fosil kalır?",18]],b:"40 + 24 = 64, 82 − 64 = 18."},
 {t:"Bir sayıyı eşit parçalara böl. Arkadaşın parçaları toplayıp denetlesin.",k:"kur",den:"? ÷ ? = ?",et:"Toplaması:",b:"48 ÷ 3 = 16 yazdıysa toplaması 16 + 16 + 16 olur."}],{h:[160,132,262,146,104]});
 S(3,18,"karolardaki üçgenler",[
 {t:"Karoları ve üçgenleri say, yaz.",k:"kolon",ad:["karo","üçgen"],kw:40,L:[R=>Z.karo(R,3,2,2),R=>Z.karo(R,4,2,4,{r:1}),R=>Z.karo(R,3,3,2,{r:2})],cev:"6 karo 12 üçgen; 8 karo 32 üçgen; 9 karo 18 üçgen",b:"Bir karoda kaç üçgen olduğuna baksın: 1. ve 3. resimde 2, ortadakinde 4."},
@@ -2099,7 +2099,7 @@ S(3,20,"şekil grafiği okuma",[
 {t:"Panoda bir yaprak 5 oy demek. Yeşil dino 8, mavi dino 4 yaprak aldı.",k:"problem",r:{k:"z",c:R=>Z.sgraf(R,[["Yeşil",3,8],["Mavi",1,4]],"yaprak")},S:[["Yeşil dino kaç oy fazla aldı?",20],["Mavinin 45 oyu olması için kaç yaprak daha gerekir?",5]],b:"Mavinin 20 oyu var. 45'e 25 oy eksik, bu da 5 yapraktır."},
 {t:"Bir şekil 5 tane demek olsun. İki satırlık grafik çiz, arkadaşın okusun.",k:"kurciz",w:350,et:["Birinci satır:","İkinci satır:"],b:"Satırdaki şekilleri 5 ile çarpıyor mu?"}],{h:[154,126,276,146,112]});
 S(3,21,"bölme, kalan ve sağlama",[
-{t:"Kutuları, artan fosilleri ve bütün fosilleri say.",k:"liste",gen:.62,ciz:R=>Z.grup(R,5,6,"fosil",4,{C:5,s:24,aw:32}),S:[["Kaç kutu var?",5],["Kaç fosil artmış?",4],["Hepsi kaç fosil?",34]],b:"5 × 6 = 30, 4 daha 34. Bu, 34 ÷ 6 bölmesinin sağlamasıdır."},
+{t:"Kutuları, artan fosilleri ve bütün fosilleri say.",k:"liste",gen:.62,ciz:R=>Z.grup(R,5,6,"fosil",4,{C:5,s:24,aw:32}),S:[["Kaç kutu var?",5],["Kaç fosil artmış?",4],["Toplam kaç fosil var?",34]],b:"5 × 6 = 30, 4 daha 34. Bu, 34 ÷ 6 bölmesinin sağlamasıdır."},
 {t:"Bölmelerin sağlaması yazıyor. Boş kutuları doldur.",k:"islem",C:2,L:["? = 5 × 8 + 2","47 = 6 × 7 + ?","59 = 8 × ? + 3","? = 9 × 6 + 4"],b:"59'dan 3'ü çıkarınca 56 kalır, 56 ÷ 8 = 7."},
 {t:"5'e bölününce 1 artan sayıların kutularını boya.",k:"boya",res:"kutu",C:3,L:[11,24,21,45,36,33,51,18,46],dog:q=>q%5===1,b:"Beşin katları 0 ya da 5 ile biter. 1 artanların sonu 1 ya da 6'dır."},
 {t:"Sağlaması yanlış olan satırı bul, kalanı düzelt.",k:"bozukislem",L:["43 = 5 × 8 + 3","52 = 7 × 7 + 3","66 = 8 × 8 + 4","75 = 9 × 8 + 3"],yan:2,dogru:2,soru:"Kalan kaç olmalı?",kw:56,c:"66 = 8 × 8 + 4 yanlış, 8 × 8 + 2 olmalı.",b:"8 × 8 = 64. 66'ya 2 kalır."},
@@ -2124,7 +2124,7 @@ S(3,24,"çarpmayla eşitlik",[
 {t:"Terazinin iki yanı eşit. Boş kutulara yaz.",k:"teraziler",L:[["4 × 6","2 × ?"],["6 × 9","9 + ?"],["3 × 8","? × 4"]],b:"Önce sol kefeyi hesaplasın. 54'ten 9'u çıkarınca 45 kalır."},
 {t:"Sonucu aynı olan çarpmaları birleştir.",k:"esle",w:98,sol:["6 × 8","9 × 4","5 × 6","2 × 20"],sag:["3 × 10","4 × 12","5 × 8","3 × 12"],es:[1,3,0,2],b:"Sayının biri yarıya inip öbürü iki katına çıkarsa sonuç değişmez: 6 × 8 = 3 × 16."},
 {t:"İki yanı eşit olmayan satırı bul, son sayıyı düzelt.",k:"bozukislem",L:["4 × 9 = 6 × 6","3 × 14 = 6 × 7","5 × 12 = 6 × 9","8 × 6 = 4 × 12"],yan:2,dogru:10,soru:"Son sayı kaç?",kw:56,c:"5 × 12 = 6 × 9 yanlış, 6 × 10 olmalı.",b:"5 × 12 = 60, 6 × 9 = 54. 60'a 6 eksik."},
-{t:"Sol kefede sekizerli 6 kutu yumurta var. Sağ kefede 12 yumurta hazır.",k:"problem",r:{k:"terazi",a:"6 × 8",b:"12 + ?"},S:[["Sağ kefeye kaç yumurta daha gerekir?",36],["Bunlar dokuzarlı kaç kutu eder?",4]],b:"6 × 8 = 48, 48 − 12 = 36, 36 ÷ 9 = 4."},
+{t:"Sol kefede sekizerli 6 kutu yumurta var. Sağ kefede 12 yumurta hazır.",k:"problem",r:{k:"terazi",a:"6 × 8",b:"12 + ?"},S:[["Denge için sağa kaç yumurta daha gerekir?",36],["Bunlar dokuzarlı kaç kutu eder?",4]],b:"6 × 8 = 48, 48 − 12 = 36, 36 ÷ 9 = 4."},
 {t:"Sonucu aynı olan iki farklı çarpma yaz. Arkadaşın denetlesin.",k:"kur",den:"? × ? = ? × ?",kw:54,et:"Sonuç:",b:"3 × 8 ile 8 × 3 yerine 3 × 8 ile 4 × 6 gibi farklı sayılar istesin."}],{h:[188,138,236,140,100]});
 S(3,25,"eşit parçalarla uzunluk",[
 {t:"Dinolar ayak iziyle ölçüldü. İzleri say, boyu bul.",k:"resim",ciz:R=>[[7,8],[9,6],[5,12]].map(([n,c],i)=>{const h=R.h/3,y=R.y+h*(i+.5);let s="";for(let j=0;j<n;j++)s+=N("ayakizi",R.x+18+j*32,y,28,i);return s+Y("bir iz "+c+" cm",R.x+318,y,16,{a:"start"})+B(R.x+R.w-168,y,48,h-6)+Y("iz",R.x+R.w-138,y,16,{a:"start"})+B(R.x+R.w-72,y,60,h-6)+Y("cm",R.x+R.w-37,y,16,{a:"start"})}).join(""),cev:"7 iz 56 cm, 9 iz 54 cm, 5 iz 60 cm",b:"İz sayısını bir izin uzunluğuyla çarpar. İzi çok olan en uzun değildir."},
@@ -2142,7 +2142,7 @@ S(3,26,"çözümde hata bulma",[
 {t:"İki adımlı bir çözüm yaz, birinde hata olsun. Arkadaşın bulsun.",k:"kur",n:0,et:"1. adım:",sat2:"2. adım:",c:"Tek bir adım yanlış olmalı.",b:"Doğrusunu kendisi de biliyor mu?"}],{h:[158,134,250,130,136]});
 S(3,27,"kısa yoldan çarpma ve bölme",[
 {t:"Harita iki kez katlandı. Üstteki izleri say, 4 ile çarpıp bütün yolu bul.",k:"kolon",ad:["üstte","yol"],kw:44,L:[6,9,11].map((n,i)=>R=>kut(R.x+R.w/2,R.y+R.h/2,R.w-6,R.h-2,{r:4,f:"#fffdf6",k:1.6})+diz(n,"ayakizi",{x:R.x+8,y:R.y+5,w:R.w-16,h:R.h-10},{C:n>9?6:n>6?5:3,s:30,r:i})),cev:"6 ve 24, 9 ve 36, 11 ve 44",b:"İki kez katlanan kâğıt 4 kat olur. Önce iki katını, sonra yine iki katını alsın."},
-{t:"4 ile çarpmak için iki kez 2 ile çarp. Boş kutuları doldur.",k:"zincir",L:[["19","× 2","38","× 2","76"],["88","÷ 2","44","÷ 2","22"]],bos:[[2,4],[2,4]],b:"Bölmede de aynı yol işler: 4'e bölmek, iki kez yarısını almaktır."},
+{t:"4 ile çarpmak için iki kez 2 ile çarp, 4'e bölmek için iki kez 2'ye böl.",k:"zincir",L:[["19","× 2","38","× 2","76"],["88","÷ 2","44","÷ 2","22"]],bos:[[2,4],[2,4]],b:"Bölmede de aynı yol işler: 4'e bölmek, iki kez yarısını almaktır."},
 {t:"Her işlemi kısa yoluyla birleştir.",k:"esle",w:98,sol:["17 × 4","96 ÷ 4","23 × 4","60 ÷ 4"],sag:["30 ÷ 2","34 × 2","48 ÷ 2","46 × 2"],es:[1,2,3,0],b:"İlk sayının iki katını ya da yarısını bulsun: 17 × 4 için 34 × 2."},
 {t:"Kısa yolun sonunda yanlış olan satırı bul, doğrusunu yaz.",k:"bozukislem",L:["18 × 4: önce 36, sonra 72","25 × 4: önce 50, sonra 100","64 ÷ 4: önce 32, sonra 16","92 ÷ 4: önce 46, sonra 22"],yan:3,dogru:23,b:"46'nın yarısı 23'tür. 23 + 23 = 46 diye denetlesin."},
 {t:"Harita iki kez ortadan katlandı. Üstte 18 adım görünüyor.",k:"problem",r:{k:"z",c:R=>[2,1,0].map(i=>`<rect x="${R.x+50+i*12}" y="${R.y+4+i*8}" width="${R.w-130}" height="${R.h-30}" rx="4" fill="${i?"#f1e6cf":"#fffdf6"}" stroke="${INK}" stroke-width="1.8"/>`).join("")+N("ayakizi",R.x+R.w*.36,R.y+R.h*.4,32,3)+Y("18 adım",R.x+R.w*.55,R.y+R.h*.4,17)},S:[["Bir kez açınca kaç adım görünür?",36],["Tamamı açılınca kaç adım olur?",72]],b:"Her açışta adım sayısı iki katına çıkar: 18, 36, 72."},
@@ -2152,7 +2152,7 @@ S(3,28,"10 ve 100 ile çarpma",[
 {t:"İşlemleri zihinden yap.",k:"islem",C:3,kw:50,fs:22,L:["47 × 10 = ?","9 × 100 = ?","60 ÷ 10 = ?","6 × 40 = ?","? × 10 = 370","? × 100 = 500"],b:"10 ile çarpınca her basamak bir sola kayar, birlere 0 gelir. 6 × 40 için 6 × 4 onluk düşünsün."},
 {t:"Sonucu 240 olan taşları boya.",k:"boya",res:"tas",C:3,L:["24 × 10","8 × 40","6 × 40","3 × 80","2 × 100","4 × 60","5 × 40","12 × 20","3 × 70"],dog:q=>K.y.hes(q)===240,b:"Sıfırı bir an unutsun: 6 × 4 = 24, demek 6 × 40 = 240."},
 {t:"Yanlış işlemi bul, doğrusunu yaz.",k:"bozukislem",L:["37 × 10 = 370","5 × 100 = 500","80 ÷ 10 = 8","9 × 40 = 36"],b:"9 × 4 onluk 36 onluktur, yani 360. Sıfır unutulmuş."},
-{t:"Müzeye 27'şer fosillik 10 kutu geldi. Sonra 20'şer fosillik 4 kutu daha geldi.",k:"problem",r:{k:"sahne",P:[["fosil",20,30,38,0],["fosil",70,30,38,1]],T:[["10 kutu, 27'şer",24,78,15],["4 kutu, 20'şer",74,78,15]]},S:[["İlk kutularda kaç fosil var?",270],["Hepsi kaç fosil oldu?",350]],b:"27 × 10 = 270, 4 × 20 = 80, birlikte 350."},
+{t:"Müzeye 27'şer fosillik 10 kutu geldi. Sonra 20'şer fosillik 4 kutu daha geldi.",k:"problem",r:{k:"sahne",P:[["fosil",20,30,38,0],["fosil",70,30,38,1]],T:[["10 kutu, 27'şer",24,78,15],["4 kutu, 20'şer",74,78,15]]},S:[["İlk kutularda kaç fosil var?",270],["Toplam kaç fosil oldu?",350]],b:"27 × 10 = 270, 4 × 20 = 80, birlikte 350."},
 {t:"10 ya da 100 ile bir çarpma yaz. Arkadaşın sonucu bulsun.",k:"kur",den:"? × ? = ?",kw:70,et:"Kısa yolu:",b:"Sonuç 1000'i geçmesin."}],{h:[168,140,246,142,100]});
 K.ay=1;})();
 
@@ -2210,7 +2210,7 @@ S(4,7,"eş üçgenlerle kesir",[
 {t:"Bir şekli eş parçalara böl, bir kısmını boya. Arkadaşın kesri yazsın.",k:"kurciz",w:400,et:["Kesir:"],b:"Parçalar eş değilse kesir yazılamaz."}],{h:[176,134,256,140,108]});
 S(4,8,"kesir kadarı ve bütünü bulma",[
 {t:"Bütün yatakları ve dolu, yani renkli yatakları say.",k:"cokkes",L:[{n:12,k:3,C:6,res:"yatak"},{n:15,k:10,C:5,res:"yatak"},{n:18,k:6,C:6,res:"yatak"}],c:"12 ve 3, 15 ve 10, 18 ve 6",b:"Renkliler hepsinin kaçta kaçı? 12'nin 3'ü dörtte biridir."},
-{t:"Bir parçadan bütünü bul.",k:"satir",C:2,L:[["Yatakların 1/4'i 6 yatak. Hepsi kaç yatak?",24],["Yatakların 1/3'i 9 yatak. Hepsi kaç yatak?",27],["Yatakların 2/5'si 8 yatak. Hepsi kaç yatak?",20],["Yatakların 3/7'ü 12 yatak. Hepsi kaç yatak?",28]],b:"2/5'si 8 ise 1/5'i 4 eder. Beş tane 4, 20 yatak."},
+{t:"Bir parçadan bütünü bul.",k:"satir",C:2,L:[["Yatakların 1/4'i 6 yatak. Toplam kaç yatak var?",24],["Yatakların 1/3'i 9 yatak. Toplam kaç yatak var?",27],["Yatakların 2/5'si 8 yatak. Toplam kaç yatak var?",20],["Yatakların 3/7'ü 12 yatak. Toplam kaç yatak var?",28]],b:"2/5'si 8 ise 1/5'i 4 eder. Beş tane 4, 20 yatak."},
 {t:"Her kesri yatak sayısıyla birleştir.",k:"esle",w:124,ws:62,sol:["24'ün 1/4'i","24'ün 2/3'si","36'nın 1/3'i","12'nin 2/3'si"],sag:["8","6","12","16"],es:[1,3,2,0],b:"24 ÷ 3 = 8, iki parçası 16. 8 de listede var, acele etmesin."},
 {t:"Bütünü yanlış bulunan satırı seç, doğrusunu yaz.",k:"bozukkes",L:["1/6 kadarı 4, bütünü 24","2/3 kadarı 8, bütünü 24","3/5 kadarı 9, bütünü 15"],yan:1,dogru:12,b:"8'i üç ile çarpmış. 8 iki parçadır, bir parça 4, üç parça 12 eder."},
 {t:"Odadaki yatakların 2/7'si boş. Boş yatak sayısı 8.",k:"problem",r:{k:"z",c:R=>Z.ser(R,[["?",1],["?",1],["",1],["",1],["",1],["",1],["",1]].map(q=>[q[0]==="?"?"boş":"",1]),"?")},S:[["Odada kaç yatak var?",28],["Kaç yatak dolu?",20]],b:"İki parça 8 ise bir parça 4. Yedi parça 28, beş parça 20."},
@@ -2224,7 +2224,7 @@ S(4,9,"pay, payda ve kesir türleri",[
 {t:"Bir kesir seç, iki ipucu yaz. Arkadaşın kesri bulsun.",k:"kur",n:0,et:"1. ipucu:",sat2:"2. ipucu:",c:"İpuçlarına seçilen kesir uymalı.",b:"Biri payı, öbürü paydayı anlatırsa kesir tek kalır."}],{h:[154,164,236,124,136]});
 const vitr=(R,L,C)=>{const r=Math.ceil(L.length/C),h=R.h/r;let s="";for(let i=0;i<r;i++)s+=cz(R.x+4,R.y+h*(i+1)-2,R.x+R.w-4,R.y+h*(i+1)-2,{k:2.6,c:"#8a5526"});L.forEach((q,i)=>s+=N(q,R.x+R.w*(i%C+.5)/C,R.y+h*(Math.floor(i/C)+.5)-2,Math.min(h-6,R.w/C)*.96,q==="yumurta"?"#a5dba0":0));return s},cok=(...A)=>A.flatMap(([n,t])=>Array(n).fill(t));
 S(4,10,"vitrindeki fosillerin kesri",[
-{t:"Vitrindeki kemikleri, yumurtaları ve fosil taşları say. Kesirleri yaz.",k:"liste",gen:.52,ciz:R=>vitr(R,cok([5,"kemik"],[6,"yumurta"],[4,"fosil"]),5),S:[["Hepsi kaç parça?",15],["Yumurtalar kaçta kaçı?","6/15 ya da 2/5"],["Fosil taşlar kaçta kaçı?","4/15"]],b:"Paydaya hep vitrindeki bütün parçalar, yani 15 yazılır."},
+{t:"Vitrindeki kemikleri, yumurtaları ve fosil taşları say. Kesirleri yaz.",k:"liste",gen:.52,ciz:R=>vitr(R,cok([5,"kemik"],[6,"yumurta"],[4,"fosil"]),5),S:[["Toplam kaç parça var?",15],["Yumurtalar kaçta kaçı?","6/15 ya da 2/5"],["Fosil taşlar kaçta kaçı?","4/15"]],b:"Paydaya hep vitrindeki bütün parçalar, yani 15 yazılır."},
 {t:"Vitrin levhalarını oku, soruları cevapla.",k:"satir",C:2,L:[["18 parçanın 1/3'i kemik. Kaç kemik var?",6],["20 parçanın 3/5'ü yumurta. Kaç yumurta var?",12],["24 parçanın 5/8'i kemik. Kaçı kemik değil?",9],["16 parçanın 1/4'i yaprak. Kaç yaprak var?",4]],b:"24 ÷ 8 = 3, 3 × 5 = 15 kemik. Kemik olmayan 24 − 15 = 9."},
 {t:"Kutuların 2/5'sine K, 1/3'ine Y yaz.",k:"resim",alt:"Boş kalan kutu:",kw:56,ciz:R=>{let s="";const u=Math.min((R.w-10)/5,R.h/3);for(let i=0;i<15;i++)s+=kut(R.x+R.w/2+(i%5-2)*u,R.y+R.h/2+(Math.floor(i/5)-1)*u,u-6,u-6,{r:6,k:1.8});return s},cev:"6 kutuya K, 5 kutuya Y, 4 kutu boş",b:"15 ÷ 5 = 3, 3 × 2 = 6 tane K. 15 ÷ 3 = 5 tane Y."},
 {t:"Kemiklerin kesri yanlış yazılan rafı bul, doğrusunu yaz.",k:"yanlis",C:1,yanda:1,L:[[4,2,3,"kemik 2/3"],[5,5,5,"kemik 1/2"],[2,6,4,"kemik 1/3"]].map(([k,y2,C,y])=>({y,c:R=>vitr(R,cok([k,"kemik"],[y2,"yumurta"]),C)})),yan:2,dogru:"2/8 ya da 1/4",cev:"3. raf yanlış, 2/8 ya da 1/4 olmalı.",kw:76,b:"2 kemiği 6 yumurtayla karşılaştırmış. Paydaya hepsi, 8 yazılır."},
@@ -2242,7 +2242,7 @@ S(4,12,"kesirlerle eşitlik",[
 {t:"İki yan eşit olsun. Boş kutulara payları yaz.",k:"islem",C:2,fs:19,L:["7/20 + 5/20 = 8/20 + ?/20","12/20 + 5/20 = ?/20 + 11/20","17/20 = 5/20 + ?/20 + 3/20","9/15 − 2/15 = 5/15 + ?/15"],b:"Önce tamamı belli olan yanı bulsun, sonra eksik payı arasın."},
 {t:"Bir kare 1/12 eder. Sağ kule soldakine eşit olsun diye boya, eklediğin kesri yaz.",k:"resim",ciz:R=>{const u=(R.h-6)/12,y=R.y+R.h-3,q=(x,D)=>[...Array(12)].map((_,i)=>`<rect x="${x}" y="${y-(i+1)*u}" width="64" height="${u}" fill="${D[i]!=null?RK[D[i]]:"#fff"}" stroke="${INK}" stroke-width="1.4"/>`).join("");return q(R.x+20,[0,0,0,0,0,1,1,1,1])+q(R.x+108,[3,3,3,3])+Y("Eklenen",R.x+R.w-62,R.y+R.h*.32,16.5)+eq("?/?",R.x+R.w-62,R.y+R.h*.58,24)},cev:"5/12",b:"Solda 9/12, sağda 4/12 var. 9 − 4 = 5 kare boyanır."},
 {t:"İki yanı eşit olmayan satırı bul, son kesri düzelt.",k:"bozukkes",L:["8/11 − 2/11 = 5/11 + 1/11","2/7 + 3/7 = 4/7 + 2/7","9/10 − 6/10 = 1/10 + 2/10"],yan:1,dogru:"1/7",soru:"Son kesir:",c:"2/7 + 3/7 = 4/7 + 2/7 yanlış, sonu 1/7 olmalı.",b:"Solda 5/7 var. 4/7 ile 1/7 birlikte 5/7 eder."},
-{t:"Sol kule 7/15 ve 6/15'lik iki taştan oluşuyor. Sağ kulede 5/15'lik bir taş var.",k:"problem",r:{k:"z",c:R=>{const u=(R.h-4)/13,y=R.y+R.h-2,b=(f,a,n,t,r)=>`<rect x="${R.x+R.w*f-42}" y="${y-(a+n)*u}" width="84" height="${n*u}" fill="${r}" stroke="${INK}" stroke-width="1.9"/>`+Y(t,R.x+R.w*f,y-(a+n/2)*u,16);return b(.27,0,7,"7/15",RK[0])+b(.27,7,6,"6/15",RK[1])+b(.73,0,5,"5/15",RK[3])}},S:[["Sağa kaçta kaç eklenmeli?","8/15"],["İki eş taşla olursa biri kaç?","4/15"]],b:"7 + 6 = 13, 13 − 5 = 8. Yarısı 4."},
+{t:"Sol kule 7/15 ve 6/15'lik iki taştan oluşuyor. Sağ kulede 5/15'lik bir taş var.",k:"problem",r:{k:"z",c:R=>{const u=(R.h-4)/13,y=R.y+R.h-2,b=(f,a,n,t,r)=>`<rect x="${R.x+R.w*f-42}" y="${y-(a+n)*u}" width="84" height="${n*u}" fill="${r}" stroke="${INK}" stroke-width="1.9"/>`+Y(t,R.x+R.w*f,y-(a+n/2)*u,16);return b(.27,0,7,"7/15",RK[0])+b(.27,7,6,"6/15",RK[1])+b(.73,0,5,"5/15",RK[3])}},S:[["Eşit olsun diye sağa kaçta kaç eklenmeli?","8/15"],["Bunu iki eş taşla eklersek biri kaçta kaç?","4/15"]],b:"7 + 6 = 13, 13 − 5 = 8. Yarısı 4."},
 {t:"İki yanı eşit bir kesir toplaması yaz. Arkadaşın denetlesin.",k:"kur",den:"?/? + ?/? = ?/? + ?/?",et:"Toplam:",b:"İki yanda farklı paylar kullansın: 2 + 5 ile 3 + 4 gibi."}],{h:[160,152,246,146,110]});
 S(4,13,"toplamı verilen kesirler",[
 {t:"Şeritte iki renk var. Her rengin kesrini ve toplamı yaz.",k:"resim",ciz:R=>[[9,4,3,0,1],[12,5,6,3,2]].map(([q,a,b,r1,r2],i)=>{const w=R.w/2,x=R.x+w*i;return Z.bar({x:x+12,y:R.y,w:w-24,h:R.h-58},q,[...Array(a).fill(r1),...Array(b).fill(r2)],0,{h:38})+eq("?/? + ?/? = ?/?",x+w/2,R.y+R.h-26,21)}).join(""),cev:"4/9 + 3/9 = 7/9, 5/12 + 6/12 = 11/12",b:"Beyaz parçalar da paydaya sayılır."},
@@ -2292,7 +2292,7 @@ S(4,18,"gidilen ve kalan yol",[
 {t:"Yarış 2 tur. Dino 1 tam 2/5 tur koştu. Mola yeri yolun tam yarısında.",k:"problem",r:{k:"z",c:R=>Z.kd(R.x+14,R.y+R.h*.62,R.w-28,2,5,{p:7,bs:40,r:1})},S:[["Bitişe kaçta kaç tur kaldı?","3/5"],["Dino molayı kaçta kaç tur geçti?","2/5"]],b:"2 turun yarısı 1'dir. 1 tam 2/5, 1'i 2/5 geçer; 2'ye 3/5 kalır."},
 {t:"Gidilen yolu kesirle yaz. Arkadaşın kalan yolu bulsun.",k:"kur",den:"?/? + ?/? = 1",et:"Kim koştu:",b:"Arkadaşının yazdığı kesirle toplam 1 bütün oluyor mu?"}],{h:[166,130,266,142,110]});
 S(4,19,"taştaki fosillerin kesri",[
-{t:"Taştaki fosilleri say, soruları cevapla.",k:"liste",gen:.44,kw:64,ciz:R=>diz(20,"fosil",R,{C:5,s:34,r:0}),S:[["Hepsi kaç fosil?",20],["Bir sıra, hepsinin kaçta kaçı?","5/20 ya da 1/4"],["Fosillerin 3/4'ü kaç fosil?",15]],b:"4 eş sıra var, bir sıra dörtte birdir. Üç sıra 15 fosil eder."},
+{t:"Taştaki fosilleri say, soruları cevapla.",k:"liste",gen:.44,kw:64,ciz:R=>diz(20,"fosil",R,{C:5,s:34,r:0}),S:[["Toplam kaç fosil var?",20],["Bir sıra, hepsinin kaçta kaçı?","5/20 ya da 1/4"],["Fosillerin 3/4'ü kaç fosil?",15]],b:"4 eş sıra var, bir sıra dörtte birdir. Üç sıra 15 fosil eder."},
 {t:"Sandıklara konacak fosil sayısını bul.",k:"satir",C:2,L:[["45 fosilin 2/5'si",18],["72 fosilin 3/8'ü",27],["56 fosilin 5/7'i",40],["81 fosilin 4/9'ü",36]],b:"Önce paydaya böler, sonra payla çarpar: 45 ÷ 5 = 9, 9 × 2 = 18."},
 {t:"Taşı kesirlere göre kır. Kırılacak yere çizgi çek.",k:"kirkes",L:[[[9,12,6,15],2,"1/2 ve 1/2"],[[7,5,9,3,12],2,"1/3 ve 2/3"],[[8,6,10,4,4],3,"3/4 ve 1/4"]],b:"Önce taştaki bütün sayıları toplasın. İkinci taş 36: üçte biri 12, yani 7 ile 5."},
 {t:"Yanlış hesaplanan sandığı bul, doğrusunu yaz.",k:"bozukkes",L:["36 fosil, 3/4 kadarı: 27","72 fosil, 3/8 kadarı: 24","42 fosil, 5/6 kadarı: 35"],yan:1,dogru:27,b:"72 ÷ 8 = 9, 9 × 3 = 27. 72'yi 3'e bölüp 24 bulmuş."},
@@ -2341,7 +2341,7 @@ S(4,25,"koşulan yolu karşılaştırma",[
 {t:"Ada ve Can aynı yolda koşuyor. Ada yolun 5/8'ini, Can 5/6'ini koştu.",k:"problem",kw:78,r:{k:"cocuk"},S:[["Kim önde?","Can"],["Can'ın kaçta kaç yolu kaldı?","1/6"]],b:"Paylar eşit. Altıda bir, sekizde birden büyüktür, Can önde."},
 {t:"Aralarında büyüktür işareti olan iki kesir yaz. Arkadaşın denetlesin.",k:"kur",den:"?/? > ?/?",et:"Nasıl bildin:",b:"Paylar ya da paydalar eşit olursa karşılaştırabilir."}],{h:[160,140,280,124,110]});
 S(4,26,"art arda kesir işlemleri",[
-{t:"Yol 16 eş taş. S sarı, M mavi taş. Say, soruları cevapla.",k:"liste",gen:.56,kw:66,ciz:R=>{const u=Math.min(R.w/8,R.h/2-4,44);let s="";for(let i=0;i<16;i++){const t=i<5?"S":i<8?"M":"";s+=`<rect x="${R.x+(i%8)*u}" y="${R.y+R.h/2-u+Math.floor(i/8)*u}" width="${u}" height="${u}" fill="${t==="S"?RK[0]:t==="M"?RK[1]:"#fff"}" stroke="${INK}" stroke-width="1.8"/>`+(t?Y(t,R.x+(i%8+.5)*u,R.y+R.h/2-u+(Math.floor(i/8)+.5)*u,17):"")}return s},S:[["Sarı kaçta kaç?","5/16"],["Mavi kaçta kaç?","3/16"],["İkisi birlikte?","8/16 ya da 1/2"]],b:"5/16 + 3/16 = 8/16. Yolun tam yarısı renkli."},
+{t:"Yol 16 eş taş. S sarı, M mavi taş. Say, soruları cevapla.",k:"liste",gen:.56,kw:66,ciz:R=>{const u=Math.min(R.w/8,R.h/2-4,44);let s="";for(let i=0;i<16;i++){const t=i<5?"S":i<8?"M":"";s+=`<rect x="${R.x+(i%8)*u}" y="${R.y+R.h/2-u+Math.floor(i/8)*u}" width="${u}" height="${u}" fill="${t==="S"?RK[0]:t==="M"?RK[1]:"#fff"}" stroke="${INK}" stroke-width="1.8"/>`+(t?Y(t,R.x+(i%8+.5)*u,R.y+R.h/2-u+(Math.floor(i/8)+.5)*u,17):"")}return s},S:[["Sarı kaçta kaç?","5/16"],["Mavi kaçta kaç?","3/16"],["İkisi birlikte kaçta kaç?","8/16 ya da 1/2"]],b:"5/16 + 3/16 = 8/16. Yolun tam yarısı renkli."},
 {t:"Köprülerden geç, boş kutulara yaz.",k:"kzincir",L:[[["5/16","+ 4/16","9/16","− 2/16","7/16"],[2,4]],[["11/16","− 6/16","5/16","+ 8/16","13/16"],[2,4]]],b:"İkinci köprüye bulduğu kesirle girer. Payda hep 16."},
 {t:"Her sırada bir köprü seç, yolu çiz. Kapıdaki kesre var.",k:"kopru",L:[["7/16",[["+ 1/16","+ 4/16"],["+ 3/16","− 2/16"]],"11/16"],["11/16",[["− 1/16","− 5/16"],["+ 2/16","− 3/16"]],"8/16"]],b:"Dört yolu da denesin. Yalnız paylara bakabilir: 7 + 1 + 3 = 11."},
 {t:"Sonucu yanlış olan yolu bul, doğrusunu yaz.",k:"bozukkes",L:["9/16 − 3/16 + 2/16 = 8/16","12/16 − 5/16 − 4/16 = 3/16","2/16 + 8/16 − 3/16 = 13/16"],yan:2,dogru:"7/16",b:"Son işlem çıkarma. 10'dan 3 çıkınca 7 kalır, 3 eklemiş."},
@@ -2383,7 +2383,7 @@ Object.assign(IK,{
  marul:r=>`<path d="M0 17Q-17 16-17 3Q-20-9-9-11Q-7-18 0-16Q7-18 9-11Q20-9 17 3Q17 16 0 17Z" ${st("#a5dba0")}/><path d="M0 16V-9M0 5L-9-3M0 5L9-3" fill="none" stroke="${INK}" stroke-width="1.500"/>`,
  can:r=>`<path d="M0-16Q11-15 11 0Q11 7 16 11H-16Q-11 7-11 0Q-11-15 0-16Z" ${st("#ffd86b")}/><circle cy="14" r="3.500" ${st("#fff")}/>`,
  yumurtab:r=>`<path d="M0-17C9-17 14-3 14 4A14 13 0 0 1-14 4C-14-3-9-17 0-17Z" ${st("#fff8e6")}/>`,
- yarimy:r=>`<path d="M-6-17A17 17 0 0 1-6 17Z" ${st("#a5dba0")}/><path d="M-6 0H8" fill="none" stroke="${INK}" stroke-width="1.500"/>`,
+ yarimy:r=>`<path d="M-6-17A17 17 0 0 1-6 17Z" ${st("#a5dba0")}/>`,
  tavsan:r=>`<g ${st("#efe6f7")}><path d="M-8-6Q-12-20-6-20Q-2-19-3-8M8-6Q12-20 6-20Q2-19 3-8" /><circle cy="2" r="13"/></g><circle cx="-5" cy="0" r="1.800" fill="${INK}"/><circle cx="5" cy="0" r="1.800" fill="${INK}"/><path d="M-2 5H2L0 7ZM0 7Q-3 11-5 9M0 7Q3 11 5 9" fill="#ff9eb0" stroke="${INK}" stroke-width="1.300"/>`});
 // para: v 1 | 5..200 (TL) | "25" gibi metin kuruş
 const RP={5:"#ead9f7",10:"#ffd9d2",20:"#d6efd2",50:"#ffe3bd",100:"#d6e8f9",200:"#f7d6e8"},pr=K.y.pr=(v,x,y,s)=>{const kr=typeof v==="string";if(kr||v===1)return`<circle cx="${x}" cy="${y}" r="${s*.42}" ${st("#ffe9a8")}/><circle cx="${x}" cy="${y}" r="${s*.32}" fill="#fff" stroke="${INK}" stroke-width="1"/>`+Y(v,x,y-(s>30?s*.07:0),s*.32)+(s>30?Y(kr?"kr":"TL",x,y+s*.17,s*.19):"");const w=s*1.5,h=s*.78;return`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4" ${st(RP[v])}/><rect x="${x-w/2+4}" y="${y-h/2+4}" width="${w-8}" height="${h-8}" rx="2" fill="none" stroke="${INK}" stroke-width=".9"/>`+Y(v+" TL",x,y,Math.min(s*.36,18))};
@@ -2403,7 +2403,7 @@ F.aytk=(gun,ilk,isaret,bos)=>(x,y,w,h)=>{const sat=Math.ceil((gun+ilk)/7),u=w/7,
 B.aytakvim=(o,R)=>{const W=R.w*.46,h=R.h/o.S.length;return{s:F.aytk(o.gun||31,o.ilk||0,o.isaret,o.bos)(R.x+W/2+2,R.y+R.h/2,W,R.h-4)+o.S.map(([t],i)=>Y(t,R.x+W+18,R.y+h*(i+.5),16.5,{a:"start"})+kut(R.x+R.w-(o.kw||62)/2-6,R.y+h*(i+.5),o.kw||62,Math.min(36,h-5))).join(""),c:o.S.map(q=>q[1]).join(", ")}};
 B.aytakvimciz=(o,R)=>({s:F.aytk(o.gun||31,o.ilk||0,o.isaret,o.bos)(R.x+R.w/2,R.y+R.h/2,R.w-8,Math.min(R.h-6,190)),c:o.c});
 // sözcük şeridi: sıradaki sözcükler, boş kutular
-B.sozcuk=(o,R)=>{const h=R.h/o.L.length;return{s:o.L.map((S,i)=>{const w=R.w/S.length,V=R.y+h*(i+.5);return S.map((t,j)=>{const X=R.x+w*(j+.5),b=t[0]==="?";return kut(X,V,w-16,Math.min(42,h-10),{f:b?"#fff":"#eef8fd"})+(b?"":Y(t,X,V,Math.min(18,(w-24)/Math.max(1,en(t,1)))))+(j&&!(o.cift&&j%2===0)?`<path d="M${X-w/2+5} ${V}l-9-5v10Z" fill="#e0651f"/>`:"")}).join("")}).join(""),c:o.L.map(S=>S.filter(t=>t[0]==="?").map(t=>t.slice(1)).join(", ")).join("; ")}};
+B.sozcuk=(o,R)=>{const h=R.h/o.L.length;return{s:o.L.map((S,i)=>{const w=R.w/S.length,V=R.y+h*(i+.5);return S.map((t,j)=>{const X=R.x+w*(j+.5),b=t[0]==="?";return kut(X,V,w-16,Math.min(42,h-6),{f:b?"#fff":"#eef8fd"})+(b?"":Y(t,X,V,Math.min(18,(w-24)/Math.max(1,en(t,1)))))+(j&&!(o.cift&&j%2===0)?`<path d="M${X-w/2+5} ${V}l-9-5v10Z" fill="#e0651f"/>`:"")}).join("")}).join(""),c:o.L.map(S=>S.filter(t=>t[0]==="?").map(t=>t.slice(1)).join(", ")).join("; ")}};
 // eş parçalara bölünmüş şekiller yerine nesnenin yarısı: L [res,n]
 B.yaris=(o,R)=>{const w=R.w/o.L.length;return{s:o.L.map(([k,n,c],i)=>{const X=R.x+w*(i+.5),C=n/2,u=Math.min((w-20)/C,34,(R.h-52)/2);let s="";for(let j=0;j<n;j++)s+=N(k,X+(j%C-(C-1)/2)*u,R.y+(R.h-46)/2+(j<C?-.5:.5)*u*1.1,u*.9,c||0);return s+kut(X,R.y+R.h-20,56,36)}).join(""),c:o.L.map(q=>q[1]/2).join(", ")}};
 // tam/yarım tepsi: L [bütün, yarım]
@@ -2412,6 +2412,7 @@ F.butun=(b,y,res)=>(x,yy,w,h)=>{const n=b+y,u=Math.min(w/n,h,46);let s="";for(le
 
 /* Mart 3-4. sınıf parçaları: ızgara yolu, sütun grafiği, zaman çizgisi, ağaç, çetele tablosu (ekM.js ister) */
 ;(function(){const K=KAGIT2,B=K.B,Z=K.Z,F=K.F,{Y,YL,kut,cz,nk,N,diz,INK,MOR,RK,st,saat,sar,en}=K.y;const hata=t=>{throw Error(t)};
+Z.tab2=(R,L)=>{const n=L[0].length,w=R.w/n,h=Math.min(32,R.h/L.length),y=R.y+(R.h-h*L.length)/2;return L.map((r,i)=>r.map((t,j)=>i||j?`<rect x="${R.x+j*w}" y="${y+i*h}" width="${w}" height="${h}" fill="${i&&j?"#fff":"#efe8ff"}" stroke="${INK}" stroke-width="1.500"/>`+Y(t,R.x+(j+.5)*w,y+(i+.5)*h,i&&j?18:Math.min(16,16*(w-8)/en(t,16))):"").join("")).join("")};
 Z.kt=(x,y,w,h,o)=>kut(x,y,w||56,h||34,o);
 ["sozcuk","aytakvim","aytakvimciz","ceteleoku","ceteleciz","paraoku","parasec"].forEach(k=>B[k]=K.B12[k]);
 // yön oklu yürüyüş: bas [x,y,yön 0 yukarı 1 sağ 2 aşağı 3 sol], kart "3 ileri" "sağa dön" "sola dön"
@@ -2454,7 +2455,7 @@ S(1,1,"yanında, arasında, üstünde",[
 {t:"Kuzunun solundaki ve sağındaki çiçekleri say, yaz.",k:"sahne",P:[...[0,1,2,3].map(i=>["cicek",6+i*8,30,34,2]),["kuzu",46,30,58],...[0,1,2,3,4,5].map(i=>["cicek",60+i*7,30,34,1])],T:[["solda",10,82,17],["sağda",70,82,17]],Q:[[22,82,54,34],[83,82,54,34]],c:"solda 4, sağda 6",b:"Sol elini kaldırsın, kuzunun o yanına baksın."},
 {t:"Soldan sağa say. Kutulara kaçıncı olduklarını yaz.",k:"sahne2",P:[["tavuk",12,34,46],["ahir",31,34,46],["kuzu",50,34,46],["agac",69,34,46],["kova",88,34,46,1]],T:[["ağaç",11,84,17],["kuzu",45,84,17],["kova",79,84,17]],Q:[[22,84,50,34],[57,84,50,34],[91,84,50,34]],c:"ağaç 4, kuzu 3, kova 5",b:"Soldan başlayıp parmağıyla saysın."},
 {t:"Kartlardaki adımları sırayla çiz. Kuzu hangi kareye varır?",k:"izgara",C:6,R:4,harf:1,kart:["3 sağ","2 yukarı","1 sol"],koy:[{x:0,y:3,res:"kuzu"}],cev:"C3",b:"Her kartı bitirince üstünü çizsin."},
-{t:"Resme uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.sira(["kuzu","agac"],46),y:"Kuzu ağacın solunda."},{f:F.sira(["tavuk","kova","civciv"],42),y:"Civciv ortada."},{f:F.sira(["kumes","balya"],46),y:"Balya kümesin sağında."}],yan:1,dogru:"kova",soru:"Ortada ne var?",kw:80,b:"Ortadaki, iki yanında da bir şey olandır."},
+{t:"Resme uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.sira(["kuzu","agac"],46),y:"Kuzu ağacın solunda."},{f:F.sira(["tavuk","kova","civciv"],42),y:"Civciv ortada."},{f:F.sira(["kumes","balya"],46),y:"Balya kümesin sağında."}],yan:1,dogru:"kova",soru:"Doğrusu ne olmalı?",kw:80,b:"Ortadaki, iki yanında da bir şey olandır."},
 {t:"Ahırda soldan sağa kuzu, inek, at ve keçi duruyor.",k:"problem",r:{k:"sahne",P:[["ahir",50,36,70]],T:[["kuzu, inek, at, keçi",50,90,15]]},S:[["İnek ile keçinin arasında kim var?","at"],["Kuzu ile keçinin arasında kaç hayvan var?",2]],kw:62,b:"Hayvanları sırayla küçük kâğıtlara yazıp dizebilirsiniz."},
 {t:"Bir ev çiz. Üstüne, yanına ve önüne birer şey koy. Arkadaşına sor.",k:"kurciz",w:400,et:["Sorum:"],b:"Üstünde, yanında, önünde sözlerini kullansın."}],{h:[158,150,250,138,118]});
 
@@ -2470,8 +2471,8 @@ S(1,3,"birebir eşleme",[
 {t:"Kuzuları ve biberonları say, yaz.",k:"say",L:[{res:"kuzu",n:7,C:4},{res:"sise",n:5,C:4,r:1},{res:"kuzu",n:9,C:5},{res:"sise",n:9,C:5,r:2}],b:"Hangi ikisinde sayı aynı, sorun."},
 {t:"Her kuzuya bir biberon düşsün. Kaç biberon eksik?",k:"islem",C:2,kw:52,L:["6 kuzu, 4 biberon: ?","9 kuzu, 6 biberon: ?","8 kuzu, 8 biberon: ?","12 kuzu, 9 biberon: ?"],cev:[2,3,0,3],b:"Biberon sayısından kuzu sayısına kadar saysın."},
 {t:"Kuzuları biberonlarla birer birer eşle. Artan kuzuyu yuvarlak içine al.",k:"ciz",P:[...[0,1,2,3,4,5].map(i=>["kuzu",18,8+i*16.8,25]),...[0,1,2,3].map(i=>["sise",82,16+i*22,34,1])],c:"4 çizgi çizilir, 2 kuzu artar.",b:"Her kuzudan yalnız bir çizgi çıkmalı."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["5 kuzuya 5 biberon","7 kuzuya 7 biberon","6 kuzuya 8 biberon","9 kuzuya 9 biberon"],yan:2,dogru:6,soru:"Kaç biberon olmalı?",kw:56,c:"6 kuzuya 6 biberon olmalı.",b:"Her kuzuya bir tane düşünce artan olmamalı."},
-{t:"Ahırda 8 kuzu, rafta 5 biberon var. Dedesi 2 biberon daha getirdi.",k:"problem",r:{k:"esya",L:[{res:"kuzu",n:8,C:4},{res:"sise",n:5,C:3,r:1}],yan:1,s:30},S:[["Şimdi kaç biberon oldu?",7],["Kaç kuzu biberonsuz kaldı?",1]],b:"Kuzuları biberonlarla parmağıyla eşlesin."},
+{t:"Her kuzuya bir biberon gerek. Yanlış satırı bul.",k:"bozukislem",L:["5 kuzuya 5 biberon","7 kuzuya 7 biberon","6 kuzuya 8 biberon","9 kuzuya 9 biberon"],yan:2,dogru:6,soru:"Kaç biberon olmalı?",kw:56,c:"6 kuzuya 6 biberon olmalı.",b:"Her kuzuya bir tane düşünce artan olmamalı."},
+{t:"Ahırda 8 kuzu, rafta 5 biberon var. Dede 2 biberon daha getirdi.",k:"problem",r:{k:"esya",L:[{res:"kuzu",n:8,C:4},{res:"sise",n:5,C:3,r:1}],yan:1,s:30},S:[["Şimdi kaç biberon oldu?",7],["Kaç kuzu biberonsuz kaldı?",1]],b:"Kuzuları biberonlarla parmağıyla eşlesin."},
 {t:"Tabaklar çiz, bazılarına elma koy. Arkadaşın eksik elmayı bulsun.",k:"kurciz",w:400,et:["Eksik elma:"],b:"Boş tabak sayısı eksik elma sayısıdır."}],{h:[154,136,262,138,112]});
 
 S(1,4,"ileri ve geri sayma",[
@@ -2488,12 +2489,12 @@ S(1,5,"20 içinde çıkarma",[
 {t:"Çıkarmayı sonucuyla birleştir.",k:"esle",sol:["13 − 4","16 − 9","11 − 3","12 − 7"],sag:["8","5","9","7"],es:[2,3,0,1],b:"Önce emin olduğunu birleştirsin."},
 {t:"Sonucu yanlış olan satırı bul.",k:"bozukislem",L:["10 − 3 = 7","13 − 5 = 9","17 − 8 = 9","14 − 7 = 7"],b:"Kontrol için toplasın: 9 ile 5 kaç eder?"},
 {t:"Sürüde 16 kuzu var. Sabah 6, öğleden sonra 4 kuzu kırkıldı.",k:"problem",r:{k:"esya",L:[{res:"kuzu",n:16,C:6}],s:32},S:[["Sabahtan sonra kaç kuzu kaldı?",10],["Akşam kaç kuzu kırkılmamıştı?",6]],b:"Resimde kırkılanların üstünü çizebilir."},
-{t:"Bir çıkarma yaz, sonucunu kapat. Arkadaşın bulsun.",k:"kur",den:"? − ? = ?",et:"Hikâyem:",b:"İlk sayı büyük olmalı."}],{h:[166,136,250,138,100]});
+{t:"Bir çıkarma yaz, sonucunu kapat. Arkadaşın bulsun.",k:"kur",den:"? − ? = ?",et:"Kapattığım:",b:"İlk sayı büyük olmalı."}],{h:[166,136,250,138,100]});
 
 S(1,6,"iki yanı eşitleme",[
 {t:"İki yandaki sandıkları birlikte say, yaz.",k:"ikiz",L:[[6,2,"sandik"],[5,4,"sandik"],[7,3,"sandik"],[8,4,"sandik"]],b:"Solu söyleyip sağdakileri üstüne saysın."},
 {t:"Terazi dengede. Boş kutuya hangi sayı gelir?",k:"teraziler",L:[["8","5 + ?"],["? + 4","10"],["6 + 3","7 + ?"]],b:"Önce tamamı belli olan yanı bulsun."},
-{t:"İki yan eşit olsun diye sağa eksik elmaları çiz.",k:"eksikciz",ad:"elma",res:"elma",L:[[4,7],[6,10],[5,9]],b:"Çizerken 5, 6, 7 diye üstüne saysın."},
+{t:"Altta toplam elma sayısı yazıyor. Eksik elmaları sağa çiz.",k:"eksikciz",ad:"elma",res:"elma",L:[[4,7],[6,10],[5,9]],b:"Çizerken 5, 6, 7 diye üstüne saysın."},
 {t:"İki yanı eşit olmayan satırı bul.",k:"bozukislem",L:["4 + 4 = 6 + 2","9 + 1 = 5 + 5","7 + 3 = 8 + 1","6 + 6 = 10 + 2"],yan:2,dogru:2,soru:"Son sayı kaç olmalı?",kw:56,c:"7 + 3 = 8 + 2 olmalı, son sayı 2.",b:"İki yanı ayrı ayrı toplayıp karşılaştırsın."},
 {t:"Kırmızı arabada 9, mavi arabada 5 sandık var.",k:"problem",r:{k:"sahne",P:[["vagon",26,56,86,"#ff9e7a"],["vagon",74,56,86,"#8fd0f0"]],T:[["9",26,52,22],["5",74,52,22]]},S:[["Kırmızıdan maviye kaç sandık geçerse eşit olur?",2],["O zaman her arabada kaç sandık olur?",7]],b:"Birer birer taşısın: 8 ve 6, sonra 7 ve 7."},
 {t:"İki sayı yaz. Arkadaşın eşit yapmak için kaç eklemeli, bulsun.",k:"kur",n:0,et:"Sayılarım:",sat2:"Eklenen:",c:"Küçük sayıya eklenince iki sayı eşit olur.",b:"İki sayının farkı eklenecek sayıdır."}],{h:[152,146,238,138,136]});
@@ -2503,7 +2504,7 @@ S(1,7,"takvimde gün sayma",[
 {t:"Günler sırayla gidiyor. Boş kutulara gün adını yaz.",k:"sozcuk",L:[["pazartesi","?salı","çarşamba"],["cuma","cumartesi","?pazar"]],b:"Haftanın günlerini birlikte şarkı gibi söyleyin."},
 {t:"6 Mart'tan sonra 5 gün say. Saydığın günleri boya.",k:"aytakvimciz",isaret:[6],c:"7, 8, 9, 10 ve 11 Mart boyanır.",b:"6'yı saymasın. İlk gün 7."},
 {t:"Yanlış hesaplanan günü bul.",k:"bozukislem",L:["4'ünden 3 gün sonra: 7","10'undan 5 gün sonra: 15","8'inden 4 gün sonra: 13","12'sinden 2 gün sonra: 14"],yan:2,dogru:12,soru:"Ayın kaçı olmalı?",kw:56,c:"8'inden 4 gün sonra 12'si olur.",b:"8'den sonra 9, 10, 11, 12."},
-{t:"Bugün 9 Mart. Dedesi 6 gün sonra köye gelecek.",k:"problem",r:{k:"f",f:F.aytk(31,0,[9])},S:[["Dedesi ayın kaçında gelir?",15],["3 gün kalırsa ayın kaçında döner?",18]],b:"Takvimde parmağıyla gün gün ilerlesin."},
+{t:"Bugün 9 Mart. Dede 6 gün sonra köye gelecek.",k:"problem",r:{k:"f",f:F.aytk(31,0,[9])},S:[["Dede ayın kaçında gelir?",15],["3 gün kalırsa ayın kaçında döner?",18]],b:"Takvimde parmağıyla gün gün ilerlesin."},
 {t:"Bir gün seç, kaç gün sonrasını sor. Arkadaşın bulsun.",k:"kur",n:0,et:"Seçtiğim gün:",sat2:"Sorum:",c:"Gün gün sayınca bulunan sayı doğrudur.",b:"Ayın ilk 20 gününden birini seçmesi yeter."}],{h:[160,132,236,146,136]});
 
 S(1,8,"geriye sayarak çıkarma",[
@@ -2511,7 +2512,7 @@ S(1,8,"geriye sayarak çıkarma",[
 {t:"Geriye doğru say, boş taşlara yaz.",k:"yol",L:[17,16,15,14,13,12,11],bos:[2,3,5],b:"Bir önceki sayının 1 eksiğini düşünsün."},
 {t:"Traktörün yolunu çiz. Durduğu sayıyı yuvarlak içine al.",k:"dogruciz",a:0,son:12,L:[["11'den 4 geri",7],["9'dan 6 geri",3]],b:"İlk adım 11'den 10'a."},
 {t:"Yanlış yere varan traktörü bul.",k:"bozukislem",L:["14'ten 3 geri: 11","16'dan 4 geri: 13","12'den 5 geri: 7","18'den 2 geri: 16"],yan:1,dogru:12,soru:"Doğrusu kaç?",kw:56,c:"16'dan 4 geri: 12 olmalı.",b:"16'yı da saymış olabilir. 15, 14, 13, 12."},
-{t:"Traktör 15. sırada. Önce 4, sonra 3 sıra geri gitti.",k:"problem",r:{k:"sahne",P:[["traktor",62,38,70,1]],T:[["15",62,92,20]],Z:[[8,76,92,76]]},S:[["İlk durduğu sıra kaç?",11],["Sonunda kaçıncı sırada?",8]],b:"İkinci yol 11'den başlıyor."},
+{t:"Traktör 15. sırada. Önce 4, sonra 3 sıra geri gitti.",k:"problem",r:{k:"sahne",P:[["traktor",62,38,70,1]],T:[["15",62,92,20]],Z:[[8,76,92,76]]},S:[["Önce kaçıncı sırada durdu?",11],["Sonunda kaçıncı sırada?",8]],b:"İkinci yol 11'den başlıyor."},
 {t:"Bir çıkarma seç, sayı doğrusunda geri giderek göster. Arkadaşın denetlesin.",k:"kur",den:"? − ? = ?",et:"Doğru mu:",b:"Geri giderken durduğu sayıyı saymamalı."}],{h:[176,132,232,142,104]});
 
 S(1,9,"parçaları ve bütünü bulma",[
@@ -2526,7 +2527,7 @@ S(1,10,"sıra sayıları",[
 {t:"Hayvanlar sıraya girdi. Her sırada kaç hayvan var?",k:"say",L:[{res:"tavuk",n:6,C:6},{res:"civciv",n:9,C:5},{res:"kuzu",n:7,C:5},{res:"ordek",n:10,C:5}],c:"6, 9, 7, 10",b:"Sıra sayısını söylemek için önce saymayı bilmeli."},
 {t:"Soldan sırayla say. Sorulanın sırasını yaz.",k:"sahne",P:[["kuzu",8,32,40],["tavuk",22,32,40],["ordek",36,32,40,1],["civciv",50,32,40],["tavsan",64,32,40],["ugur",78,32,40],["ordek",92,32,40,3]],T:[["tavuk",9,84,16],["tavşan",41,84,16],["uğur böceği",72,84,16]],Q:[[21,84,46,34],[54,84,46,34],[91,84,46,34]],c:"tavuk 2., tavşan 5., uğur böceği 6.",b:"Birinci, ikinci, üçüncü diye sesli saysın."},
 {t:"Soldan 3. balyayı kırmızı, 6. balyayı mavi boya. 9. balyaya yıldız çiz.",k:"ciz",P:[0,1,2,3,4,5,6,7,8,9].map(i=>["balya",10+(i%5)*20,26+Math.floor(i/5)*44,48]),T:[["başla →",12,4,15]],c:"3. kırmızı, 6. mavi, 9. yıldızlı",b:"İkinci sıra 6. balyayla, yine soldan başlıyor."},
-{t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["3., 4., 5.","8., 9., 10.","6., 7., 9.","1., 2., 3."],yan:2,dogru:"8.",soru:"7. sıradan sonra?",kw:56,c:"6., 7., 8. olmalı.",b:"Sıra sayıları da sayılar gibi birer artar."},
+{t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["3., 4., 5.","8., 9., 10.","6., 7., 9.","1., 2., 3."],yan:2,dogru:"8.",soru:"Son sıra kaçıncı olmalı?",kw:56,c:"6., 7., 8. olmalı.",b:"Sıra sayıları da sayılar gibi birer artar."},
 {t:"Kuyrukta 10 çocuk var. Can baştan 4. sırada.",k:"problem",r:{k:"sahne",P:[["erkek",50,50,84]],T:[["4.",50,8,20]]},S:[["Can'ın önünde kaç çocuk var?",3],["Can'ın arkasında kaç çocuk var?",6]],b:"On düğme dizip dördüncüyü işaretleyebilirsiniz."},
 {t:"Beş oyuncağını sıraya koy. Birinin sırasını sor, arkadaşın bulsun.",k:"kur",n:0,et:"Sıram:",sat2:"Sorum:",c:"Baştan sayınca bulunan sıra doğrudur.",b:"Hangi uçtan başladığını söylesin."}],{h:[150,144,240,140,136]});
 
@@ -2535,14 +2536,14 @@ S(1,11,"ikişer ve beşer sayma",[
 {t:"Beşer beşer say, boş taşlara yaz.",k:"yol",L:[5,10,15,20],bos:[1,3],b:"Bir elini gösterin: her el 5 eder."},
 {t:"2'den başla, ikişer say, noktaları birleştir. Ne çıktı?",k:"nokta",sek:"yumurta",L:[2,4,6,8,10,12,14,16],faz:[5,9,13],b:"Söylemediği sayılara çizgi çekmesin."},
 {t:"Sayması bozuk olan satırı bul.",k:"bozukislem",L:["2'şer: 6, 8, 10","5'er: 5, 10, 15","2'şer: 12, 14, 15","5'er: 10, 15, 20"],yan:2,dogru:16,soru:"Son sayı kaç olmalı?",kw:56,c:"2'şer: 12, 14, 16 olmalı.",b:"14'e 2 eklesin."},
-{t:"Bir ipe 5 elma diziliyor. Mutfakta 3 ip var.",k:"problem",r:{k:"sahne",Z:[[4,20,96,20],[4,50,96,50],[4,80,96,80]],P:[0,1,2].flatMap(j=>[0,1,2,3,4].map(i=>["elma",12+i*19,24+j*30,22]))},S:[["Hepsi kaç elma?",15],["Bir ip daha dizilirse kaç elma olur?",20]],b:"5, 10, 15 diye ip ip saysın."},
+{t:"Bir ipe 5 elma diziliyor. Mutfakta 3 ip var.",k:"problem",r:{k:"sahne",Z:[[4,20,96,20],[4,50,96,50],[4,80,96,80]],P:[0,1,2].flatMap(j=>[0,1,2,3,4].map(i=>["elma",12+i*19,24+j*30,22]))},S:[["Toplam kaç elma var?",15],["Bir ip daha dizilirse kaç elma olur?",20]],b:"5, 10, 15 diye ip ip saysın."},
 {t:"İkişer ya da beşer giden bir sıra yaz. Birini boş bırak.",k:"kur",n:4,et:"Boştaki sayı:",b:"Kuralı söyleyebiliyor mu?"}],{h:[160,134,254,142,100]});
 
 S(1,12,"kaç fazla, kaç eksik",[
 {t:"Bahçelerdeki havuçları say, yaz.",k:"say",L:[{res:"havuc",n:9,C:5},{res:"havuc",n:6,C:5},{res:"havuc",n:13,C:5},{res:"havuc",n:8,C:5}],b:"Hangi bahçede en çok havuç var, sorun."},
 {t:"İki sayının farkını yaz.",k:"islem",C:2,kw:52,L:["7 ile 4 arasında fark ?","9 ile 5 arasında fark ?","12 ile 8 arasında fark ?","15 ile 9 arasında fark ?"],cev:[3,4,4,6],b:"Küçük sayıdan büyüğe kadar saysın."},
-{t:"İpucunu oku, havuç sayısı kadar kare boya.",k:"grafciz",L:[["havuc",0,"Tavşanın 5 havucu var.",5],["havuc",0,"Kuzunun, tavşandan 3 fazla.",8],["havuc",0,"Atın, kuzudan 4 az havucu var.",4]],b:"Atı bulmak için önce kuzuyu çözmeli."},
-{t:"Resme uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.cubuk2(7,4,0),y:"Üstte 3 küp fazla."},{f:F.cubuk2(5,8,1),y:"Altta 2 küp fazla."},{f:F.cubuk2(6,5,3),y:"Üstte 1 küp fazla."}],yan:1,dogru:3,soru:"Altta kaç fazla?",kw:56,b:"Boşta kalan küpleri saysın."},
+{t:"İpucunu oku, havuç sayısı kadar kare boya.",k:"grafciz",L:[["havuc",0,"Tavşanın 5 havucu var.",5],["havuc",0,"Kuzunun, tavşandan 3 fazla havucu var.",8],["havuc",0,"Atın, kuzudan 4 az havucu var.",4]],b:"Atı bulmak için önce kuzuyu çözmeli."},
+{t:"Resme uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.cubuk2(7,4,0),y:"Üstte 3 küp fazla."},{f:F.cubuk2(5,8,1),y:"Altta 2 küp fazla."},{f:F.cubuk2(6,5,3),y:"Üstte 1 küp fazla."}],yan:1,dogru:3,soru:"Doğrusu kaç?",kw:56,b:"Boşta kalan küpleri saysın."},
 {t:"Ada 14, Can 9 havuç topladı.",k:"problem",r:{k:"esya",L:[{res:"havuc",n:14,C:7},{res:"havuc",n:9,C:5}],yan:1,s:26},S:[["Ada kaç havuç fazla topladı?",5],["Can 2 havuç daha toplarsa fark kaç olur?",3]],b:"Fark, Can topladıkça küçülür."},
 {t:"İki sayı yaz. Arkadaşın farkını bulsun.",k:"kur",n:0,et:"Sayılarım:",sat2:"Fark:",c:"Büyük sayıdan küçük sayı çıkınca fark bulunur.",b:"20'den küçük sayılar seçsin."}],{h:[156,132,252,138,136]});
 
@@ -2551,20 +2552,20 @@ S(1,13,"ipucuyla sayı bulma",[
 {t:"Komşu sayıları yaz.",k:"yol",L:[8,9,10,11,12,13,14],bos:[0,2,4,6],b:"Bir önceki ve bir sonraki sayıyı söylesin."},
 {t:"10'dan büyük, 16'dan küçük olan sayıları boya.",k:"boya",res:"tas",C:3,L:[9,12,16,11,18,15,7,13,10],dog:q=>q>10&&q<16,b:"10 ve 16 boyanmaz, aradakiler boyanır."},
 {t:"Yanlış cümleyi bul, doğrusunu yaz.",k:"bozukislem",L:["11, 10'dan büyüktür.","14, 17'den küçüktür.","12, 9'dan küçüktür.","18, 16'dan büyüktür."],yan:2,soru:"Doğru söz:",kw:104,c:"12, 9'dan büyüktür.",b:"12'de bir onluk var, 9'da yok."},
-{t:"Yumurta 12'den büyük, 16'dan küçük. 2, 4, 6 diye sayınca söylenir.",k:"problem",r:{k:"sahne",P:[["kumes",20,62,58],["kumes",50,62,58],["kumes",80,62,58]],T:[["?",20,12,20],["?",50,12,20],["?",80,12,20]]},S:[["Yumurta kaç numaralı kapıda?",14],["Yanındaki küçük numara kaç?",13]],b:"13, 14, 15 kaldı. 2, 4, 6 diye sayınca hangisini söyleriz?"},
-{t:"Gizli bir sayı seç, iki ipucu yaz. Arkadaşın sayıyı bulsun.",k:"kur",n:0,et:"1. ipucu:",sat2:"2. ipucu:",c:"İki ipucu yalnız bir sayıya uymalı.",b:"İki sayıya uyuyorsa bir ipucu daha eklesin."}],{h:[158,130,238,136,136]});
+{t:"Kapının numarası 12'den büyük, 16'dan küçük. İkişer sayınca da söylenir.",k:"problem",r:{k:"sahne",P:[["kumes",20,66,50],["kumes",50,66,50],["kumes",80,66,50]],T:[["?",20,8,18],["?",50,8,18],["?",80,8,18]]},S:[["Yumurta kaç numaralı kapıda?",14],["Bir önceki kapı kaç?",13]],b:"13, 14, 15 kaldı. 2, 4, 6 diye sayınca hangisini söyleriz?"},
+{t:"Gizli bir sayı seç, iki ipucu yaz. Arkadaşın sayıyı bulsun.",k:"kur",n:0,et:"1. ipucu:",sat2:"2. ipucu:",c:"İki ipucu yalnız bir sayıya uymalı.",b:"İki sayıya uyuyorsa bir ipucu daha eklesin."}],{h:[152,124,232,160,136]});
 
 S(1,14,"uzunluk ölçme",[
-{t:"Kurdelelerin boyu kaç uğur böceği? Say, yaz.",k:"boylar",L:[6,9,4],bir:"böcek",b:"Böcekler arasında boşluk olmadan sayılır."},
+{t:"Her bölme bir böcek boyunda. Kurdeleler kaç böcek boyunda?",k:"boylar",L:[6,9,4],bir:"böcek",b:"Böcekler arasında boşluk olmadan sayılır."},
 {t:"En kısadan en uzuna doğru sırala. Boş kutuya 1, 2, 3 yaz.",k:"sahne",Q:[[90,17,46,25],[90,50,46,25],[90,83,46,25]],f:(R,X,V)=>[[9,18,"#ff9e7a"],[5,50,"#8fd0f0"],[12,82,"#a5dba0"]].map(q=>`<rect x="${X(6)}" y="${V(q[1])-10}" width="${q[0]*R.w*.055}" height="20" rx="4" fill="${q[2]}" stroke="#1b2a4a" stroke-width="2.2"/>`).join(""),c:"üstten: 2, 1, 3",b:"Hepsinin baş tarafı aynı hizada, uçlarına baksın."},
 {t:"Yazan boyda kurdele çiz. Soldaki çizgiden başla.",k:"ciz",f:(R,X,V)=>[["5 böcek",16],["8 böcek",50],["3 böcek",84]].map(q=>[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${X(8+i*10.8)} ${V(q[1])+4}v12" stroke="#1b2a4a" stroke-width="${i?1.4:3.4}"/>`).join("")).join(""),T:[["5 böcek",16,6,16],["8 böcek",16,40,16],["3 böcek",16,74,16]],c:"5, 8 ve 3 aralık boyunda çizilir.",b:"Çizgileri değil, aralıkları saysın."},
-{t:"Resme uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.cubuk2(5,5,0),y:"İkisi aynı boyda."},{f:F.cubuk2(3,6,1),y:"Alttaki 3 küp uzun."},{f:F.cubuk2(7,4,3),y:"Üstteki 2 küp uzun."}],yan:2,dogru:3,soru:"Üstteki kaç küp uzun?",kw:52,b:"Boşta kalan küpleri saysın."},
+{t:"Resme uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.cubuk2(5,5,0),y:"İkisi aynı boyda."},{f:F.cubuk2(3,6,1),y:"Alttaki 3 küp uzun."},{f:F.cubuk2(7,4,3),y:"Üstteki 2 küp uzun."}],yan:2,dogru:3,soru:"Doğrusu kaç?",kw:52,b:"Boşta kalan küpleri saysın."},
 {t:"Kırmızı kurdele 12, mavi kurdele 7 böcek boyunda.",k:"problem",r:{k:"sahne",f:F.ikiSerit([["kırmızı 12",12,2],["mavi 7",7]])},S:[["Kırmızı kaç böcek daha uzun?",5],["İki kurdele uç uca kaç böcek olur?",19]],b:"İkinci soruda 12'nin üstüne 7 saysın."},
 {t:"Masanı bir eşyayla ölç. Arkadaşın aynı eşyayla ölçüp karşılaştırsın.",k:"kur",n:0,et:"Eşyam:",sat2:"Masam:",c:"Aynı eşyayla ölçünce aynı sonuç çıkmalı.",b:"Eşyayı uç uca koymalı, boşluk bırakmamalı."}],{h:[146,140,246,146,136]});
 
 S(1,15,"giren ve çıkanı hesaplama",[
 {t:"Kümesin içindeki ve yeni gelen civcivleri birlikte say, yaz.",k:"ikiz",L:[[5,3,"civciv"],[7,2,"civciv"],[6,5,"civciv"],[8,6,"civciv"]],b:"İçeridekilerin sayısından devam etsin."},
-{t:"Civcivler girdi, çıktı. Boş kutuya kaç kaldığını yaz.",k:"makine",C:1,L:[[6,"5 girdi","?","3 çıktı","?"],[12,"4 çıktı","?","6 girdi","?"]],cev:["11 ve 8","8 ve 14"],b:"İkinci adıma bulduğu sayıyla başlamalı."},
+{t:"Civcivler girdi, çıktı. Boş kutulara kaç civciv olduğunu yaz.",k:"makine",C:1,L:[[6,"5 girdi","?","3 çıktı","?"],[12,"4 çıktı","?","6 girdi","?"]],cev:["11 ve 8","8 ve 14"],b:"İkinci adıma bulduğu sayıyla başlamalı."},
 {t:"Her hikâyeyi işlemiyle birleştir.",k:"esle",w:138,ws:84,sol:["7 vardı, 4 girdi","9 vardı, 2 çıktı","6 vardı, 6 girdi","13 vardı, 5 çıktı"],sag:["6 + 6","13 − 5","7 + 4","9 − 2"],es:[2,3,0,1],b:"Girince artar, çıkınca azalır."},
 {t:"Sonu yanlış olan hikâyeyi bul.",k:"bozukislem",L:["8 vardı, 5 girdi: 13","11 vardı, 3 çıktı: 8","7 vardı, 4 çıktı: 11","9 vardı, 9 girdi: 18"],yan:2,dogru:3,soru:"Doğrusu kaç?",kw:56,c:"7 vardı, 4 çıktı: 3 olmalı.",b:"Civciv çıkınca sayı büyüyemez."},
 {t:"Kümeste 10 civciv var. 4 civciv çıktı, sonra 7 civciv girdi.",k:"problem",r:{k:"sahne",P:[["kumes",26,48,80],["civciv",60,34,38],["civciv",78,34,38],["civciv",60,72,38],["civciv",78,72,38]]},S:[["Çıkınca kaç civciv kaldı?",6],["Sonunda kaç civciv oldu?",13]],b:"Olayları sırayla anlattırın."},
@@ -2575,7 +2576,7 @@ S(1,16,"10'a tamamlama",[
 {t:"Toplamı 10 yap, eksik sayıyı yaz.",k:"islem",C:3,L:["8 + ? = 10","? + 5 = 10","3 + ? = 10","? + 6 = 10","2 + 4 + ? = 10","1 + ? = 10"],b:"On parmağından birkaçını kapatıp açık kalanı saysın."},
 {t:"Her kolide 10 yumurta olsun. Eksik yumurtaları çiz.",k:"oncerceve",res:"yumurtab",L:[6,9,3],b:"Boş yer sayısını önce söylesin, sonra çizsin."},
 {t:"10 etmeyen satırı bul.",k:"bozukislem",L:["7 + 3 = 10","5 + 5 = 10","4 + 7 = 10","8 + 2 = 10"],yan:2,dogru:6,soru:"İkinci sayı kaç olmalı?",kw:54,c:"4 + 6 = 10 olmalı, ikinci sayı 6.",b:"4 + 7, 10'u bir geçer."},
-{t:"Kolide 4 yumurta var. Tavuk 3 yumurta daha verdi.",k:"problem",r:{k:"esya",L:[{res:"yumurtab",n:4,C:4}],s:46},S:[["Kolide kaç yumurta oldu?",7],["10 olması için kaç yumurta gerekir?",3]],b:"7'den 10'a: 8, 9, 10."},
+{t:"Kolide 4 yumurta var. Tavuk 3 yumurta daha verdi.",k:"problem",r:{k:"esya",L:[{res:"yumurtab",n:4,C:4}],s:46},S:[["Kolide kaç yumurta oldu?",7],["10 olması için kaç yumurta daha gerekir?",3]],b:"7'den 10'a: 8, 9, 10."},
 {t:"Toplamı 10 olan iki sayı yaz. Arkadaşın başka iki sayı bulsun.",k:"kur",den:"? + ? = 10",et:"Arkadaşım:",b:"0'dan 10'a kadar altı değişik çift vardır."}],{h:[160,136,250,140,100]});
 K.ay=1;})();
 
@@ -2592,9 +2593,9 @@ S(1,17,"geriye doğru sayma",[
 S(1,18,"onluk ve birlik",[
 {t:"Onluk çubukları ve tekleri say, sayıyı yaz.",k:"onluk",L:[14,17,12],b:"Onluk çubuğu saymadan 10 desin, sonra tekleri saysın."},
 {t:"Sayıyı onluk ve birlik olarak yaz.",k:"islem",C:2,kw:48,L:["16 = 1 onluk ? birlik","19 = 1 onluk ? birlik","1 onluk 3 birlik = ?","2 onluk = ?"],cev:[6,9,13,20],b:"Sayının solundaki rakam onluğu gösterir."},
-{t:"Her toplamayı sonucuyla birleştir.",k:"esle",w:140,ws:62,sol:["10 ve 5","10 ve 8","10 ve 10","10 ve 1"],sag:["20","11","15","18"],es:[2,3,0,1],b:"10 ve 5 yan yana gelince 15 olur, 105 değil."},
+{t:"Her toplamayı sonucuyla birleştir.",k:"esle",w:140,ws:62,sol:["10 + 5","10 + 8","10 + 10","10 + 1"],sag:["20","11","15","18"],es:[2,3,0,1],b:"10 ve 5 yan yana gelince 15 olur, 105 değil."},
 {t:"Yanlış yazılan etiketi bul.",k:"bozukislem",L:["1 onluk 2 birlik: 12","1 onluk 7 birlik: 17","1 onluk 5 birlik: 51","1 onluk 9 birlik: 19"],yan:2,dogru:15,soru:"Etiket kaç olmalı?",kw:56,c:"1 onluk 5 birlik 15 eder.",b:"Rakamların yeri değişmiş."},
-{t:"18 Mart'ta okul 1 kasa ve 6 tek fidan dikti.",k:"problem",r:{k:"esya",L:[{res:"fidan",n:16,C:5}],s:30},S:[["Kaç fidan dikildi?",16],["2 kasa olması için kaç fidan daha gerekir?",4]],b:"2 kasa 20 eder. 16'dan 20'ye saysın."},
+{t:"Bir kasada 10 fidan var. Okul 1 kasa ve 6 tek fidan dikti.",k:"problem",r:{k:"esya",L:[{res:"fidan",n:16,C:5}],s:30},S:[["Kaç fidan dikildi?",16],["2 kasa olması için kaç fidan daha gerekir?",4]],b:"2 kasa 20 eder. 16'dan 20'ye saysın."},
 {t:"10 ile 20 arasında bir sayı seç. Onluk ve birliğini yaz.",k:"kur",n:0,et:"Sayım:",sat2:"Onluk, birlik:",c:"Sayının ilk rakamı onluk, ikincisi birliktir.",b:"Arkadaşı onluk ve birlikten sayıyı bulsun."}],{h:[156,142,236,140,136]});
 
 S(1,19,"çetele",[
@@ -2609,8 +2610,8 @@ S(1,20,"şekilleri tanıma",[
 {t:"Çitlerde kaç kare var? Say, yaz.",k:"obeksay",ne:"kare",L:[["kare","ucgen","kare","daire","dikd","kare","ucgen2","kare"],["dikd","kare","daire","ucgen","kare","dikd","daire","ucgen2"],["ucgen","dikd","kare","daire","ucgen2","dikd","ucgen","daire"],["kare","kare","dikd","ucgen","kare","daire","dikd","ucgen2"]],b:"Karenin dört kenarı da aynı boydadır."},
 {t:"Köşelerini ve kenarlarını say, yaz.",k:"kosekenar",L:[["dikd",4],["ucgen",3],["kare",4],["ucgen2",3]],b:"Başladığı köşeye işaret koysun."},
 {t:"Yalnız dikdörtgenleri boya.",k:"sekilboya",ne:"dikd",ad:"dikdörtgen",C:4,L:["dikd","kare","ucgen","dikd","daire","dikd","kare","ucgen2","kare","daire","dikd","ucgen","dikd","kare","ucgen3","daire"],b:"Dikdörtgenin iki kenarı uzun, iki kenarı kısadır."},
-{t:"Şekle uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.sira(["kare"],50),y:"4 kenarı eşit."},{f:F.sira(["dikd"],50),y:"4 köşesi var."},{f:F.sira(["ucgen"],50),y:"4 kenarı var."}],yan:2,dogru:3,soru:"Kaç kenarı var?",kw:56,b:"Kenarlara parmağıyla dokunsun."},
-{t:"Dedesi 2 kare, 1 üçgen kapı yaptı. Her kenar bir tahta.",k:"problem",r:{k:"sahne",P:[["kare",20,50,60,"#fff"],["kare",50,50,60,"#fff"],["ucgen",80,50,60,"#fff"]]},S:[["Karelere kaç tahta gitti?",8],["Hepsine kaç tahta gitti?",11]],b:"4 ve 4, sonra 3 daha."},
+{t:"Şekle uymayan cümleyi bul.",k:"bozuksatir",L:[{f:F.sira(["kare"],50),y:"4 kenarı eşit."},{f:F.sira(["dikd"],50),y:"4 köşesi var."},{f:F.sira(["ucgen"],50),y:"4 kenarı var."}],yan:2,dogru:3,soru:"Doğrusu kaç?",kw:56,b:"Kenarlara parmağıyla dokunsun."},
+{t:"Dede 2 kare, 1 üçgen kapı yaptı. Her kenar bir tahta.",k:"problem",r:{k:"sahne",P:[["kare",20,50,60,"#fff"],["kare",50,50,60,"#fff"],["ucgen",80,50,60,"#fff"]]},S:[["Karelere kaç tahta gitti?",8],["Hepsine kaç tahta gitti?",11]],b:"4 ve 4, sonra 3 daha."},
 {t:"Yalnız şekiller kullanarak bir ev çiz. Arkadaşın şekilleri saysın.",k:"kurciz",w:380,et:["Kare:","Üçgen:"],b:"Kare pencere, üçgen çatı olabilir."}],{h:[156,140,246,140,124]});
 
 S(1,21,"beşer ve onar sayma",[
@@ -2618,7 +2619,7 @@ S(1,21,"beşer ve onar sayma",[
 {t:"Onar onar say, boş taşlara yaz.",k:"yol",L:[10,20,30,40,50,60,70],bos:[2,4,5],b:"10, 20, 30. Bir, iki, üç der gibi ilerler."},
 {t:"5'ten başla, beşer say, noktaları birleştir. Ne çıktı?",k:"nokta",sek:"yaprak",L:[5,10,15,20,25,30,35],faz:[12,28],b:"Sonu 0 ya da 5 olan sayılara gitsin."},
 {t:"Sayması bozuk olan satırı bul.",k:"bozukislem",L:["10, 20, 30, 40","5, 10, 15, 25","20, 18, 16, 14","30, 40, 50, 60"],yan:1,dogru:20,soru:"Son sayı kaç olmalı?",kw:56,c:"5, 10, 15, 20 olmalı.",b:"15'ten 5 ileri kaç?"},
-{t:"Tavşan her zıplayışta 5 taş geçiyor. 30. taştan geri dönüyor.",k:"problem",r:{k:"sahne",P:[["tavsan",74,40,56],["tas",74,82,46],["tas",28,82,46]],T:[["30",74,85,17],["?",28,85,17]]},S:[["2 kez geri zıplarsa kaçıncı taşta olur?",20],["Başa dönmek için kaç kez zıplar?",6]],b:"30, 25, 20, 15, 10, 5, 0 diye geri saysın."},
+{t:"Tavşan her zıplayışta 5 taş geçiyor. 30. taştan geri dönüyor.",k:"problem",r:{k:"sahne",P:[["tavsan",74,40,56],["tas",74,82,46],["tas",28,82,46]],T:[["30",74,85,17],["?",28,85,17]]},S:[["2 kez geri zıplarsa kaçıncı taşta olur?",20],["0'a dönmek için toplam kaç kez zıplar?",6]],b:"30, 25, 20, 15, 10, 5, 0 diye geri saysın."},
 {t:"Kaçar sayacağını seç, beş sayı yaz. Arkadaşın kuralı bulsun.",k:"kur",n:5,et:"Kural:",b:"2'şer, 5'er ya da 10'ar olabilir."}],{h:[162,136,250,144,98]});
 
 S(1,22,"paralarımızı sayma",[
@@ -2635,12 +2636,12 @@ S(1,23,"10 yaparak toplama",[
 {t:"Toplamı eşit olanları birleştir.",k:"esle",sol:["9 + 5","8 + 3","7 + 9","6 + 6"],sag:["10 + 6","10 + 4","10 + 2","10 + 1"],es:[1,3,0,2],b:"Sol yandaki büyük sayıyı 10'a tamamlasın."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["9 + 2 = 10 + 1","8 + 6 = 10 + 4","7 + 8 = 10 + 6","5 + 9 = 10 + 4"],yan:2,dogru:5,soru:"Son sayı kaç olmalı?",kw:56,c:"7 + 8 = 10 + 5 olmalı, son sayı 5.",b:"7'ye 3 verince 8'den 5 kalır."},
 {t:"10'luk kolide 8 yumurta var. Tavuklar 7 yumurta daha verdi.",k:"problem",r:{k:"f",f:F.on(8,"yumurtab")},S:[["Koliye kaç yumurta daha sığar?",2],["Kaç yumurta dışarıda kalır?",5]],b:"7 yumurtanın 2'si koliye girer."},
-{t:"10'u geçen bir toplama yaz. Arkadaşın önce 10 yapsın.",k:"kur",den:"? + ? = 10 + ?",et:"Hepsi:",b:"6, 7, 8 ve 9 ile kurmak kolaydır."}],{h:[150,140,244,142,104]});
+{t:"10'u geçen bir toplama yaz. Arkadaşın önce 10 yapsın.",k:"kur",den:"? + ? = 10 + ?",et:"Toplam:",b:"6, 7, 8 ve 9 ile kurmak kolaydır."}],{h:[150,140,244,142,104]});
 
 S(1,24,"sayıların yeri",[
 {t:"Posta kutularındaki yıldızları say, yaz.",k:"say",L:[{res:"yildiz",n:12,C:5},{res:"yildiz",n:8,C:5},{res:"yildiz",n:15,C:5},{res:"yildiz",n:10,C:5}],b:"Beşli sıralardan yararlansın."},
 {t:"Kutulardaki numaralar silinmiş. Eksik sayıları yaz.",k:"dogru",a:5,son:15,adim:1,bos:[7,10,13],b:"Bir önceki ve bir sonraki sayıya baksın."},
-{t:"Her mektubu numarasıyla birleştir.",k:"esle",w:142,ws:62,sol:["9'dan sonra","14'ten önce","16 ile 18 arası","20'den önce"],sag:["19","10","17","13"],es:[1,3,2,0],b:"Sayı sırasını sesli söylesin."},
+{t:"Her mektubu numarasıyla birleştir.",k:"esle",w:142,ws:62,sol:["9'dan hemen sonra","14'ten hemen önce","16 ile 18 arası","20'den hemen önce"],sag:["19","10","17","13"],es:[1,3,2,0],b:"Sayı sırasını sesli söylesin."},
 {t:"Numarası yanlış yazılan kutuyu bul.",k:"bozuk",res:"kumes",L:[9,10,11,13,13,14],yan:3,dogru:12,b:"11'den sonra hangi sayı gelir?"},
 {t:"Postacı 7 numaradan başladı. Her kapıya bir mektup bıraktı. 12 numarada bitirdi.",k:"problem",r:{k:"sahne",P:[["kumes",20,38,50],["kumes",50,38,50],["kumes",80,38,50]],T:[["7",20,90,18],["8",50,90,18],["9",80,90,18]]},S:[["10'dan hemen sonra hangi kapıya gitti?",11],["Kaç mektup bıraktı?",6]],b:"7, 8, 9, 10, 11, 12: kapıları tek tek saysın."},
 {t:"Bir sayının önünü ve arkasını yaz, kendisini sakla. Arkadaşın bulsun.",k:"kur",den:"? , ? , ?",et:"Saklı sayı:",b:"Ortadaki sayıyı boş bıraksın."}],{h:[152,142,238,144,106]});
@@ -2650,7 +2651,7 @@ S(1,25,"tahmin etme",[
 {t:"Sayı hangi onluğa daha yakın? Yaz.",k:"islem",C:2,kw:52,L:["12: 10 mu, 20 mi? ?","18: 10 mu, 20 mi? ?","9: 0 mı, 10 mu? ?","17: 10 mu, 20 mi? ?"],cev:[10,20,10,20],b:"Sayı doğrusunda hangisine az adım var?"},
 {t:"10'a yakın olan sayıları boya. 7'den 13'e kadar hepsi yakın.",k:"boya",res:"tas",C:3,L:[8,15,11,19,9,2,12,17,4],dog:q=>q>=7&&q<=13,b:"10'dan en çok 3 uzakta olanlar yakın sayılır."},
 {t:"Tahmini çok uzak olan satırı bul.",k:"bozukislem",L:["11 civciv, tahmin 10","19 elma, tahmin 20","20 havuç, tahmin 5","14 çiçek, tahmin 15"],yan:2,soru:"Yakın tahmin:",kw:56,dogru:20,c:"20 havuç için 20'ye yakın bir tahmin olmalı.",b:"5 ile 20 arasında çok sayı var."},
-{t:"Sepette 16 elma var. Ela 15, Can 10 tahmin etti.",k:"problem",kw:76,r:{k:"esya",L:[{res:"elma",n:16,C:5}],s:30},S:[["Kimin tahmini daha yakın?","Ela"],["Can kaç uzak kaldı?",6]],b:"Ela 1, Can 6 uzakta."},
+{t:"Sepette 16 elma var. Ela 15, Can 10 tahmin etti.",k:"problem",kw:76,r:{k:"esya",L:[{res:"elma",n:16,C:5}],s:30},S:[["Kimin tahmini daha yakın?","Ela"],["Can'ın tahmini kaç uzak kaldı?",6]],b:"Ela 1, Can 6 uzakta."},
 {t:"Bir avuç düğme al, tahmin et, sonra say. Arkadaşınla karşılaştır.",k:"kur",n:0,et:"Tahminim:",sat2:"Saydığım:",c:"Tahmin ile sayı birbirine yakın olmalı.",b:"Kaç uzak kaldığını birlikte bulun."}],{h:[162,136,238,138,136]});
 
 S(1,26,"sayıları okuma ve yazma",[
@@ -2671,10 +2672,10 @@ S(1,27,"büyükten küçüğe sıralama",[
 
 S(1,28,"onluk kasalar",[
 {t:"Onluk çubukları ve tekleri say, sayıyı yaz.",k:"onluk",L:[13,18,20],b:"Çubuk 10 eder, tek tek saymasın."},
-{t:"Kasada 10 elma var. Boş kutuya yaz.",k:"islem",C:2,kw:50,L:["1 kasa, 4 tek = ?","1 kasa, 9 tek = ?","15 = 1 kasa, ? tek","20 = ? kasa"],cev:[14,19,5,2],b:"Tek elma 10 olunca bir kasa eder."},
+{t:"Bir kasada 10 elma var. Boş kutuya yaz.",k:"islem",C:2,kw:50,L:["1 kasa, 4 tek = ?","1 kasa, 9 tek = ?","15 = 1 kasa, ? tek","20 = ? kasa"],cev:[14,19,5,2],b:"Tek elma 10 olunca bir kasa eder."},
 {t:"Elmaları onarlı halkaya al. Kaç elma tek kaldı?",k:"halka",n:16,her:10,artan:1,res:"elma",C:4,kutu:"Tek kalan:",s:42,c:"1 onluk halka, 6 elma tek kalır",b:"Halkada tam 10 elma olmalı."},
 {t:"Yanlış sayılan kasayı bul.",k:"bozukislem",L:["1 kasa, 1 tek: 11","1 kasa, 6 tek: 16","2 kasa, 0 tek: 12","1 kasa, 8 tek: 18"],yan:2,dogru:20,soru:"Kaç elma olmalı?",kw:56,c:"2 kasa 20 elma eder.",b:"Kasa sayısıyla elma sayısını karıştırmış."},
-{t:"Bahçede 1 kasa dolu, 7 tek elma var. 3 elma daha toplandı.",k:"problem",r:{k:"sahne",P:[["kasa",20,50,64,2],...[0,1,2,3,4,5,6].map(i=>["elma",46+(i%4)*14,32+Math.floor(i/4)*38,30])]},S:[["Şimdi hepsi kaç elma?",20],["Kaç kasa dolar?",2]],b:"7 tek ile 3 elma, yeni bir onluk yapar."},
+{t:"Bahçede 1 kasa dolu, 7 tek elma var. 3 elma daha toplandı.",k:"problem",r:{k:"sahne",P:[["kasa",20,50,64,2],...[0,1,2,3,4,5,6].map(i=>["elma",46+(i%4)*14,32+Math.floor(i/4)*38,30])]},S:[["Şimdi toplam kaç elma var?",20],["Toplam kaç kasa dolu olur?",2]],b:"7 tek ile 3 elma, yeni bir onluk yapar."},
 {t:"Bir sayı seç, kasa ve tek elma olarak çiz. Arkadaşın sayıyı bulsun.",k:"kurciz",w:400,et:["Sayı:"],b:"Kasayı kutu, elmayı yuvarlak çizebilir."}],{h:[156,136,254,138,114]});
 
 S(1,29,"toplamı aynı olan sayılar",[
@@ -2694,12 +2695,12 @@ S(1,30,"iki yanı eşit toplamalar",[
 {t:"İki yanı eşit bir satır yaz, bir sayıyı kapat. Arkadaşın bulsun.",k:"kur",den:"? + ? = ? + ?",et:"Kapattığım:",b:"İki yanı da toplayıp kontrol etsin."}],{h:[164,138,240,140,100]});
 
 S(1,31,"çift çift sayma",[
-{t:"Her kaz 2 ayak izi bıraktı. İkişer say, yaz.",k:"grup",n:6,her:2,res:"ayakizi",b:"2, 4, 6, 8, 10, 12 diye saysın."},
+{t:"Her ördek 2 ayak izi bıraktı. İkişer say, yaz.",k:"grup",n:6,her:2,res:"ayakizi",b:"2, 4, 6, 8, 10, 12 diye saysın."},
 {t:"İkişer ikişer geriye say, boş taşlara yaz.",k:"yol",L:[20,18,16,14,12,10,8],bos:[1,3,5],b:"Takılırsa 8'den 20'ye ikişer ileri saydırın."},
 {t:"Ayak izlerini ikişer halkaya al. Kaç çift oldu?",k:"halka",n:14,her:2,res:"ayakizi",C:4,kutu:"Kaç çift?",s:44,b:"Her halkada iki iz olmalı."},
 {t:"Yanlış sayılan satırı bul.",k:"bozukislem",L:["3 çift: 6 ayakkabı","5 çift: 10 ayakkabı","7 çift: 15 ayakkabı","9 çift: 18 ayakkabı"],yan:2,dogru:14,soru:"Kaç ayakkabı olmalı?",kw:54,c:"7 çift 14 ayakkabı eder.",b:"Çift sayarken 15 söylenmez."},
-{t:"6 kaz ayakkabı giydi. Bir kaz da yalnız bir ayakkabı buldu.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5].map(i=>["ordek",10+i*16,50,40,0])},S:[["6 kazın kaç ayakkabısı var?",12],["Hepsi kaç ayakkabı?",13]],b:"12'nin üstüne 1 eklesin."},
-{t:"Çift çift olan bir şey çiz. Arkadaşın ikişer saysın.",k:"kurciz",w:400,et:["Hepsi:"],b:"Çorap, eldiven, göz, kulak çift çifttir."}],{h:[156,136,256,138,114]});
+{t:"6 ördek ikişer ayakkabı giydi. Bir ördek de yalnız bir ayakkabı buldu.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5].map(i=>["ordek",10+i*16,50,40,0])},S:[["6 ördeğin kaç ayakkabısı var?",12],["Toplam kaç ayakkabı var?",13]],b:"12'nin üstüne 1 eklesin."},
+{t:"Çift çift olan bir şey çiz. Arkadaşın ikişer saysın.",k:"kurciz",w:400,et:["Toplam:"],b:"Çorap, eldiven, göz, kulak çift çifttir."}],{h:[156,136,256,138,114]});
 K.ay=1;})();
 
 /* 2. sınıf Mart kâğıtları 1-16 */
@@ -2733,7 +2734,7 @@ S(2,4,"tam ve yarım saatler",[
 {t:"Çan kaç kez çalar? Buçukta 1 kez çalıyor.",k:"islem",C:2,L:["saat 5.00: ?","saat 7.30: ?","saat 10.00: ?","saat 2.30: ?"],cev:[5,1,10,1],b:"Tam saatte saatin sayısı kadar."},
 {t:"Saati yazısıyla birleştir.",k:"esle",sol:[{saat:[8,0]},{saat:[3,30]},{saat:[12,0]},{saat:[7,30]}],sag:["7 buçuk","saat 8","3 buçuk","saat 12"],es:[1,2,3,0],b:"Önce uzun ibreye, sonra kısa ibreye baksın."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["saat 6.00: 6 kez","saat 3.30: 1 kez","saat 8.30: 8 kez","saat 11.00: 11 kez"],yan:2,dogru:1,soru:"Kaç kez çalmalı?",kw:56,c:"8.30'da 1 kez çalar.",b:"Buçukta yalnız bir kez çalar."},
-{t:"Çan 3.00'te, 3.30'da ve 4.00'te çaldı.",k:"problem",r:{k:"sahne",P:[["can",50,50,80]]},S:[["3.00'te kaç kez çaldı?",3],["Hepsi kaç kez çaldı?",8]],b:"3, sonra 1, sonra 4."},
+{t:"Çan 3.00'te, 3.30'da ve 4.00'te çaldı.",k:"problem",r:{k:"sahne",P:[["can",50,50,80]]},S:[["3.00'te kaç kez çaldı?",3],["Toplam kaç kez çaldı?",8]],b:"3, sonra 1, sonra 4."},
 {t:"Bir saat seç. Arkadaşın çanın kaç kez çalacağını bulsun.",k:"kur",n:0,et:"Saatim:",sat2:"Çan:",c:"Tam saatte sayı kadar, buçukta 1 kez.",b:"Hem tam saat hem buçuk denesin."}],{h:[166,130,240,130,136]});
 
 S(2,5,"önce ve sonra",[
@@ -2741,7 +2742,7 @@ S(2,5,"önce ve sonra",[
 {t:"Bu saatten hemen önceki ve sonraki tam saati yaz.",k:"yol",L:[5,6,7,8,9,10,11],bos:[0,2,4,6],b:"6'dan önce 5, sonra 7 gelir."},
 {t:"Uyanma sırasına göre kutulara 1, 2, 3, 4 yaz.",k:"sahne",P:[["tavsan",14,24,40],["tavuk",14,72,40],["kuzu",62,24,40],["ordek",62,72,40,0]],T:[["7.30",34,16,17],["5.00",34,64,17],["9.00",82,16,17],["6.30",82,64,17]],Q:[[34,34,46,32],[34,82,46,32],[82,34,46,32],[82,82,46,32]],c:"tavuk 1, ördek 2, tavşan 3, kuzu 4",b:"En erken saat en küçük olandır."},
 {t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["6.00, 6.30, 7.00","8.00, 8.30, 9.00","9.30, 9.00, 10.00","4.30, 5.00, 5.30"],yan:2,soru:"En başa hangi saat gelmeli?",dogru:"9.00",kw:62,c:"9.00, 9.30, 10.00 olmalı.",b:"9 buçuk, 9'dan sonradır."},
-{t:"Horoz 5.00'te uyandı. Horozdan 2 saat sonra kedi, 1 saat sonra inek uyandı.",k:"problem",kw:66,r:{k:"saat",L:[[5,0]]},S:[["Kedi kaçta uyandı?","7.00"],["En son kim uyandı?","kedi"]],b:"İnek 6.00'da uyandı."},
+{t:"Horoz 5.00'te uyandı. Kedi horozdan 2 saat sonra, inek horozdan 1 saat sonra uyandı.",k:"problem",kw:66,r:{k:"saat",L:[[5,0]]},S:[["Kedi kaçta uyandı?","7.00"],["En son kim uyandı?","kedi"]],b:"İnek 6.00'da uyandı."},
 {t:"Bugün yaptığın üç işin saatini yaz. Arkadaşın sıraya koysun.",k:"kur",n:0,et:"İşlerim:",sat2:"Sırası:",c:"Erken saatte yapılan iş önce gelir.",b:"Kahvaltı, okul, akşam yemeği olabilir."}],{h:[166,126,246,140,136]});
 
 S(2,6,"saat okuma",[
@@ -2750,29 +2751,29 @@ S(2,6,"saat okuma",[
 {t:"Durağın saatini çiz.",k:"saatciz",L:[[9,0],[2,30]],b:"2 buçukta kısa ibre 2'yi geçmiş olmalı."},
 {t:"Yanlış okunan saati bul.",k:"bozukresim",C:2,L:[{o:{saat:[4,0]},y:"saat 4"},{o:{saat:[12,30]},y:"12 buçuk"},{o:{saat:[7,0]},y:"saat 12"},{o:{saat:[10,30]},y:"10 buçuk"}],yan:2,dogru:"saat 7",c:"3. saat yanlış, saat 7 olmalı.",b:"Uzun ibre 12'de, kısa ibreyi okumalı."},
 {t:"Süt kamyonu 6.00'da yola çıktı. Her durak yarım saat sürüyor.",k:"problem",kw:66,r:{k:"saat",L:[[6,0]]},S:[["2. durağın sonunda saat kaç?","7.00"],["8.00'e kadar kaç durak yapar?",4]],b:"6.30, 7.00, 7.30, 8.00 diye saysın."},
-{t:"Kamyona üç durak saati yaz. Arkadaşın saatleri çizsin.",k:"kurciz",w:380,et:["1. durak:","2. durak:"],b:"Küçük yuvarlaklar saat olabilir."}],{h:[168,130,240,136,126]});
+{t:"Kamyona iki durak saati yaz. Arkadaşın saatleri çizsin.",k:"kurciz",w:380,et:["1. durak:","2. durak:"],b:"Küçük yuvarlaklar saat olabilir."}],{h:[168,130,240,136,126]});
 
 S(2,7,"paralarla toplama",[
 {t:"Her bilete verilen paraları say, yaz.",k:"paraoku",L:[[20,5],[10,10,20],[20,20,10,5],[50,20]],s:34,b:"Önce onlukları, sonra 5'liği eklesin."},
 {t:"Biletlerin toplamını yaz.",k:"islem",C:2,L:["25 TL + 15 TL = ?","35 TL + 20 TL = ?","40 TL + 30 TL = ?","20 TL + 45 TL = ?"],cev:["40 TL","55 TL","70 TL","65 TL"],kw:66,b:"Onlukları ayrı, beşlikleri ayrı toplasın."},
 {t:"Bilet parasını tam ver. Verdiğin paraları yuvarlak içine al.",k:"parasec",L:[["25 TL",[20,10,5,50],"20 + 5"],["40 TL",[10,20,5,10],"20 + 10 + 10"],["70 TL",[50,10,20,10],"50 + 20 ya da 50 + 10 + 10"]],s:32,b:"En büyük uygun paradan başlasın."},
 {t:"Yanlış toplanan parayı bul.",k:"bozukresim",C:2,L:[{o:{f:F.para([20,10],36)},y:"30 TL"},{o:{f:F.para([10,10,5],34)},y:"25 TL"},{o:{f:F.para([50,5],36)},y:"55 TL"},{o:{f:F.para([20,20,5],34)},y:"25 TL"}],yan:3,dogru:"45 TL",c:"4. para yanlış, 45 TL olmalı.",b:"İki tane 20 var, birini saymamış."},
-{t:"Atlıkarınca 25 lira, dönme dolap 30 lira. Ela'nın 60 lirası var.",k:"problem",r:{k:"f",f:F.para([50,10],46)},S:[["İki bilet kaç lira?",55],["Ela'nın kaç lirası kalır?",5]],b:"25 ile 30'u toplayıp 60'tan çıkarsın."},
+{t:"Atlıkarınca 25 lira, dönme dolap 30 lira. Ela'nın 60 lirası var.",k:"problem",r:{k:"f",f:F.para([50,10],46)},S:[["İki bilet kaç lira?",55],["İki bileti de alırsa kaç lirası kalır?",5]],b:"25 ile 30'u toplayıp 60'tan çıkarsın."},
 {t:"İki oyuncağa bilet fiyatı koy. Arkadaşın toplamı bulsun.",k:"kur",den:"? TL + ? TL = ?",et:"Oyuncaklar:",b:"Toplam 100 lirayı geçmesin."}],{h:[152,138,256,142,102]});
 
 S(2,8,"yarım ve bütün",[
 {t:"Tepside kaç bütün, kaç yarım ekmek var? Say, yaz.",k:"sahne",f:(R,X,V)=>F.butun(2,1)(X(24),V(30),R.w*.4,R.h*.5)+F.butun(1,3)(X(76),V(30),R.w*.42,R.h*.5),T:[["bütün",6,82,16],["yarım",29,82,16],["bütün",56,82,16],["yarım",79,82,16]],Q:[[17,82,44,32],[40,82,44,32],[67,82,44,32],[90,82,44,32]],c:"2 bütün 1 yarım, 1 bütün 3 yarım",b:"Yarım ekmek, bütünün iki eş parçasından biridir."},
 {t:"Yarımları ve bütünleri tamamla.",k:"islem",C:2,L:["1 bütün = ? yarım","3 bütün = ? yarım","8 yarım = ? bütün","5 bütün = ? yarım"],cev:[2,6,4,10],b:"Her bütünden iki yarım çıkar."},
 {t:"Ekmekleri iki eş parçaya böl. Bir yarıyı boya.",k:"ciz",f:(R,X,V)=>`<circle cx="${X(20)}" cy="${V(28)}" r="34" fill="#fff" stroke="#1b2a4a" stroke-width="2.4"/><rect x="${X(46)}" y="${V(28)-26}" width="${R.w*.46}" height="52" rx="6" fill="#fff" stroke="#1b2a4a" stroke-width="2.4"/><rect x="${X(6)}" y="${V(78)-28}" width="56" height="56" fill="#fff" stroke="#1b2a4a" stroke-width="2.4"/><ellipse cx="${X(70)}" cy="${V(78)}" rx="${R.w*.22}" ry="26" fill="#fff" stroke="#1b2a4a" stroke-width="2.4"/>`,c:"Her şekil iki eş parçaya bölünür, biri boyanır.",b:"Katlayınca iki parça üst üste gelmeli."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["4 yarım = 2 bütün","2 bütün = 4 yarım","5 yarım = 3 bütün","6 yarım = 3 bütün"],yan:2,soru:"Kaç yarım 3 bütün eder?",dogru:6,kw:54,c:"5 yarım 2 bütün 1 yarım eder.",b:"5 yarımda bir yarım tek kalır."},
-{t:"Fırıncı 3 bütün, 2 yarım ekmek sattı.",k:"problem",r:{k:"f",f:F.butun(3,2)},S:[["2 yarım kaç bütün eder?",1],["Hepsi kaç bütün ekmek?",4]],b:"İki yarımı birleştirip bir bütün yapsın."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["4 yarım = 2 bütün","2 bütün = 4 yarım","5 yarım = 3 bütün","6 yarım = 3 bütün"],yan:2,soru:"Kaç yarım 3 bütün eder?",dogru:6,kw:54,c:"5 yarım = 3 bütün yanlış. 3 bütün 6 yarım eder.",b:"5 yarımda bir yarım tek kalır."},
+{t:"Fırıncı 3 bütün, 2 yarım ekmek sattı.",k:"problem",r:{k:"f",f:F.butun(3,2)},S:[["2 yarım kaç bütün eder?",1],["Toplam kaç bütün ekmek satmış oldu?",4]],b:"İki yarımı birleştirip bir bütün yapsın."},
 {t:"Bütün ve yarım ekmekler çiz. Arkadaşın hepsinin kaç yarım ettiğini bulsun.",k:"kurciz",w:400,et:["Yarım:"],b:"Yarımı yarım daire olarak çizebilir."}],{h:[152,136,256,136,118]});
 
 S(2,9,"süre tahmin etme",[
 {t:"Hangi iş daha uzun sürer? Kutuya 1, 2, 3 yaz. 1 en kısa.",k:"sahne",T:[["diş fırçalamak",18,24,17],["okulda bir gün",50,24,17],["bir ders",82,24,17]],Q:[[18,70,60,38],[50,70,60,38],[82,70,60,38]],c:"diş fırçalamak 1, okulda bir gün 3, bir ders 2",b:"Diş fırçalamak birkaç dakika sürer."},
 {t:"Boş kutuya dakika, saat ya da gün yaz.",k:"islem",C:2,kw:78,L:["El yıkamak: 1 ?","Gece uykusu: 9 ?","Tatil: 10 ?","Film: 2 ?"],cev:["dakika","saat","gün","saat"],b:"Aynı işi başka birimle söyleyince tuhaf mı oluyor, sorun."},
 {t:"Her işi uygun süreyle birleştir.",k:"esle",w:142,ws:78,sol:["bardağa su koymak","ekmek pişirmek","çiçeğin büyümesi"],sag:["1 saat","30 gün","1 dakika"],es:[2,0,1],b:"En kısa olanla başlasın."},
-{t:"Süresi yanlış yazılan satırı bul.",k:"bozukislem",L:["kahvaltı: 20 dakika","maç: 1 saat","uyku: 9 dakika","yolculuk: 3 saat"],yan:2,soru:"9 ne olmalı?",dogru:"saat",kw:62,c:"Gece uykusu 9 saat sürer.",b:"9 dakikada insan uykusunu alamaz."},
+{t:"Süresi yanlış yazılan satırı bul.",k:"bozukislem",L:["kahvaltı: 20 dakika","maç: 1 saat","uyku: 9 dakika","yolculuk: 3 saat"],yan:2,soru:"Doğru birim ne?",dogru:"saat",kw:62,c:"Gece uykusu 9 saat sürer.",b:"9 dakikada insan uykusunu alamaz."},
 {t:"Süt 5 dakikada kaynadı. Peynir 1 gün, ekmek 1 saat bekledi.",k:"problem",kw:78,r:{k:"sahne",P:[["sise",22,50,62,1],["ekmek",68,50,70]]},S:[["En uzun hangisi sürdü?","peynir"],["Ekmek kaç dakika bekledi?",60]],b:"1 saat 60 dakikadır."},
 {t:"Bir iş yaz, süresini yazma. Arkadaşın tahmin etsin.",k:"kur",n:0,et:"İşim:",sat2:"Tahmini:",c:"Tahmin işin gerçek süresine yakın olmalı.",b:"Sonra birlikte ölçebilirsiniz."}],{h:[138,136,232,144,136]});
 
@@ -2786,10 +2787,10 @@ S(2,10,"kaç saat sürdü",[
 
 S(2,11,"yarım: iki eş parça",[
 {t:"Lokumlar iki tabağa eşit ayrılacak. Bir tabağa kaç tane düşer?",k:"yaris",L:[["lokum",4,2],["lokum",8,1],["lokum",10,3]],b:"Üst sıra bir tabak, alt sıra öbür tabak olsun."},
-{t:"Hangileri yarıya bölünmüş? Kutuya E ya da H yaz.",k:"sahne",f:(R,X,V)=>{const s='stroke="#1b2a4a" stroke-width="2.4"',c=(x,p)=>`<rect x="${X(x)-32}" y="${V(32)-26}" width="64" height="52" fill="#f3cf98" ${s}/><path d="${p.replace(/x([-\d]+)/g,(m,a)=>X(x)+ +a).replace(/y([-\d]+)/g,(m,a)=>V(32)+ +a)}" ${s} fill="none"/>`;return c(13,"Mx0 y-26Lx0 y26")+c(38,"Mx-14 y-26Lx-14 y26")+c(62,"Mx-32 y-26Lx32 y26")+c(87,"Mx-32 y0Lx32 y0")},Q:[[13,84,50,32],[38,84,50,32],[62,84,50,32],[87,84,50,32]],c:"E, H, E, E",b:"Eğik çizgi de iki eş parça yapabilir."},
+{t:"Yarıya bölünmüşse E (evet), bölünmemişse H (hayır) yaz.",k:"sahne",f:(R,X,V)=>{const s='stroke="#1b2a4a" stroke-width="2.4"',c=(x,p)=>`<rect x="${X(x)-32}" y="${V(32)-26}" width="64" height="52" fill="#f3cf98" ${s}/><path d="${p.replace(/x([-\d]+)/g,(m,a)=>X(x)+ +a).replace(/y([-\d]+)/g,(m,a)=>V(32)+ +a)}" ${s} fill="none"/>`;return c(13,"Mx0 y-26Lx0 y26")+c(38,"Mx-14 y-26Lx-14 y26")+c(62,"Mx-32 y-26Lx32 y26")+c(87,"Mx-32 y0Lx32 y0")},Q:[[13,84,50,32],[38,84,50,32],[62,84,50,32],[87,84,50,32]],c:"E, H, E, E",b:"Eğik çizgi de iki eş parça yapabilir."},
 {t:"Her şekli tek çizgiyle iki eş parçaya böl.",k:"ciz",P:[["kare",22,26,76,"#fff"],["daire",74,26,76,"#fff"],["dikd",22,76,84,"#fff"],["ucgen",74,76,70,"#fff"]],c:"Her çizgi iki eş parça yapmalı.",b:"Birkaç değişik yol vardır. Hepsi doğrudur."},
-{t:"Yarısı yanlış yazılan satırı bul.",k:"bozukislem",L:["4 lokumun yarısı 2","10 lokumun yarısı 5","6 lokumun yarısı 4","12 lokumun yarısı 6"],yan:2,dogru:3,soru:"6'nın yarısı kaç?",kw:56,c:"6 lokumun yarısı 3.",b:"3 ile 3, 6 eder."},
-{t:"Bir lokumun üstünde 8 fıstık var. Can lokumu yarıya böldü.",k:"problem",r:{k:"sahne",P:[["lokum",50,50,80,3]]},S:[["Bir parçada kaç fıstık olur?",4],["İki lokumun yarısında kaç fıstık olur?",8]],b:"İki lokumda 16 fıstık olur, yarısı 8."},
+{t:"Yarısı yanlış yazılan satırı bul.",k:"bozukislem",L:["4 lokumun yarısı 2","10 lokumun yarısı 5","6 lokumun yarısı 4","12 lokumun yarısı 6"],yan:2,dogru:3,soru:"Doğrusu kaç?",kw:56,c:"6 lokumun yarısı 3.",b:"3 ile 3, 6 eder."},
+{t:"Bir lokumun üstünde 8 fıstık var. Can lokumu yarıya böldü.",k:"problem",r:{k:"sahne",P:[["lokum",50,50,80,3]]},S:[["Bir parçada kaç fıstık olur?",4],["İki lokumun birer yarısında toplam kaç fıstık olur?",8]],b:"İki lokumda 16 fıstık olur, yarısı 8."},
 {t:"Bir şekil çiz, iki eş parçaya böl. Arkadaşın başka yoldan bölsün.",k:"kurciz",w:400,et:["Yol:"],b:"Kare ve dikdörtgenle başlamak kolaydır."}],{h:[158,146,246,138,116]});
 
 S(2,12,"bir çokluğun yarısı",[
@@ -2798,13 +2799,13 @@ S(2,12,"bir çokluğun yarısı",[
 {t:"Her sayıyı yarısıyla birleştir.",k:"esle",sol:["16","12","18","10"],sag:["6","5","8","9"],es:[2,0,3,1],b:"Yarısını kendisiyle toplayıp kontrol etsin."},
 {t:"Yarısı yanlış yazılan satırı bul.",k:"bozukislem",L:["6'nın yarısı 3","14'ün yarısı 7","16'nın yarısı 9","20'nin yarısı 10"],yan:2,dogru:8,soru:"Yarısı kaç olmalı?",kw:56,c:"16'nın yarısı 8.",b:"9 ile 9, 18 eder."},
 {t:"Bahçede 18 marul var. Yarısını tavşan, 4'ünü kuzu yedi.",k:"problem",r:{k:"esya",L:[{res:"marul",n:18,C:6}],s:32},S:[["Tavşan kaç marul yedi?",9],["Kaç marul kaldı?",5]],b:"9'dan 4 daha çıkarsın."},
-{t:"Çift bir sayı seç. Arkadaşın yarısını, sonra onun yarısını bulsun.",k:"kur",n:0,et:"Sayım:",sat2:"Yarısı, yarısı:",c:"İki eş gruba ayırınca yarısı bulunur.",b:"8, 12, 16 ya da 20 seçerse ikinci yarı da tam çıkar."}],{h:[156,138,234,138,136]});
+{t:"8, 12, 16 ya da 20'yi seç. Arkadaşın yarısını, onun da yarısını bulsun.",k:"kur",n:0,et:"Sayım:",sat2:"Yarısı, yarısı:",c:"İki eş gruba ayırınca yarısı bulunur.",b:"8, 12, 16 ya da 20 seçerse ikinci yarı da tam çıkar."}],{h:[156,138,234,138,136]});
 
 S(2,13,"mevsimler ve aylar",[
 {t:"Her mevsimde kaç ay var? Say, yaz.",k:"sahne",T:[["ilkbahar",14,14,17],["mart nisan mayıs",14,44,14],["yaz",42,14,17],["haziran temmuz",42,40,14],["ağustos",42,56,14],["bir yıl",80,14,17],["kaç ay?",80,44,15]],Q:[[14,84,50,32],[42,84,50,32],[80,84,50,32]],c:"3, 3, 12",b:"Dört mevsim, her birinde 3 ay: 12 ay."},
 {t:"Mevsimler sırayla döner. Boş kutulara yaz.",k:"sozcuk",L:[["ilkbahar","?yaz","sonbahar"],["?sonbahar","kış","?ilkbahar"]],b:"Kıştan sonra yeniden ilkbahar gelir."},
-{t:"Ayı mevsimiyle birleştir.",k:"esle",sol:["Ocak","Nisan","Temmuz","Ekim"],sag:["yaz","kış","sonbahar","ilkbahar"],es:[1,3,0,2],b:"O ayda hava nasıl olur, konuşun."},
-{t:"Yanlış yazılan satırı bul.",k:"bozukislem",L:["mayıs: ilkbahar","ağustos: yaz","kasım: kış","şubat: kış"],yan:2,soru:"Kasım hangi mevsim?",dogru:"sonbahar",kw:90,c:"Kasım sonbahar ayıdır.",b:"Eylül, ekim, kasım: sonbahar."},
+{t:"Ayı mevsimiyle birleştir.",k:"esle",sol:["ocak","nisan","temmuz","ekim"],sag:["yaz","kış","sonbahar","ilkbahar"],es:[1,3,0,2],b:"O ayda hava nasıl olur, konuşun."},
+{t:"Yanlış yazılan satırı bul.",k:"bozukislem",L:["mayıs: ilkbahar","ağustos: yaz","kasım: kış","şubat: kış"],yan:2,soru:"Doğrusu ne olmalı?",dogru:"sonbahar",kw:90,c:"Kasım sonbahar ayıdır.",b:"Eylül, ekim, kasım: sonbahar."},
 {t:"Kuzu martta doğdu. 5 ay sonra otlağa çıktı.",k:"problem",kw:88,r:{k:"sahne",P:[["kuzu",50,50,82]]},S:[["Hangi ayda otlağa çıktı?","ağustos"],["O ay hangi mevsim?","yaz"]],b:"Nisan, mayıs, haziran, temmuz, ağustos."},
 {t:"Bir mevsim seç, üç ipucu yaz. Arkadaşın bulsun.",k:"kur",n:0,et:"İpuçlarım:",sat2:"Mevsim:",c:"İpuçları yalnız bir mevsime uymalı.",b:"Hava, giysi, meyve ipucu olabilir."}],{h:[152,138,232,140,136]});
 
@@ -2818,7 +2819,7 @@ S(2,14,"bütün, yarım, çeyrek",[
 
 S(2,15,"yarısı dolu, iki katı",[
 {t:"Kovaların yarısı sütle dolacak. Kaç kova dolar? Say, yaz.",k:"yaris",L:[["kova",4,1],["kova",8,3],["kova",6,4]],b:"Üst sıradakiler, alt sıradakiler kadar."},
-{t:"Kova yarı dolu. Eksik sayıyı yaz.",k:"ucgen",L:[[12,6,"?"],["?",8,8],[18,"?",9],["?",5,5]],b:"İki yarım birbirine eşittir."},
+{t:"Üstte bütün, altta iki yarısı var. Eksik sayıyı yaz.",k:"ucgen",L:[[12,6,"?"],["?",8,8],[18,"?",9],["?",5,5]],b:"İki yarım birbirine eşittir."},
 {t:"Yarısını bütünüyle birleştir.",k:"esle",w:120,ws:76,sol:["yarısı 7 bardak","yarısı 4 bardak","yarısı 9 bardak","yarısı 10 bardak"].map(t=>t.replace(" bardak","")),sag:["18","14","20","8"],es:[1,3,0,2],b:"Yarısının iki katını alsın."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["12 bardağın yarısı 6","16 bardağın yarısı 8","14 bardağın yarısı 6","20 bardağın yarısı 10"],yan:2,dogru:7,soru:"Yarısı kaç olmalı?",kw:56,c:"14 bardağın yarısı 7.",b:"6 ile 6, 12 eder."},
 {t:"Bir kova 16 bardak su alıyor. Şimdi yarısı dolu.",k:"problem",r:{k:"sahne",P:[["kova",50,48,90,1]]},S:[["Kovada kaç bardak su var?",8],["3 bardak içilirse dolması için kaç bardak gerekir?",11]],b:"5 bardak kaldı. 5'ten 16'ya saysın."},
@@ -2829,7 +2830,7 @@ S(2,16,"zamanı ölçen araçlar",[
 {t:"Boş kutuya saat ya da takvim yaz.",k:"islem",C:2,kw:76,L:["ders bitişi: ?","doğum günü: ?","yemek vakti: ?","yaz tatili: ?"],cev:["saat","takvim","saat","takvim"],b:"Günleri takvim, dakikaları saat ölçer."},
 {t:"Her işi uygun aracıyla birleştir.",k:"esle",w:138,ws:92,sol:["koşu yarışı","bayram günü","sabah uyanmak"],sag:["takvim","çalar saat","kronometre"],es:[2,0,1],b:"Kronometre çok kısa süreleri ölçer."},
 {t:"Yanlış araç seçilen satırı bul.",k:"bozukislem",L:["100 metre koşu: kronometre","okula başlama günü: takvim","tatile kalan gün: kronometre","film saati: duvar saati"],yan:2,soru:"Hangisi olmalı?",dogru:"takvim",kw:72,c:"Tatile kalan gün takvimle sayılır.",b:"Günleri saymak için hangisi kolay?"},
-{t:"Yumurta 5 dakikada pişiyor. Rafta takvim, kum saati ve cetvel var.",k:"problem",kw:84,r:{k:"sahne",P:[["yumurtab",50,50,80]]},S:[["Hangisiyle ölçersin?","kum saati"],["Sırayla iki yumurta kaç dakika?",10]],b:"Cetvel uzunluk ölçer, zaman ölçmez."},
+{t:"Yumurta 5 dakikada pişiyor. Rafta takvim, kum saati ve cetvel var.",k:"problem",kw:84,r:{k:"sahne",P:[["yumurtab",50,50,80]]},S:[["Hangisiyle ölçersin?","kum saati"],["İki yumurta sırayla kaç dakikada pişer?",10]],b:"Cetvel uzunluk ölçer, zaman ölçmez."},
 {t:"Bir iş yaz. Arkadaşın hangi araçla ölçeceğini söylesin.",k:"kur",n:0,et:"İşim:",sat2:"Araç:",c:"Araç, işin süresine uygun olmalı.",b:"Kısa iş için kronometre, uzun iş için takvim."}],{h:[166,136,230,140,136]});
 K.ay=1;})();
 
@@ -2848,14 +2849,14 @@ S(2,18,"yarımlardan bütün yapma",[
 {t:"Yarımlardan kaç bütün olur, kaç yarım artar?",k:"islem",C:1,kw:46,L:["6 yarım = ? bütün, 0 yarım artar","7 yarım = 3 bütün, ? yarım artar","9 yarım = ? bütün, 1 yarım artar"],cev:[3,1,4],b:"İkişer ikişer eşleştirsin."},
 {t:"Yarımları ikişer halkaya al. Kaç bütün oldu?",k:"halka",n:12,her:2,res:"yarimy",r:0,C:4,kutu:"Kaç bütün?",s:42,c:"6 halka, 6 bütün",b:"Her halkada iki yarım olmalı."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["2 yarım: 1 bütün","8 yarım: 4 bütün","10 yarım: 10 bütün","4 yarım: 2 bütün"],yan:2,dogru:5,soru:"Kaç bütün olmalı?",kw:56,c:"10 yarım 5 bütün eder.",b:"Yarım sayısının yarısı kadar bütün olur."},
-{t:"Ada 5, Can 4 yarım yaprak buldu. Yarımları birleştirdiler.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4].map(i=>["yarimy",8+i*9,50,34]).concat([0,1,2,3].map(i=>["yarimy",66+i*9,50,34]))},S:[["Hepsi kaç yarım yaprak?",9],["En çok kaç bütün yaprak yaparlar?",4]],b:"1 yarım tek başına kalır."},
+{t:"Ada 5, Can 4 yarım yaprak buldu. Yarımları birleştirdiler.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4].map(i=>["yarimy",8+i*9,50,34]).concat([0,1,2,3].map(i=>["yarimy",66+i*9,50,34]))},S:[["Toplam kaç yarım yaprak var?",9],["En çok kaç bütün yaprak yaparlar?",4]],b:"1 yarım tek başına kalır."},
 {t:"Yarım daireler çiz. Arkadaşın kaç bütün olduğunu bulsun.",k:"kurciz",w:400,et:["Bütün:"],b:"Tek sayıda çizerse bir yarım artar."}],{h:[160,150,246,136,112]});
 
 S(2,19,"haftanın günleri",[
 {t:"Mart 2027 takvimine bak, say, yaz.",k:"aytakvim",S:[["Kaç tane pazartesi var?",5],["Kaç tane cumartesi var?",4],["15 Mart'tan önce kaç gün var?",14]],b:"Pazartesi sütununa bakıp aşağı doğru saysın."},
 {t:"Günler sırayla. Boş kutulara yaz.",k:"sozcuk",L:[["salı","?çarşamba","perşembe"],["?pazar","pazartesi","?salı"]],b:"Pazardan sonra hafta yeniden başlar."},
 {t:"Tarifi günüyle birleştir.",k:"esle",w:148,ws:88,sol:["salıdan 2 gün sonra","cumadan 2 gün önce","pazardan 1 gün sonra"],sag:["pazartesi","perşembe","çarşamba"].map((g,i)=>g),es:[1,2,0],b:"Parmaklarıyla gün gün ilerlesin."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["cumartesiden sonra pazar","çarşambadan önce salı","perşembeden sonra cumartesi","pazartesiden önce pazar"],yan:2,soru:"Perşembeden sonra?",dogru:"cuma",kw:66,c:"Perşembeden sonra cuma gelir.",b:"Aradaki günü atlamış."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["cumartesiden sonra pazar","çarşambadan önce salı","perşembeden sonra cumartesi","pazartesiden önce pazar"],yan:2,soru:"Doğrusu ne olmalı?",dogru:"cuma",kw:66,c:"Perşembeden sonra cuma gelir.",b:"Aradaki günü atlamış."},
 {t:"Bugün salı. Köy pazarı cuma günü kuruluyor.",k:"problem",kw:78,r:{k:"sahne",P:[["sepet",50,50,82]]},S:[["Pazara kaç gün var?",3],["Pazar kurulduktan 2 gün sonra hangi gün?","pazar"]],b:"Çarşamba, perşembe, cuma."},
 {t:"Bir gün seç, kaç gün sonrasını sor. Arkadaşın bulsun.",k:"kur",n:0,et:"Günüm:",sat2:"Sorum:",c:"Günler sırayla sayılınca bulunur.",b:"7 gün sonrasını sorarsa ne olur?"}],{h:[160,134,230,142,136]});
 
@@ -2886,16 +2887,16 @@ S(2,22,"alışverişte tam ödeme",[
 S(2,23,"yarım saatlerle ilerleme",[
 {t:"Kuluçka saatlerini oku, yaz.",k:"saatler",L:[[4,0],[4,30],[5,0],[5,30]],b:"Saatler yarımşar saat ilerliyor."},
 {t:"Yarımşar saat ilerle, boş kutulara yaz.",k:"sozcuk",L:[["1.00","?1.30","2.00","?2.30"],["10.30","?11.00","?11.30","12.00"]],b:"Buçuk, tam, buçuk, tam diye gider."},
-{t:"Sıradaki saatin ibrelerini çiz. Saatler yarımşar saat ilerliyor.",k:"saatciz",L:[[8,0],[8,30]],b:"8 buçukta kısa ibre 8 ile 9 arasında."},
-{t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["6.00, 6.30, 7.00","9.30, 10.00, 10.30","3.00, 3.30, 4.30","11.00, 11.30, 12.00"],yan:2,soru:"3.30'dan sonra?",dogru:"4.00",kw:62,c:"3.00, 3.30, 4.00 olmalı.",b:"4.00 atlanmış."},
+{t:"Altta yazan saatlerin ibrelerini çiz.",k:"saatciz",L:[[8,0],[8,30]],b:"8 buçukta kısa ibre 8 ile 9 arasında."},
+{t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["6.00, 6.30, 7.00","9.30, 10.00, 10.30","3.00, 3.30, 4.30","11.00, 11.30, 12.00"],yan:2,soru:"Doğrusu ne olmalı?",dogru:"4.00",kw:62,c:"3.00, 3.30, 4.00 olmalı.",b:"4.00 atlanmış."},
 {t:"İlk civciv 7.00'de çıktı. Sonra her yarım saatte bir civciv çıktı.",k:"problem",kw:66,r:{k:"sahne",P:[["civciv",22,50,58],["civciv",50,50,58],["yumurtab",80,50,54]]},S:[["3. civciv kaçta çıktı?","8.00"],["9.00'daki de sayılırsa kaç civciv çıktı?",5]],b:"7.00, 7.30, 8.00, 8.30, 9.00."},
 {t:"Bir başlangıç saati yaz. Arkadaşın üç yarım saat ilerlesin.",k:"kur",n:4,et:"Saatler:",b:"İlk kutuya başlangıcı yazsın."}],{h:[168,134,246,142,100]});
 
 S(2,24,"ayların sırası",[
-{t:"Ayları say, kutulara yaz.",k:"sahne",T:[["ocak şubat mart",18,14,14.5],["nisan mayıs haziran",18,32,14.5],["ilk 6 ay",50,14,16],["hepsi",82,14,16],["bir yıl",82,34,15],["yılın yarısı",50,34,15]],Q:[[18,78,54,34],[50,78,54,34],[82,78,54,34]],c:"6, 6, 12",b:"Yılda 12 ay var, yarısı 6."},
+{t:"Ayları sırayla say, kutulara yaz.",k:"sahne",T:[["bir mevsim",18,14,15],["kaç ay?",18,34,15],["yılın yarısı",50,14,15],["kaç ay?",50,34,15],["bir yıl",82,14,15],["kaç ay?",82,34,15]],Q:[[18,78,54,34],[50,78,54,34],[82,78,54,34]],c:"3, 6, 12",b:"Bir mevsim 3 ay, bir yıl 12 ay. Yılın yarısı 6 ay."},
 {t:"Aylar sırayla. Boş kutulara yaz.",k:"sozcuk",L:[["mart","?nisan","mayıs","?haziran"],["?ağustos","eylül","?ekim","kasım"]],b:"Ayları ritimle birlikte söyleyin."},
-{t:"Her ayı sırasıyla birleştir.",k:"esle",sol:["Ocak","Mart","Ağustos","Aralık"],sag:["8. ay","12. ay","1. ay","3. ay"],es:[2,3,0,1],b:"Ocaktan başlayıp parmakla saysın."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["şubattan sonra mart","temmuzdan önce haziran","aralıktan sonra kasım","ekimden önce eylül"],yan:2,soru:"Aralıktan sonra?",dogru:"ocak",kw:66,c:"Aralıktan sonra ocak gelir.",b:"Yıl biter, yenisi başlar."},
+{t:"Her ayı sırasıyla birleştir.",k:"esle",sol:["ocak","mart","ağustos","aralık"],sag:["8. ay","12. ay","1. ay","3. ay"],es:[2,3,0,1],b:"Ocaktan başlayıp parmakla saysın."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["şubattan sonra mart","temmuzdan önce haziran","aralıktan sonra kasım","ekimden önce eylül"],yan:2,soru:"Doğrusu ne olmalı?",dogru:"ocak",kw:66,c:"Aralıktan sonra ocak gelir.",b:"Yıl biter, yenisi başlar."},
 {t:"Bugün nisanın ilk günü. Efe'nin doğum günü 4 ay sonra.",k:"problem",kw:88,r:{k:"sahne",P:[["erkek",50,50,84]]},S:[["Doğum günü hangi ayda?","ağustos"],["Ağustostan kaç ay sonra ocak gelir?",5]],b:"Eylül, ekim, kasım, aralık, ocak."},
 {t:"Bir ay seç, sırasını sor. Arkadaşın kaçıncı ay olduğunu bulsun.",k:"kur",n:0,et:"Ayım:",sat2:"Sırası:",c:"Ocaktan başlayıp sayınca bulunur.",b:"Elinin parmak boğumlarıyla ayları sayabilir."}],{h:[146,134,240,140,136]});
 
@@ -2903,7 +2904,7 @@ S(2,25,"hafta ve gün hesapları",[
 {t:"Sincap her gün 1 elma yiyor. Yedişer say, kutulara yaz.",k:"grup",n:4,her:7,res:"elma",ver:1,b:"7, 14, 21, 28 diye saysın."},
 {t:"Hafta ve gün olarak yaz.",k:"islem",C:1,kw:46,L:["10 gün = 1 hafta ? gün","16 gün = 2 hafta ? gün","25 gün = 3 hafta ? gün"],cev:[3,2,4],b:"Önce 7'leri ayırsın, kalana baksın."},
 {t:"20 Mart'tan 1 hafta önceki ve 1 hafta sonraki günü boya.",k:"aytakvimciz",isaret:[20],c:"13 ve 27 Mart boyanır.",b:"Takvimde bir hafta, tam üst ya da alt karedir."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["9 gün: 1 hafta 2 gün","15 gün: 2 hafta 1 gün","20 gün: 2 hafta 5 gün","21 gün: 3 hafta"],yan:2,dogru:6,soru:"2 hafta kaç gün?",kw:56,c:"20 gün 2 hafta 6 gün eder.",b:"14'ten 20'ye kaç var?"},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["9 gün: 1 hafta 2 gün","15 gün: 2 hafta 1 gün","20 gün: 2 hafta 5 gün","21 gün: 3 hafta"],yan:2,dogru:6,soru:"Doğrusu kaç gün olmalı?",kw:56,c:"20 gün 2 hafta 6 gün eder.",b:"14'ten 20'ye kaç var?"},
 {t:"Sincap 3 haftalık elma topladı. Her gün 1 tane yiyor.",k:"problem",r:{k:"sahne",P:[["sepet",50,50,86]]},S:[["Kaç elma topladı?",21],["12 gün sonra kaç elma kalır?",9]],b:"21'den 12 çıkarsın."},
 {t:"Gün sayısı yaz. Arkadaşın hafta ve gün olarak söylesin.",k:"kur",den:"? gün = ? hafta ? gün",et:"Doğru mu:",b:"30'dan küçük bir sayı seçsin."}],{h:[166,152,252,136,102]});
 
@@ -2919,16 +2920,16 @@ S(2,27,"hafta sonları",[
 {t:"Mart 2027 takvimine bak, say, yaz.",k:"aytakvim",S:[["Kaç tane cumartesi var?",4],["Kaç tane pazar var?",4],["Hafta sonu günleri kaç tane?",8]],b:"Ct ve Pz sütunları hafta sonudur."},
 {t:"Boş kutuya ayın kaçı olduğunu yaz.",k:"islem",C:1,kw:50,L:["6 Mart cumartesi, sonraki cumartesi ? Mart","21 Mart pazar, önceki pazar ? Mart","13 Mart cumartesi, ertesi gün ? Mart"],cev:[13,14,14],b:"Aynı gün 7 gün sonra yeniden gelir."},
 {t:"Bütün hafta sonu günlerini boya.",k:"aytakvimciz",c:"6, 7, 13, 14, 20, 21, 27 ve 28 Mart boyanır.",b:"Her haftanın son iki günü."},
-{t:"Hafta sonu olmayan satırı bul.",k:"bozukislem",L:["7 Mart","20 Mart","24 Mart","27 Mart"],yan:2,soru:"24 Mart hangi gün?",dogru:"çarşamba",kw:88,c:"24 Mart çarşamba günüdür.",b:"Yukarıdaki takvime bakabilir."},
+{t:"Hafta sonu olmayan satırı bul.",k:"bozukislem",L:["7 Mart","20 Mart","24 Mart","27 Mart"],yan:2,soru:"O gün hangi gün?",dogru:"çarşamba",kw:88,c:"24 Mart çarşamba günüdür.",b:"Yukarıdaki takvime bakabilir."},
 {t:"Kamp 12 Mart cuma başladı, pazar akşamı bitti.",k:"problem",r:{k:"f",f:F.aytk(31,0,[12])},S:[["Kamp ayın kaçında bitti?",14],["Kaç gün sürdü?",3]],b:"Cuma, cumartesi, pazar: 3 gün."},
 {t:"Bir gün sor. Arkadaşın hafta içi mi, hafta sonu mu söylesin.",k:"kur",n:0,et:"Tarih:",sat2:"Cevap:",c:"Cumartesi ve pazar hafta sonudur.",b:"Takvime bakmadan bulmayı da denesin."}],{h:[160,150,244,142,118].map((h,i)=>i===4?136:i===2?224:h)});
 
 S(2,28,"ayların gün sayısı",[
 {t:"Nisan 2027 takvimine bak, say, yaz.",k:"aytakvim",gun:30,ilk:3,S:[["Nisan kaç gün?",30],["Kaç tane perşembe var?",5],["Kaç tane pazartesi var?",4]],b:"Nisan perşembe günü başlıyor."},
-{t:"Ayların kaç gün olduğunu yaz.",k:"islem",C:2,L:["Ocak = ? gün","Nisan = ? gün","Şubat 2027 = ? gün","Ağustos = ? gün"],cev:[31,30,28,31],b:"Yumruktaki tümsekler 31, çukurlar 30 gün."},
-{t:"31 gün çeken ayları boya.",k:"boya",res:"kutu",C:2,L:["Mart","Nisan","Mayıs","Haziran","Temmuz","Eylül","Ekim","Kasım"],dog:q=>["Mart","Mayıs","Temmuz","Ekim"].includes(q),b:"Temmuz ve ağustos art arda 31 gün çeker."},
-{t:"Gün sayısı yanlış yazılan ayı bul.",k:"bozukislem",L:["Mayıs: 31 gün","Haziran: 30 gün","Aralık: 30 gün","Eylül: 30 gün"],yan:2,dogru:31,soru:"Kaç gün olmalı?",kw:56,c:"Aralık 31 gün çeker.",b:"Yılın son günü 31 Aralık."},
-{t:"Kuzu 1 Mart'ta doğdu. 31 Mart'ta bir ayı doldu.",k:"problem",r:{k:"sahne",P:[["kuzu",50,50,84]]},S:[["Mart ile nisan birlikte kaç gün?",61],["Mart, şubattan kaç gün uzun?",3]],b:"31 ile 30'u toplasın."},
+{t:"Ayların kaç gün olduğunu yaz.",k:"islem",C:2,L:["ocak = ? gün","nisan = ? gün","şubat 2027 = ? gün","ağustos = ? gün"],cev:[31,30,28,31],b:"Yumruktaki tümsekler 31, çukurlar 30 gün."},
+{t:"31 gün çeken ayları boya.",k:"boya",res:"kutu",C:2,L:["mart","nisan","mayıs","haziran","temmuz","eylül","ekim","kasım"],dog:q=>["mart","mayıs","temmuz","ekim"].includes(q),b:"Temmuz ve ağustos art arda 31 gün çeker."},
+{t:"Gün sayısı yanlış yazılan ayı bul.",k:"bozukislem",L:["mayıs: 31 gün","haziran: 30 gün","aralık: 30 gün","eylül: 30 gün"],yan:2,dogru:31,soru:"Kaç gün olmalı?",kw:56,c:"Aralık 31 gün çeker.",b:"Yılın son günü 31 Aralık."},
+{t:"Kuzu 1 Mart'ta doğdu. 1 Nisan'da bir aylık oldu.",k:"problem",r:{k:"sahne",P:[["kuzu",50,50,84]]},S:[["Mart ile nisan birlikte kaç gün?",61],["Mart, şubattan kaç gün uzun?",3]],b:"31 ile 30'u toplasın."},
 {t:"İki ay seç. Arkadaşın gün sayılarını yazıp karşılaştırsın.",k:"kur",n:0,et:"Aylarım:",sat2:"Gün sayıları:",c:"Aylar 28, 30 ya da 31 gündür.",b:"Şubat dört yılda bir 29 gün çeker."}],{h:[164,136,242,136,136]});
 
 S(2,29,"kuruşlardan 1 lira",[
@@ -2949,7 +2950,7 @@ S(2,30,"kumbaradaki parayı sayma",[
 
 S(2,31,"paralarla toplama",[
 {t:"Kasadaki paraları say, yaz.",k:"paraoku",L:[[20,20,5],[50,20,10],[10,10,5,5],[50,20,20]],s:32,b:"Son kasada 50, 70, 90 diye saysın."},
-{t:"İki satışın toplamını üste yaz.",k:"ucgen",L:[["?",25,25],["?",35,40],[80,45,"?"],[100,"?",60]],b:"Üst toplam, altlar parça. Parça eksikse çıkarsın."},
+{t:"Üstte iki satışın toplamı yazar. Boş kutuları doldur.",k:"ucgen",L:[["?",25,25],["?",35,40],[80,45,"?"],[100,"?",60]],b:"Üst toplam, altlar parça. Parça eksikse çıkarsın."},
 {t:"Satışların toplamını kasasıyla birleştir.",k:"esle",sol:["35 + 35","45 + 45","20 + 65","55 + 45"],sag:["85 TL","100 TL","70 TL","90 TL"],es:[2,3,0,1],b:"5 ile 5 yan yana gelince bir onluk olur."},
 {t:"Yanlış toplanan satışı bul.",k:"bozukislem",L:["15 + 25 = 40","50 + 35 = 85","45 + 25 = 60","30 + 60 = 90"],yan:2,dogru:70,soru:"Kaç lira olmalı?",kw:56,c:"45 + 25 = 70 olmalı.",b:"Birliklerden gelen onluğu unutmuş."},
 {t:"Kermeste kurabiye 15, limonata 25 lira. Ela birer tane aldı, 50 lira verdi.",k:"problem",r:{k:"sahne",P:[["kurabiye",26,42,56],["sise",70,42,60,0]],T:[["15 TL",26,92,16],["25 TL",70,92,16]]},S:[["Kaç lira tuttu?",40],["Para üstü kaç lira?",10]],b:"40'tan 50'ye kadar saysın."},
@@ -2968,7 +2969,7 @@ S(3,1,"çarpma ve bölme sonuçları",[
 {t:"Sonucu 8 olan bir bölme yaz. Arkadaşın başka bir yol bulsun.",k:"kur",den:"? ÷ ? = 8",et:"Onun yolu:",c:"16 ÷ 2, 24 ÷ 3, 32 ÷ 4 gibi.",b:"Çarpıp sağlasın."}]);
 S(3,2,"probleme uygun işlemi seçme",[
 {t:"Kümelerdeki tavuklara bak, soruları cevapla.",k:"liste",gen:.5,ciz:R=>Z.grup(R,3,4,"tavuk",0,{s:30}),S:[["Kaç küme var?",3],["Bir kümede kaç tavuk var?",4],["3 × 4 kaç tavuk eder?",12]],b:"Eşit kümeler varsa çarpma işe yarar."},
-{t:"Soruyu çözecek işlemin işaretini yaz: +, −, × ya da ÷.",k:"satir",kw:50,L:[["6 sepette 5'er yumurta var. Hepsi kaç yumurta?","×"],["30 yumurta 5 sepete eşit konuyor. Bir sepette kaç yumurta olur?","÷"],["48 kuzunun 19'u ağılda. Dışarıda kaç kuzu var?","−"],["27 koyun ve 16 kuzu var. Hepsi kaç hayvan?","+"]],b:"Birleşen, ayrılan, tekrar eden ya da paylaşılan ne? Bunu kendi sözüyle anlatsın."},
+{t:"Soruyu çözecek işlemin işaretini yaz: +, −, × ya da ÷.",k:"satir",kw:50,L:[["6 sepette 5'er yumurta var. Toplam kaç yumurta var?","×"],["30 yumurta 5 sepete eşit konuyor. Bir sepette kaç yumurta olur?","÷"],["48 kuzunun 19'u ağılda. Dışarıda kaç kuzu var?","−"],["27 koyun ve 16 kuzu var. Toplam kaç hayvan var?","+"]],b:"Birleşen, ayrılan, tekrar eden ya da paylaşılan ne? Bunu kendi sözüyle anlatsın."},
 {t:"Hikâyeyi işlemiyle birleştir.",k:"hikaye",wl:.6,wr:.22,sol:["18 havuç 3 tavşana eşit paylaştırıldı.","3 tavşanın her biri 18 havuç yedi.","18 havuçtan 3'ü yendi."],sag:["18 − 3","18 ÷ 3","18 × 3"],es:[1,2,0],b:"Sayılar hep 18 ve 3. Kararı sayılar değil, hikâye verir."},
 {t:"İşlemi yanlış seçilen kartı bul. Doğru sonucu yaz.",k:"kartyan",yay:1,L:["4 ağılda 6'şar koyun: 4 × 6 = 24","32 fidan, 8 eşit sıra: 32 ÷ 8 = 4","9 kovada 3'er litre süt: 9 + 3 = 12"],yan:2,dogru:27,alt:"Kaç litre süt?",cev:"3. kart yanlış: 9 × 3 = 27 litre.",b:"3'er sözü her kovada 3 litre demek. 9 kez 3."},
 {t:"Bakkal 35 kavanozu 5 rafa eşit dizdi. Sonra bir raftan 2 kavanoz sattı.",k:"problem",r:{k:"kart",L:["35 kavanoz","5 raf"]},S:[["Her rafa kaç kavanoz dizdi?",7],["Satış yapılan rafta kaç kavanoz kaldı?",5]],b:"35 ÷ 5 = 7, sonra 7 − 2."},
@@ -2978,7 +2979,7 @@ S(3,3,"çarpımın tek ya da çift olması",[
 {t:"Çarpımı bul, tek mi çift mi işaretle.",k:"tik",bas:"çarpma",kw0:120,sat:["3 × 7","4 × 5","9 × 9","6 × 7"],sut:["tek","çift"],f:[q=>hes(q)%2===1,q=>hes(q)%2===0],b:"21, 20, 81, 42. Çarpanlardan biri çiftse çarpım çift olur."},
 {t:"Çarpımı tek olan kartları boya.",k:"boya",res:"kutu",C:3,L:["3 × 5","4 × 7","7 × 7","6 × 3","9 × 5","8 × 1","1 × 9","5 × 2","3 × 9"],dog:q=>hes(q)%2===1,b:"İki çarpanın ikisi de tek olmalı."},
 {t:"Yanlış cümleyi bul, sonundaki sözcüğü düzelt.",k:"kartyan",yay:1,L:["Tek kere tek, tek eder.","Çift kere çift, çift eder.","Tek kere çift, tek eder."],yan:2,dogru:"çift",alt:"Doğrusu:",kw:80,b:"3 × 4 = 12. Bir örnekle denesin."},
-{t:"Bahçede 5 sıra, her sırada 9 fidan var.",k:"problem",r:{k:"esya",L:[{res:"fidan",n:45,C:9}],s:22},S:[["Hepsi kaç fidan?",45],["En az kaç fidan daha dikilirse sayı çift olur?",1]],b:"45 tek, bir sonraki 46 çift."},
+{t:"Bahçede 5 sıra, her sırada 9 fidan var.",k:"problem",r:{k:"esya",L:[{res:"fidan",n:45,C:9}],s:22},S:[["Toplam kaç fidan var?",45],["En az kaç fidan daha dikilirse sayı çift olur?",1]],b:"45 tek, bir sonraki 46 çift."},
 {t:"Bir çarpma yaz. Arkadaşın hesaplamadan tek mi, çift mi söylesin.",k:"kur",den:"? × ? = ?",et:"Tek mi, çift mi:",b:"Önce tahmin, sonra hesap."}],{h:[146,162,236,136,104]});
 S(3,4,"çarpmanın sağlaması",[
 {t:"Sıraları say. Çarpımı bul, sonra bölerek sağla.",k:"kolon",ads:[["Çarpım:","÷ 5:"],["Çarpım:","÷ 6:"],["Çarpım:","÷ 8:"]],kw:36,L:[R=>diz(20,"marul",R,{C:5,s:26,r:0}),R=>diz(18,"marul",R,{C:6,s:26,r:0}),R=>diz(16,"marul",R,{C:8,s:24,r:0})],cev:"20 ve 4, 18 ve 3, 16 ve 2",b:"Bölme, sıra sayısını geri vermeli."},
@@ -2991,7 +2992,7 @@ S(3,5,"tekrarlı toplama ve çarpma",[
 {t:"Her çit parçası 3 metre. Parçaları say, çitin uzunluğunu yaz.",k:"kolon",ad:["Metre:"],L:[4,6,5].map(n=>R=>Z.cit(R,n)),cev:"12, 18, 15",b:"Direkleri değil, direklerin arasındaki parçaları saysın."},
 {t:"Toplamayı çarpmaya çevir. Boş kutuları doldur.",k:"islem",C:1,fs:20,L:["4 + 4 + 4 = ? × 4","6 + 6 + 6 + 6 + 6 = 5 × ?","7 + 7 + 7 + 7 = ? × 7"],b:"Kaç tane aynı sayı var? İlk çarpan bunu söyler."},
 {t:"Toplamayı çarpmasıyla birleştir.",k:"esle",w:170,ws:74,sol:["8 + 8 + 8","3 + 3 + 3 + 3","5 + 5 + 5 + 5 + 5","9 + 9"],sag:["5 × 5","3 × 8","2 × 9","4 × 3"],es:[1,3,0,2],b:"Aynı sayıyı kaç kez yazdığını parmağıyla saysın."},
-{t:"Yanlış eşitliği bul. Doğru sonucu yaz.",k:"bozukislem",L:["5 + 5 + 5 = 3 × 5","2 + 2 + 2 + 2 = 4 × 2","7 + 7 + 7 = 2 × 7","9 + 9 = 2 × 9"],soru:"7 + 7 + 7 kaç eder?",kw:56,c:"7 + 7 + 7 = 3 × 7 olmalı, sonucu 21.",b:"Üç tane 7 var, iki değil."},
+{t:"Yanlış eşitliği bul. Doğru sonucu yaz.",k:"bozukislem",L:["5 + 5 + 5 = 3 × 5","2 + 2 + 2 + 2 = 4 × 2","7 + 7 + 7 = 2 × 7","9 + 9 = 2 × 9"],soru:"Doğru sonuç kaç?",kw:56,c:"7 + 7 + 7 = 3 × 7 olmalı, sonucu 21.",b:"Üç tane 7 var, iki değil."},
 {t:"Çiftçi 8 metrelik 6 çit parçasını uç uca ekledi.",k:"problem",r:{k:"z",c:R=>Z.cit(R,6)},S:[["Çit kaç metre oldu?",48],["60 metre için kaç metre daha gerekir?",12]],b:"6 × 8 = 48, 60 − 48 = 12."},
 {t:"Aynı üç sayıyı topla, çarpmasını da yaz.",k:"kur",den:"? + ? + ? = ? × ?",kw:50,et:"Sonuç:",b:"Çarpanlardan biri 3 olmalı."}]);
 S(3,6,"kat ilişkisi",[
@@ -3005,11 +3006,11 @@ S(3,7,"çarpımların eşitliği",[
 {t:"Balyaları say, çarpmasını yaz. Sayısı eşit ikisini yuvarlak içine al.",k:"sirali",res:"balya",L:[[2,8],[4,4],[3,6]],c:"16, 16, 18. İlk ikisi eşit.",b:"Dizilişi başka, sayısı aynı olabilir."},
 {t:"İki yanı eşit yap.",k:"islem",C:3,kw:46,L:["3 × 8 = 6 × ?","4 × 9 = 6 × ?","? × 5 = 10 × 4","2 × 9 = 3 × ?","8 × 3 = ? × 4","5 × 6 = 3 × ?"],b:"Önce iki çarpanı da belli olan yanı bulsun."},
 {t:"Sonucu eşit olanları birleştir.",k:"esle",sol:["2 × 12","4 × 10","3 × 12","6 × 5"],sag:["9 × 4","3 × 10","8 × 3","5 × 8"],es:[2,3,0,1],b:"24, 40, 36, 30."},
-{t:"Eşit olmayan satırı bul. Sağ yanın sonucunu yaz.",k:"bozukislem",L:["6 × 6 = 4 × 9","2 × 10 = 5 × 4","3 × 8 = 5 × 5","7 × 4 = 2 × 14"],yan:2,dogru:25,soru:"5 × 5 kaç eder?",kw:56,c:"3 × 8 = 24 ama 5 × 5 = 25.",b:"Birbirine yakın iki sonuç, eşit değil."},
+{t:"Eşit olmayan satırı bul. Sağ yanın sonucunu yaz.",k:"bozukislem",L:["6 × 6 = 4 × 9","2 × 10 = 5 × 4","3 × 8 = 5 × 5","7 × 4 = 2 × 14"],yan:2,dogru:25,soru:"Sağ yanın sonucu kaç?",kw:56,c:"3 × 8 = 24 ama 5 × 5 = 25.",b:"Birbirine yakın iki sonuç, eşit değil."},
 {t:"1. arabada 4 sandık, her biri 8 kilo. 2. arabada 5 sandık, her biri 6 kilo.",k:"problem",r:{k:"kart",L:["4 × 8 kg","5 × 6 kg"]},S:[["Ağır arabada kaç kilo var?",32],["İki yükün farkı kaç kilo?",2]],b:"Sandığı çok olan araba daha ağır olmayabilir."},
 {t:"Sonucu eşit iki çarpma yaz.",k:"kur",den:"? × ? = ? × ?",et:"İkisi de:",b:"Yalnız yer değiştirmek de doğru; başka yol bulabilir mi?"}]);
 S(3,8,"problemde gerekmeyen bilgi",[
-{t:"Üç tabakta lokum var. Bak, soruları cevapla.",k:"liste",gen:.5,ciz:R=>Z.grup(R,3,5,"lokum",0,{s:28}),S:[["Kaç tabak var?",3],["Bir tabakta kaç lokum var?",5],["Hepsi kaç lokum?",15]],b:"Lokumun rengi soruya cevap için gerekmez. Bunu konuşun."},
+{t:"Üç tabakta lokum var. Bak, soruları cevapla.",k:"liste",gen:.5,ciz:R=>Z.grup(R,3,5,"lokum",0,{s:28}),S:[["Kaç tabak var?",3],["Bir tabakta kaç lokum var?",5],["Toplam kaç lokum var?",15]],b:"Lokumun rengi soruya cevap için gerekmez. Bunu konuşun."},
 {t:"Soruyu çözerken gerekmeyen sayıyı kutuya yaz.",k:"satir",kw:50,L:[["5 kümeste 6'şar tavuk var. Kümesler 3 metre uzakta. Kaç tavuk var?",3],["9 yaşındaki Can 40 liranın 15 lirasını harcadı. Kaç lirası kaldı?",9],["8 kutuda 4'er kalem var. Kutu 25 lira. Kaç kalem var?",25]],b:"Gerekmeyen sayının üstünü çizince soru yine çözülebilmeli."},
 {t:"Problemi doğru işlemle birleştir.",k:"hikaye",wl:.62,wr:.21,sol:["8 yaşındaki Ela 4 sepete 7'şer elma koydu. Kaç elma?","7 sayfalık defter 8 lira. 4 defter kaç lira?","8 çocuktan 4'ü 7 yaşında. Diğerleri kaç çocuk?"],sag:["4 × 8","8 − 4","4 × 7"],es:[2,0,1],b:"Önce neyin sorulduğunun altını çizsin."},
 {t:"Postacı 6 köye 5'er mektup götürdü. Yol 12 kilometre. Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Yolun uzunluğu mektup sayısını değiştirmez.","6 sayısı köyleri anlatır.","Mektup sayısı 5 + 12 ile bulunur."],yan:2,dogru:"6 × 5",alt:"Doğru işlem:",kw:96,cev:"3. cümle yanlış, doğru işlem 6 × 5 = 30.",b:"12 kilometre mektup saymaya yaramaz."},
@@ -3019,7 +3020,7 @@ S(3,9,"çarpmada yer değiştirme",[
 {t:"Lokumları say, çarpmasını yaz. Sayısı aynı ikisini yuvarlak içine al.",k:"sirali",res:"lokum",L:[[3,5],[5,3],[2,8]],c:"15, 15, 16. İlk ikisi aynı.",b:"İlk tepsi yan çevrilince ikinci tepsi olur."},
 {t:"Boş kutuyu hesaplamadan doldur.",k:"islem",C:3,kw:44,L:["7 × 9 = 9 × ?","? × 6 = 6 × 8","4 × 7 = 7 × ?","10 × 3 = ? × 10","5 × ? = 8 × 5","? × 2 = 2 × 12"],b:"Çarpanlar yer değiştirince sonuç değişmez."},
 {t:"3 sıra, her sırada 6 kare boya. Yanına 6 sıra, her sırada 3 kare boya.",k:"resim",alt:"Her biri kaç kare?",ciz:R=>kareli(R,15),cev:"18 kare",b:"Kâğıdı yan çevirsin, iki şekil aynı görünür."},
-{t:"Yanlış satırı bul, 6 × 5 işleminin doğru sonucunu yaz.",k:"bozukislem",L:["4 × 8 = 8 × 4","3 × 9 = 9 × 3","6 × 5 = 5 + 6","7 × 2 = 2 × 7"],soru:"6 × 5 kaç eder?",kw:56,c:"6 × 5 = 5 × 6 olmalı, sonucu 30.",b:"Çarpı yerine artı yazılmış."},
+{t:"Yanlış satırı bul, soldaki çarpmanın sonucunu yaz.",k:"bozukislem",L:["4 × 8 = 8 × 4","3 × 9 = 9 × 3","6 × 5 = 5 + 6","7 × 2 = 2 × 7"],soru:"Doğru sonuç kaç?",kw:56,c:"6 × 5 = 5 × 6 olmalı, sonucu 30.",b:"Çarpı yerine artı yazılmış."},
 {t:"Tepside 5 sıra, her sırada 7 lokum var. Tepsi yan çevrildi.",k:"problem",r:{k:"esya",L:[{res:"lokum",n:35,C:7}],s:24},S:[["Şimdi bir sırada kaç lokum var?",5],["Tepside kaç lokum var?",35]],b:"Çevrilince 7 sıra, her sırada 5 olur. Lokum sayısı değişmez."},
 {t:"Bir tepsi çiz. Sonra yan çevrilmiş çarpmasını yaz.",k:"kurciz",izgara:1,et:["Çarpması:","Dönünce:"],b:"Sıraları dolu bir dikdörtgen olmalı."}],{h:[152,140,256,138,122]});
 S(3,10,"eşit paylaştırma",[
@@ -3027,7 +3028,7 @@ S(3,10,"eşit paylaştırma",[
 {t:"Boş kutuları doldur.",k:"islem",C:3,L:["24 ÷ 4 = ?","35 ÷ 5 = ?","40 ÷ 8 = ?","? ÷ 6 = 7","54 ÷ ? = 9","? ÷ 3 = 9"],b:"Paylaştırılan sayı boşsa çarpsın: 6 × 7 = 42."},
 {t:"48 lira çocuklara eşit paylaştırılıyor. Çizelgeyi tamamla.",k:"cizelge",ad:["Çocuk","Bir pay"],kw0:80,L:[[2,4,6,8],[24,12,8,6]],bos:[[1,1],[0,2],[1,3]],b:"Çocuk arttıkça pay küçülür."},
 {t:"Yanlış paylaştırmayı bul, doğrusunu yaz.",k:"bozukislem",L:["36 ÷ 4 = 9","45 ÷ 9 = 5","56 ÷ 7 = 6","30 ÷ 6 = 5"],b:"7 × 6 = 42, 56 etmez."},
-{t:"Dedesi 72 lirayı 8 zarfa eşit koydu. Can 3 zarf aldı.",k:"problem",r:{k:"z",c:R=>[0,1,2,3,4,5,6,7].map(i=>{const w=R.w/4,x=R.x+w*(i%4+.5),y=R.y+R.h*(i<4?.28:.76);return kut(x,y,w-10,R.h*.36,{f:i<3?"#ffe9bd":"#fff",r:3,k:1.8})+cz(x-w/2+6,y-R.h*.17,x,y+2,{k:1.6})+cz(x+w/2-6,y-R.h*.17,x,y+2,{k:1.6})}).join("")},S:[["Bir zarfta kaç lira var?",9],["Can'ın kaç lirası oldu?",27]],b:"72 ÷ 8 = 9, 3 × 9 = 27."},
+{t:"Can'ın dedesi 72 lirayı 8 zarfa eşit koydu. Can 3 zarf aldı.",k:"problem",r:{k:"z",c:R=>[0,1,2,3,4,5,6,7].map(i=>{const w=R.w/4,x=R.x+w*(i%4+.5),y=R.y+R.h*(i<4?.28:.76);return kut(x,y,w-10,R.h*.36,{f:i<3?"#ffe9bd":"#fff",r:3,k:1.8})+cz(x-w/2+6,y-R.h*.17,x,y+2,{k:1.6})+cz(x+w/2-6,y-R.h*.17,x,y+2,{k:1.6})}).join("")},S:[["Bir zarfta kaç lira var?",9],["Can'ın kaç lirası oldu?",27]],b:"72 ÷ 8 = 9, 3 × 9 = 27."},
 {t:"Bir paylaştırma yaz. Arkadaşın hikâyesini kursun.",k:"kur",den:"? ÷ ? = ?",et:"Hikâyesi:",b:"Artan kalmasın."}],{h:[168,138,246,142,104]});
 S(3,11,"eşit gruplama",[
 {t:"Şekerleri yazan sayı kadar halkalara al. Kaç keselik şeker var, yaz.",k:"kolon",ad:["Kese:"],L:[[12,3,6],[16,4,8],[15,5,5]].map(([n,g,C])=>R=>Z.yz(g+"'erli keseler",R)+diz(n,"lokum",Z.asagi(R),{C,s:27,r:2})),cev:"4, 4, 3",b:"Her halkada eşit sayıda şeker olmalı."},
@@ -3040,11 +3041,11 @@ S(3,12,"kat ilişkisi ve problem",[
 {t:"Bir balya 8 kilo. Her yığının ağırlığını yaz.",k:"kolon",ad:["Kilo:"],L:[3,5,4].map(n=>R=>{const s=R.h/3;return[...Array(n)].map((_,i)=>N("balya",R.x+R.w/2+(i<3?(i-1)*s*1.25:(i-3.5)*s*1.25)*(n===3&&i>2?0:1),R.y+R.h-s*(i<3?.5:1.35),s*1.35,0)).join("")}),cev:"24, 40, 32",b:"Balyaları saysın, 8 ile çarpsın."},
 {t:"Boş kutuları doldur.",k:"islem",C:3,L:["5 × 9 = ?","7 × 6 = ?","42 ÷ 6 = ?","8 × ? = 56","64 ÷ 8 = ?","? × 9 = 81"],b:"7 × 6 ile 42 ÷ 6 aynı üç sayının ailesinden."},
 {t:"Sözü sonucuyla birleştir.",k:"esle",w:140,ws:64,sol:["6'nın 5 katı","9'un 4 katı","7'nin 3 katı","8'in 6 katı"],sag:["36","48","30","21"],es:[2,0,3,1],b:"5 katı demek 5 ile çarpmak demek."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["24, 8'in 3 katıdır.","35, 7'nin 5 katıdır.","54, 9'un 7 katıdır."],yan:2,dogru:6,alt:"54, 9'un kaç katı?",kw:54,b:"54'ü 9'a bölsün: 6."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["24, 8'in 3 katıdır.","35, 7'nin 5 katıdır.","54, 9'un 7 katıdır."],yan:2,dogru:6,alt:"Doğrusu kaç katı?",kw:54,b:"54'ü 9'a bölsün: 6."},
 {t:"Ela 8 yaşında. Dedesinin yaşı, Ela'nın yaşının 9 katı.",k:"problem",r:{k:"kart",L:["Ela 8","9 katı"]},S:[["Dedesi kaç yaşında?",72],["Dedesi Ela'dan kaç yaş büyük?",64]],b:"Katı bulmak için çarpar, farkı bulmak için çıkarır."},
 {t:"Cevabı 24 olan bir kat bilmecesi yaz.",k:"kur",n:0,et:"Bilmecem:",c:"3'ün 8 katı, 4'ün 6 katı, 12'nin 2 katı gibi.",b:"Arkadaşı çarparak denetlesin."}]);
 S(3,13,"ritmik sayma",[
-{t:"Taş her turda 8 kilo un öğütüyor. Boş kutuları doldur.",k:"dogru",a:0,son:56,adim:8,bos:[16,32,56],zip:[[0,8,"+ 8"],[8,16],[16,24],[24,32],[32,40],[40,48],[48,56]],b:"Her atlayış bir tur: 8, 16, 24."},
+{t:"Değirmen taşı her turda 8 kilo un öğütüyor. Boş kutuları doldur.",k:"dogru",a:0,son:56,adim:8,bos:[16,32,56],zip:[[0,8,"+ 8"],[8,16],[16,24],[24,32],[32,40],[40,48],[48,56]],b:"Her atlayış bir tur: 8, 16, 24."},
 {t:"Kuralı bul, ritmik saymayı sürdür.",k:"sozcuk",L:[["6","12","?18","24","?30","36"],["9","18","27","?36","45","?54"],["7","?14","21","28","?35","42"]],b:"Yan yana iki sayının farkına baksın."},
 {t:"Hem 3'er hem 4'er sayarken söylenen sayıları boya.",k:"boya",res:"kutu",C:3,L:[9,12,16,18,24,28,33,36,40],dog:q=>q%12===0,b:"İki sayma da 12'de, 24'te, 36'da buluşur."},
 {t:"4'er sayarken biri şaşırdı. Yanlış balyayı bul.",k:"bozuk",res:"balya",C:3,L:[4,8,12,16,21,24],yan:4,dogru:20,b:"16'dan sonra 20 gelir."},
@@ -3062,10 +3063,10 @@ S(3,15,"yönergeye göre yürüme",[
 {t:"Komutları sırayla uygula. Hangi kareye varırsın?",k:"satir",kw:56,L:[["A1 karesindesin, yukarı bakıyorsun: 3 ileri.","A4"],["B2 karesindesin, sağa bakıyorsun: 2 ileri. Harfler A, B, C, Ç, D.","Ç2"],["C3 karesindesin, sağa bakıyorsun: sola dön, 1 ileri.","C4"]],b:"Yukarı gidince sayı, sağa gidince harf değişir. Ayağa kalkıp dönsün."},
 {t:"Kartları sırayla uygula, yolu çiz. Ok hangi karede durur?",k:"yuru",C:6,R:4,bas:[1,1,0],kart:["2 ileri","sağa dön","3 ileri","sola dön","1 ileri"],koy:[{x:2,y:1,res:"balya",k:1},{x:3,y:2,res:"balya",k:1},{x:5,y:3,res:"balya",k:1}],b:"Dönünce yer değişmez, yalnız yön değişir."},
 {t:"Ok ağıla varamıyor, bir kart yanlış. Bul, doğrusunu yaz.",k:"yuruyan",C:6,R:4,bas:[1,1,1],hedef:[4,4],kart:["3 ileri","sola dön","2 ileri"],koy:[{x:4,y:4,res:"ahir"},{x:2,y:3,res:"balya",k:1}],b:"Ç1'den Ç4'e çıkmak için kaç kare gerekir?"},
-{t:"Çoban köpeği şu 3 kartı 2 kez uyguladı: 1 ileri, 2 ileri, 1 geri.",k:"problem",r:{k:"kart",L:["1 ileri","2 ileri","1 geri"]},S:[["Başladığı yerden kaç kare ileride?",4],["Hepsi kaç adım attı?",8]],b:"Bir turda 2 kare ilerler ama 4 adım atar."},
+{t:"Çoban köpeği şu 3 kartı 2 kez uyguladı: 1 ileri, 2 ileri, 1 geri.",k:"problem",r:{k:"kart",L:["1 ileri","2 ileri","1 geri"]},S:[["Başladığı yerden kaç kare ileride?",4],["Toplam kaç adım attı?",8]],b:"Bir turda 2 kare ilerler ama 4 adım atar."},
 {t:"Üç kartlık bir yönerge yaz. Arkadaşın yolu çizsin.",k:"kur",n:3,kw:104,et:"Vardığı yer:",b:"Kaç ileri gideceğini ve ne yana döneceğini yazsın."}],{h:[164,138,262,136,96]});
 S(3,16,"yedişer sayma ve takvim",[
-{t:"Mart 2027 takviminde boyalı günlere bak, soruları cevapla.",k:"aytakvim",isaret:[3,10,17],S:[["Boyalı günlerin arası kaç gün?",7],["Sıradaki boyalı gün?",24],["Ondan sonraki?",31]],b:"Aynı sütunda inince hep 7 gün geçer."},
+{t:"Mart 2027 takviminde boyalı günlere bak, soruları cevapla.",k:"aytakvim",isaret:[3,10,17],S:[["Boyalı günlerin arası kaç gün?",7],["Sıradaki gün ayın kaçı?",24],["Ondan sonraki ayın kaçı?",31]],b:"Aynı sütunda inince hep 7 gün geçer."},
 {t:"Sulama günleri 7 günde bir. Boş kutuları doldur.",k:"sozcuk",L:[["1 Mart","8 Mart","?15 Mart","22 Mart","?29 Mart"],["5 Mart","?12 Mart","19 Mart","?26 Mart"]],b:"Her seferinde 7 eklesin."},
 {t:"Haftada bir sulanan fidanın ilk günü 6 Mart. Öbür sulama günlerini boya.",k:"aytakvimciz",isaret:[6],c:"13, 20 ve 27 Mart boyanır.",b:"Aynı sütunda aşağı insin."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 Mart'tan 1 hafta sonrası 9 Mart.","11 Mart'tan 2 hafta sonrası 25 Mart.","4 Mart'tan 3 hafta sonrası 21 Mart."],yan:2,dogru:"25 Mart",alt:"Doğru gün:",kw:96,b:"3 hafta 21 gün eder. 4 + 21 = 25."},
@@ -3093,11 +3094,11 @@ S(3,18,"10 ile çarpma",[
 {t:"90 elmanın 40'ı satıldı. Kalanlar 10'arlı kasalara kondu.",k:"problem",r:{k:"kart",L:["90 elma","− 40"]},S:[["Kaç elma kaldı?",50],["Kaç kasa doldu?",5]],b:"50'nin içinde 5 tane 10 var."},
 {t:"Bir sayıyı 10 ile çarp. Arkadaşın 100 ile çarpsın.",k:"kur",den:"? × 10 = ?",et:"100 katı:",b:"İki sonuç arasında bir sıfır fark olmalı."}]);
 S(3,19,"bölme problemleri",[
-{t:"Kuzuları ve bölmeleri say. Bir bölmede kaç kuzu var?",k:"kolon",ads:[["Hepsi:","Birinde:"],["Hepsi:","Birinde:"],["Hepsi:","Birinde:"]],kw:36,L:[[3,5],[2,6],[4,3]].map(([g,n])=>R=>Z.grup(R,g,n,"kuzu",0,{s:24,C:g===4?2:g})),cev:"15 ve 5, 12 ve 6, 12 ve 3",b:"Bölme sayısıyla bir bölmedekini çarpınca hepsi çıkar."},
+{t:"Kuzuları ve bölmeleri say. Bir bölmede kaç kuzu var?",k:"kolon",ads:[["Toplam:","Birinde:"],["Toplam:","Birinde:"],["Toplam:","Birinde:"]],kw:36,L:[[3,5],[2,6],[4,3]].map(([g,n])=>R=>Z.grup(R,g,n,"kuzu",0,{s:24,C:g===4?2:g})),cev:"15 ve 5, 12 ve 6, 12 ve 3",b:"Bölme sayısıyla bir bölmedekini çarpınca hepsi çıkar."},
 {t:"Problemi çöz, cevabını yaz.",k:"satir",kw:56,L:[["35 koyun 7'şer 7'şer sağılıyor. Sağım kaç turda biter?",5],["27 koyunun sağımı 3 eşit turda bitti. Bir turda kaç koyun sağıldı?",9],["48 koyunun sağımı 8 eşit turda bitti. Bir turda kaç koyun sağıldı?",6]],b:"Hangi sayı paylaşılıyor? Önce onu söylesin."},
 {t:"5'erli gruplara artmadan ayrılan sayıları boya.",k:"boya",res:"kutu",C:3,L:[15,18,20,24,30,35,42,45,52],dog:q=>q%5===0,b:"Son rakam 0 ya da 5 olmalı."},
 {t:"Yanlış bölmeyi bul, doğrusunu yaz.",k:"bozukislem",L:["35 ÷ 7 = 5","27 ÷ 3 = 9","32 ÷ 8 = 5","24 ÷ 6 = 4"],b:"8 × 5 = 40 eder, 32 değil."},
-{t:"Kamyonet bir seferde 7 kova süt taşıyor. 35 kova süt var.",k:"problem",r:{k:"esya",L:[{res:"kova",n:7,C:7,r:0}],s:34},S:[["Kaç sefer yapar?",5],["Bir sefer 20 dakikaysa hepsi kaç dakika sürer?",100]],b:"35 ÷ 7 = 5, 5 × 20 = 100."},
+{t:"Kamyonet bir seferde 7 kova süt taşıyor. 35 kova süt var.",k:"problem",r:{k:"esya",L:[{res:"kova",n:7,C:7,r:0}],s:34},S:[["Kaç sefer yapar?",5],["Bir sefer 20 dakikaysa toplam kaç dakika sürer?",100]],b:"35 ÷ 7 = 5, 5 × 20 = 100."},
 {t:"Bir bölme yaz. Arkadaşın ona bir soru kursun.",k:"kur",den:"? ÷ ? = ?",et:"Sorusu:",b:"Artan kalmasın."}],{h:[152,146,244,140,104]});
 S(3,20,"zihinden çarpma",[
 {t:"Her parça üstündeki sayı kadar uzun. Ritmik say, bütün uzunluğu yaz.",k:"katsay",L:[[5,6],[8,4],[12,3],[4,9]],b:"5, 10, 15 diye parça parça saysın."},
@@ -3107,12 +3108,12 @@ S(3,20,"zihinden çarpma",[
 {t:"Römorkta 3 kat balya var. Bir katta 4 sıra, her sırada 6 balya.",k:"problem",r:{k:"esya",L:[{res:"balya",n:24,C:6,r:0}],s:32},S:[["Bir katta kaç balya var?",24],["Römorkta kaç balya var?",72]],b:"Resimde yalnız bir kat var. 24 × 3 = 72."},
 {t:"Üç sayıyı çarp. Arkadaşın kolay yolunu anlatsın.",k:"kur",den:"? × ? × ? = ?",kw:50,et:"Kolay yol:",b:"Hangi ikisini önce çarptı?"}],{h:[166,140,240,138,104]});
 S(3,21,"kalanlı bölme",[
-{t:"Yumurtalar yuvalara eşit kondu. Hepsini ve artanı yaz.",k:"kolon",ads:[["Hepsi:","Artan:"],["Hepsi:","Artan:"],["Hepsi:","Artan:"]],kw:36,L:[[4,3,2],[3,4,1],[2,6,3]].map(([g,n,a])=>R=>Z.grup(R,g,n,"yumurtab",a,{s:24,C:g===4?2:g,aw:28})),cev:"14 ve 2, 13 ve 1, 15 ve 3",b:"Artan, bir yuvaya düşenden az olmalı."},
+{t:"Yumurtalar yuvalara eşit kondu. Toplam yumurtayı ve artanı yaz.",k:"kolon",ads:[["Toplam:","Artan:"],["Toplam:","Artan:"],["Toplam:","Artan:"]],kw:36,L:[[4,3,2],[3,4,1],[2,6,3]].map(([g,n,a])=>R=>Z.grup(R,g,n,"yumurtab",a,{s:24,C:g===4?2:g,aw:28})),cev:"14 ve 2, 13 ve 1, 15 ve 3",b:"Artan, bir yuvaya düşenden az olmalı."},
 {t:"Böl, kalanı yaz.",k:"kalan",C:2,L:[[25,6],[21,6],[33,5],[26,7]],b:"25'e en yakın 6'nın katı 24. Geriye 1 kalır."},
 {t:"5'e bölününce kalanı 2 olan sayıları boya.",k:"boya",res:"kutu",C:3,L:[12,15,17,21,22,27,30,34,42],dog:q=>q%5===2,b:"Son rakamı 2 ya da 7 olan sayılar."},
 {t:"Yanlış satırı bul, kalanını düzelt.",k:"bozukislem",L:["14 = 4 × 3 + 2","25 = 6 × 4 + 1","33 = 5 × 6 + 4","20 = 3 × 6 + 2"],yan:2,dogru:3,soru:"Kalan kaç olmalı?",kw:56,c:"33 = 5 × 6 + 3 olmalı, kalan 3.",b:"5 × 6 = 30, 33 olması için 3 gerekir."},
 {t:"26 yumurta 8'li kolilere konuyor.",k:"problem",r:{k:"esya",L:[{res:"yumurtab",n:26,C:9}],s:26},S:[["Kaç koli tam dolar?",3],["Kaç yumurta artar?",2]],b:"3 × 8 = 24, 26 − 24 = 2."},
-{t:"Kalanı 1 olan bir bölme yaz. Arkadaşın çarparak denetlesin.",k:"kur",den:"? ÷ ? → ?",et:"Sağlaması:",c:"Çarpımın 1 fazlası bölünen sayı olmalı.",b:"Çarpıp 1 ekleyince ilk sayı çıkmalı."}],{h:[168,128,248,140,102]});
+{t:"Kalanı 1 olan bir bölme yaz. Arkadaşın çarparak denetlesin.",k:"kur",den:"? ÷ ? = ? , kalan 1",et:"Sağlaması:",c:"Çarpımın 1 fazlası bölünen sayı olmalı.",b:"Çarpıp 1 ekleyince ilk sayı çıkmalı."}],{h:[168,128,248,140,102]});
 S(3,22,"kesme ve artan parça",[
 {t:"Kurdele kaç kare uzunluğunda? 5'er karelik parçalar kesiliyor.",k:"liste",gen:.6,ciz:R=>Z.bar(R,17,17,1,{h:46}),S:[["Kaç kare?",17],["Kaç parça çıkar?",3],["Kaç kare artar?",2]],b:"Her 5 karede bir çizgi çeksin."},
 {t:"Kurdeleler 6 santimetrelik parçalara kesiliyor. Çizelgeyi tamamla.",k:"cizelge",ad:["Kurdele cm","Parça","Artan cm"],kw0:130,L:[[13,20,27,32],[2,3,4,5],[1,2,3,2]],bos:[[1,1],[2,1],[1,2],[2,2],[1,3],[2,3]],b:"Artan hep 6'dan küçük olmalı."},
@@ -3121,7 +3122,7 @@ S(3,22,"kesme ve artan parça",[
 {t:"9 metrelik ipten 2 metrelik parçalar kesiliyor.",k:"problem",r:{k:"z",c:R=>Z.bar(R,9,9,4,{h:34})},S:[["Kaç parça çıkar?",4],["Kaç metre ip artar?",1]],b:"4 × 2 = 8, 9 − 8 = 1."},
 {t:"Kurdelenin ve bir parçanın boyunu yaz. Arkadaşın kessin.",k:"kur",n:2,et:"Parça ve artan:",b:"İlk kutu kurdele, ikinci kutu parça."}],{h:[142,162,240,138,100]});
 S(3,23,"iki basamaklı sayıyla çarpma",[
-{t:"Blokları say. Eş grupların hepsi kaç eder?",k:"kolon",ads:[["3 × 12:"],["2 × 23:"],["3 × 21:"]],kw:54,L:[kere(3,1,2),kere(2,2,3),kere(3,2,1)],cev:"36, 46, 63",b:"Önce bütün onlukları, sonra birlikleri saysın."},
+{t:"Blokları say. Eş grupların toplamı kaç eder?",k:"kolon",ads:[["3 × 12:"],["2 × 23:"],["3 × 21:"]],kw:54,L:[kere(3,1,2),kere(2,2,3),kere(3,2,1)],cev:"36, 46, 63",b:"Önce bütün onlukları, sonra birlikleri saysın."},
 {t:"Çarp, sonucu yaz.",k:"islem",C:3,L:["17 × 4 = ?","15 × 5 = ?","23 × 3 = ?","12 × 8 = ?","26 × 2 = ?","19 × 4 = ?"],b:"17 × 4: 10 × 4 = 40, 7 × 4 = 28, hepsi 68."},
 {t:"Keçiler günde 15 litre süt veriyor. Çizelgeyi tamamla.",k:"cizelge",ad:["Gün","Litre"],kw0:76,L:[[2,3,4,6],[30,45,60,90]],bos:[[1,1],[1,2],[1,3]],b:"Her gün 15 eklenir; 6 gün, 3 günün iki katıdır."},
 {t:"Yanlış çarpmayı bul, doğrusunu yaz.",k:"bozukislem",L:["14 × 4 = 56","18 × 3 = 54","16 × 5 = 50","13 × 6 = 78"],b:"6 × 5 = 30'u eklemeyi unutmuş. 50 + 30 = 80."},
@@ -3131,12 +3132,12 @@ S(3,24,"parçalayarak çarpma",[
 {t:"Mavi ve sarı kareleri ayrı ayrı bul, topla.",k:"kolon",ads:[["4 × 12:"],["3 × 14:"],["5 × 13:"]],kw:54,L:[renk(4,10,2),renk(3,10,4),renk(5,10,3)],cev:"40 + 8 = 48, 30 + 12 = 42, 50 + 15 = 65",b:"Mavi kısım hep 10 sütun. Tek tek saymasına gerek yok."},
 {t:"Çarpmayı parçala, boş kutuyu doldur.",k:"islem",C:1,fs:20,L:["4 × 16 = 40 + ?","5 × 18 = 50 + ?","7 × 13 = 70 + ?"],b:"4 × 10 = 40, geriye 4 × 6 kalır."},
 {t:"Çarpmayı parçalarıyla birleştir.",k:"esle",sol:["3 × 17","6 × 15","4 × 18","2 × 19"],sag:["40 + 32","30 + 21","20 + 18","60 + 30"],es:[1,3,0,2],b:"İlk parça, çarpanın 10 katıdır."},
-{t:"Yanlış parçalanan çarpmayı bul, sonucunu yaz.",k:"bozukislem",L:["5 × 14 = 50 + 20","6 × 12 = 60 + 12","3 × 16 = 30 + 6","8 × 11 = 80 + 8"],soru:"3 × 16 kaç eder?",kw:56,c:"3 × 16 = 30 + 18 olmalı, sonucu 48.",b:"6'yı da 3 ile çarpmayı unutmuş."},
+{t:"Yanlış parçalanan çarpmayı bul, sonucunu yaz.",k:"bozukislem",L:["5 × 14 = 50 + 20","6 × 12 = 60 + 12","3 × 16 = 30 + 6","8 × 11 = 80 + 8"],soru:"Doğru sonuç kaç?",kw:56,c:"3 × 16 = 30 + 18 olmalı, sonucu 48.",b:"6'yı da 3 ile çarpmayı unutmuş."},
 {t:"Tarlada 5 sıra var. Her sıraya 10 marul, 6 havuç ekildi.",k:"problem",r:{k:"sahne",P:[["marul",28,50,64,0],["havuc",72,50,64]]},S:[["Tarlada kaç marul var?",50],["Marul ve havuç toplam kaç tane?",80]],b:"5 × 10 = 50, 5 × 6 = 30, hepsi 80."},
 {t:"Bir çarpmayı iki parçaya ayır. Arkadaşın toplasın.",k:"kur",den:"? × ? = ? + ?",et:"Sonuç:",b:"İki parçayı da aynı sayıyla çarptı mı?"}],{h:[160,146,238,140,102]});
 S(3,25,"problem kurma",[
 {t:"Her resme uyan bir işlem yaz.",k:"kolon",ad:["İşlem:"],kw:96,L:[R=>Z.grup(R,4,3,"elma",0,{C:2,s:24}),R=>diz(7,"civciv",{x:R.x,y:R.y,w:R.w*.56,h:R.h},{C:3,s:30,r:0})+cz(R.x+R.w*.6,R.y+4,R.x+R.w*.6,R.y+R.h-4,{k:1.4,d:"4 4"})+diz(4,"civciv",{x:R.x+R.w*.64,y:R.y,w:R.w*.36,h:R.h},{C:2,s:30,r:0}),R=>Z.tabak(R,12,"lokum",3,{C:6,s:24})],cev:"4 × 3 = 12, 7 + 4 = 11, 12 ÷ 3 = 4",b:"Başka uygun işlem de olabilir; resimle anlatabiliyorsa doğrudur."},
-{t:"Problemi çöz, cevabını yaz.",k:"satir",kw:56,fs:16,L:[["35 kurabiye 5 tabağa eşit kondu. Bir tabakta kaç kurabiye var?",7],["6 kutuda 9'ar kalem var. 14 kalem satıldı. Kaç kalem kaldı?",40],["48 cevizi 6 çocuk paylaştı. Can'ın 8 cevizi de vardı. Kaç cevizi oldu?",16]],b:"Son ikisi iki adımlı. İlk adımın sonucunu kenara yazsın."},
+{t:"Problemi çöz, cevabını yaz.",k:"satir",kw:56,fs:16,L:[["35 kurabiye 5 tabağa eşit kondu. Bir tabakta kaç kurabiye var?",7],["6 kutuda 9'ar kalem var. 14 kalem satıldı. Kaç kalem kaldı?",40],["6 çocuk 48 cevizi eşit paylaştı. Can 8 tane daha aldı. Kaç cevizi oldu?",16]],b:"Son ikisi iki adımlı. İlk adımın sonucunu kenara yazsın."},
 {t:"Hikâyeyi işlemiyle birleştir.",k:"hikaye",wl:.6,wr:.22,sol:["24 fidan 6 eşit sıraya dikildi.","Kumbarada 24 lira vardı, 6 lira daha atıldı.","24 sayfanın 6 sayfası okundu."],sag:["24 + 6","24 ÷ 6","24 − 6"],es:[1,0,2],b:"Aynı iki sayıyla değişik hikâyeler kurulabilir."},
 {t:"32 ÷ 4 işlemine uymayan hikâyeyi bul, onun cevabını yaz.",k:"kartyan",yay:1,L:["32 pul 4 sayfaya eşit yapıştırıldı.","32 çocuk 4'erli gruplara ayrıldı.","32 pulu vardı, 4 pul daha aldı."],yan:2,dogru:36,alt:"Bunun cevabı:",cev:"3. hikâye uymaz, 32 + 4 = 36.",b:"Pul eklenince toplama yapılır."},
 {t:"Can 32 pulu 4 sayfaya eşit yapıştırdı. İlk sayfaya 7 pul daha ekledi.",k:"problem",r:{k:"kart",L:["32 pul","4 sayfa","+ 7"]},S:[["Önce her sayfada kaç pul vardı?",8],["İlk sayfada şimdi kaç pul var?",15]],b:"32 ÷ 4 = 8, 8 + 7 = 15."},
@@ -3146,7 +3147,7 @@ S(3,26,"çarpımı tahmin etme",[
 {t:"Önce onluğa yuvarla, sonra çarp. Tahminini yaz.",k:"satir",C:2,kw:62,L:[["3 × 19, yaklaşık",60],["4 × 42, yaklaşık",160],["6 × 28, yaklaşık",180],["5 × 51, yaklaşık",250]],b:"19 yaklaşık 20, 3 × 20 = 60."},
 {t:"Yaklaşık 120 eden çarpmaları boya.",k:"boya",res:"kutu",C:3,L:["3 × 41","2 × 58","4 × 22","6 × 19","3 × 52","4 × 31","2 × 39","5 × 38","3 × 38"],dog:(q,i)=>[0,1,3,5,8].includes(i),b:"İki basamaklı sayıyı yuvarlayıp çarpsın."},
 {t:"Yanlış tahmini bul, doğrusunu yaz.",k:"kartyan",yay:1,L:["4 × 29, yaklaşık 120 eder.","7 × 31, yaklaşık 210 eder.","5 × 48, yaklaşık 200 eder."],yan:2,dogru:250,alt:"Yaklaşık kaç?",b:"48 yaklaşık 50, 5 × 50 = 250."},
-{t:"Bir çuval buğday 38 kilo. Kantara 5 çuval kondu.",k:"problem",r:{k:"kart",L:["38 kg","5 çuval"]},S:[["Yaklaşık kaç kilo?",200],["Tam olarak kaç kilo?",190]],b:"5 × 40 = 200, 5 × 38 = 190."},
+{t:"Bir çuval buğday 38 kilo. Kantara 5 çuval kondu.",k:"problem",r:{k:"kart",L:["38 kg","5 çuval"]},S:[["38'i onluğa yuvarla. Yaklaşık kaç kilo?",200],["Tam olarak kaç kilo?",190]],b:"5 × 40 = 200, 5 × 38 = 190."},
 {t:"Bir çarpma yaz. Arkadaşın önce tahmin etsin, sonra hesaplasın.",k:"kur",den:"? × ? = ?",et:"Tahmini:",b:"Tahmin ile sonuç birbirine yakın mı?"}]);
 S(3,27,"onluk ve birlikle bölme",[
 {t:"Blokları eşit paylaştır, bir payı yaz.",k:"kolon",ads:[["36 ÷ 3:"],["42 ÷ 2:"],["63 ÷ 3:"]],kw:50,L:[[3,6],[4,2],[6,3]].map(([t,b])=>R=>Z.paket(R,[0,t,b])),cev:"12, 21, 21",b:"Önce onluk çubukları, sonra birlikleri dağıtsın."},
@@ -3166,11 +3167,11 @@ S(3,29,"eşitliğin iki yanı",[
 {t:"Teraziler dengede. Boş kutulara gelecek sayıyı yaz.",k:"teraziler",L:[["6 × 5","26 + ?"],["24 ÷ 3","?"],["4 × ?","20"]],b:"Dolu kefenin kaç ettiğini önce bulsun."},
 {t:"İki yanı eşit yap.",k:"islem",C:3,kw:46,fs:21,L:["4 × 5 = 11 + ?","40 ÷ 8 = 17 − ?","6 × 7 = 50 − ?","9 + 15 = 3 × ?","63 ÷ 7 = ? × 3","? + 8 = 5 × 4"],b:"Eşittir, sonuç gelecek demek değil; iki yan aynı demektir."},
 {t:"Aynı sonucu veren işlemleri birleştir.",k:"esle",sol:["3 × 8","45 ÷ 5","7 × 4","30 − 14"],sag:["2 × 8","20 + 8","12 × 2","17 − 8"],es:[2,3,1,0],b:"24, 9, 28 ve 16."},
-{t:"Dengede olmayan satırı bul. 25'e kaç eklenirse eşit olur?",k:"bozukislem",L:["6 × 4 = 30 − 6","36 ÷ 4 = 3 × 3","5 × 8 = 25 + 25","18 + 6 = 8 × 3"],yan:2,dogru:15,soru:"25'e eklenecek:",kw:56,c:"5 × 8 = 40, 25 + 15 = 40 olmalı.",b:"Sağ yan 50 olmuş, 10 fazla."},
+{t:"Dengede olmayan satırı bul. Son sayı kaç olursa eşit olur?",k:"bozukislem",L:["6 × 4 = 30 − 6","36 ÷ 4 = 3 × 3","5 × 8 = 25 + 25","18 + 6 = 8 × 3"],yan:2,dogru:15,soru:"Son sayı:",kw:56,c:"5 × 8 = 40, 25 + 15 = 40 olmalı.",b:"Sağ yan 50 olmuş, 10 fazla."},
 {t:"Terazinin solunda 6 kiloluk 4 paket, sağında 15 kiloluk bir çuval var.",k:"problem",r:{k:"terazi",a:"4 × 6",b:"15 + ?"},S:[["Solda kaç kilo var?",24],["Denge için sağa kaç kilo konmalı?",9]],b:"24 − 15 = 9."},
 {t:"İki yanı eşit bir satır yaz. Bir yanı çarpma olsun.",k:"kur",den:"? × ? = ? + ?",et:"İkisi de:",b:"İki yanı ayrı ayrı hesaplatın."}],{h:[162,142,242,142,104]});
 S(3,30,"yönergeyi düzeltme",[
-{t:"Ok, baktığı yöne yürüyor. Çizgiyi izle, boş kutuları doldur.",k:"yuruoku",L:[{C:4,R:3,bas:[1,1,0],tam:["2 ileri","sağa dön","3 ileri"],bos:[0,1,2],koy:[{x:4,y:3,res:"ahir"}]},{C:4,R:3,bas:[4,1,3],tam:["3 ileri","sağa dön","1 ileri"],bos:[0,1,2],koy:[{x:1,y:2,res:"ahir"}]}],b:"Dönüşü okun baktığı yöne göre düşünsün."},
+{t:"Çizgiyi izle. Kısa kutuya kare sayısını, uzun kutuya sağa dön ya da sola dön yaz.",k:"yuruoku",L:[{C:4,R:3,bas:[1,1,0],tam:["2 ileri","sağa dön","3 ileri"],bos:[0,1,2],koy:[{x:4,y:3,res:"ahir"}]},{C:4,R:3,bas:[4,1,3],tam:["3 ileri","sağa dön","1 ileri"],bos:[0,1,2],koy:[{x:1,y:2,res:"ahir"}]}],b:"Dönüşü okun baktığı yöne göre düşünsün."},
 {t:"Hangi yöne bakıyorsun? Yaz.",k:"satir",kw:96,L:[["Yukarı bakıyordun, sağa döndün.","sağa"],["Sağa bakıyordun, sağa döndün.","aşağı"],["Aşağı bakıyordun, sola döndün.","sağa"]],b:"Ayağa kalkıp bedeniyle dönsün."},
 {t:"Kartları sırayla uygula, yolu çiz. Ok hangi karede durur?",k:"yuru",C:6,R:4,bas:[6,1,3],kart:["2 ileri","sağa dön","2 ileri","sola dön","3 ileri"],koy:[{x:3,y:1,res:"balya",k:1},{x:4,y:4,res:"balya",k:1}],b:"Ok sola bakarak başlıyor. Sağa dönünce yukarı bakar."},
 {t:"Ok ağıla varamıyor, bir kart yanlış. Bul, doğrusunu yaz.",k:"yuruyan",C:6,R:4,bas:[1,4,1],hedef:[5,2],kart:["4 ileri","sola dön","2 ileri"],koy:[{x:5,y:2,res:"ahir"},{x:3,y:3,res:"balya",k:1}],b:"Ok sağa bakarken ağıl aşağıda kaldı. Hangi yana dönmeli?"},
@@ -3181,7 +3182,7 @@ S(3,31,"eldeli çarpma",[
 {t:"Alt alta çarp. Eldeyi unutma.",k:"resim",ciz:R=>[alt(37,4),alt(28,3),alt(24,6)].map((f,i)=>f({x:R.x+R.w/3*i,y:R.y,w:R.w/3,h:R.h})).join(""),cev:"148, 84, 144",b:"Birliklerden başlar, eldeyi onlukların üstüne küçük yazar."},
 {t:"Bir rafta 24 kavanoz var. Çizelgeyi tamamla.",k:"cizelge",ad:["Raf","Kavanoz"],kw0:84,L:[[2,3,4,5],[48,72,96,120]],bos:[[1,1],[1,2],[1,3]],b:"Her raf 24 fazla: 48, 72, 96, 120."},
 {t:"Eldesi unutulan çarpmayı bul, doğrusunu yaz.",k:"bozukislem",L:["21 × 4 = 84","37 × 2 = 74","28 × 3 = 64","16 × 6 = 96"],b:"3 × 8 = 24, elde 2. 3 × 2 = 6, 2 daha 8 onluk: 84."},
-{t:"Bir kolide 24 kavanoz var. 3 koli geldi, 22 kavanoz satıldı.",k:"problem",r:{k:"sahne",P:[["kasa",18,56,54],["kasa",50,56,54],["kasa",82,56,54]],T:[["24",18,13,17],["24",50,13,17],["24",82,13,17]]},S:[["Gelen kavanoz kaç?",72],["Kaç kavanoz kaldı?",50]],b:"3 × 24 = 72, 72 − 22 = 50."},
+{t:"Bir kolide 24 kavanoz var. 3 koli geldi, 22 kavanoz satıldı.",k:"problem",r:{k:"sahne",P:[["kasa",18,56,54],["kasa",50,56,54],["kasa",82,56,54]],T:[["24",18,13,17],["24",50,13,17],["24",82,13,17]]},S:[["Toplam kaç kavanoz geldi?",72],["Kaç kavanoz kaldı?",50]],b:"3 × 24 = 72, 72 − 22 = 50."},
 {t:"Eldeli bir çarpma yaz. Arkadaşın alt alta çözsün.",k:"kur",den:"? × ? = ?",et:"Eldesi:",b:"Birliklerin çarpımı 10 ya da fazla olmalı."}],{h:[142,164,240,142,102]});
 K.ay=1;})();
 
@@ -3191,14 +3192,14 @@ const gr=(L,a,s,o)=>R=>Z.sut(R,L,a,s,o),kumlar=(n,t)=>R=>{const w=Math.min(R.w/n
 const saatler=(h,m)=>R=>saat(R.x+R.w/2,R.y+R.h/2,Math.min(R.h/2-1,R.w/2-4),h,m);
 const cizgr=(t,L,a,s,o)=>R=>Y(t,R.x+R.w/2,R.y+9,15)+Z.sut({x:R.x,y:R.y+20,w:R.w,h:R.h-20},L,a,s,o);
 S(4,1,"sütun grafiği okuma ve kurma",[
-{t:"Grafik, bir günde yenen balyaları gösteriyor. Oku, cevapla.",k:"liste",gen:.52,ciz:gr([["Kuzu",4],["İnek",6],["At",3],["Keçi",5]],1,7),S:[["İnekler kaç balya yedi?",6],["En az yiyen kaç balya yedi?",3],["Hepsi kaç balya?",18]],b:"Sütunun üst kenarından yana, eksendeki sayıya gitsin."},
+{t:"Grafik, bir günde yenen balyaları gösteriyor. Oku, cevapla.",k:"liste",gen:.52,ciz:gr([["Kuzu",4],["İnek",6],["At",3],["Keçi",5]],1,7),S:[["İnekler kaç balya yedi?",6],["En az yiyen kaç balya yedi?",3],["Toplam kaç balya var?",18]],b:"Sütunun üst kenarından yana, eksendeki sayıya gitsin."},
 {t:"Bir balya 5 hayvana yetiyor. Çizelgeyi tamamla.",k:"cizelge",ad:["Balya","Hayvan"],kw0:100,L:[[2,4,5,7,9],[10,20,25,35,45]],bos:[[1,1],[0,2],[1,3],[0,4]],b:"Hayvana giderken 5 ile çarpar, balyaya dönerken 5'e böler."},
 {t:"Sayılara göre sütunları çiz, boya.",k:"resim",ciz:cizgr("Kuzu 3, İnek 5, At 2",[["Kuzu",null],["İnek",null],["At",null]],1,6),cev:"Kuzu 3, İnek 5, At 2 çizgisine kadar.",b:"Her sütun sıfır çizgisinden başlamalı."},
-{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:gr([["Elma",4],["Armut",2],["Ayva",5]],1,5),L:["En çok ayva var.","Elma, armudun 2 katıdır.","Hepsi 10 meyvedir."],yan:2,dogru:11,alt:"Hepsi kaç?",kw:60,b:"4 + 2 + 5 = 11."},
+{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:gr([["Elma",4],["Armut",2],["Ayva",5]],1,5),L:["En çok ayva var.","Elma, armudun 2 katıdır.","Toplam 10 meyve var."],yan:2,dogru:11,alt:"Toplam kaç?",kw:60,b:"4 + 2 + 5 = 11."},
 {t:"Kitap grafiğinde her kare 5 kitap demek. Masal 4 kare, şiir 2 kare.",k:"problem",r:{k:"z",c:R=>["Masal","Şiir"].map((t,i)=>Y(t,R.x+4,R.y+R.h*(i+.5)/2,16,{a:"start"})+[...Array([4,2][i])].map((_,j)=>kut(R.x+84+j*32,R.y+R.h*(i+.5)/2,30,28,{f:RK[i],r:2,k:1.8})).join("")).join("")},S:[["Kaç masal kitabı var?",20],["Masallar şiirlerden kaç fazla?",10]],b:"Kareyi değil, karenin değerini saysın."},
 {t:"Üç çeşit oyuncağını say. Sütun grafiğini çiz.",k:"kurciz",izgara:1,w:400,et:["En çok:"],b:"Sütunların altına adlarını yazsın."}],{h:[160,120,252,124,158]});
 S(4,2,"çetele ve sıklık",[
-{t:"Kapıdan geçen hayvanların çetelesi. Say, sayısını yaz.",k:"ceteleoku",C:2,L:[["tavsan",0,11],["kuzu",0,7],["tavuk",0,13],["ordek",0,9]],b:"Demetleri beşer, kalanları birer saysın."},
+{t:"Kapıdan geçen hayvanlar çeteleyle sayıldı. Çizgileri say, yaz.",k:"ceteleoku",C:2,L:[["tavsan",0,11],["kuzu",0,7],["tavuk",0,13],["ordek",0,9]],b:"Demetleri beşer, kalanları birer saysın."},
 {t:"Çetele tablosunu tamamla.",k:"cettab",bas:"Hayvan",L:[["Tavşan",12,"say"],["Koyun",8,"cet"],["Kaz",16,"say"]],b:"8 için bir demet ve 3 çizgi çizmeli."},
 {t:"Çeteleyi işlemiyle birleştir.",k:"esle",w:130,ws:116,sol:[7,14,10,9].map(n=>({f:F.cetele(n),ad:n+" çizgi"})),sag:["5 + 5","5 + 4","5 + 2","5 + 5 + 4"],es:[2,3,0,1],b:"Her demet bir 5."},
 {t:"Yanlış sayılan çeteleyi bul.",k:"kartyan",yay:1,L:["4 demet ve 2 çizgi, 22 eder.","3 demet ve 4 çizgi, 19 eder.","2 demet ve 3 çizgi, 15 eder."],yan:2,dogru:13,b:"2 × 5 = 10, 10 + 3 = 13."},
@@ -3220,48 +3221,48 @@ S(4,4,"sütun grafiğinde hata bulma",[
 {t:"Bir sütun grafiği çiz, birini yanlış çiz. Arkadaşın bulsun.",k:"kurciz",izgara:1,w:400,et:["Yanlış olan:"],b:"Sayılarını yanına yazsın ki yanlış bulunabilsin."}],{h:[158,116,270,122,146]});
 S(4,5,"aynı anda bitmesi için başlama saati",[
 {t:"İki yemek de saat 11.00'de hazır olacak. Fırına kaçta girmeli?",k:"zamanlar",C:2,y:.56,L:[{P:[[0,"?"],[1,"11.00"]],A:[[0,1,"40 dakika"]]},{P:[[0,"?"],[1,"11.00"]],A:[[0,1,"25 dakika"]]}],cev:"10.20, 10.35",b:"Bitişten geriye gitsin: 11.00'den 40 dakika önce."},
-{t:"Hepsi 12.00'de bitecek. Başlama saatlerini yaz.",k:"cizelge",ad:["Süre","Başlama"],kw0:110,L:[["30 dk","45 dk","1 saat","75 dk"],["11.30","11.15","11.00","10.45"]],bos:[[1,1],[1,2],[1,3]],b:"75 dakika, 1 saat 15 dakika eder."},
+{t:"Bütün işler 12.00'de bitecek. Başlama saatlerini yaz.",k:"cizelge",ad:["Süre","Başlama"],kw0:110,L:[["30 dk","45 dk","1 saat","75 dk"],["11.30","11.15","11.00","10.45"]],bos:[[1,1],[1,2],[1,3]],b:"75 dakika, 1 saat 15 dakika eder."},
 {t:"1 saatten kısa süreleri boya.",k:"boya",res:"kutu",C:3,L:["45 dk","90 dk","55 dk","2 saat","59 dk","61 dk","20 dk","120 dk","75 dk"],dog:(q,i)=>[0,2,4,6].includes(i),b:"1 saat 60 dakikadır. 61 dakika 1 saatten uzundur."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 hafta, 10 günden uzundur.","90 dakika, 1 saatten uzundur.","100 saniye, 2 dakikadan uzundur."],yan:2,dogru:120,alt:"2 dakika kaç saniye?",kw:62,cev:"3. cümle yanlış: 2 dakika 120 saniyedir.",b:"Karşılaştırmadan önce aynı birime çevirsin."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 hafta, 10 günden uzundur.","90 dakika, 1 saatten uzundur.","100 saniye, 2 dakikadan uzundur."],yan:2,dogru:120,alt:"Doğrusu kaç?",kw:62,cev:"3. cümle yanlış: 2 dakika 120 saniyedir.",b:"Karşılaştırmadan önce aynı birime çevirsin."},
 {t:"Börek 35, kek 50 dakikada pişiyor. İkisi de 11.00'de hazır olacak.",k:"problem",kw:78,r:{k:"kart",L:["35 dk","50 dk"]},S:[["Börek fırına kaçta girmeli?","10.25"],["Kek fırına kaçta girmeli?","10.10"]],b:"Uzun süren önce girer."},
 {t:"Bir bitiş saati ve süre yaz. Arkadaşın başlama saatini bulsun.",k:"kur",n:2,kw:84,et:"Başlama:",b:"İlk kutu bitiş, ikinci kutu süre."}],{h:[156,132,250,142,104]});
 S(4,6,"saniye, dakika ve saat",[
-{t:"Kum saatleri art arda boşaldı. Hepsi kaç saniye sürdü?",k:"kolon",ad:["Saniye:"],kw:56,L:[kumlar(2,"her biri 30 saniye"),kumlar(3,"her biri 1 dakika"),kumlar(4,"her biri 15 saniye")],cev:"60, 180, 60",b:"1 dakika 60 saniye: 3 × 60."},
+{t:"Kum saatleri art arda boşaldı. Toplam kaç saniye sürdü?",k:"kolon",ad:["Saniye:"],kw:56,L:[kumlar(2,"her biri 30 saniye"),kumlar(3,"her biri 1 dakika"),kumlar(4,"her biri 15 saniye")],cev:"60, 180, 60",b:"1 dakika 60 saniye: 3 × 60."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:50,fs:16,L:["90 saniye = 1 dakika ? saniye","3 dakika = ? saniye","150 saniye = 2 dakika ? saniye","4 saat = ? dakika"],cev:[30,180,30,240],b:"Saniyeden dakikaya giderken 60'lık gruplar ayırsın."},
 {t:"Eşit süreleri birleştir.",k:"esle",sol:["1 yıl","1 gün","1 saat","1 hafta"],sag:["60 dakika","7 gün","12 ay","24 saat"],es:[2,3,0,1],b:"Hangi aracı kullanırız: saat mi, takvim mi?"},
 {t:"Yanlış cümleyi bul, doğru saniyeyi yaz.",k:"kartyan",yay:1,fs:15,L:["2 dakika, 120 saniyedir.","1 dakika 10 saniye, 70 saniyedir.","1 dakika 40 saniye, 140 saniyedir."],yan:2,dogru:100,alt:"Kaç saniye?",b:"60 + 40 = 100. Dakikaya 100 saniye demiş."},
 {t:"Yumurta 3 dakika 30 saniyede pişti. Süre 30 saniyelik kum saatiyle ölçüldü.",k:"problem",r:{k:"z",c:R=>Z.kum(R.x+R.w*.32,R.y+R.h/2,R.h*.86)+N("yumurtab",R.x+R.w*.68,R.y+R.h/2,58)},S:[["Kaç saniye sürdü?",210],["Kum saati kaç kez boşaldı?",7]],b:"3 × 60 + 30 = 210, 210 ÷ 30 = 7."},
-{t:"Dakika ve saniyeli bir süre yaz. Arkadaşın saniyeye çevirsin.",k:"kur",den:"? dakika ? saniye",kw:52,et:"Hepsi:",b:"Saniye kutusu 60'tan küçük olmalı."}],{h:[156,136,246,152,104]});
+{t:"Dakika ve saniyeli bir süre yaz. Arkadaşın saniyeye çevirsin.",k:"kur",den:"? dakika ? saniye",kw:52,et:"Toplam:",b:"Saniye kutusu 60'tan küçük olmalı."}],{h:[156,136,246,152,104]});
 S(4,7,"sütun grafiği okuma",[
-{t:"Grafik ambardaki yemleri kilo olarak gösteriyor. Oku, cevapla.",k:"liste",gen:.52,kw:72,ciz:gr([["Mısır",35],["Arpa",30],["Marul",15],["Havuç",10]],5,40),S:[["En çok olan yem hangisi?","mısır"],["Arpa maruldan kaç kilo fazla?",15],["Hepsi kaç kilo?",90]],b:"35 + 30 + 15 + 10 = 90."},
+{t:"Grafik ambardaki yemleri kilo olarak gösteriyor. Oku, cevapla.",k:"liste",gen:.52,kw:72,ciz:gr([["Mısır",35],["Arpa",30],["Marul",15],["Havuç",10]],5,40),S:[["En çok olan yem hangisi?","mısır"],["Arpa maruldan kaç kilo fazla?",15],["Toplam kaç kilo?",90]],b:"35 + 30 + 15 + 10 = 90."},
 {t:"Yukarıdaki grafik bu soruya cevap verir mi? Evet ya da hayır yaz.",k:"satir",C:1,kw:80,L:[["Ambarda kaç kilo havuç var?","evet"],["Havucun kilosu kaç lira?","hayır"],["Mısır arpadan kaç kilo fazla?","evet"]],b:"Grafik yalnız kiloyu gösteriyor; fiyatı bilemeyiz."},
 {t:"Sıcaklıkları grafiğe çiz.",k:"resim",ciz:cizgr("Pt 12, Sa 16, Ça 8 derece",[["Pt",null],["Sa",null],["Ça",null]],4,20),cev:"Pazartesi 12, salı 16, çarşamba 8 çizgisine kadar.",b:"Eksen 4'er artıyor: 4, 8, 12, 16."},
-{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:gr([["Pt",10],["Sa",30],["Ça",20]],10,30),L:["En sıcak gün salı.","Çarşamba 20 derece.","Salı, pazartesiden 10 derece sıcak."],yan:2,dogru:20,alt:"Kaç derece sıcak?",kw:56,b:"30 − 10 = 20."},
+{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:gr([["Pt",10],["Sa",30],["Ça",20]],10,30),L:["En sıcak gün salı.","Çarşamba 20 derece.","Salı, pazartesiden 10 derece daha sıcak."],yan:2,dogru:20,alt:"Kaç derece daha sıcak?",kw:56,b:"30 − 10 = 20."},
 {t:"Sabah sıcaklık 6 dereceydi. Öğlen 16 derece oldu, akşam 4 derece düştü.",k:"problem",r:{k:"kart",L:["6°","16°"]},S:[["Öğleye kadar kaç derece arttı?",10],["Akşam kaç derece oldu?",12]],b:"16 − 6 = 10, 16 − 4 = 12."},
 {t:"İlk grafiğe bakıp bir soru yaz. Arkadaşın cevaplasın.",k:"kur",n:0,et:"Sorum:",sat2:"Cevabı:",b:"Soru grafikten cevaplanabilmeli."}],{h:[160,130,258,128,136]});
 S(4,8,"nöbet günleri ve ritim",[
-{t:"Boyalı günler nöbet günleri. Takvime bak, cevapla.",k:"aytakvim",isaret:[2,5,8,11],kw:76,S:[["Nöbet kaç günde bir?",3],["Sıradaki nöbet günü?","14"],["İlk nöbet haftanın hangi günü?","salı"]],b:"2, 5, 8, 11: hep 3 artıyor."},
+{t:"Boyalı günler nöbet günleri. Takvime bak, cevapla.",k:"aytakvim",isaret:[2,5,8,11],kw:76,S:[["Nöbet kaç günde bir?",3],["Sıradaki nöbet günü ayın kaçı?","14"],["İlk nöbet haftanın hangi günü?","salı"]],b:"2, 5, 8, 11: hep 3 artıyor."},
 {t:"Kuralı bul, nöbet günlerini tamamla.",k:"sozcuk",L:[["4 Mart","8 Mart","?12 Mart","16 Mart","?20 Mart"],["3 Mart","?10 Mart","17 Mart","?24 Mart"]],b:"İlk satır 4, ikinci satır 7 günde bir."},
 {t:"Nöbet 5 Mart'ta başladı, 6 günde bir. Öbür nöbet günlerini boya.",k:"aytakvimciz",isaret:[5],c:"11, 17, 23 ve 29 Mart boyanır.",b:"5'ten sonra 6 ekleyerek ilerlesin."},
 {t:"Yanlış cümleyi bul, doğru günü yaz.",k:"kartyan",yay:1,L:["Pazartesiden 7 gün sonra pazartesidir.","Salıdan 3 gün sonra cumadır.","Cumadan 10 gün sonra salıdır."],yan:2,dogru:"pazartesi",alt:"Doğru gün:",kw:108,b:"7 gün sonra yine cuma. 3 gün daha: pazartesi."},
 {t:"Ali 4 günde bir, Ece 6 günde bir nöbetçi. Bu pazartesi ikisi de nöbetçi.",k:"problem",kw:96,r:{k:"kart",L:["4 günde","6 günde"]},S:[["Kaç gün sonra yine birlikte nöbetçiler?",12],["O gün haftanın hangi günü?","cumartesi"]],b:"4, 8, 12 ve 6, 12: ortak sayı 12. Bir haftadan 5 gün fazla."},
 {t:"İlk nöbet gününü ve kaç günde bir olduğunu yaz. Arkadaşın sürdürsün.",k:"kur",n:2,et:"Sonraki günler:",b:"İlk kutu gün, ikinci kutu aralık."}],{h:[160,126,254,146,108]});
 S(4,9,"ikili sütun grafiği",[
-{t:"Grafik iki kümesin yumurtalarını gösteriyor. Oku, cevapla.",k:"liste",gen:.54,ciz:R=>Z.anah(R.x+60,R.y+8,["A kümesi","B kümesi"])+Z.sut({x:R.x,y:R.y+16,w:R.w,h:R.h-16},[["Pt",[10,15]],["Sa",[20,15]],["Ça",[25,10]]],5,30),S:[["Pazartesi hepsi kaç yumurta?",25],["Salı günü fazla olan kümes?","A"],["Çarşamba fark kaç yumurta?",15]],b:"Önce renklerin hangi kümes olduğunu bulsun."},
+{t:"Grafik iki kümesin yumurtalarını gösteriyor. Oku, cevapla.",k:"liste",gen:.46,ciz:R=>Z.anah(R.x+40,R.y+8,["A kümesi","B kümesi"])+Z.sut({x:R.x,y:R.y+16,w:R.w,h:R.h-16},[["Pt",[10,15]],["Sa",[20,15]],["Ça",[25,10]]],5,30),S:[["Pazartesi toplam kaç yumurta var?",25],["Salı günü hangi kümeste daha çok?","A"],["Çarşamba günü fark kaç yumurta?",15]],b:"Önce renklerin hangi kümes olduğunu bulsun."},
 {t:"Tabloyu tamamla.",k:"cizelge",ad:["A kümesi","B kümesi","Toplam"],kw0:120,L:[[18,24,30,27],[22,16,35,27],[40,40,65,54]],bos:[[2,0],[1,1],[0,2],[2,3]],b:"Toplamdan bilinen kümesi çıkarınca öbürü bulunur."},
 {t:"Çarşamba için iki sütun çiz: A kümesi 20, B kümesi 30.",k:"resim",ciz:R=>Z.anah(R.x+46,R.y+9,["A","B"])+Z.sut({x:R.x,y:R.y+18,w:R.w,h:R.h-18},[["Pt",[15,25]],["Sa",[30,20]],["Ça",[null,null]]],5,35),cev:"Çarşamba A sütunu 20, B sütunu 30 çizgisine kadar.",b:"Sıra bozulmasın: önce A, sonra B."},
-{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:R=>Z.anah(R.x+46,R.y+9,["Nil","Can"])+Z.sut({x:R.x,y:R.y+18,w:R.w,h:R.h-18},[["1. gün",[4,8]],["2. gün",[8,8]]],4,8),L:["2. gün eşit topladılar.","Nil iki günde 12 topladı.","Can iki günde 12 topladı."],yan:2,dogru:16,alt:"Can kaç topladı?",kw:56,b:"8 + 8 = 16."},
-{t:"1. hafta 25 kilo elma, 10 kilo armut; 2. hafta 35 kilo elma, 30 kilo armut satıldı.",k:"problem",r:{k:"kart",L:["25, 10","35, 30"]},S:[["1. haftanın farkı kaç kilo?",15],["Toplam kaç kilo elma satıldı?",60]],b:"Fark aynı haftadan, toplam aynı meyveden."},
-{t:"Arkadaşınla iki gün içtiğiniz suyu ikili grafikle göster.",k:"kurciz",izgara:1,w:400,et:["Fark:"],b:"İki kişi için iki renk kullansın."}],{h:[160,130,250,130,144]});
+{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:R=>Z.anah(R.x+46,R.y+9,["Nil","Can"])+Z.sut({x:R.x,y:R.y+18,w:R.w,h:R.h-18},[["1. gün",[4,8]],["2. gün",[8,8]]],4,8),L:["2. gün eşit topladılar.","Nil iki günde 12 topladı.","Can iki günde 12 topladı."],yan:2,dogru:16,alt:"Doğrusu kaç?",kw:56,b:"8 + 8 = 16."},
+{t:"Tablo, manavın iki haftada kaç kilo meyve sattığını gösteriyor.",k:"problem",r:{k:"z",c:R=>Z.tab2(R,[["","1. hafta","2. hafta"],["elma","25","35"],["armut","10","30"]])},S:[["1. hafta elma armuttan kaç kilo çok?",15],["İki haftada toplam kaç kilo elma satıldı?",60]],b:"Fark aynı haftadan, toplam aynı meyveden."},
+{t:"Arkadaşınla iki gün içtiğiniz suyu ikili grafikle göster.",k:"kurciz",izgara:1,w:400,et:["Fark:"],b:"İki kişi için iki renk kullansın."}],{h:[170,126,250,136,130]});
 S(4,10,"takvim okuma",[
-{t:"Mart 2027 takvimine bak, soruları cevapla.",k:"aytakvim",isaret:[9,11],kw:84,S:[["9 Mart hangi gün?","salı"],["11 Mart'tan 1 hafta sonrası?","18 Mart"],["Kaç tane pazar var?",4]],b:"Sütunun başındaki gün adına çıksın."},
+{t:"Mart 2027 takvimine bak, soruları cevapla.",k:"aytakvim",isaret:[9,11],kw:84,S:[["9 Mart hangi gün?","salı"],["11 Mart'tan 1 hafta sonra?","18 Mart"],["Kaç tane pazar var?",4]],b:"Sütunun başındaki gün adına çıksın."},
 {t:"Tarihi bul, yaz. Mart 31 gün sürer.",k:"satir",C:2,kw:84,fs:16,L:[["14 Mart'tan 6 gün önce","8 Mart"],["28 Mart'tan 8 gün sonra","5 Nisan"],["3 Nisan'dan 5 gün önce","29 Mart"],["19 Mart'tan 4 gün önce","15 Mart"]],b:"28 Mart'tan 31 Mart'a 3 gün, 5 gün daha: 5 Nisan."},
 {t:"Bugünün tarihini bul, birleştir.",k:"esle",w:156,ws:76,sol:["Dün 9 Mart'tı.","Yarın 15 Mart.","Geçen hafta 4 Mart'tı.","2 gün sonra 8 Mart."],sag:["14 Mart","6 Mart","10 Mart","11 Mart"],es:[2,0,3,1],b:"Dün sözü bugünün bir gün sonra olduğunu söyler."},
 {t:"Yanlış cümleyi bul, doğru tarihi yaz.",k:"kartyan",yay:1,fs:15,L:["1 Mart'tan 7 gün sonra 8 Mart'tır.","25 Mart'tan 5 gün sonra 30 Mart'tır.","30 Mart'tan 3 gün sonra 3 Nisan'dır."],yan:2,dogru:"2 Nisan",alt:"Doğru tarih:",kw:90,b:"30, 31, 1, 2. Mart 31 gün sürer."},
 {t:"Bugün 14 Mart pazar. Gezi 10 gün sonra.",k:"problem",kw:100,r:{k:"kart",L:["14 Mart","pazar"]},S:[["Gezi hangi tarihte?","24 Mart"],["Gezi haftanın hangi günü?","çarşamba"]],b:"7 gün sonra yine pazar, 3 gün daha: çarşamba."},
 {t:"Bir tarih ve gün sayısı yaz. Arkadaşın yeni tarihi bulsun.",k:"kur",n:2,kw:90,et:"Yeni tarih:",b:"İlk kutu tarih, ikinci kutu kaç gün sonra."}],{h:[160,132,250,140,104]});
 S(4,11,"şekil grafiği",[
-{t:"Grafikte bir lokum resmi 5 lokum demek. Oku, cevapla.",k:"liste",gen:.56,ciz:R=>Z.sgraf(R,[["Ada",0,6],["Can",1,3],["Nil",2,4]],"lokum"),S:[["Ada'nın kaç lokumu var?",30],["Can'ın kaç lokumu var?",15],["Hepsi kaç lokum?",65]],b:"Resimleri sayıp 5 ile çarpsın."},
+{t:"Grafikte bir lokum resmi 5 lokum demek. Oku, cevapla.",k:"liste",gen:.56,ciz:R=>Z.sgraf(R,[["Ada",0,6],["Can",1,3],["Nil",2,4]],"lokum"),S:[["Ada'nın kaç lokumu var?",30],["Can'ın kaç lokumu var?",15],["Toplam kaç lokum var?",65]],b:"Resimleri sayıp 5 ile çarpsın."},
 {t:"Bir resim 10 şeker demek. Çizelgeyi tamamla.",k:"cizelge",ad:["Resim","Şeker"],kw0:100,L:[["1","3","2 buçuk","4 buçuk","5"],[10,30,25,45,50]],bos:[[1,1],[1,2],[1,3],[0,4]],b:"Yarım resim 5 şeker eder."},
 {t:"Bir daire 4 kitap demek. Sayılara göre daireleri çiz.",k:"resim",ciz:R=>["Masal 12","Şiir 8","Bilim 14"].map((t,i)=>Y(t,R.x+6,R.y+R.h/3*(i+.5),16.5,{a:"start"})+kut(R.x+R.w-100,R.y+R.h/3*(i+.5),196,R.h/3-12,{d:"6 5",k:1.8,c:"#7d8aa5"})).join(""),cev:"Masal 3, şiir 2, bilim 3 buçuk daire.",b:"14 = 4 + 4 + 4 + 2. 2 kitap yarım daire."},
 {t:"Bir resim 20 şeker demek. Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["4 resim, 80 şekerdir.","Yarım resim, 10 şekerdir.","3 buçuk resim, 60 şekerdir."],yan:2,dogru:70,alt:"Kaç şeker olmalı?",b:"3 × 20 = 60, yarım resim 10 daha."},
@@ -3275,7 +3276,7 @@ S(4,12,"saat hesabı",[
 {t:"Otobüs 15.55'te kalkıyor. Evden durağa 35 dakikada yürünüyor.",k:"problem",kw:78,r:{k:"z",c:R=>Z.zaman(R,[[0,"ev"],[1,"15.55"]],[[0,1,"35 dakika"]])},S:[["En geç kaçta çıkmalı?","15.20"],["15.30'da çıkan kaç dakika geç kalır?",10]],b:"15.30'dan 35 dakika sonra 16.05 olur."},
 {t:"Bir başlama saati ve süre yaz. Arkadaşın bitişi bulsun.",k:"kur",n:2,kw:84,et:"Bitiş:",b:"Dakikalar 60'ı geçerse saat bir artar."}],{h:[166,142,236,144,104]});
 S(4,13,"hangi işlem gerekli",[
-{t:"Her kovada 24 litre süt var. Resme bak, soruları cevapla.",k:"liste",gen:.42,ciz:R=>diz(5,"kova",R,{C:5,s:44,r:0}),S:[["5 kovada kaç litre süt var?",120],["20 litresi satılırsa kaç litre kalır?",100],["100 litre 4 kaba konsa biri kaç litre?",25]],b:"Çarpma, çıkarma, bölme: her soruda başka işlem."},
+{t:"Her kovada 24 litre süt var. Resme bak, soruları cevapla.",k:"liste",gen:.42,ciz:R=>diz(5,"kova",R,{C:5,s:44,r:0}),S:[["5 kovada kaç litre süt var?",120],["20 litresi satılırsa kaç litre kalır?",100],["100 litre 4 kaba bölünürse?",25]],b:"Çarpma, çıkarma, bölme: her soruda başka işlem."},
 {t:"Boruları izle, boş kutuları doldur.",k:"zincir",L:[["34","× 8","272","− 75","197"],["300","÷ 4","75","+ 40","115"]],bos:[[2,4],[2,4]],kw:66,ow:62,b:"İkinci işlemi bulduğu sayıyla yapmalı."},
 {t:"Hikâyeyi işlemiyle birleştir.",k:"hikaye",wl:.58,wr:.24,sol:["24'er kişilik 5 otobüs geldi.","120 liranın 24 lirası harcandı.","120 kalem 5 kutuya eşit kondu."],sag:["120 ÷ 5","24 × 5","120 − 24"],es:[1,2,0],b:"Sayılar aynı, hikâye başka."},
 {t:"Yanlış işlemi bul, doğrusunu yaz.",k:"bozukislem",L:["45 × 4 = 180","180 + 60 = 240","300 ÷ 4 = 75","21 × 40 = 84"],kw:76,b:"21 × 4 = 84, 21 × 40 onun 10 katı."},
@@ -3299,7 +3300,7 @@ S(4,16,"saniye ve dakika",[
 {t:"Her kova kaç saniyede doldu? Süreleri saniyeye çevir.",k:"kolon",ad:["Saniye:"],kw:56,L:[["1 dk 20 sn",0],["2 dk 5 sn",1],["1 dk 45 sn",2]].map(([t,r])=>R=>Y(t,R.x+R.w/2,R.y+9,17)+N("kova",R.x+R.w/2,R.y+R.h/2+11,R.h-24,r)),cev:"80, 125, 105",b:"Dakikayı 60 ile çarpıp saniyeyi eklesin."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:48,fs:16,L:["155 saniye = 2 dakika ? saniye","200 saniye = ? dakika 20 saniye","1 dakika 25 saniye = ? saniye","5 dakika = ? saniye"],cev:[35,3,85,300],b:"60, 120, 180 diye saysın."},
 {t:"Eşit süreleri birleştir.",k:"esle",w:110,ws:140,sol:["75 saniye","90 saniye","130 saniye","115 saniye"],sag:["2 dakika 10 saniye","1 dakika 55 saniye","1 dakika 15 saniye","1 dakika 30 saniye"],es:[2,3,0,1],b:"60 saniyeyi ayırıp kalana baksın."},
-{t:"Hızlıdan yavaşa sıralama. Sırası yanlış olanı bul.",k:"kartyan",yay:1,L:["1. Ada: 58 saniye","2. Can: 1 dakika 25 saniye","3. Nil: 80 saniye"],yan:2,dogru:85,cev:"Nil, Can'dan hızlı: Can 85, Nil 80 saniye. Nil 2. olmalı.",alt:"Can kaç saniye?",kw:58,b:"Az saniye daha hızlı demek."},
+{t:"Hızlıdan yavaşa sıralama. Yeri değişmesi gereken iki çocuğu bul.",k:"kartyan",yay:1,L:["1. Ada: 58 saniye","2. Can: 1 dakika 25 saniye","3. Nil: 80 saniye"],yan:2,dogru:85,cev:"Nil, Can'dan hızlı: Can 85, Nil 80 saniye. Nil 2. olmalı.",alt:"Can kaç saniye?",kw:58,b:"Az saniye daha hızlı demek."},
 {t:"Ela kovayı 1 dakika 55 saniyede, Mert 105 saniyede doldurdu.",k:"problem",r:{k:"kart",L:["1 dk 55 sn","105 sn"]},S:[["Ela kaç saniyede doldurdu?",115],["Mert kaç saniye önce bitirdi?",10]],b:"115 − 105 = 10."},
 {t:"Saniyeyle bir süre yaz. Arkadaşın dakika ve saniyeye çevirsin.",k:"kur",den:"? saniye",et:"Dakika ve saniye:",b:"Sayı 60'tan büyük olsun."}],{h:[160,138,246,142,102]});
 K.ay=1;})();
@@ -3319,11 +3320,11 @@ S(4,17,"gün ve hafta",[
 {t:"Bir gün sayısı yaz. Arkadaşın hafta ve gün olarak söylesin.",k:"kur",den:"? gün",et:"Hafta ve gün:",b:"Artan gün 7'den küçük olmalı."}],{h:[162,134,248,142,102]});
 S(4,18,"zamanın kesri",[
 {t:"Her daire 1 saat, yani 60 dakika. Boyalı kısım kaç dakika?",k:"kolon",ad:["Dakika:"],kw:52,L:[dakika(4,1),dakika(6,2),dakika(3,2)],cev:"15, 20, 40",b:"Önce bir parçayı bulsun: 60 ÷ 4, 60 ÷ 6, 60 ÷ 3."},
-{t:"Sürenin kesir kadarını bul.",k:"islem",C:2,kw:48,fs:19,L:["60 dakika × 1/2 = ?","60 dakika × 3/4 = ?","24 saat × 1/3 = ?","40 dakika × 7/10 = ?"],cev:["30 dakika","45 dakika","8 saat","28 dakika"],b:"Paydaya böler, payla çarpar."},
-{t:"Süreyi dakikasıyla birleştir.",k:"esle",w:146,ws:96,sol:["yarım saat","çeyrek saat","1 saatin 1/3'i","1 saatin 1/6'sı"],sag:["10 dakika","30 dakika","20 dakika","15 dakika"],es:[1,3,2,0],b:"Çeyrek dörtte bir demek: 60 ÷ 4."},
+{t:"Sürenin kesir kadarını bul.",k:"islem",C:2,kw:48,fs:19,L:["60 dakikanın 1/2'i = ?","60 dakikanın 3/4'ü = ?","24 saatin 1/3'i = ?","40 dakikanın 7/10'u = ?"],cev:["30 dakika","45 dakika","8 saat","28 dakika"],b:"Paydaya böler, payla çarpar."},
+{t:"Süreyi dakikasıyla birleştir.",k:"esle",w:146,ws:96,sol:["yarım saat","çeyrek saat","1 saatin 1/3'i","1 saatin 1/6'i"],sag:["10 dakika","30 dakika","20 dakika","15 dakika"],es:[1,3,2,0],b:"Çeyrek dörtte bir demek: 60 ÷ 4."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["1 saatin çeyreği 15 dakikadır.","1 günün yarısı 12 saattir.","1 saatin beşte biri 5 dakikadır."],yan:2,dogru:12,alt:"Kaç dakika?",b:"60 ÷ 5 = 12."},
 {t:"Bahçe işi 60 dakika sürdü. Sürenin 2/6'si sulama, kalanı çapalama.",k:"problem",r:{k:"z",c:R=>Z.bar(R,6,2,1,{h:42})},S:[["Sulama kaç dakika sürdü?",20],["Çapalama kaç dakika sürdü?",40]],b:"60 ÷ 6 = 10, 2 parça 20 dakika."},
-{t:"Bir süre ve kesir yaz. Arkadaşın dakikasını bulsun.",k:"kur",den:"? dakika × ?/?",et:"Eder:",b:"Süre paydaya artmadan bölünsün."}],{h:[166,136,242,138,106]});
+{t:"Bir süre ve kesir yaz. Arkadaşın dakikasını bulsun.",k:"kur",den:"? dakikanın ?/? kadarı",et:"Eder:",b:"Süre paydaya artmadan bölünsün."}],{h:[166,136,242,138,106]});
 S(4,19,"nesne grafiği",[
 {t:"Grafikte bir çiçek resmi 10 çiçek demek. Oku, cevapla.",k:"liste",gen:.56,ciz:nes([["Lale",4],["Gül",2,1],["Papatya",5]],"cicek"),S:[["Kaç lale var?",40],["Kaç gül var?",25],["Papatya, laleden kaç fazla?",10]],b:"Yarım resim 5 çiçek eder."},
 {t:"Bir resim 10 çiçek demek. Çizelgeyi tamamla.",k:"cizelge",ad:["Çiçek","Resim"],kw0:100,L:[[20,35,60,55,90],["2","3 buçuk","6","5 buçuk","9"]],bos:[[1,1],[1,2],[1,3],[0,4]],b:"35 = 30 + 5: 3 tam, 1 yarım resim."},
@@ -3342,28 +3343,28 @@ S(4,21,"sıklık tablosu",[
 {t:"Pazar tezgâhındaki ürünleri say, sayılarını yaz.",k:"liste",gen:.6,ciz:R=>diz(8,"elma",{x:R.x,y:R.y,w:R.w,h:R.h/3},{C:8,s:34,r:2})+diz(5,"marul",{x:R.x,y:R.y+R.h/3,w:R.w,h:R.h/3},{C:5,s:34,r:0})+diz(7,"havuc",{x:R.x,y:R.y+R.h*2/3,w:R.w,h:R.h/3},{C:7,s:34}),S:[["Elma:",8],["Marul:",5],["Havuç:",7]],b:"Bu üç sayı yan yana yazılınca sıklık tablosu olur."},
 {t:"Çeteleye bak, sıklık tablosunu tamamla.",k:"cettab",bas:"Ürün",L:[["Domates",14,"say"],["Limon",9,"cet"],["Biber",17,"say"]],b:"Sıklık, bir üründen kaç tane olduğudur."},
 {t:"Sıklık tablosunda toplam 40 ürün var. Boş kutuları doldur.",k:"tablosik",L:[["Elma",13],["Limon",12],["Havuç",10],["Biber","?"]],top:40,cev:"5",b:"13 + 12 + 10 = 35, 40 − 35 = 5."},
-{t:"Tablo: armut 7, domates 6, havuç 3. Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["En çok armut var.","Domates, havucun 2 katıdır.","Hepsi 15 üründür."],yan:2,dogru:16,alt:"Hepsi kaç?",b:"7 + 6 + 3 = 16."},
+{t:"Tablo: armut 7, domates 6, havuç 3. Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["En çok armut var.","Domates, havucun 2 katıdır.","Toplam 15 ürün var."],yan:2,dogru:16,alt:"Toplam kaç?",b:"7 + 6 + 3 = 16."},
 {t:"26 öğrencinin 11'i futbolu, 8'i yüzmeyi, kalanı koşuyu seçti.",k:"problem",r:{k:"kart",L:["11","8","?"]},S:[["Koşuyu kaç kişi seçti?",7],["En çok ve en az seçilenin farkı kaç?",4]],b:"26 − 19 = 7, 11 − 7 = 4."},
 {t:"Bir cümledeki a, e ve i harflerini say. Sıklıklarını yaz.",k:"kur",n:3,et:"Cümlem:",b:"Çetele tutarak saymak kolaydır."}],{h:[146,158,250,134,104]});
 S(4,22,"grafikle problem çözme",[
 {t:"Grafik hayvan sayısını gösteriyor. Ayaklarını hesapla.",k:"liste",gen:.52,ciz:gr([["Koyun",6],["Kaz",8],["At",2]],2,10),S:[["Koyunların kaç ayağı var?",24],["Kazların kaç ayağı var?",16],["Atların kaç ayağı var?",8]],b:"Grafikte hayvan sayısı var, ayak sayısı değil."},
 {t:"Ayak sayısından hayvan sayısını bul.",k:"cizelge",ad:["","Ayak","Hayvan"],kw0:90,L:[["koyun","kaz","at","keçi"],[20,14,12,36],[5,7,3,9]],bos:[[2,0],[2,1],[2,2],[2,3]],b:"Kazda 2'ye, ötekilerde 4'e böler."},
-{t:"Tekerlek sayısına göre araçların sütununu çiz.",k:"resim",ciz:R=>Y("6 tekerlek bisiklet, 16 tekerlek araba",R.x+R.w/2,R.y+9,14)+Z.sut({x:R.x,y:R.y+20,w:R.w,h:R.h-20},[["bisiklet",null],["araba",null]],1,5),cev:"Bisiklet 3, araba 4 çizgisine kadar.",b:"6 ÷ 2 = 3 bisiklet, 16 ÷ 4 = 4 araba."},
-{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:gr([["Koyun",4],["Kaz",6]],2,6),L:["Koyunların 16 ayağı var.","Kazların 12 ayağı var.","Hepsinin 30 ayağı var."],yan:2,dogru:28,alt:"Hepsi kaç ayak?",kw:56,b:"16 + 12 = 28."},
+{t:"Kaç bisiklet, kaç araba var? Sütunları çiz.",k:"resim",ciz:R=>Y("6 bisiklet tekerleği, 16 araba tekerleği",R.x+R.w/2,R.y+9,14)+Z.sut({x:R.x,y:R.y+20,w:R.w,h:R.h-20},[["bisiklet",null],["araba",null]],1,5),cev:"Bisiklet 3, araba 4 çizgisine kadar.",b:"6 ÷ 2 = 3 bisiklet, 16 ÷ 4 = 4 araba."},
+{t:"Grafiğe uymayan cümleyi bul.",k:"kartyan",ciz:gr([["Koyun",4],["Kaz",6]],2,6),L:["Koyunların 16 ayağı var.","Kazların 12 ayağı var.","Hepsinin 30 ayağı var."],yan:2,dogru:28,alt:"Doğrusu kaç?",kw:56,b:"16 + 12 = 28."},
 {t:"Bahçede 50 ayak sayıldı. 9 koyun var, kalanlar kaz.",k:"problem",r:{k:"serit",par:[["36",36],["?",14]],ust:"50 ayak"},S:[["Kazların kaç ayağı var?",14],["Bahçede kaç kaz var?",7]],b:"9 × 4 = 36, 50 − 36 = 14, 14 ÷ 2 = 7."},
-{t:"Koyun ve kaz sayısı yaz. Arkadaşın bütün ayakları bulsun.",k:"kur",n:2,et:"Ayak sayısı:",b:"İlk kutu koyun, ikinci kutu kaz."}],{h:[160,152,252,136,102]});
+{t:"Koyun ve kaz sayısı yaz. Arkadaşın bütün ayakları bulsun.",k:"kur",n:2,et:"Ayak sayısı:",yaz:["koyun","kaz"],b:"İlk kutu koyun, ikinci kutu kaz."}],{h:[160,152,252,136,102]});
 S(4,23,"ağaç şeması",[
 {t:"Ağaca bak. 2 kazak ile 2 şapkadan kaç farklı kıyafet olur?",k:"liste",gen:.62,ciz:agac("kıyafet",[["mavi kazak",["sarı şapka","mor şapka"]],["yeşil kazak",["sarı şapka","mor şapka"]]]),S:[["Kazak kaç çeşit?",2],["Her kazağa kaç şapka?",2],["Kaç kıyafet?",4]],b:"En alttaki dalların her biri bir kıyafet."},
 {t:"Kaç farklı seçim olur? Çizelgeyi tamamla.",k:"cizelge",ad:["Kazak","Şapka","Kıyafet"],kw0:100,L:[[2,3,4,3],[3,3,2,5],[6,9,8,15]],bos:[[2,0],[2,1],[2,2],[2,3]],b:"Her kazak, bütün şapkalarla eşleşir."},
-{t:"Ağaçta boş kalan dalları tamamla.",k:"resim",ciz:agac("menü",[["çorba",["elma","?"]],["pilav",["?","armut"]]]),cev:"Çorbanın altına armut, pilavın altına elma.",b:"Her yemeğin altında iki meyve de olmalı."},
+{t:"Her yemekten sonra elma ya da armut seçiliyor. Boş dalları tamamla.",k:"resim",ciz:agac("menü",[["çorba",["elma","?"]],["pilav",["?","armut"]]]),cev:"Çorbanın altına armut, pilavın altına elma.",b:"Her yemeğin altında iki meyve de olmalı."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 kazak, 4 şapka: 8 kıyafet.","3 kazak, 2 şapka: 6 kıyafet.","4 kazak, 3 şapka: 7 kıyafet."],yan:2,dogru:12,alt:"Kaç kıyafet olmalı?",b:"Toplamış. 4 × 3 = 12."},
 {t:"Lokantada 3 çorba, 2 yemek, 2 tatlı var. Herkes birer tane seçiyor.",k:"problem",r:{k:"kart",L:["3","2","2"]},S:[["Çorba ve yemek kaç yoldan seçilir?",6],["Tatlıyla birlikte kaç farklı menü olur?",12]],b:"3 × 2 = 6, her birine 2 tatlı: 12."},
 {t:"İki renk, iki oyuncak seç. Ağaç şemasını çiz.",k:"kurciz",w:430,et:["Kaç yol:"],b:"Dallar 2 × 2 = 4 olmalı."}],{h:[154,148,230,134,142]});
 S(4,24,"tarihi sayıyla yazma",[
-{t:"Takvimde boyalı günün tarihini sayıyla yaz. Yıl 2027.",k:"liste",gen:.5,kw:124,ciz:R=>F.aytk(31,0,[8,23])(R.x+R.w/2,R.y+R.h/2,R.w,R.h),S:[["İlk boyalı gün","08.03.2027"],["İkinci boyalı gün","23.03.2027"]],b:"Önce gün, sonra ay, sonra yıl. Tek basamaklının önüne 0 yazılır."},
+{t:"Takvimdeki boyalı günlerin tarihini sayıyla yaz. Yıl 2027.",k:"liste",gen:.5,kw:124,ciz:R=>F.aytk(31,0,[8,23])(R.x+R.w/2,R.y+R.h/2,R.w,R.h),S:[["İlk boyalı gün","08.03.2027"],["İkinci boyalı gün","23.03.2027"]],b:"Önce gün, sonra ay, sonra yıl. Tek basamaklının önüne 0 yazılır."},
 {t:"Tarihleri kutulara sayıyla yaz.",k:"tarih",L:[["22 Ekim 2028","22.10.2028"],["8 Mart 2025","08.03.2025"],["1 Mayıs 2029","01.05.2029"]],b:"Ayın yılda kaçıncı olduğunu parmakla saysın."},
 {t:"Tarihleri birleştir.",k:"esle",w:120,ws:104,sol:["5 Nisan 2027","4 Mayıs 2027","5 Eylül 2027","9 Mayıs 2027"],sag:["04.05.2027","05.09.2027","09.05.2027","05.04.2027"],es:[3,0,1,2],b:"Önce günü, sonra ayı karşılaştırsın."},
-{t:"Yanlış yazılan tarihi bul, ay numarasını düzelt.",k:"kartyan",yay:1,L:["30 Ağustos 2026: 30.08.2026","23 Nisan 2027: 23.04.2027","19 Kasım 2028: 19.10.2028"],yan:2,dogru:11,alt:"Kasım kaçıncı ay?",kw:58,b:"Ekim 10, kasım 11, aralık 12."},
+{t:"Yanlış yazılan tarihi bul, ay numarasını düzelt.",k:"kartyan",yay:1,L:["30 Ağustos 2026: 30.08.2026","23 Nisan 2027: 23.04.2027","19 Kasım 2028: 19.10.2028"],yan:2,dogru:11,alt:"Ay kaç olmalı?",kw:58,b:"Ekim 10, kasım 11, aralık 12."},
 {t:"Gezinin tarihi 21.03.2027, tiyatronun tarihi 06.04.2027.",k:"problem",kw:96,r:{k:"kart",L:["21.03","06.04"]},S:[["Hangisi önce?","gezi"],["Arada kaç gün var?",16]],b:"21 Mart'tan 31 Mart'a 10 gün, 6 gün daha."},
 {t:"Doğum gününü sayıyla yaz. Arkadaşın sözle söylesin.",k:"kur",n:3,kw:64,et:"Sözle:",b:"Üç kutu: gün, ay, yıl."}],{h:[154,154,242,134,104]});
 S(4,25,"ay, hafta ve gün",[
@@ -3371,10 +3372,10 @@ S(4,25,"ay, hafta ve gün",[
 {t:"Tarihi bul, yaz.",k:"satir",C:2,kw:86,fs:16,L:[["15 Mart'tan 1 ay sonra","15 Nisan"],["15 Nisan'dan 3 gün sonra","18 Nisan"],["11 Nisan'dan 2 hafta sonra","25 Nisan"],["5 Nisan'dan 2 ay sonra","5 Haziran"]],b:"Ay ekleyince gün sayısı aynı kalır, ay adı değişir."},
 {t:"17 Mart'tan sırayla ilerle, boş kutuları doldur.",k:"adim",L:[["17 Mart","1 ay","17 Nisan"],["","2 hafta","1 Mayıs"],["","3 gün","4 Mayıs"]],cev:"17 Nisan, 1 Mayıs, 4 Mayıs",b:"17 + 14 = 31. Nisan 30 gün olduğu için 1 Mayıs."},
 {t:"Yanlış cümleyi bul, doğru günü yaz.",k:"kartyan",yay:1,fs:14.5,L:["10 Mart'tan 1 ay 2 gün sonra 12 Nisan.","20 Mart'tan 2 hafta sonra 3 Nisan.","5 Nisan'dan 1 ay 1 hafta sonra 6 Mayıs."],yan:2,dogru:"12 Mayıs",alt:"Doğrusu:",kw:96,b:"5 Mayıs'tan 7 gün sonra 12 Mayıs."},
-{t:"Tohum 24 Mart'ta ekildi, 23 Nisan'da çiçek açtı.",k:"problem",r:{k:"sahne",P:[["fidan",24,52,60],["cicek",74,52,62]]},S:[["Mart bitene kadar kaç gün geçti?",7],["Hepsi kaç gün sürdü?",30]],b:"24'ten 31 Mart'a 7 gün, 23 Nisan'a 23 gün daha."},
+{t:"Tohum 24 Mart'ta ekildi, 23 Nisan'da çiçek açtı.",k:"problem",r:{k:"sahne",P:[["fidan",24,52,60],["cicek",74,52,62]]},S:[["Mart bitene kadar kaç gün geçti?",7],["Toplam kaç gün sürdü?",30]],b:"24'ten 31 Mart'a 7 gün, 23 Nisan'a 23 gün daha."},
 {t:"Bir tarih yaz. Arkadaşın 1 ay 1 hafta sonrasını bulsun.",k:"kur",n:1,kw:110,et:"Yeni tarih:",b:"Önce ayı, sonra haftayı eklesin."}],{h:[152,136,246,140,104]});
 S(4,26,"zaman birimlerini çevirme",[
-{t:"Değirmen büyük birimi küçüğe çeviriyor. Boş kutuları doldur.",k:"kolon",ads:[["2 gün, saat:"],["3 saat, dakika:"],["6 hafta, gün:"]],kw:50,L:[["2 × 24",0],["3 × 60",1],["6 × 7",2]].map(([t,r])=>R=>{const x=R.x+R.w/2,y=R.y+R.h/2,q=R.h/2-2;return[0,1,2,3].map(i=>`<rect x="${x-5}" y="${y-q}" width="10" height="${q}" fill="${RK[r]}" stroke="${INK}" stroke-width="1.6" transform="rotate(${45+i*90} ${x} ${y})"/>`).join("")+`<circle cx="${x}" cy="${y}" r="5" fill="${INK}"/>`+Y(t,R.x+R.w*.14,R.y+12,16)}),cev:"48, 180, 42",b:"1 gün 24 saat, 1 saat 60 dakika, 1 hafta 7 gün."},
+{t:"Değirmen büyük birimi küçüğe çeviriyor. Boş kutuları doldur.",k:"kolon",ads:[["2 gün kaç saat?"],["3 saat kaç dakika?"],["6 hafta kaç gün?"]],kw:50,L:[["2 × 24",0],["3 × 60",1],["6 × 7",2]].map(([t,r])=>R=>{const x=R.x+R.w/2,y=R.y+R.h/2,q=R.h/2-2;return[0,1,2,3].map(i=>`<rect x="${x-5}" y="${y-q}" width="10" height="${q}" fill="${RK[r]}" stroke="${INK}" stroke-width="1.6" transform="rotate(${45+i*90} ${x} ${y})"/>`).join("")+`<circle cx="${x}" cy="${y}" r="5" fill="${INK}"/>`+Y(t,R.x+R.w*.14,R.y+12,16)}),cev:"48, 180, 42",b:"1 gün 24 saat, 1 saat 60 dakika, 1 hafta 7 gün."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:50,fs:17,L:["96 saat = ? gün","5 saat = ? dakika","4 dakika = ? saniye","2 yıl = ? ay"],cev:[4,300,240,24],b:"Küçük birime giderken çarpar, büyük birime giderken böler."},
 {t:"3 günden uzun olanları boya.",k:"boya",res:"kutu",C:3,L:["80 saat","70 saat","1 hafta","2 gün","96 saat","50 saat","72 saat","100 saat","1 gün"],dog:(q,i)=>[0,2,4,7].includes(i),b:"3 gün 72 saattir. 72 saat 3 günden uzun değil, eşittir."},
 {t:"Yanlış çevrilen satırı bul.",k:"kartyan",yay:1,L:["7 gün = 1 hafta","120 dakika = 2 saat","3 dakika = 300 saniye"],yan:2,dogru:180,alt:"Kaç saniye olmalı?",b:"3 × 60 = 180."},
@@ -3404,7 +3405,7 @@ S(4,29,"grafik ve tablo",[
 S(4,30,"iki tarih arasındaki gün sayısı",[
 {t:"Gün sayısını iki parçada bul. Mart 31 gün.",k:"zamanlar",C:2,kw:52,L:[{P:[[0,"24 Mart"],[.45,"31 Mart"],[1,"8 Nisan"]],A:[[0,.45,"?"],[.45,1,"?"]]},{P:[[0,"18 Mart"],[.5,"31 Mart"],[1,"16 Nisan"]],A:[[0,.5,"?"],[.5,1,"?"]]}],cev:"7 ve 8, 13 ve 16",b:"31 − 24 = 7. Nisanda 8 gün daha."},
 {t:"Kaç gün var? Yaz.",k:"satir",C:2,kw:56,fs:16,L:[["6 Mart'tan 20 Mart'a",14],["25 Mart'tan 3 Nisan'a",9],["10 Mart'tan 10 Nisan'a",31],["20 Nisan'dan 5 Mayıs'a",15]],b:"Nisan 30 gün: 30 − 20 = 10, 5 gün daha."},
-{t:"Ayları gün sayısıyla birleştir. Yıl 2027.",k:"esle",w:120,ws:80,sol:["mart ve nisan","nisan ve mayıs","şubat ve mart","temmuz, ağustos"],sag:["59 gün","62 gün","61 gün"],es:[2,2,0,1],b:"İki sol kutu aynı kutuya gider: 31 + 30 ve 30 + 31."},
+{t:"Ayları gün sayısıyla birleştir. İki kutu aynı sayıya gider. Yıl 2027.",k:"esle",w:120,ws:80,sol:["mart ve nisan","nisan ve mayıs","şubat ve mart","yaz tatili ayları"],sag:["59 gün","62 gün","61 gün"],es:[2,2,0,1],b:"İki sol kutu aynı kutuya gider: 31 + 30 ve 30 + 31."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,fs:14.5,L:["1 Mart'tan 31 Mart'a 30 gün var.","28 Mart'tan 4 Nisan'a 7 gün var.","20 Mart'tan 10 Nisan'a 30 gün var."],yan:2,dogru:21,alt:"Kaç gün var?",b:"31 − 20 = 11, nisanda 10 gün daha: 21."},
 {t:"Çoban 21 Mart'ta yaylaya çıktı, 22 gün kaldı.",k:"problem",kw:90,r:{k:"sahne",P:[["kuzu",26,54,64],["kuzu",70,54,64]]},S:[["Mart bitince kaç günü kalmıştı?",12],["Hangi tarihte döndü?","12 Nisan"]],b:"31 − 21 = 10, 22 − 10 = 12."},
 {t:"İki tarih yaz. Arkadaşın aradaki günü bulsun.",k:"kur",n:2,kw:100,et:"Kaç gün:",b:"Tarihler iki ayrı ayda olsun."}],{h:[156,136,244,142,104]});
@@ -3414,7 +3415,7 @@ S(4,31,"artık yıl",[
 {t:"Artık yılları boya.",k:"boya",res:"kutu",C:3,L:[2012,2014,2016,2018,2020,2021,2026,2032,2035],dog:q=>q%4===0,b:"Yalnız son iki basamağı 4'e bölmek yeter."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Artık yıl 366 gündür.","2028 artık yıldır.","2026 şubatı 29 gündür."],yan:2,dogru:28,alt:"Kaç gün olmalı?",b:"26, 4'e bölününce 2 kalır; artık yıl değil."},
 {t:"Ece 29 Şubat 2024'te doğdu. Şimdi yıl 2027.",k:"problem",kw:80,r:{k:"kart",L:["29 Şubat","2024"]},S:[["Doğum günü ilk hangi yıl yeniden takvimde olur?",2028],["O gün kaç yaşına girer?",4]],b:"2024 + 4 = 2028."},
-{t:"Bir yıl yaz. Arkadaşın artık yıl mı, bulsun.",k:"kur",n:1,kw:100,et:"Nasıl buldun:",b:"Son iki basamağı 4'e bölsün."}],{h:[142,132,254,146,104]});
+{t:"Bir yıl yaz. Arkadaşın artık yıl olup olmadığını bulsun.",k:"kur",n:1,kw:100,et:"Nasıl buldun:",b:"Son iki basamağı 4'e bölsün."}],{h:[142,132,254,146,104]});
 K.ay=1;})();
 
 /* Nisan (baraj, nehir, park, bahçe) resimleri */
@@ -3487,14 +3488,14 @@ S(1,1,"toplamada yer değiştirme",[
 {t:"Sayıların yeri değişti. Boş kutuya ne gelir?",k:"islem",C:2,L:["4 + 2 = 2 + ?","7 + 3 = ? + 7","? + 5 = 5 + 8","9 + 6 = 6 + ?"],b:"Toplamadan da bulabilir: aynı iki sayı."},
 {t:"Toplamı aynı olanları birleştir.",k:"esle",sol:["6 + 1","2 + 9","4 + 8","5 + 3"],sag:["8 + 4","3 + 5","1 + 6","9 + 2"],es:[2,3,0,1],b:"Ters sırayla yazılmış olanı arasın."},
 {t:"İki yanı eşit olmayan satırı bul.",k:"bozukislem",L:["3 + 4 = 4 + 3","8 + 2 = 2 + 8","6 + 5 = 5 + 7","9 + 1 = 1 + 9"],yan:2,dogru:6,soru:"Son sayı kaç olmalı?",kw:56,c:"6 + 5 = 5 + 6 olmalı, son sayı 6.",b:"Sağda aynı iki sayı olmalı."},
-{t:"Ali'nin sağ cebinde 9, sol cebinde 4 bilye var. Ceplerini değiştirdi.",k:"problem",r:{k:"sahne",P:[["torba",26,40,62,2],["torba",74,40,62,0]],T:[["9",26,88,20],["4",74,88,20]]},S:[["Şimdi sol cebinde kaç bilye var?",9],["Hepsi kaç bilye?",13]],b:"Yer değişti, bilye sayısı değişmedi."},
+{t:"Ali'nin sağ cebinde 9, sol cebinde 4 bilye var. Bilyelerin yerini değiştirdi.",k:"problem",r:{k:"sahne",P:[["torba",26,40,62,2],["torba",74,40,62,0]],T:[["9",26,88,20],["4",74,88,20]]},S:[["Şimdi sol cebinde kaç bilye var?",9],["Toplam kaç bilye var?",13]],b:"Yer değişti, bilye sayısı değişmedi."},
 {t:"Bir toplama yaz. Arkadaşın sayıları ters çevirip toplasın.",k:"kur",den:"? + ? = ?",et:"Tersi:",b:"İki sonuç aynı çıkmalı."}],{h:[152,136,246,142,104]});
 S(1,2,"az, çok ve eşit",[
 {t:"Her teknenin yolcularını say, yaz.",k:"say",L:[{res:"ayi",n:8,C:4},{res:"ayi",n:5,C:4},{res:"ayi",n:10,C:5},{res:"ayi",n:9,C:5}],b:"En çok yolcu hangisinde, en az hangisinde?"},
 {t:"Sayıları azdan çoğa sırala.",k:"sirayaz",kucuk:1,L:[[8,5,10],[14,9,12],[20,11,16]],b:"Önce en azı bulup üstünü çizsin."},
 {t:"Kutuya az, çok ya da eşit yaz.",k:"islem",C:1,kw:84,L:["7, 4'ten ?","9, 9'a ?","6, 11'den ?","15, 12'den ?"],cev:["çok","eşit","az","çok"],b:"İlk sayıyı ikinciyle karşılaştırsın."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["8, 6'dan çok","5, 7'den az","10, 10'a eşit","9, 13'ten çok"],yan:3,dogru:"az",soru:"Hangi söz gelmeli?",kw:60,c:"9, 13'ten az olmalı.",b:"9'dan 13'e gitmek için ileri sayılır."},
-{t:"1. sınıfta 7, 2. sınıfta 12 kitap var. Kitaplık eşit olsun isteniyor.",k:"problem",r:{k:"sahne",P:[["kitap",26,40,54,1],["kitap",74,40,54,0]],T:[["7",26,88,20],["12",74,88,20]]},S:[["Hangi sınıfın kitabı az?","1"],["Eşit olması için kaç kitap gerekir?",5]],b:"7'den 12'ye kadar saysın."},
+{t:"1. sınıfta 7, 2. sınıfta 12 kitap var. İki sınıfın kitap sayısı eşit olacak.",k:"problem",r:{k:"sahne",P:[["kitap",26,40,54,1],["kitap",74,40,54,0]],T:[["7",26,88,20],["12",74,88,20]]},S:[["Hangi sınıfın kitabı az?","1"],["Eşit olması için kaç kitap daha gerekir?",5]],b:"7'den 12'ye kadar saysın."},
 {t:"İki tabak çiz, içine elma koy. Arkadaşın çok olanı bulsun.",k:"kurciz",w:400,et:["Çok olan:"],b:"Eşit de çizebilir."}],{h:[158,132,240,140,118]});
 S(1,3,"köşeli ve köşesiz",[
 {t:"Kaç köşeli, kaç köşesiz şekil var? Say, yaz.",k:"sahne2",P:["kare","daire","ucgen","daire","kare","dikd","daire","ucgen2","daire","kare","ucgen"].map((q,i)=>[q,8+(i%6)*11,26+Math.floor(i/6)*46,38]),T:[["köşeli",78,28,17],["köşesiz",78,74,17]],Q:[[93,28,50,32],[93,74,50,32]],c:"köşeli 7, köşesiz 4",b:"Köşeye parmağıyla dokunsun, sivri mi?"},
@@ -3514,21 +3515,21 @@ S(1,5,"sıra sayıları",[
 {t:"Soldan say. Balık, ördek ve tekne kaçıncı? Yaz.",k:"sahne",P:[["kova",8,30,40,0],["kova",22,30,40,0],["balik",36,30,44,2],["kova",50,30,40,0],["ordek",64,30,42,0],["kova",78,30,40,0],["tekne",92,30,46,1]],T:[["balık",12,82,17],["ördek",46,82,17],["tekne",79,82,17]],Q:[[25,82,50,32],[59,82,50,32],[92,82,50,32]],c:"balık 3, ördek 5, tekne 7",b:"Birinci en soldaki."},
 {t:"Sıra sayılarını tamamla.",k:"sozcuk",L:[["1.","2.","?3.","4.","?5."],["8.","?9.","10.","11.","?12."]],b:"Noktayı koymayı unutmasın: 3. demek üçüncü demek."},
 {t:"Baştan 4. kovayı ve sondan 2. kovayı boya.",k:"sahne2",P:[0,1,2,3,4,5,6,7].map(i=>["kova",12.5+(i%4)*25,30+Math.floor(i/4)*42,46,"#fff"]),T:[["baş",4,8,14],["son",95,92,14]],c:"4. ve 7. kova boyanır.",b:"Üst satırda 1, 2, 3, 4; alt satırda 5, 6, 7, 8."},
-{t:"Yanlış olan satırı bul. Sıra: Ada, Can, Nil, Ela.",k:"bozukislem",L:["Ada birinci","Nil üçüncü","Can dördüncü","Ela sonuncu"],yan:2,dogru:"2.",soru:"Can kaçıncı?",kw:56,c:"Can ikinci olmalı.",b:"Adları parmaklarına koyarak saysın."},
+{t:"Yanlış olan satırı bul. Sıra: Ada, Can, Nil, Ela.",k:"bozukislem",L:["Ada birinci","Nil üçüncü","Can dördüncü","Ela sonuncu"],yan:2,dogru:"2.",soru:"Doğrusu ne olmalı?",kw:56,c:"Can ikinci olmalı.",b:"Adları parmaklarına koyarak saysın."},
 {t:"Trende 9 vagon var. Yemek vagonu 6. sırada.",k:"problem",r:{k:"sahne",P:[["vagon",20,54,62,1],["vagon",50,54,62,2],["vagon",80,54,62,3]]},S:[["Önünde kaç vagon var?",5],["Arkasında kaç vagon var?",3]],b:"5 vagon, yemek vagonu, 3 vagon: hepsi 9."},
-{t:"Bir sıra çiz, birine yıldız koy. Arkadaşın kaçıncı, bulsun.",k:"kurciz",w:400,et:["Baştan:","Sondan:"],b:"İki uçtan sayınca sayı değişebilir."}],{h:[154,132,250,138,120]});
+{t:"Bir sıra çiz, birine yıldız koy. Arkadaşın kaçıncı olduğunu bulsun.",k:"kurciz",w:400,et:["Baştan:","Sondan:"],b:"İki uçtan sayınca sayı değişebilir."}],{h:[154,132,250,138,120]});
 S(1,6,"geometrik şekiller",[
 {t:"Her kutuda kaç kare var? Say, yaz.",k:"obeksay",ne:"kare",L:[["kare","ucgen","kare","daire","dikd","kare"],["daire","kare","ucgen","ucgen2","kare","dikd"],["kare","dikd","kare","kare","daire","kare"],["ucgen","daire","dikd","kare","ucgen2","daire"]],b:"Dikdörtgenin iki kenarı uzundur, kare değildir."},
 {t:"Köşelerini ve kenarlarını say, yaz.",k:"kosekenar",L:[["kare",4],["ucgen",3],["dikd",4],["ucgen2",3]],b:"Başladığı köşeye işaret koysun."},
 {t:"Üçgenleri boya.",k:"sekilboya",ne:"ucgen",ad:"üçgen",C:4,L:["ucgen","kare","daire","ucgen2","dikd","ucgen3","kare","daire","ucgen4","dikd","ucgen","kare"],b:"Ters duran üçgen de üçgendir."},
 {t:"Adı yanlış yazılan şekli bul.",k:"bozuksatir",L:[{f:F.sira(["daire"],46),y:"daire"},{f:F.sira(["dikd"],50),y:"kare"},{f:F.sira(["ucgen"],46),y:"üçgen"}],yan:1,dogru:"dikdörtgen",soru:"Doğru adı:",kw:110,b:"Karşılıklı kenarlarına baksın: iki uzun, iki kısa."},
-{t:"Resimde 1 üçgen, 2 kare, 3 daire var.",k:"problem",r:{k:"sahne",P:[["ucgen",30,26,40],["kare",58,28,36],["kare",80,28,36],["daire",24,74,34],["daire",50,74,34],["daire",76,74,34]]},S:[["Hepsi kaç şekil?",6],["Köşesi olan kaç şekil var?",3]],b:"Dairenin köşesi yoktur."},
+{t:"Resimde 1 üçgen, 2 kare, 3 daire var.",k:"problem",r:{k:"sahne",P:[["ucgen",30,26,40],["kare",58,28,36],["kare",80,28,36],["daire",24,74,34],["daire",50,74,34],["daire",76,74,34]]},S:[["Toplam kaç şekil var?",6],["Köşesi olan kaç şekil var?",3]],b:"Dairenin köşesi yoktur."},
 {t:"Şekillerle bir ev çiz. Arkadaşın şekilleri saysın.",k:"kurciz",w:400,et:["Üçgen:","Kare:"],b:"Çatı üçgen, pencere kare olabilir."}],{h:[160,148,230,138,118]});
 S(1,7,"sayma ve karşılaştırma",[
 {t:"Balıkları renklerine göre say, yaz.",k:"sahne",P:[[0,2,1,2,0,2],[2,1,0,1,2,2],[1,2,1,1,0,2]].flatMap((r,j)=>r.map((c,i)=>["balik",7+i*10,18+j*32,38,c])),T:[["sarı",72,18,16],["turuncu",72,50,16],["mavi",72,82,16]],Q:[[91,18,50,30],[91,50,50,30],[91,82,50,30]],c:"sarı 4, turuncu 8, mavi 6",b:"Saydığının üstüne çizgi koysun."},
 {t:"Kaç fazla? Yaz.",k:"islem",C:2,L:["8, 5'ten ? fazla","6, 4'ten ? fazla","10, 7'den ? fazla","9, 3'ten ? fazla"],cev:[3,2,3,6],b:"Küçük sayıdan büyük sayıya kadar saysın."},
 {t:"Sayı kadar kare boya.",k:"grafciz",L:[["ordek",0,"7 ördek var.",7],["kurbaga",3,"Kurbağalar 5 tane.",5],["balik",1,"Balıklar 9 tane.",9]],b:"Sol baştan, boşluk bırakmadan boyasın."},
-{t:"Sayılar: 6 top, 4 araba, 9 ayıcık. Yanlış satırı bul.",k:"bozukislem",L:["En çok ayıcık var.","En az araba var.","Toplar arabalardan 3 fazla."],yan:2,dogru:2,soru:"Kaç fazla olmalı?",kw:56,c:"6, 4'ten 2 fazladır.",b:"4'ten 6'ya kadar saysın: 5, 6."},
+{t:"Sayılar: 6 top, 4 araba, 9 ayıcık. Yanlış satırı bul.",k:"bozukislem",L:["En çok ayıcık var.","En az araba var.","Toplar arabalardan 3 fazla."],yan:2,dogru:2,soru:"Doğrusu kaç?",kw:56,c:"6, 4'ten 2 fazladır.",b:"4'ten 6'ya kadar saysın: 5, 6."},
 {t:"Gölde 7 kırmızı, 4 mavi tekne var. 2 mavi tekne daha geldi.",k:"problem",r:{k:"sahne",P:[["tekne",26,44,64,2],["tekne",74,44,64,1]],T:[["7",26,90,18],["4 + 2",74,90,18]]},S:[["Şimdi kaç mavi tekne var?",6],["Kırmızılar kaç fazla?",1]],b:"7 ile 6'yı karşılaştırsın."},
 {t:"Üç çeşit oyuncağını say. Arkadaşın en çok olanı bulsun.",k:"kur",n:3,et:"En çok:",b:"Oyuncakların adını kutuların üstüne yazabilir."}],{h:[166,132,238,142,104]});
 S(1,8,"sayı ailesi",[
@@ -3546,9 +3547,9 @@ S(1,9,"sayıya uyan çokluk",[
 {t:"Gölde 8 ördek var. Dürbünle 5 tanesi görünüyor. Kalanlar sazlıkta.",k:"problem",r:{k:"esya",L:[{res:"ordek",n:5,C:3}],s:44},S:[["Sazlıkta kaç ördek var?",3],["1 ördek daha gelirse kaç ördek olur?",9]],b:"5'ten 8'e kadar saysın."},
 {t:"Bir sayı yaz, o kadar damla çiz. Arkadaşın saysın.",k:"kurciz",w:400,et:["Sayım:"],b:"Beşerli çizerse saymak kolaylaşır."}],{h:[164,130,248,136,118]});
 S(1,10,"terazi ile eşitleme",[
-{t:"Terazi dengede. Her şey kaç küp ağırlığında? Say, yaz.",k:"denge",L:[["elma",4,0],["topu",6,0],["kitap",8,0],["ayi",5,0]],b:"Denge, iki yan eşit ağır demektir."},
+{t:"Terazi dengede. Her eşya kaç bilye ağırlığında? Say, yaz.",k:"denge",L:[["elma",4,0],["topu",6,0],["kitap",8,0],["ayi",5,0]],b:"Denge, iki yan eşit ağır demektir."},
 {t:"Teraziler dengede. Boş kutuya hangi sayı gelir?",k:"teraziler",L:[["9","5 + ?"],["? + 3","10"],["4 + 4","6 + ?"]],b:"Önce tamamı belli olan yanı bulsun."},
-{t:"Kanonun iki ucu eşit olsun. Yükleri birleştir.",k:"esle",sol:["7","4 + 1","6 + 6","9"],sag:["12","5 + 4","3 + 4","5"],es:[2,3,0,1],b:"Önce iki yanı ayrı ayrı hesaplasın."},
+{t:"Birbirine eşit olan yükleri birleştir.",k:"esle",sol:["7","4 + 1","6 + 6","9"],sag:["12","5 + 4","3 + 4","5"],es:[2,3,0,1],b:"Önce iki yanı ayrı ayrı hesaplasın."},
 {t:"Dengede olmayan satırı bul.",k:"bozukislem",L:["6 + 2 = 4 + 4","10 = 7 + 3","5 + 5 = 8 + 1","9 + 3 = 6 + 6"],yan:2,dogru:2,soru:"Son sayı kaç olmalı?",kw:56,c:"5 + 5 = 8 + 2 olmalı, son sayı 2.",b:"Sağ yan 9 etmiş, sol yan 10."},
 {t:"Bir poşette 8 elma, ötekinde 4 elma var.",k:"problem",r:{k:"sahne",P:[["torba",26,40,62,0],["torba",74,40,62,1]],T:[["8",26,88,20],["4",74,88,20]]},S:[["Eşit olması için kaç elma geçmeli?",2],["O zaman her poşette kaç elma olur?",6]],b:"Birer birer taşısın: 7 ve 5, 6 ve 6."},
 {t:"Terazinin iki yanına eşit iki toplama yaz.",k:"kur",den:"? + ? = ? + ?",kw:52,et:"İkisi de:",b:"İki yanın sonucu aynı olmalı."}],{h:[168,146,234,138,104]});
@@ -3557,10 +3558,10 @@ S(1,11,"onluk ve birlik",[
 {t:"Boş kutuları doldur.",k:"islem",C:2,L:["10 + 4 = ?","10 + ? = 18","? + 6 = 16","10 + 10 = ?"],b:"10'un yanına birlikler gelir."},
 {t:"Sayıyı onluk ve birlikle birleştir.",k:"esle",w:70,ws:146,sol:["12","15","19","11"],sag:["1 onluk 9 birlik","1 onluk 2 birlik","1 onluk 1 birlik","1 onluk 5 birlik"],es:[1,3,0,2],b:"Sağdaki rakam birliktir."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["1 onluk 4 birlik: 14","1 onluk 7 birlik: 17","2 onluk 0 birlik: 20","1 onluk 6 birlik: 7"],yan:3,dogru:16,soru:"Doğrusu kaç?",kw:56,c:"1 onluk 6 birlik 16 eder.",b:"1 onluk 1 değil, 10'dur."},
-{t:"Nehre 10 taşlık bir yol ve 5 tek taş kondu.",k:"problem",r:{k:"sahne",f:(R,X,V)=>kut(X(50),V(28),R.w*.86,26,{f:"#cfd6e2"})+Y("10 taş",X(50),V(28),17),P:[0,1,2,3,4].map(i=>["tas",18+i*16,74,32])},S:[["Hepsi kaç taş?",15],["18 taş için kaç taş daha gerekir?",3]],b:"15'ten 18'e kadar saysın."},
+{t:"Nehre 10 taşlık bir yol ve 5 tek taş kondu.",k:"problem",r:{k:"sahne",f:(R,X,V)=>kut(X(50),V(28),R.w*.86,26,{f:"#cfd6e2"})+Y("10 taş",X(50),V(28),17),P:[0,1,2,3,4].map(i=>["tas",18+i*16,74,32])},S:[["Toplam kaç taş var?",15],["18 taş için kaç taş daha gerekir?",3]],b:"15'ten 18'e kadar saysın."},
 {t:"10 ile 20 arasında bir sayı yaz. Arkadaşın onluğunu, birliğini söylesin.",k:"kur",den:"? = 10 + ?",et:"Birliği:",b:"Sağdaki rakam birlik olur."}],{h:[164,134,238,142,104]});
 S(1,12,"ikişer eşleme",[
-{t:"Ayıcıkları ikişer say. Eşi olmayan var mı, yaz.",k:"sahne",P:[...[0,1,2,3,4,5,6].map(i=>["ayi",5+(i%4)*9,26+Math.floor(i/4)*46,40]),...[0,1,2,3,4,5,6,7].map(i=>["ayi",56+(i%4)*9,26+Math.floor(i/4)*46,40])],T:[["eşsiz",43,40,16],["eşsiz",94,40,16]],Q:[[43,66,50,34],[94,66,50,34]],c:"1 eşsiz, 0 eşsiz",b:"İkişer halkaya alsın, dışarıda kalan eşsizdir."},
+{t:"Ayıcıkları ikişer eşle. Kaç ayıcık eşsiz kaldı?",k:"sahne",P:[...[0,1,2,3,4,5,6].map(i=>["ayi",5+(i%4)*9,26+Math.floor(i/4)*46,40]),...[0,1,2,3,4,5,6,7].map(i=>["ayi",56+(i%4)*9,26+Math.floor(i/4)*46,40])],T:[["eşsiz",43,40,16],["eşsiz",94,40,16]],Q:[[43,66,50,34],[94,66,50,34]],c:"1 eşsiz, 0 eşsiz",b:"İkişer halkaya alsın, dışarıda kalan eşsizdir."},
 {t:"İkişer say, boş taşlara yaz.",k:"yol",L:[2,4,6,8,10,12,14,16],bos:[2,4,5,7],b:"Her adımda 2 ekler."},
 {t:"Topları ikişer halkaya al. Kaç çift var?",k:"halka",n:12,her:2,res:"topu",C:4,kutu:"Kaç çift?",s:44,c:"6 çift",b:"Dışarıda top kalmamalı. 6 çift çıkmalı."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["8 ayıcık: 4 çift","10 ayıcık: 5 çift","7 ayıcık: 3 çift, 1 eşsiz","9 ayıcık: 5 çift"],yan:3,dogru:4,soru:"Kaç çift olmalı?",kw:56,c:"9 ayıcık: 4 çift, 1 eşsiz.",b:"4 çift 8 eder, 1 ayıcık artar."},
@@ -3597,11 +3598,11 @@ S(1,16,"bütün ve yarım",[
 {t:"Bütün kekleri çiz. Yarımlar ikişer birleşiyor.",k:"ciz",f:(R,X,V)=>[2,4,6].map((n,i)=>F.butun(0,n)(X(24),V(16+i*33),R.w*.44,40)).join(""),Z:[[50,4,50,96]],c:"1, 2 ve 3 bütün çizilir.",b:"Her iki yarım için bir yuvarlak çizsin."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["2 yarım: 1 bütün","4 yarım: 2 bütün","1 bütün: 2 yarım","6 yarım: 4 bütün"],yan:3,dogru:3,soru:"Kaç bütün olmalı?",kw:56,c:"6 yarım 3 bütün eder.",b:"İki, iki, iki: üç çift."},
 {t:"Nil'in 3 simidi var. Her simidi ikiye böldü.",k:"problem",r:{k:"sahne",P:[["simit",20,50,50,0],["simit",50,50,50,0],["simit",80,50,50,0]]},S:[["Kaç yarım simit oldu?",6],["4 arkadaşına birer yarım verdi. Kaç yarım kaldı?",2]],b:"2, 4, 6 diye saysın."},
-{t:"Bütün ve yarım elmalar çiz. Arkadaşın kaç bütün ettiğini bulsun.",k:"kurciz",w:400,et:["Hepsi:"],b:"Yarım sayısı çift olursa artan kalmaz."}],{h:[158,134,250,138,118]});
+{t:"Bütün ve yarım elmalar çiz. Arkadaşın kaç bütün ettiğini bulsun.",k:"kurciz",w:400,et:["Kaç bütün:"],b:"Yarım sayısı çift olursa artan kalmaz."}],{h:[158,134,250,138,118]});
 S(1,17,"uzunluk ölçme",[
 {t:"Bir küp bir birim. Boylarını say, yaz.",k:"boylar",L:[6,9,4,8],bir:"küp",b:"Küpleri parmağıyla tek tek saysın."},
 {t:"Ölçüleri karşılaştır. Farkı yaz.",k:"islem",C:2,kw:50,L:["9 küp, 6 küp: ? fark","12 küp, 8 küp: ? fark","7 küp, 7 küp: ? fark","15 küp, 10 küp: ? fark"],cev:[3,4,0,5],b:"Kısadan uzuna kadar saysın."},
-{t:"Yazan boy kadar kare boya.",k:"grafciz",L:[["kalem",1,"Kalem 5 küp.",5],["kitap",3,"Kitap, kalemden 2 uzun.",7],["sise",0,"Şişe, kitaptan 1 uzun.",8]],b:"Önce kitabın boyunu bulsun: 5, 6, 7."},
+{t:"Yazan boy kadar kare boya.",k:"grafciz",L:[["kalem",1,"Kalem 5 küp.",5],["kitap",3,"Kitap, kalemden 2 küp uzun.",7],["sise",0,"Şişe, kitaptan 1 küp uzun.",8]],b:"Önce kitabın boyunu bulsun: 5, 6, 7."},
 {t:"Yanlış ölçülen eşyayı bul.",k:"bozukresim",C:1,L:[5,7,6].map((n,i)=>({o:{f:(x,y,w,h)=>[...Array(n)].map((_,j)=>kut(x+(j-(n-1)/2)*24,y,24,22,{r:0,k:1.6,f:["#ffc35c","#8fd0f0","#ff9e7a"][i]})).join("")},y:["5 küp","8 küp","6 küp"][i]})),yan:1,dogru:7,c:"2. ölçü yanlış, 7 küp olmalı.",b:"Küpleri yeniden saysın."},
 {t:"Kaydırak 11 küp boyunda. Ada 7 küp dizdi.",k:"problem",r:{k:"sahne",f:(R,X,V)=>[...Array(7)].map((_,j)=>kut(X(50)+(j-3)*24,V(60),24,24,{r:0,k:1.8,f:"#ffc35c"})).join(""),T:[["7 küp",50,24,18]]},S:[["Kaç küp daha dizmeli?",4],["Kaydıraktan 2 küp uzun dizse kaç küp olur?",13]],b:"7'den 11'e kadar saysın."},
 {t:"Bir eşyayı parmağınla ölç, yaz. Arkadaşın da ölçsün.",k:"kur",n:0,et:"Benim ölçüm:",sat2:"Onun ölçüsü:",c:"Parmaklar farklı olduğu için sonuç değişebilir.",b:"Ölçüler neden farklı çıktı, konuşun."}],{h:[156,132,250,138,136]});
@@ -3616,8 +3617,8 @@ S(1,19,"10'u oluşturan sayılar",[
 {t:"10 yer var. Boş yerleri say, yaz.",k:"onbosy",L:[6,8,3,5],b:"Dolu yerleri değil, boş yerleri saysın."},
 {t:"10'a tamamla.",k:"islem",C:3,L:["7 + ? = 10","4 + ? = 10","? + 9 = 10","? + 5 = 10","2 + ? = 10","10 + ? = 10"],b:"İki elinin parmaklarını kullanabilir."},
 {t:"Toplamı 10 olan kartları birleştir.",k:"esle",sol:["1","6","3","8"],sag:["4","2","9","7"],es:[2,0,3,1],b:"6'dan sonra 7, 8, 9, 10: 4 tane."},
-{t:"Toplamı 10 olmayan satırı bul.",k:"bozukislem",L:["7 + 3","5 + 5","6 + 3","9 + 1"],yan:2,dogru:4,soru:"6'ya kaç eklenmeli?",kw:56,c:"6 + 3 = 9 eder. 6 + 4 = 10 olmalı.",b:"Her satırı toplasın."},
-{t:"10 kişilik çardakta 3 çocuk oturuyor. 4 çocuk daha geldi.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5,6].map(i=>["semsiye",14+(i%4)*24,28+Math.floor(i/4)*46,42,i<3?2:1]).map(q=>[q[1]<999&&q[4]===2?"kiz":"erkek",q[1],q[2],46])},S:[["Şimdi kaç çocuk var?",7],["Kaç yer boş kaldı?",3]],b:"Resimdeki çocukları birlikte sayın."},
+{t:"Toplamı 10 olmayan satırı bul.",k:"bozukislem",L:["7 + 3","5 + 5","6 + 3","9 + 1"],yan:2,dogru:4,soru:"İkinci sayı kaç olmalı?",kw:56,c:"6 + 3 = 9 eder. 6 + 4 = 10 olmalı.",b:"Her satırı toplasın."},
+{t:"10 kişilik çardakta 3 çocuk oturuyor. 4 çocuk daha geldi.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5,6].map(i=>["semsiye",14+(i%4)*24,28+Math.floor(i/4)*46,42,i<3?2:1]).map(q=>[q[1]<999&&q[4]===2?"kiz":"erkek",q[1],q[2],40])},S:[["Şimdi kaç çocuk var?",7],["Kaç yer boş kaldı?",3]],b:"Resimdeki çocukları birlikte sayın."},
 {t:"10'u iki parçaya ayır. Arkadaşın başka yol bulsun.",k:"kur",den:"10 = ? + ?",et:"Başka yol:",b:"Yolları alt alta yazınca sıra görünür."}],{h:[156,138,240,142,104]});
 S(1,20,"sayı doğrusu",[
 {t:"Seksek çizgisinde boş kutulara gelen sayıları yaz.",k:"dogru",a:0,son:12,adim:1,bos:[3,6,9,11],b:"Çizgileri birer birer saysın."},
@@ -3629,8 +3630,8 @@ S(1,20,"sayı doğrusu",[
 S(1,21,"eksik toplananı bulma",[
 {t:"Üstte hepsi yazıyor. Eksik parçayı yaz.",k:"ucgen",L:[[8,5,"?"],[13,7,"?"],[11,"?",6],[15,"?",9]],b:"Alttan üste kadar saysın."},
 {t:"Boş kutuları doldur.",k:"islem",C:3,L:["5 + ? = 8","7 + ? = 13","? + 6 = 14","9 + ? = 12","? + 8 = 16","4 + ? = 11"],b:"Çıkarma yaparak da bulur."},
-{t:"Eksik sayıyı birleştir.",k:"esle",w:130,ws:70,sol:["6 + ? = 9","? + 7 = 12","8 + ? = 14","? + 9 = 13"],sag:["4","6","3","5"],es:[2,3,1,0],b:"Bulduğunu yerine koyup denesin."},
-{t:"Yanlış tamamlanan satırı bul.",k:"bozukislem",L:["4 + 5 = 9","7 + 4 = 12","6 + 8 = 14","9 + 6 = 15"],yan:1,dogru:5,soru:"7'ye kaç eklenmeli?",kw:56,c:"7 + 5 = 12 olmalı.",b:"8, 9, 10, 11, 12: 5 tane."},
+{t:"Her işlemi eksik sayısıyla birleştir.",k:"esle",w:130,ws:70,sol:["6 + ? = 9","? + 7 = 12","8 + ? = 14","? + 9 = 13"],sag:["4","6","3","5"],es:[2,3,1,0],b:"Bulduğunu yerine koyup denesin."},
+{t:"Yanlış tamamlanan satırı bul.",k:"bozukislem",L:["4 + 5 = 9","7 + 4 = 12","6 + 8 = 14","9 + 6 = 15"],yan:1,dogru:5,soru:"İkinci sayı kaç olmalı?",kw:56,c:"7 + 5 = 12 olmalı.",b:"8, 9, 10, 11, 12: 5 tane."},
 {t:"Otobüste 6 yolcu vardı. Durakta binenlerle 11 yolcu oldu.",k:"problem",r:{k:"serit",par:[["6",6],["?",5]],ust:"11"},S:[["Durakta kaç yolcu bindi?",5],["4 yolcu inerse kaç yolcu kalır?",7]],b:"6'dan 11'e, sonra 11'den geri."},
 {t:"Bir toplama yaz, ortadaki sayıyı boş bırak. Arkadaşın bulsun.",k:"kur",den:"? + ? = ?",et:"Bulduğu:",b:"Toplam ilk sayıdan büyük olmalı."}],{h:[158,140,240,142,104]});
 S(1,22,"geri sayarak çıkarma",[
@@ -3643,8 +3644,8 @@ S(1,22,"geri sayarak çıkarma",[
 S(1,23,"toplamı kontrol etme",[
 {t:"Bayram balonlarını birlikte say, yaz.",k:"ikiz",L:[[3,4,"ucanb"],[5,2,"ucanb"],[4,4,"ucanb"],[6,3,"ucanb"]],b:"23 Nisan için evdeki süsleri de sayabilirsiniz."},
 {t:"Topla, yaz.",k:"islem",C:3,L:["1 + 7 = ?","6 + 2 = ?","4 + 5 = ?","3 + 3 = ?","8 + 2 = ?","0 + 9 = ?"],b:"Bütün toplamlar 10 ya da daha az."},
-{t:"Aynı toplamı veren ipleri birleştir.",k:"esle",sol:["1 + 5","4 + 6","2 + 5","7 + 2"],sag:["6 + 3","3 + 4","2 + 4","9 + 1"],es:[2,3,1,0],b:"Toplamlar: 6, 10, 7, 9."},
-{t:"Toplamı yanlış yazılan ipi bul.",k:"bozukislem",L:["2 + 6 = 8","5 + 4 = 9","3 + 4 = 6","7 + 1 = 8"],b:"3'ten sonra 4 sayı daha saysın."},
+{t:"Toplamı aynı olan kutuları birleştir.",k:"esle",sol:["1 + 5","4 + 6","2 + 5","7 + 2"],sag:["6 + 3","3 + 4","2 + 4","9 + 1"],es:[2,3,1,0],b:"Toplamlar: 6, 10, 7, 9."},
+{t:"Toplamı yanlış yazılan satırı bul.",k:"bozukislem",L:["2 + 6 = 8","5 + 4 = 9","3 + 4 = 6","7 + 1 = 8"],b:"3'ten sonra 4 sayı daha saysın."},
 {t:"Gösteride önce 5, sonra 4 çocuk dans etti.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5,6,7,8].map(i=>["kiz",i<5?10+i*20:18+(i-5)*20,i<5?26:76,46])},S:[["Kaç çocuk dans etti?",9],["10 olması için kaç çocuk daha gerekir?",1]],b:"5'in üstüne 4 saysın."},
 {t:"Üç toplama yaz, biri yanlış olsun. Arkadaşın yanlışı bulsun.",k:"kur",n:0,et:"İşlemlerim:",sat2:"Yanlış olan:",c:"Toplamı tutmayan işlem yanlıştır.",b:"Doğruları önce kendisi kontrol etsin."}],{h:[152,136,240,142,136]});
 S(1,24,"eş sayıları toplama",[
@@ -3659,14 +3660,14 @@ S(1,25,"gruplayarak sayma",[
 {t:"Beşer say, boş taşlara yaz.",k:"yol",L:[0,5,10,15,20],bos:[1,3],b:"Bir elin parmakları 5 eder."},
 {t:"Kelebekleri 5'erli halkaya al. Kaç halka oldu?",k:"halka",n:15,her:5,res:"kelebek",C:5,kutu:"Kaç halka?",s:40,b:"Her halkada tam 5 kelebek olmalı."},
 {t:"Yanlış sayılan satırı bul.",k:"bozukislem",L:["2 tane 5'li, 3 tek: 13","3 tane 5'li: 15","1 tane 5'li, 4 tek: 9","3 tane 5'li, 2 tek: 5"],yan:3,dogru:17,soru:"Doğrusu kaç?",kw:56,c:"15 ile 2, 17 eder.",b:"3 tane 5'li 15'tir, 3 değil."},
-{t:"Kutuda 5'erli 2 sıra düğme, 4 tane de tek düğme var.",k:"problem",r:{k:"esya",L:[{res:"daire",n:14,C:5}],s:34},S:[["Hepsi kaç düğme?",14],["1 düğme daha gelirse kaç sıra dolar?",3]],b:"15 olunca üç sıra tam dolar."},
-{t:"Bir avuç fasulye al. Arkadaşın 5'erli gruplayıp saysın.",k:"kur",n:0,et:"5'li grup:",sat2:"Hepsi:",c:"Beşerli gruplar ve kalanlar toplanır.",b:"20'yi geçmeyecek kadar alsın."}],{h:[168,124,246,140,136]});
+{t:"Kutuda 5'erli 2 sıra düğme, 4 tane de tek düğme var.",k:"problem",r:{k:"esya",L:[{res:"daire",n:14,C:5}],s:34},S:[["Toplam kaç düğme var?",14],["1 düğme daha gelirse kaç sıra dolar?",3]],b:"15 olunca üç sıra tam dolar."},
+{t:"Bir avuç fasulye al. Arkadaşın 5'erli gruplayıp saysın.",k:"kur",n:0,et:"5'li grup:",sat2:"Toplam:",c:"Beşerli gruplar ve kalanlar toplanır.",b:"20'yi geçmeyecek kadar alsın."}],{h:[168,124,246,140,136]});
 S(1,26,"ikişer ve beşer sayma",[
 {t:"Taşlardaki sayılar 2'şer artıyor. Boş taşlara yaz.",k:"yol",L:[2,4,6,8,10,12,14,16],bos:[2,4,6],b:"Her adımda 2 eklesin."},
 {t:"Kuralı bul, sayıları tamamla.",k:"sozcuk",L:[["5","10","?15","20"],["20","18","?16","14"],["1","3","5","?7"]],b:"Yan yana iki sayı arasında kaç var?"},
 {t:"2'şer sayınca söylenen sayıları boya.",k:"boya",res:"kutu",C:3,L:[4,7,10,13,16,9,12,18,15],dog:q=>q%2===0,b:"0'dan başlayıp 2, 4, 6 diye saysın."},
 {t:"2'şer artıyor. Sırayı bozan sayıyı bul.",k:"bozuk",res:"damla",L:[4,6,8,9,12,14],yan:3,dogru:10,b:"8'den sonra 10 gelir."},
-{t:"Sokakta evler 1, 3, 5, 7 diye gidiyor.",k:"problem",r:{k:"sahne",P:[["kumes",20,40,50],["kumes",50,40,50],["kumes",80,40,50]],T:[["1",20,90,18],["3",50,90,18],["5",80,90,18]]},S:[["5. evin numarası kaç?",9],["13 numaralı evden sonra kaç gelir?",15]],b:"Numaralar ikişer artıyor."},
+{t:"Sokakta evler 1, 3, 5, 7 diye gidiyor.",k:"problem",r:{k:"sahne",P:[["kumes",20,40,50],["kumes",50,40,50],["kumes",80,40,50]],T:[["1",20,90,18],["3",50,90,18],["5",80,90,18]]},S:[["5. evin numarası kaç?",9],["13 numaralı evden sonra hangi numara gelir?",15]],b:"Numaralar ikişer artıyor."},
 {t:"Bir kural seç, dört sayı yaz. Arkadaşın beşinciyi bulsun.",k:"kur",n:4,et:"Beşinci:",b:"Artış hep aynı mı?"}],{h:[150,142,240,140,104]});
 S(1,27,"10'a tamamlayarak toplama",[
 {t:"Arıları say. Önce 10 dolsun, artanı ekle. Toplamı yaz.",k:"ikiz",L:[[9,4,"ari"],[8,5,"ari"],[7,6,"ari"],[9,7,"ari"]],b:"9'un yanına 1 gelirse 10 olur, 3 artar."},
@@ -3680,21 +3681,21 @@ S(1,28,"paraları sayma",[
 {t:"Kaç lira eder? Yaz.",k:"islem",C:2,kw:52,L:["5 + 5 + 1 = ?","10 + 5 + 2 = ?","10 + 1 + 1 = ?","10 + 5 + 5 = ?"],b:"5 ile 5, 10 eder."},
 {t:"Çiçeğin parasını tam ver. Verdiğin paraları yuvarlak içine al.",k:"parasec",L:[["7 TL",[5,1,10,1],"5 + 1 + 1"],["15 TL",[10,5,1,20],"10 + 5"],["12 TL",[10,1,5,1],"10 + 1 + 1"]],s:32,b:"En büyük uygun paradan başlasın."},
 {t:"Yanlış sayılan parayı bul.",k:"bozukresim",C:2,L:[{o:P([5,1,1],32),y:"7 TL"},{o:P([10,5],32),y:"15 TL"},{o:P([5,5,1],32),y:"10 TL"},{o:P([10,1],32),y:"11 TL"}],yan:2,dogru:"11 TL",c:"3. para yanlış, 11 TL olmalı.",b:"5, 10, 11 diye saysın."},
-{t:"Lale 8 lira, papatya 6 lira. Ela'nın 20 lirası var.",k:"problem",r:{k:"sahne",P:[["lale",26,42,60],["cicek",74,42,60,0]],T:[["8 TL",26,92,17],["6 TL",74,92,17]]},S:[["İkisi kaç lira?",14],["Ela'nın kaç lirası kalır?",6]],b:"14'ten 20'ye kadar saysın."},
+{t:"Lale 8 lira, papatya 6 lira. Ela'nın 20 lirası var.",k:"problem",r:{k:"sahne",P:[["lale",26,42,60],["cicek",74,42,60,0]],T:[["8 TL",26,92,17],["6 TL",74,92,17]]},S:[["İkisi toplam kaç lira?",14],["Ela ikisini de alırsa kaç lirası kalır?",6]],b:"14'ten 20'ye kadar saysın."},
 {t:"Bir çiçek çiz, fiyatını yaz. Arkadaşın paraları seçsin.",k:"kurciz",w:380,et:["Paralar:"],b:"1, 5, 10 ve 20 lira kullansın."}],{h:[150,134,254,140,118]});
 S(1,29,"onluk ve birlik",[
 {t:"Bir çubuk 10 fide. Fideleri say, sayıyı yaz.",k:"onluk",L:[12,17,14],b:"10'dan sonra tekleri üstüne saysın."},
 {t:"Onluk ve birlikleri yaz.",k:"islem",C:2,kw:46,L:["16 = 1 onluk ? birlik","13 = 1 onluk ? birlik","20 = ? onluk 0 birlik","18 = 1 onluk ? birlik"],cev:[6,3,2,8],b:"Soldaki rakam onluğu gösterir."},
 {t:"Sayıyı işlemiyle birleştir.",k:"esle",sol:["15","11","19","14"],sag:["10 + 9","10 + 4","10 + 5","10 + 1"],es:[2,3,0,1],b:"10'un yanındaki sayı birliktir."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["12: 1 onluk 2 birlik","17: 1 onluk 7 birlik","15: 5 onluk 1 birlik","20: 2 onluk 0 birlik"],yan:2,dogru:1,soru:"15'te kaç onluk var?",kw:56,c:"15, 1 onluk 5 birliktir.",b:"Soldaki rakam onluk, sağdaki birlik."},
-{t:"Bir tepside 10 saksı var. Yanında 3 saksı daha duruyor.",k:"problem",r:{k:"esya",L:[{res:"saksi",n:13,C:5}],s:34},S:[["Hepsi kaç saksı?",13],["2 tepsi dolması için kaç saksı gerekir?",7]],b:"2 tepsi 20 saksı eder."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["12: 1 onluk 2 birlik","17: 1 onluk 7 birlik","15: 5 onluk 1 birlik","20: 2 onluk 0 birlik"],yan:2,dogru:1,soru:"Doğrusu kaç onluk?",kw:56,c:"15, 1 onluk 5 birliktir.",b:"Soldaki rakam onluk, sağdaki birlik."},
+{t:"Bir tepside 10 saksı var. Yanında 3 saksı daha duruyor.",k:"problem",r:{k:"esya",L:[{res:"saksi",n:13,C:5}],s:34},S:[["Toplam kaç saksı var?",13],["2 tepsi dolması için kaç saksı daha gerekir?",7]],b:"2 tepsi 20 saksı eder."},
 {t:"Onluk ve birlik söyle. Arkadaşın sayıyı yazsın.",k:"kur",den:"? onluk ? birlik",kw:50,et:"Sayı:",b:"Sayı 20'yi geçmesin."}],{h:[162,134,240,142,104]});
 S(1,30,"tahmin etme ve sayma",[
 {t:"Önce tahmin et, sonra say. Saydığını yaz.",k:"say",L:[{res:"damla",n:9,C:5},{res:"damla",n:14,C:5},{res:"damla",n:19,C:5},{res:"damla",n:11,C:5}],b:"Tahminini söyledikten sonra saysın."},
 {t:"Hangi sayıya yakın: 5, 10, 15 ya da 20?",k:"islem",C:2,kw:52,L:["9 damla: ?","16 damla: ?","19 damla: ?","4 damla: ?"],cev:[10,15,20,5],b:"16, 15'e 1 adım, 20'ye 4 adım uzak."},
 {t:"10'dan en çok 2 adım uzak sayıları boya.",k:"boya",res:"kutu",C:3,L:[9,3,11,18,10,20,8,2,12],dog:q=>q>7&&q<13,b:"10'dan en çok 2 adım uzak olanlar."},
-{t:"Yanlış tahmini bul.",k:"bozukislem",L:["11, 10'a yakın","14, 15'e yakın","19, 20'ye yakın","6, 10'a yakın"],yan:3,dogru:5,soru:"6 kaça yakın?",kw:56,c:"6, 5'e yakındır.",b:"6'dan 5'e 1 adım, 10'a 4 adım var."},
-{t:"Kavanozda yaklaşık 10 şeker var. Ada saydı, 12 çıktı.",k:"problem",r:{k:"esya",L:[{res:"lokum",n:12,C:4}],s:34},S:[["Tahminden kaç fazla çıktı?",2],["5 şeker yenirse kaç şeker kalır?",7]],b:"10'dan 12'ye kadar saysın."},
+{t:"Yanlış tahmini bul.",k:"bozukislem",L:["11, 10'a yakın","14, 15'e yakın","19, 20'ye yakın","6, 10'a yakın"],yan:3,dogru:5,soru:"Doğrusu ne olmalı?",kw:56,c:"6, 5'e yakındır.",b:"6'dan 5'e 1 adım, 10'a 4 adım var."},
+{t:"Ada, kavanozda 10 şeker var diye tahmin etti. Saydı, 12 çıktı.",k:"problem",r:{k:"esya",L:[{res:"lokum",n:12,C:4}],s:34},S:[["Tahminden kaç fazla çıktı?",2],["5 şeker yenirse kaç şeker kalır?",7]],b:"10'dan 12'ye kadar saysın."},
 {t:"Bir avuç düğme al. Arkadaşın önce tahmin etsin, sonra saysın.",k:"kur",n:0,et:"Tahmini:",sat2:"Saydığı:",c:"Saymadan söylenen sayı tahmindir.",b:"Yakın tahmin de iyi tahmindir."}],{h:[168,134,232,142,136]});
 K.ay=1;})();
 
@@ -3710,7 +3711,7 @@ S(2,1,"tam saat",[
 {t:"Bir tam saat çiz. Arkadaşın okusun, 2 saat sonrasını söylesin.",k:"kurciz",w:380,et:["Saat:","2 saat sonra:"],b:"Kısa ibre sayının tam üstünde dursun."}],{h:[166,134,240,140,126]});
 S(2,2,"saatleri sıralama",[
 {t:"Balıkçı işlerine bu saatlerde başladı. Saatleri oku, yaz.",k:"saatler",L:[[6,0],[7,30],[9,0],[10,30]],b:"Soldan sağa gittikçe saat ilerliyor."},
-{t:"Erkenden geçe dizilmiş. Boş kutulara yaz.",k:"sozcuk",L:[["6.00","?7.00","8.00"],["9.30","10.30","?11.30"],["?3.00","4.00","5.00"]],b:"Her adımda 1 saat ilerliyor."},
+{t:"Saatler birer saat ilerliyor. Boş kutulara yaz.",k:"sozcuk",L:[["6.00","?7.00","8.00"],["9.30","10.30","?11.30"],["?3.00","4.00","5.00"]],b:"Her adımda 1 saat ilerliyor."},
 {t:"İşlerin sırasına göre kutulara 1, 2, 3, 4 yaz.",k:"sahne",P:[["balik",14,24,40,1],["tekne",14,72,40,0],["kova",62,24,38,0],["sepet",62,72,40]],T:[["8.30",34,16,17],["5.00",34,64,17],["11.00",82,16,17],["9.30",82,64,17]],Q:[[34,34,46,32],[34,82,46,32],[82,34,46,32],[82,82,46,32]],c:"tekne 1, balık 2, sepet 3, kova 4",b:"En erken saat 1 olacak."},
 {t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["7.00, 8.00, 9.30","6.30, 8.00, 8.30","10.00, 9.30, 11.00","4.00, 4.30, 6.00"],yan:2,soru:"En başa hangi saat gelmeli?",dogru:"9.30",kw:62,c:"9.30, 10.00, 11.00 olmalı.",b:"9 buçuk, 10'dan öncedir."},
 {t:"Balıkçı 5.00'te uyandı. 1 saat sonra ağ attı, 3 saat bekledi.",k:"problem",kw:66,r:{k:"saat",L:[[5,0]]},S:[["Ağı kaçta attı?","6.00"],["Ağı kaçta çekti?","9.00"]],b:"6'dan 3 saat ileri saysın."},
@@ -3719,21 +3720,21 @@ S(2,3,"haftanın günleri",[
 {t:"Bu ay 30 gün. Takvime bak, say, yaz.",k:"aytakvim",gun:30,ilk:3,S:[["Kaç tane cuma var?",5],["Kaç tane salı var?",4],["Hafta sonu günleri kaç tane?",8]],b:"Cumartesi ve pazar hafta sonudur."},
 {t:"Günler sırayla. Boş kutulara yaz.",k:"sozcuk",L:[["pazartesi","?salı","çarşamba"],["?cumartesi","pazar","?pazartesi"]],b:"Pazardan sonra yeni hafta başlar."},
 {t:"Kaç gün önce, kaç gün sonra? Birleştir.",k:"esyazi",sol:["pazardan 2 gün önce","perşembeden 2 gün önce","cumadan 3 gün sonra"],sag:["salı","pazartesi","cuma"],es:[2,0,1],b:"Önce geri, sonra ileri saymaktır."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["salıdan sonra çarşamba","cumadan sonra pazar","perşembeden önce çarşamba","pazartesiden önce pazar"],yan:1,soru:"Cumadan sonra?",dogru:"cumartesi",kw:92,c:"Cumadan sonra cumartesi gelir.",b:"Aradaki günü atlamış."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["salıdan sonra çarşamba","cumadan sonra pazar","perşembeden önce çarşamba","pazartesiden önce pazar"],yan:1,soru:"Doğrusu ne olmalı?",dogru:"cumartesi",kw:92,c:"Cumadan sonra cumartesi gelir.",b:"Aradaki günü atlamış."},
 {t:"Bugün perşembe. Santral 5 gün sonra açılacak.",k:"problem",kw:82,r:{k:"sahne",P:[["lamba",50,50,82,0]]},S:[["Hangi gün açılacak?","salı"],["Arada kaç hafta sonu günü var?",2]],b:"Cuma, cumartesi, pazar, pazartesi, salı."},
 {t:"Bir günü tarif et, adını söyleme. Arkadaşın bulsun.",k:"kur",n:0,et:"Tarifim:",sat2:"Günüm:",c:"Tarif yalnız bir güne uymalı.",b:"Dünden, yarından söz edebilir."}],{h:[162,134,230,142,136]});
 S(2,4,"sayıları karşılaştırma",[
 {t:"Göstergedeki sayıyı onluk ve birlikten bul, yaz.",k:"onluk",L:[34,52,27],b:"Çubukları onar, tekleri birer saysın."},
 {t:"Büyük olan sayıyı yaz.",k:"islem",C:2,L:["46 ve 64: ?","78 ve 75: ?","39 ve 41: ?","90 ve 89: ?"],cev:[64,78,41,90],b:"Önce onluklara, eşitse birliklere baksın."},
 {t:"Sayıyı tarifiyle birleştir.",k:"esle",w:76,ws:150,sol:["57","75","70"],sag:["70'ten büyük","70'e eşit","60'tan küçük"],es:[2,0,1],b:"70'i sayı doğrusunda düşünsün."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["36 büyük, 31 küçük","58 küçük, 85 büyük","49 büyük, 52 küçük","60 ve 60 eşit"],yan:2,dogru:52,soru:"Büyük olan hangisi?",kw:56,c:"52, 49'dan büyüktür.",b:"5 onluk, 4 onluktan çoktur."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["36 büyük, 31 küçük","58 küçük, 85 büyük","49 büyük, 52 küçük","60 ve 60 eşit"],yan:2,dogru:52,soru:"Büyük sayı hangisi olmalı?",kw:56,c:"52, 49'dan büyüktür.",b:"5 onluk, 4 onluktan çoktur."},
 {t:"Bir havuzda 68, ötekinde 86 kova su var.",k:"problem",r:{k:"sahne",P:[["kova",28,40,62,1],["kova",72,40,62,1]],T:[["68",28,92,18],["86",72,92,18]]},S:[["Hangi sayı daha büyük?",86],["80 olması için az olana kaç kova eklenmeli?",12]],b:"68'e önce 2, sonra 10 eklesin."},
 {t:"4 ve 7'yi birer kez kullan, iki sayı yaz. Arkadaşın büyüğü bulsun.",k:"kur",n:2,et:"Büyük olan:",c:"47 ve 74, büyüğü 74",b:"Rakamların yeri değişince sayı da değişir."}],{h:[160,136,238,142,104]});
 S(2,5,"sayıları sıralama",[
 {t:"Sayıları küçükten büyüğe sırala.",k:"sirayaz",L:[[41,14,38],[65,56,60],[92,29,90]],c:"14, 38, 41; 56, 60, 65; 29, 90, 92",b:"Önce onluklara baksın."},
 {t:"Araya uyan en küçük sayıyı yaz.",k:"islem",C:2,L:["38 ile 42 arası: ?","49 ile 53 arası: ?","60 ile 64 arası: ?","89 ile 95 arası: ?"],cev:[39,50,61,90],b:"İlk sayıdan bir sonrakini söylesin."},
 {t:"40 ile 60 arasındaki sayıları boya.",k:"boya",res:"kutu",C:3,L:[45,64,39,52,58,14,41,70,85],dog:q=>q>40&&q<60,b:"40'tan büyük, 60'tan küçük olacak."},
-{t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["14, 30, 38, 42","22, 26, 62, 74","31, 44, 41, 50","18, 33, 45, 58"],yan:2,soru:"31'den sonra hangisi gelmeli?",dogru:41,kw:54,c:"31, 41, 44, 50 olmalı.",b:"Onluklar eşitse birliklere baksın."},
+{t:"Sırası bozuk olan satırı bul.",k:"bozukislem",L:["14, 30, 38, 42","22, 26, 62, 74","31, 44, 41, 50","18, 33, 45, 58"],yan:2,soru:"İkinci sayı kaç olmalı?",dogru:41,kw:54,c:"31, 41, 44, 50 olmalı.",b:"Onluklar eşitse birliklere baksın."},
 {t:"Fidanların boyu 52, 47 ve 59 santimetre.",k:"problem",r:{k:"sahne",P:[["saksi",20,42,56],["saksi",50,42,56],["saksi",80,42,56]],T:[["52",20,92,17],["47",50,92,17],["59",80,92,17]]},S:[["En kısa fidan kaç santimetre?",47],["En uzun, en kısadan kaç santimetre uzun?",12]],b:"47'den 59'a: 3 ve 9."},
 {t:"Beş sayı yaz, karışık olsun. Arkadaşın küçükten büyüğe dizsin.",k:"kur",n:5,et:"Sırası:",b:"100'den küçük sayılar seçsin."}],{h:[146,136,248,140,104]});
 S(2,6,"uzunlukları toplama",[
@@ -3741,7 +3742,7 @@ S(2,6,"uzunlukları toplama",[
 {t:"Yolun uzunluğunu yaz.",k:"islem",C:2,kw:64,L:["30 m + 45 m = ?","25 m + 25 m = ?","60 m + 15 m = ?","80 m + 10 m = ?"],cev:["75 m","50 m","75 m","90 m"],b:"Birimi de yazsın: metre."},
 {t:"Eşit uzunluktaki yolları birleştir.",k:"esle",w:104,ws:104,sol:["40 + 30","25 + 35","50 + 40","15 + 30"],sag:["20 + 40","60 + 10","25 + 20","45 + 45"],es:[1,0,3,2],b:"Toplamlar: 70, 60, 90, 45."},
 {t:"Yanlış toplanan yolu bul.",k:"bozukislem",L:["20 + 60 = 80","35 + 30 = 65","45 + 25 = 60","10 + 55 = 65"],yan:2,dogru:70,soru:"Doğrusu kaç?",kw:56,c:"45 + 25 = 70 olmalı.",b:"5 ile 5 bir onluk eder."},
-{t:"Okula iki yol var. Park yolu 30 ve 40, çarşı yolu 65 metre.",k:"problem",r:{k:"serit",par:[["30",30],["40",40]],ust:"?"},S:[["Park yolu kaç metre?",70],["Kısa yol, uzun yoldan kaç metre kısa?",5]],b:"Tek parça yol daha kısa çıktı."},
+{t:"Park yolu 30 ve 40 metrelik iki parça. Çarşı yolu 65 metre.",k:"problem",r:{k:"serit",par:[["30",30],["40",40]],ust:"?"},S:[["Park yolu kaç metre?",70],["Kısa yol, uzun yoldan kaç metre kısa?",5]],b:"Tek parça yol daha kısa çıktı."},
 {t:"Üç parçalı bir yol yaz. Arkadaşın toplam uzunluğu bulsun.",k:"kur",den:"? + ? + ? = ?",et:"Birimi:",b:"Onluk sayılar kullanırsa kolay olur."}],{h:[154,138,240,142,104]});
 S(2,7,"uygun uzunluk birimi",[
 {t:"Metreyle mi, santimetreyle mi ölçülür? Kutuya m ya da cm yaz.",k:"sahne",P:[["kalem",13,34,56,2],["ev",38,34,56],["kitap",62,34,52,1],["tekne",87,34,56,0]],Q:[[13,84,56,34],[38,84,56,34],[62,84,56,34],[87,84,56,34]],c:"cm, m, cm, m",b:"Kısa eşyalar santimetreyle ölçülür."},
@@ -3752,9 +3753,9 @@ S(2,7,"uygun uzunluk birimi",[
 {t:"Bir eşya ve boyunu yaz, birimi yazma. Arkadaşın birimi bulsun.",k:"kur",n:0,et:"Eşyam:",sat2:"Birimi:",c:"Birim eşyanın boyuna uymalı.",b:"Evde ölçüp kontrol edebilirsiniz."}],{h:[152,134,240,142,136]});
 S(2,8,"gruplama ve tablo",[
 {t:"Nehirdeki canlıları türüne göre say, yaz.",k:"sahne2",P:["ordek","balik","kurbaga","ordek","ordek","balik","kurbaga","ordek","balik","kurbaga","ordek","ordek","balik","ordek","kurbaga","balik","balik","ordek"].map((q,i)=>[q,6+(i%6)*10.5,17+Math.floor(i/6)*33,38,{ordek:0,balik:1,kurbaga:3}[q]]),T:[["ördek",76,17,16],["balık",76,50,16],["kurbağa",76,83,16]],Q:[[92,17,50,30],[92,50,50,30],[92,83,50,30]],c:"ördek 8, balık 6, kurbağa 4",b:"Saydığının üstüne çizgi çeksin."},
-{t:"Tabloya göre tamamla: 8 ördek, 6 balık, 4 kurbağa.",k:"islem",C:2,L:["hepsi = ?","ördek − kurbağa = ?","balık + kurbağa = ?","ördek − balık = ?"],cev:[18,4,10,2],b:"İsimlerin yerine sayılarını koysun."},
+{t:"Nehirde 8 ördek, 6 balık, 4 kurbağa var. İşlemleri yap.",k:"islem",C:2,L:["toplam = ?","ördek − kurbağa = ?","balık + kurbağa = ?","ördek − balık = ?"],cev:[18,4,10,2],b:"İsimlerin yerine sayılarını koysun."},
 {t:"Sayı kadar kare boya.",k:"grafciz",L:[["ordek",0,"8 ördek var.",8],["balik",1,"Balık, ördekten 2 az.",6],["kurbaga",3,"Kurbağa, balıktan 2 az.",4]],b:"Az dediği için çıkarsın."},
-{t:"Toplam 20 olmalı. Hangi satır yanlış?",k:"bozukislem",L:["9 ve 11","12 ve 8","7 ve 14","15 ve 5"],yan:2,dogru:13,soru:"7'nin yanına ne gelmeli?",kw:54,c:"7 ve 13 olmalı.",b:"Her satırı toplasın."},
+{t:"Toplam 20 olmalı. Hangi satır yanlış?",k:"bozukislem",L:["9 ve 11","12 ve 8","7 ve 14","15 ve 5"],yan:2,dogru:13,soru:"İkinci sayı kaç olmalı?",kw:54,c:"7 ve 13 olmalı.",b:"Her satırı toplasın."},
 {t:"25 çocuk sevdiği çiçeği söyledi. 10 lale, 8 papatya, kalanlar gül dedi.",k:"problem",r:{k:"serit",par:[["lale 10",10],["papatya 8",9],["gül ?",7]],ust:"25"},S:[["Kaç çocuk gül dedi?",7],["Lale, gülden kaç fazla?",3]],b:"10 ile 8'i toplayıp 25'ten çıkarsın."},
 {t:"Ailene en sevdiği meyveyi sor. Arkadaşın en çok seçileni bulsun.",k:"kur",n:0,et:"Meyveler, sayılar:",sat2:"En çok:",c:"Sayısı en büyük olan en çok seçilendir.",b:"Çetele tutarak saysın."}],{h:[156,134,240,142,136]});
 S(2,9,"ikişer ritmik sayma",[
@@ -3768,40 +3769,40 @@ S(2,10,"eşit paylaştırma",[
 {t:"Sandıklar iki sala eşit ayrıldı. Bir salda kaç sandık var?",k:"yaris",L:[["sandik",8,0],["sandik",10,1],["sandik",14,3]],b:"Üst sıra bir sal, alt sıra öbür sal."},
 {t:"Eşit paylaştır, yaz.",k:"islem",C:2,L:["10 ÷ 2 = ?","9 ÷ 3 = ?","16 ÷ 4 = ?","15 ÷ 5 = ?"],cev:[5,3,4,3],b:"Birer birer dağıtıyor gibi düşünsün."},
 {t:"Paylaştırmayı sonucuyla birleştir.",k:"esle",w:146,ws:66,sol:["12 sandık, 3 sal","18 sandık, 3 sal","20 sandık, 4 sal","6 sandık, 2 sal"],sag:["5","3","4","6"],es:[2,3,0,1],b:"Sonucu sal sayısı kadar toplayıp denesin."},
-{t:"Eşit olmayan paylaştırmayı bul.",k:"bozukislem",L:["12: 6 ve 6","9: 3, 3 ve 3","14: 8 ve 6","8: 2, 2, 2 ve 2"],yan:2,dogru:7,soru:"14'ün yarısı kaç?",kw:56,c:"14: 7 ve 7 olmalı.",b:"Eşit paylaşmada herkese aynı sayı düşer."},
+{t:"Eşit olmayan paylaştırmayı bul.",k:"bozukislem",L:["12: 6 ve 6","9: 3, 3 ve 3","14: 8 ve 6","8: 2, 2, 2 ve 2"],yan:2,dogru:7,soru:"Bir pay kaç olmalı?",kw:56,c:"14: 7 ve 7 olmalı.",b:"Eşit paylaşmada herkese aynı sayı düşer."},
 {t:"15 kutu 5 arkadaşa eşit dağıtıldı.",k:"problem",r:{k:"esya",L:[{res:"sandik",n:15,C:5}],s:34},S:[["Bir çocuğa kaç kutu düşer?",3],["Yalnız 3 çocuk olsa kaç kutu düşerdi?",5]],b:"Çocuk azalınca düşen kutu artar."},
 {t:"Bir sayı ve kişi sayısı yaz. Arkadaşın eşit paylaştırsın.",k:"kur",den:"? ÷ ? = ?",et:"Artan:",b:"Fasulyelerle deneyebilir."}],{h:[150,136,246,142,104]});
 S(2,11,"tek ve çift",[
 {t:"İkişer eşle. Eşsiz kalan var mı? Tek ya da çift yaz.",k:"sahne2",P:[[7,5],[8,40],[5,76]].flatMap(([n,x])=>[...Array(n)].map((_,i)=>["ayi",x+Math.floor(i/2)*6.6,18+(i%2)*36,34])),Z:[[32,2,32,98,1],[68,2,68,98,1]],Q:[[15,88,64,30],[50,88,64,30],[83,88,64,30]],c:"tek, çift, tek",b:"Alttaki eşini bulamayan varsa sayı tektir."},
 {t:"Son rakama bak. Kutuya tek ya da çift yaz.",k:"islem",C:2,kw:62,L:["33: ?","44: ?","70: ?","97: ?"],cev:["tek","çift","çift","tek"],b:"0, 2, 4, 6, 8 ile bitenler çifttir."},
 {t:"Çift sayıları boya.",k:"boya",res:"kutu",C:3,L:[16,23,38,41,50,67,72,85,94],dog:q=>q%2===0,b:"Yalnız birlik basamağına baksın."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["17 tek","20 çift","43 çift","58 çift"],yan:2,soru:"43 tek mi, çift mi?",dogru:"tek",kw:62,c:"43 tek sayıdır.",b:"3 ile bitiyor, 4 onluğu yanıltmış."},
-{t:"Köprüden 13 kız, 12 erkek ikişer geçecek.",k:"problem",r:{k:"serit",par:[["13",13],["12",12]]},S:[["Hepsi kaç çocuk?",25],["Kaç çocuk eşsiz kalır?",1]],b:"25 tek sayıdır."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["17 tek","20 çift","43 çift","58 çift"],yan:2,soru:"Doğrusu ne olmalı?",dogru:"tek",kw:62,c:"43 tek sayıdır.",b:"3 ile bitiyor, 4 onluğu yanıltmış."},
+{t:"Köprüden 13 kız, 12 erkek ikişer geçecek.",k:"problem",r:{k:"serit",par:[["13",13],["12",12]]},S:[["Toplam kaç çocuk var?",25],["Kaç çocuk eşsiz kalır?",1]],b:"25 tek sayıdır."},
 {t:"İki tek sayı yaz. Arkadaşın toplamına tek mi çift mi desin.",k:"kur",den:"? + ? = ?",et:"Toplam:",b:"İki eşsiz birbirine eş olur."}],{h:[162,132,240,142,104]});
 S(2,12,"bütün, yarım ve çeyrek",[
 {t:"Çarkın kaç çeyreği takılı? Say, yaz.",k:"sahne",f:(R,X,V)=>[[1,12],[2,37],[3,62],[4,87]].map(([p,x])=>dilim(X(x),V(34),Math.min(34,R.h*.3),p,4)).join(""),Q:[[12,86,50,30],[37,86,50,30],[62,86,50,30],[87,86,50,30]],c:"1, 2, 3, 4",b:"Dört çeyrek takılınca çark bütün olur."},
 {t:"Çarkı bütün yap. Eksik sayıyı yaz.",k:"islem",C:1,kw:46,L:["1 yarım + ? yarım = 1 bütün","3 çeyrek + ? çeyrek = 1 bütün","1 yarım + ? çeyrek = 1 bütün"],cev:[1,1,2],b:"Bir yarım, iki çeyrek kadardır."},
 {t:"Çarkın yazan kadarını boya.",k:"ciz",f:(R,X,V)=>[[26,22],[74,22],[26,74],[74,74]].map(([x,y])=>dilim(X(x),V(y)+4,Math.min(34,R.h*.17),0,4)).join(""),T:[["çeyrek",26,47,15],["yarım",74,47,15],["üç çeyrek",26,98,15],["bütün",74,98,15]],c:"1, 2, 3 ve 4 parça boyanır.",b:"Her parça bir çeyrek."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["4 çeyrek = 1 bütün","2 çeyrek = 1 yarım","8 çeyrek = 4 bütün","4 yarım = 2 bütün"],yan:2,dogru:2,soru:"8 çeyrek kaç bütün?",kw:54,c:"8 çeyrek 2 bütün eder.",b:"Dörder dörder ayırsın."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["4 çeyrek = 1 bütün","2 çeyrek = 1 yarım","8 çeyrek = 4 bütün","4 yarım = 2 bütün"],yan:2,dogru:2,soru:"Kaç bütün olmalı?",kw:54,c:"8 çeyrek 2 bütün eder.",b:"Dörder dörder ayırsın."},
 {t:"3 pizza var. Herkese bir çeyrek verilecek.",k:"problem",r:{k:"sahne",f:(R,X,V)=>[18,50,82].map(x=>dilim(X(x),V(50),Math.min(R.h*.42,R.w*.14),4,4,"#ffd86b")).join("")},S:[["Kaç çocuğa yeter?",12],["9 çocuk yerse kaç çeyrek kalır?",3]],b:"4, 8, 12 diye saysın."},
 {t:"Bir çark çiz, dörde böl, bir kısmını boya. Arkadaşın kalanı söylesin.",k:"kurciz",w:400,et:["Kalan:"],b:"Boyanan ile kalan birlikte bütün eder."}],{h:[154,150,250,136,116]});
 S(2,13,"köşe ve kenar",[
 {t:"Adaların köşelerini ve kenarlarını say, yaz.",k:"kosekenar",L:[["ucgen",3],["kare",4],["dikd",4],["besgen",5]],b:"Her köşeye nokta koyarak saysın."},
 {t:"Kaç kazık gerekir? Her köşeye bir kazık çakılıyor.",k:"islem",C:2,L:["1 üçgen: ?","2 kare: ?","1 altıgen: ?","1 kare, 1 üçgen: ?"],cev:[3,8,6,7],b:"Köşe sayısı kadar kazık."},
 {t:"Şekli köşe sayısıyla birleştir.",k:"esle",w:96,ws:96,sol:["besgen","ucgen","daire","kare"].map(q=>({f:F.sira([q],48),ad:{ucgen:"üçgen",kare:"kare",daire:"daire",besgen:"beşgen"}[q]})),sag:["köşe yok","4 köşe","5 köşe","3 köşe"],es:[2,3,0,1],b:"Parmağıyla köşeleri gezsin."},
-{t:"Yanlış anlatılan satırı bul.",k:"bozukislem",L:["üçgen: 3 köşe, 3 kenar","kare: 4 köşe, 4 kenar","beşgen: 5 köşe, 4 kenar","altıgen: 6 köşe, 6 kenar"],yan:2,dogru:5,soru:"Beşgenin kaç kenarı var?",kw:52,c:"Beşgenin 5 kenarı var.",b:"Bu şekillerde köşe ve kenar sayısı aynıdır."},
+{t:"Yanlış anlatılan satırı bul.",k:"bozukislem",L:["üçgen: 3 köşe, 3 kenar","kare: 4 köşe, 4 kenar","beşgen: 5 köşe, 4 kenar","altıgen: 6 köşe, 6 kenar"],yan:2,dogru:5,soru:"Kaç kenar olmalı?",kw:52,c:"Beşgenin 5 kenarı var.",b:"Bu şekillerde köşe ve kenar sayısı aynıdır."},
 {t:"Kare bir adaya her kenarda 2 bayrak dikildi. Köşelerde bayrak yok.",k:"problem",r:{k:"sahne",f:(R,X,V)=>{const u=Math.min(R.h*.8,84),x=X(50)-u/2,y=V(50)-u/2;let s=`<rect x="${x}" y="${y}" width="${u}" height="${u}" fill="#a5dba0" ${DIL}/>`;for(const a of[.33,.67])s+=[[x+u*a,y],[x+u*a,y+u],[x,y+u*a],[x+u,y+u*a]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#ff9e7a" ${DIL}/>`).join("");return s}},S:[["Kaç bayrak dikildi?",8],["Köşelere de dikilse kaç bayrak olur?",12]],b:"4 kenar, her birinde 2."},
 {t:"Köşeli bir ada çiz. Arkadaşın köşeleri ve kenarları saysın.",k:"kurciz",w:380,et:["Köşe:","Kenar:"],b:"Düz çizgiler kullansın, şekil kapalı olsun."}],{h:[146,138,244,142,126]});
 S(2,14,"bölme",[
 {t:"Her salda 3 yolcu var. Salları ve yolcuları yaz.",k:"gruplar",et:"sal",L:[[4,3,"ayi"],[5,3,"ayi"]],b:"Kaç sal var, her birinde kaç yolcu?"},
-{t:"Kaç sefer gerekir? Yaz.",k:"islem",C:2,L:["9 ÷ 3 = ?","20 ÷ 5 = ?","12 ÷ 2 = ?","18 ÷ 3 = ?"],cev:[3,4,6,6],b:"9'un içinde kaç tane 3 var?"},
-{t:"Yolcuları 4'erli halkaya al. Kaç sefer?",k:"halka",n:16,her:4,res:"ayi",C:4,kutu:"Kaç sefer?",s:42,b:"Her halka bir sefer."},
-{t:"Yanlış bölünen satırı bul.",k:"bozukislem",L:["10 ÷ 2 = 5","15 ÷ 3 = 5","20 ÷ 4 = 4","14 ÷ 2 = 7"],yan:2,dogru:5,soru:"20 ÷ 4 kaç?",kw:56,c:"20 ÷ 4 = 5 olmalı.",b:"4, 8, 12, 16, 20: 5 kez."},
+{t:"Bölmeleri yap, sonucu yaz.",k:"islem",C:2,L:["9 ÷ 3 = ?","20 ÷ 5 = ?","12 ÷ 2 = ?","18 ÷ 3 = ?"],cev:[3,4,6,6],b:"9'un içinde kaç tane 3 var?"},
+{t:"Her seferde 4 yolcu geçiyor. 4'erli halkaya al.",k:"halka",n:16,her:4,res:"ayi",C:4,kutu:"Kaç sefer?",s:42,b:"Her halka bir sefer."},
+{t:"Yanlış bölünen satırı bul.",k:"bozukislem",L:["10 ÷ 2 = 5","15 ÷ 3 = 5","20 ÷ 4 = 4","14 ÷ 2 = 7"],yan:2,dogru:5,soru:"Doğrusu kaç?",kw:56,c:"20 ÷ 4 = 5 olmalı.",b:"4, 8, 12, 16, 20: 5 kez."},
 {t:"17 sincap var, 2'si vazgeçti. Kalanlar 5'er biniyor.",k:"problem",r:{k:"serit",par:[["15",15],["2",3]],ust:"17"},S:[["Kaç sincap binecek?",15],["Kaç sefer gerekir?",3]],b:"Önce çıkarsın, sonra 5'er saysın."},
 {t:"Bir bölme yaz. Arkadaşın resmini çizerek bulsun.",k:"kurciz",w:380,et:["Bölmem:","Sonuç:"],b:"20'den küçük sayılar seçsin."}],{h:[150,136,246,142,124]});
 S(2,15,"sıvı ölçme",[
 {t:"Kovaya kaç bardak su kondu? Say, yaz.",k:"say",L:[{res:"bardak",n:5,C:5},{res:"bardak",n:8,C:4},{res:"bardak",n:12,C:4},{res:"bardak",n:9,C:5}],b:"Her resim bir bardak su."},
-{t:"1 sürahi 5 bardak. Kaç bardak eder?",k:"islem",C:2,L:["2 sürahi = ?","3 sürahi = ?","1 sürahi 3 bardak = ?","2 sürahi 4 bardak = ?"],cev:[10,15,8,14],b:"Her sürahi için 5 saysın."},
+{t:"1 sürahi 5 bardak su alıyor. Kaç bardak eder?",k:"islem",C:2,L:["2 sürahi = ?","3 sürahi = ?","1 sürahi 3 bardak = ?","2 sürahi 4 bardak = ?"],cev:[10,15,8,14],b:"Her sürahi için 5 saysın."},
 {t:"Kabı uygun ölçüsüyle birleştir.",k:"esle",w:100,ws:104,sol:["kaşık","sürahi","küvet"],sag:["5 bardak","100 bardak","birkaç damla"].map((q,i)=>q),es:[2,0,1],b:"En küçük kaptan başlasın."},
 {t:"1 sürahi 5 bardak. Yanlış satırı bul.",k:"bozukislem",L:["10 bardak: 2 sürahi","20 bardak: 4 sürahi","15 bardak: 5 sürahi","5 bardak: 1 sürahi"],yan:2,dogru:3,soru:"Kaç sürahi olmalı?",kw:56,c:"15 bardak 3 sürahi eder.",b:"5, 10, 15: 3 kez."},
 {t:"Kova 14 bardak su alıyor. Ada 2 sürahi döktü, 1 sürahi 5 bardak.",k:"problem",r:{k:"sahne",P:[["kova",50,48,88,1]]},S:[["Kaç bardak su döktü?",10],["Dolması için kaç bardak daha gerekir?",4]],b:"10'dan 14'e kadar saysın."},
@@ -3814,63 +3815,63 @@ S(2,16,"iki katı ve yarısı",[
 {t:"İki uçta eşit sayıda ayıcık var. Toplamı yaz.",k:"ikiz",L:[[5,5,"ayi"],[7,7,"ayi"],[8,8,"ayi"],[6,6,"ayi"]],b:"Bir ucu saymak yeter, sonra iki katını alsın."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,L:["7'nin iki katı = ?","18'in yarısı = ?","9'un iki katı = ?","? sayısının yarısı 5"],cev:[14,9,18,10],b:"Yarısı 5 olan sayı, 5'in iki katıdır."},
 {t:"Sayıyı iki katıyla birleştir.",k:"esle",sol:["6","10","8","4"],sag:["16","8","12","20"],es:[2,3,0,1],b:"Kendisiyle toplasın."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["12'nin yarısı 6","5'in iki katı 10","16'nın yarısı 9","10'un iki katı 20"],yan:2,dogru:8,soru:"16'nın yarısı kaç?",kw:56,c:"16'nın yarısı 8.",b:"9 ile 9, 18 eder."},
-{t:"Ali'nin 8 bilyesi var. Su'nun bilyeleri bunun iki katı.",k:"problem",r:{k:"serit",par:[["Su ?",16],["Ali 8",8]]},S:[["Su'nun kaç bilyesi var?",16],["İkisinin kaç bilyesi var?",24]],b:"8, 8 ve 8 diye üç parça düşünsün."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["12'nin yarısı 6","5'in iki katı 10","16'nın yarısı 9","10'un iki katı 20"],yan:2,dogru:8,soru:"Doğrusu kaç?",kw:56,c:"16'nın yarısı 8.",b:"9 ile 9, 18 eder."},
+{t:"Ali'nin 8 bilyesi var. Su'nun bilyeleri bunun iki katı.",k:"problem",r:{k:"serit",par:[["Su ?",16],["Ali 8",8]]},S:[["Su'nun kaç bilyesi var?",16],["İkisinin toplam kaç bilyesi var?",24]],b:"8, 8 ve 8 diye üç parça düşünsün."},
 {t:"Bir sayı yaz. Arkadaşın iki katını ve yarısını bulsun.",k:"kur",n:0,et:"Sayım:",sat2:"İki katı, yarısı:",c:"İki katı kendisiyle toplamıdır.",b:"Çift sayı seçerse yarısı tam çıkar."}],{h:[152,136,240,142,136]});
 S(2,17,"cetvelle ölçme",[
 {t:"Balıkların boyu kaç santimetre? Cetvele bak, yaz.",k:"cetveller",L:[[0,8],[0,5],[2,9]],b:"0'dan başlamıyorsa aradaki boşlukları saysın."},
-{t:"Başlangıç 0 değil. Boyu bul, yaz.",k:"islem",C:2,kw:54,L:["2 ile 11 arası: ? cm","5 ile 9 arası: ? cm","6 ile 16 arası: ? cm","3 ile 10 arası: ? cm"],cev:[9,4,10,7],b:"Büyük sayıdan küçük sayıyı çıkarsın."},
+{t:"Eşyalar cetvelde 0'dan başlamıyor. Boylarını bul, yaz.",k:"islem",C:2,kw:54,L:["2 ile 11 arası: ? cm","5 ile 9 arası: ? cm","6 ile 16 arası: ? cm","3 ile 10 arası: ? cm"],cev:[9,4,10,7],b:"Büyük sayıdan küçük sayıyı çıkarsın."},
 {t:"Her kare 1 cm. Yazan boy kadar boya.",k:"grafciz",L:[["kalem",1,"Kalem 6 cm.",6],["kitap",3,"Kitap 9 cm.",9],["lokum",0,"Silgi, kalemden 2 cm kısa.",4]].map((q,i)=>i===2?["topu",0,"Top, kalemden 2 cm kısa.",4]:q),b:"Kareleri soldan başlayarak boyasın."},
 {t:"Boyu yanlış yazılan satırı bul.",k:"bozukislem",L:["0 ile 7 arası: 7 cm","4 ile 10 arası: 6 cm","3 ile 8 arası: 8 cm","1 ile 12 arası: 11 cm"],yan:2,dogru:5,soru:"Kaç cm olmalı?",kw:56,c:"3 ile 8 arası 5 cm.",b:"Son sayıyı yazmış, baştaki 3'ü çıkarmamış."},
-{t:"Bir vagon 5, öteki 7 santimetre. İki vagon uç uca eklendi.",k:"problem",r:{k:"serit",par:[["5 cm",5],["7 cm",7]],ust:"?"},S:[["Birlikte kaç santimetre?",12],["20 santimetre olması için kaç santimetre gerekir?",8]],b:"12'den 20'ye saysın."},
+{t:"Bir vagon 5, öteki 7 santimetre. İki vagon uç uca eklendi.",k:"problem",r:{k:"serit",par:[["5 cm",5],["7 cm",7]],ust:"?"},S:[["Birlikte kaç santimetre?",12],["20 santimetre olması için kaç santimetre daha gerekir?",8]],b:"12'den 20'ye saysın."},
 {t:"Bir çizgi çiz. Arkadaşın cetvelle ölçsün.",k:"kurciz",w:380,et:["Tahmini:","Boyu:"],b:"Çizginin ucu cetvelin 0'ına gelsin."}],{h:[156,136,248,140,124]});
 S(2,18,"geometrik cisimler",[
 {t:"Cisimleri say, yaz.",k:"sahne2",P:["topu","kupk","topu","kupk","kupk","konserve","topu","konserve","kupk","kupk","konserve","topu"].map((q,i)=>[q,6+(i%6)*10,25+Math.floor(i/6)*48,42]),T:[["küre",76,17,16],["küp",76,50,16],["silindir",76,83,16]],Q:[[92,17,50,30],[92,50,50,30],[92,83,50,30]],c:"küre 4, küp 5, silindir 3",b:"Top küre, kutu küp, bardak silindir gibidir."},
 {t:"Yuvarlanır mı, kayar mı? Kutuya Y ya da K yaz.",k:"islem",C:2,kw:46,L:["küre: ?","küp: ?","prizma: ?","portakal: ?"],cev:["Y","K","K","Y"],b:"Düz yüzü olan kayar, yuvarlak olan yuvarlanır."},
 {t:"Eşyayı cismiyle birleştir.",k:"esle",w:104,ws:104,sol:["zar","top","konserve kutusu","çatı"].map(q=>q==="konserve kutusu"?"konserve":q),sag:["üçgen prizma","silindir","küp","küre"],es:[2,3,1,0],b:"Evde bu cisimlere benzeyen eşya arayın."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["küre yuvarlanır","küpün 6 yüzü var","kürenin 4 köşesi var","silindir yuvarlanır"],yan:2,dogru:0,soru:"Kürenin kaç köşesi var?",kw:52,c:"Kürenin köşesi yoktur, 0.",b:"Topta sivri bir yer var mı?"},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["küre yuvarlanır","küpün 6 yüzü var","kürenin 4 köşesi var","silindir yuvarlanır"],yan:2,dogru:0,soru:"Doğrusu kaç?",kw:52,c:"Kürenin köşesi yoktur, 0.",b:"Topta sivri bir yer var mı?"},
 {t:"Bir küpün 6 yüzü var. Can 2 küpün bütün yüzlerini boyadı.",k:"problem",r:{k:"sahne",P:[["sandik",30,50,66],["sandik",70,50,66]]},S:[["Kaç yüz boyadı?",12],["5 yüz daha kırmızı olsa kaç yüz mavi kalır?",7]].map((q,i)=>i?["5'i kırmızı, kalanı mavi. Kaç yüz mavi?",7]:q),b:"6 ile 6, 12 eder."},
 {t:"Bir cismi anlat, adını yazma. Arkadaşın bulsun.",k:"kur",n:0,et:"İpucum:",sat2:"Cisim:",c:"İpucu tek bir cisme uymalı.",b:"Köşesi, yüzü, yuvarlanması ipucu olabilir."}],{h:[158,132,240,142,136]});
 S(2,19,"çarpma",[
 {t:"Kabinleri ve bir kabindeki ayıcıkları yaz.",k:"gruplar",et:"kabin",L:[[3,4,"ayi"],[5,2,"ayi"]],b:"Her kabinde eşit sayıda yolcu var."},
 {t:"Toplamayı çarpma olarak yaz.",k:"islem",C:1,kw:46,L:["4 + 4 + 4 = 3 × ?","2 + 2 + 2 + 2 + 2 = ? × 2","5 + 5 + 5 + 5 = 4 × ?"],cev:[4,5,5],b:"İlk sayı kaç grup, ikinci sayı grupta kaç tane."},
 {t:"Çarpmayı sonucuyla birleştir.",k:"esle",sol:["3 × 4","5 × 2","4 × 4","3 × 5"],sag:["16","15","12","10"],es:[2,3,0,1],b:"Grup sayısı kadar toplasın."},
-{t:"Yanlış çarpılan satırı bul.",k:"bozukislem",L:["2 × 6 = 12","4 × 5 = 20","3 × 3 = 6","5 × 4 = 20"],yan:2,dogru:9,soru:"3 × 3 kaç?",kw:56,c:"3 × 3 = 9 olmalı.",b:"3 + 3 ile karıştırmış: 3 tane 3."},
+{t:"Yanlış çarpılan satırı bul.",k:"bozukislem",L:["2 × 6 = 12","4 × 5 = 20","3 × 3 = 6","5 × 4 = 20"],yan:2,dogru:9,soru:"Doğrusu kaç?",kw:56,c:"3 × 3 = 9 olmalı.",b:"3 + 3 ile karıştırmış: 3 tane 3."},
 {t:"Dönme dolapta 6 kabin var. Her kabine 4 kişi biniyor.",k:"problem",r:{k:"sahne",T:[["6 kabin",50,30,20],["her birinde 4",50,68,18]]},S:[["Dolap dolunca kaç kişi var?",24],["2 kabin boş kalsa kaç kişi olurdu?",16]],b:"4, 8, 12, 16, 20, 24."},
 {t:"Eşit gruplar çiz. Arkadaşın çarpmasını yazsın.",k:"kurciz",w:380,et:["Çarpma:","Sonuç:"],b:"Her grupta aynı sayıda nokta olsun."}],{h:[150,150,238,140,126]});
 S(2,20,"sayı ailesi",[
 {t:"Üstte hepsi, altta parçalar var. Eksik sayıyı yaz.",k:"ucgen",L:[["?",30,40],[90,50,"?"],[60,"?",20],["?",25,25]],b:"Parçalar toplanınca üstteki sayı çıkar."},
 {t:"20, 50 ve 70 bir aile. İşlemleri tamamla.",k:"islem",C:2,L:["20 + 50 = ?","50 + ? = 70","70 − 20 = ?","70 − ? = 20"],b:"İki toplama, iki çıkarma: dört işlem."},
 {t:"Aileyi eksik sayısıyla birleştir.",k:"esle",w:120,ws:70,sol:["30, 60, ?","?, 45, 50","40, ?, 80","15, ?, 35"],sag:["40","20","90","5"],es:[2,3,0,1],b:"Büyük sayı sonda duruyor."},
-{t:"30, 50 ve 80 ailesine uymayan işlemi bul.",k:"bozukislem",L:["30 + 50 = 80","80 − 30 = 50","80 + 30 = 50","80 − 50 = 30"],yan:2,dogru:80,soru:"30 + 50 kaç?",kw:56,c:"80 + 30, 50 etmez.",b:"En büyük sayı toplamın sonucudur."},
+{t:"30, 50 ve 80 ailesine uymayan işlemi bul.",k:"bozukislem",L:["30 + 50 = 80","80 − 30 = 50","80 + 30 = 50","80 − 50 = 30"],yan:2,dogru:"−",soru:"Hangi işaret olmalı?",kw:56,c:"İşaret − olmalı: 80 − 30 = 50.",b:"En büyük sayı toplamın sonucudur."},
 {t:"Atlıkarıncada 60 çocuk var. 35'i kız, ötekiler erkek.",k:"problem",r:{k:"serit",par:[["35",35],["?",25]],ust:"60"},S:[["Kaç erkek çocuk var?",25],["Kızlar kaç fazla?",10]],b:"35'ten 60'a kadar saysın."},
 {t:"Üç sayılık bir aile yaz. Arkadaşın dört işlemi yazsın.",k:"kur",n:3,et:"İşlemler:",b:"İki sayı seçip toplamını üçüncü yapsın."}],{h:[158,136,240,142,104]});
 S(2,21,"eşit gruplar",[
-{t:"Rafları ve bir raftaki topları yaz.",k:"gruplar",et:"raf",L:[[3,5,"topu"],[4,4,"topu"]],b:"Kaç raf var, her rafta kaç top?"},
+{t:"Kaç sepet var, birinde kaç top var? Yaz.",k:"gruplar",et:"sepet",L:[[3,5,"topu"],[4,4,"topu"]],b:"Önce sepetleri, sonra bir sepetteki topları saysın."},
 {t:"Toplar raflara eşit dizildi. Bir rafa düşeni yaz.",k:"islem",C:1,kw:46,L:["12 top, 3 raf: ?","20 top, 4 raf: ?","18 top, 2 raf: ?"],cev:[4,5,9],b:"Birer birer dağıtıyor gibi düşünsün."},
 {t:"15 topu üç rafa eşit çiz.",k:"ciz",Z:[[4,30,96,30],[4,62,96,62],[4,94,96,94]],c:"Her rafa 5 top çizilir.",b:"Her rafa birer top koyup başa dönsün."},
-{t:"15 topu yanlış dizen satırı bul.",k:"bozukislem",L:["3 raf, her rafta 5","5 raf, her rafta 3","2 raf, her rafta 8","1 raf, 15 top"],yan:2,dogru:16,soru:"2 rafta 8'er top kaç eder?",kw:52,c:"2 × 8 = 16 eder, 15 değil.",b:"Grup sayısı kadar toplasın."},
-{t:"Bir rafa 6 top sığıyor. 3 raf doldu, 1 top yerde kaldı.",k:"problem",r:{k:"esya",L:[{res:"topu",n:18,C:6}],s:32},S:[["Raflarda kaç top var?",18],["Hepsi kaç top?",19]],b:"6, 12, 18, bir de yerdeki."},
+{t:"15 topu yanlış dizen satırı bul.",k:"bozukislem",L:["3 raf, her rafta 5","5 raf, her rafta 3","2 raf, her rafta 8","1 raf, 15 top"],yan:2,dogru:16,soru:"O satırda kaç top var?",kw:52,c:"2 × 8 = 16 eder, 15 değil.",b:"Grup sayısı kadar toplasın."},
+{t:"Bir rafa 6 top sığıyor. 3 raf doldu, 1 top yerde kaldı.",k:"problem",r:{k:"esya",L:[{res:"topu",n:19,C:6}],s:32},S:[["Raflarda kaç top var?",18],["Toplam kaç top var?",19]],b:"6, 12, 18, bir de yerdeki."},
 {t:"12 topu eşit raflara diz, çiz. Arkadaşın başka yolla dizsin.",k:"kurciz",w:380,et:["Benimki:","Onunki:"],b:"2, 3, 4 ya da 6 raf olabilir."}],{h:[152,148,240,142,124]});
 S(2,22,"sayı doğrusu",[
 {t:"10'ar gidiyor. Boş kutulara gelen sayıları yaz.",k:"dogru",a:0,son:100,adim:10,bos:[30,50,70,90],b:"10, 20, 30 diye onar saysın."},
 {t:"Arı kaç adım uçtu? Bir adım 10.",k:"zipla",a:0,son:100,adim:10,L:[[20,60,"ari"],[90,40,"ari"]],b:"Yayları saysın."},
 {t:"5'er say, boş taşlara yaz.",k:"yol",L:[50,55,60,65,70,75,80],bos:[1,3,5],b:"Birlikler 0, 5, 0, 5 diye gider."},
-{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["40 ile 60'ın ortası 50","70'ten 7 ileri 77","80'den 10 geri 60","30 ile 40'ın ortası 35"],yan:2,dogru:70,soru:"80'den 10 geri kaç?",kw:54,c:"80'den 10 geri 70.",b:"Bir adım fazla geri gitmiş."},
+{t:"Yanlış olan satırı bul.",k:"bozukislem",L:["40 ile 60'ın ortası 50","70'ten 7 ileri 77","80'den 10 geri 60","30 ile 40'ın ortası 35"],yan:2,dogru:70,soru:"Doğrusu kaç?",kw:54,c:"80'den 10 geri 70.",b:"Bir adım fazla geri gitmiş."},
 {t:"Arı 35'te. Önce 20 ileri, sonra 5 geri uçtu.",k:"problem",r:{k:"sahne",P:[["ari",50,50,82]]},S:[["Önce hangi sayıya kondu?",55],["Sonunda hangi sayıda?",50]],b:"35, 45, 55, sonra 5 geri."},
 {t:"Bir sayı seç, iki uçuş yaz. Arkadaşın son yeri bulsun.",k:"kur",n:0,et:"Uçuşlarım:",sat2:"Son yer:",c:"Yürüyüşe uyan sayı doğrudur.",b:"Biri ileri, biri geri olsun."}],{h:[134,182,228,134,136]});
 S(2,23,"farkı bulma",[
-{t:"23 Nisan için iki sınıfın şişirdiği balon sayısı. Farkı yaz.",k:"islem",C:2,L:["40 ile 20: ? fark","27 ile 19: ? fark","45 ile 21: ? fark","50 ile 35: ? fark"],cev:[20,8,24,15],b:"Küçükten büyüğe kadar saysın."},
+{t:"İki sınıf 23 Nisan için balon şişirdi. Sayıların farkını yaz.",k:"islem",C:2,L:["40 ile 20: ? fark","27 ile 19: ? fark","45 ile 21: ? fark","50 ile 35: ? fark"],cev:[20,8,24,15],b:"Küçükten büyüğe kadar saysın."},
 {t:"Üst sırada kaç balon fazla? Eşle, yaz.",k:"ciftler",L:[[8,5,"ucanb","ucanb"],[9,4,"ucanb","ucanb"]],c:"3, 5",b:"Eşi olmayan balonları saysın."},
 {t:"İki sayıyı farkıyla birleştir.",k:"esle",w:110,ws:76,sol:["30 ve 18","45 ve 40","60 ve 30","25 ve 10"],sag:["15","30","12","5"],es:[2,3,1,0],b:"Çıkararak ya da ileri sayarak bulsun."},
-{t:"Farkı yanlış yazılan satırı bul.",k:"bozukislem",L:["35 ve 30: 5","50 ve 20: 30","42 ve 32: 12","26 ve 19: 7"],yan:2,dogru:10,soru:"42 ile 32'nin farkı?",kw:54,c:"42 ile 32'nin farkı 10.",b:"Birlikler aynı, yalnız onluklar farklı."},
-{t:"23 kırmızı, 15 beyaz balon var. Eşit olsun isteniyor.",k:"problem",r:{k:"serit",par:[["15",15],["?",8]],ust:"23"},S:[["Kaç beyaz balon daha gerekir?",8],["O zaman hepsi kaç balon olur?",46]],b:"15'ten 23'e saysın, sonra 23 ile 23."},
+{t:"Farkı yanlış yazılan satırı bul.",k:"bozukislem",L:["35 ve 30: 5","50 ve 20: 30","42 ve 32: 12","26 ve 19: 7"],yan:2,dogru:10,soru:"Doğrusu kaç?",kw:54,c:"42 ile 32'nin farkı 10.",b:"Birlikler aynı, yalnız onluklar farklı."},
+{t:"23 kırmızı, 15 beyaz balon var. İki rengin sayısı eşit olacak.",k:"problem",r:{k:"serit",par:[["15",15],["?",8]],ust:"23"},S:[["Kaç beyaz balon daha gerekir?",8],["O zaman toplam kaç balon olur?",46]],b:"15'ten 23'e saysın, sonra 23 ile 23."},
 {t:"İki sayı yaz. Arkadaşın farkını iki yoldan bulsun.",k:"kur",n:2,et:"Farkı:",b:"Biri çıkarma, biri ileri sayma olabilir."}],{h:[140,150,240,140,104]});
 S(2,24,"parça ve bütün",[
 {t:"Vazo iki demetle doldu. Eksik demeti yaz.",k:"ucgen",L:[[60,50,"?"],[80,45,"?"],[100,"?",30],[70,35,"?"]],b:"Üstteki sayı vazodaki bütün çiçekler."},
 {t:"Vazoyu tam doldur. Boş kutuya yaz.",k:"islem",C:2,L:["35 + 25 + ? = 80","50 + 30 + ? = 100","20 + ? + 10 = 60","40 + 40 + ? = 90"],cev:[20,20,30,10],b:"Önce bildiği iki sayıyı toplasın."},
 {t:"Toplamı 100 olan demetleri birleştir.",k:"esle",sol:["60","25","90","45"],sag:["55","75","40","10"],es:[2,1,3,0],b:"Onluğa, sonra 100'e tamamlasın."},
-{t:"Toplamı 80 olmayan satırı bul.",k:"bozukislem",L:["50 + 30","45 + 35","25 + 65","60 + 20"],yan:2,dogru:55,soru:"25'in yanına ne gelmeli?",kw:54,c:"25 + 55 = 80 olmalı.",b:"25 ile 65, 90 eder."},
+{t:"Toplamı 80 olmayan satırı bul.",k:"bozukislem",L:["50 + 30","45 + 35","25 + 65","60 + 20"],yan:2,dogru:55,soru:"İkinci sayı kaç olmalı?",kw:54,c:"25 + 55 = 80 olmalı.",b:"25 ile 65, 90 eder."},
 {t:"Bahçede 100 çiçek var. 40'ı lale, 35'i papatya, kalanı gül.",k:"problem",r:{k:"serit",par:[["lale 40",40],["papatya 35",35],["gül ?",25]],ust:"100"},S:[["Lale ve papatya birlikte kaç?",75],["Kaç gül var?",25]],b:"75'ten 100'e kadar saysın."},
 {t:"100'ü üç parçaya ayır. Arkadaşın toplayıp denetlesin.",k:"kur",den:"100 = ? + ? + ?",et:"Toplamı:",b:"Onluk sayılarla başlasın."}],{h:[158,138,240,142,104]});
 S(2,25,"sayı örüntüsü",[
@@ -3899,7 +3900,7 @@ S(2,28,"eldeli toplama",[
 {t:"Topla, yaz.",k:"islem",C:2,L:["26 + 17 = ?","36 + 29 = ?","45 + 38 = ?","27 + 27 = ?"],b:"Birlikler 10'u geçerse onluk 1 artar."},
 {t:"Toplamayı sonucuyla birleştir.",k:"esle",sol:["19 + 25","38 + 14","47 + 36","28 + 38"],sag:["83","52","66","44"],es:[3,1,0,2],b:"Önce birlikleri toplasın."},
 {t:"Eldeyi unutan satırı bul.",k:"bozukislem",L:["18 + 24 = 42","37 + 25 = 62","46 + 29 = 65","55 + 17 = 72"],b:"6 ile 9, 15: bir onluk elde var."},
-{t:"Bankaya sabah 34, öğleden sonra 48 tohum geldi.",k:"problem",r:{k:"serit",par:[["34",34],["48",48]],ust:"?"},S:[["Hepsi kaç tohum?",82],["100 olması için kaç tohum gerekir?",18]],b:"82'ye önce 8, sonra 10 eklesin."},
+{t:"Bankaya sabah 34, öğleden sonra 48 tohum geldi.",k:"problem",r:{k:"serit",par:[["34",34],["48",48]],ust:"?"},S:[["Toplam kaç tohum var?",82],["100 olması için kaç tohum daha gerekir?",18]],b:"82'ye önce 8, sonra 10 eklesin."},
 {t:"Eldeli bir toplama yaz. Arkadaşın yapsın.",k:"kur",den:"? + ? = ?",et:"Eldesi:",b:"Birliklerin toplamı 10'u geçsin."}],{h:[164,136,238,142,104]});
 S(2,29,"paraları sayma",[
 {t:"Müşterinin kaç lirası var? Say, yaz.",k:"paraoku",L:[[20,5],[50,10,5],[20,20,10],[50,20,5]],s:34,b:"Büyük paradan başlayıp ekleyerek saysın."},
@@ -3931,13 +3932,13 @@ S(3,2,"köşegen",[
 {t:"Turuncu halatlardan köşegen olanlara E, olmayanlara H yaz.",k:"kolon",ad:["E / H:"],kw:44,L:[P("dikd",{kos:[[0,2]]}),P("kare",{kos:[[0,1]]}),P("yamuk",{kos:[[1,3]]}),P("kare",{kos:[[1,3]]})],cev:"E, H, E, E",b:"Köşegen, yan yana olmayan iki köşeyi birleştirir."},
 {t:"Köşegen sayısını yaz.",k:"satir",C:2,L:[["Karenin kaç köşegeni var?",2],["Dikdörtgenin kaç köşegeni var?",2],["Üçgenin kaç köşegeni var?",0],["2 karenin toplam kaç köşegeni var?",4]],b:"Kâğıdın arkasına çizip saysın. Üçgende köşeler hep yan yanadır."},
 {t:"Noktalı kâğıttaki şekillerin birer köşegenini çiz.",k:"resim",ciz:R=>Z.nokta(R,11,7,{S:[[[1,1],[4,1],[4,5],[1,5]],[[6,1],[10,1],[9,4],[7,4]]]}),cev:"Karşı köşeler birleştirilir.",b:"Cetvelini iki karşı köşeye dayasın."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Karenin 2 köşegeni vardır.","Köşegen, karşı köşeleri birleştirir.","Üçgenin 3 köşegeni vardır."],yan:2,dogru:0,alt:"Üçgende kaç köşegen?",b:"Üç köşenin her ikisi komşudur."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Karenin 2 köşegeni vardır.","Köşegen, karşı köşeleri birleştirir.","Üçgenin 3 köşegeni vardır."],yan:2,dogru:0,alt:"Doğrusu kaç?",b:"Üç köşenin her ikisi komşudur."},
 {t:"Kare kapağa iki köşegen boyunca halat gerildi. Bir halat 7 metre.",k:"problem",r:{k:"z",c:P("kare",{kos:[[0,2],[1,3]]})},S:[["Toplam kaç metre halat gerekir?",14],["20 metre halattan kaç metre artar?",6]],b:"İki köşegen eşit: 7 + 7."},
 {t:"Dört kenarlı bir şekil çiz. Arkadaşın köşegenlerini çizsin.",k:"kurciz",izgara:1,w:400,et:["Kaç köşegen:"],b:"Dört kenarlı her şeklin 2 köşegeni olur."}],{h:[146,150,240,128,140]});
 S(3,3,"noktalı kâğıda çizim",[
 {t:"Şekillerin kenar ve köşe sayısını yaz.",k:"kolon",ad:["Kenar:","Köşe:"],L:[P("dikd",{nok:1}),P("besgen",{nok:1}),P("altigen",{nok:1})],cev:"4 ve 4, 5 ve 5, 6 ve 6",b:"Kapalı şekilde kenar ve köşe sayısı aynıdır."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir karenin kenarı 3 birim. Çevresi kaç birim?",12],["Bir dikdörtgenin kenarları 4 birim ve 2 birim. Çevresi kaç birim?",12],["5 kenarlı bir şeklin kaç köşesi vardır?",5],["Noktalı kâğıtta kare çiziyorsun. Kaç nokta köşe olur?",4]],b:"Çevreyi noktaların arasını sayarak da bulur."},
-{t:"Noktaları birleştir. Kenarı 3 birim olan bir kare ve bir üçgen çiz.",k:"resim",ciz:R=>Z.nokta(R,11,7),cev:"Karenin her kenarında 4 nokta, 3 aralık olur.",b:"Noktaları değil, aralarındaki boşluğu saysın."},
+{t:"Noktaları birleştir. Kenarı 3 birim olan bir kare çiz. Yanına bir üçgen çiz.",k:"resim",ciz:R=>Z.nokta(R,11,7),cev:"Karenin her kenarında 4 nokta, 3 aralık olur.",b:"Noktaları değil, aralarındaki boşluğu saysın."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Karenin bütün kenarları eşittir.","Dönen dikdörtgen yine dikdörtgendir.","Kenarı 3 birim olan karede kenar 3 noktadan geçer."],yan:2,dogru:4,alt:"Kaç noktadan geçer?",kw:66,b:"3 aralık için 4 nokta gerekir."},
 {t:"Panoda 18 lamba var. Her köşeye bir lamba takılıyor.",k:"problem",r:{k:"z",c:yan([P("ucgen",{nok:1}),P("altigen",{nok:1})])},S:[["Kaç altıgen yapılabilir?",3],["Kaç üçgen yapılabilir?",6]],b:"18 ÷ 6 ve 18 ÷ 3."},
 {t:"Kareli alana bir levha çiz. Arkadaşın aynısını yanına çizsin.",k:"kurciz",izgara:1,w:420,et:["Kenar:"],b:"Köşelerin yerini sayarak kopyalasın."}],{h:[148,168,232,130,134]});
@@ -3945,21 +3946,21 @@ S(3,4,"sıvıları karşılaştırma",[
 {t:"Tanklarda kaç sürahi su var? Oku, yaz.",k:"kolon",ad:["Sürahi:"],L:[T(8,1,5,{yaz:[2,4,6,8]}),T(8,1,3,{yaz:[2,4,6,8]}),T(8,1,7,{yaz:[2,4,6,8]}),T(8,1,6,{yaz:[2,4,6,8]})],cev:"5, 3, 7, 6",b:"Suyun üst çizgisine gözünü aynı hizada tutarak baksın."},
 {t:"Tanklara aynı sürahiyle su kondu. Azdan çoğa sırala, harfleri yaz.",k:"satir",C:1,fs:15.5,kw:120,L:[["A tankı 9 sürahi, B tankı 6 sürahi, C tankı 11 sürahi aldı.","B, A, C"],["D tankı 14 sürahi, E tankı 4 sürahi, F tankı 10 sürahi aldı.","E, F, D"]],b:"Çok sürahi alan tank daha çok su alır."},
 {t:"Kaç sürahi fazla? Birleştir.",k:"esle",w:132,ws:80,sol:["12 ile 7 sürahi","15 ile 6 sürahi","20 ile 13 sürahi","9 ile 1 sürahi"],sag:["9","8","5","7"],es:[2,0,3,1],b:"Çoktan azı çıkarsın."},
-{t:"Uzun ince tank 6, geniş alçak tank 9 sürahi aldı. Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Geniş tank daha çok su alır.","Uzun tank daha çok su alır.","Fark 3 sürahidir."],yan:1,dogru:"geniş",alt:"Hangi tank?",kw:70,b:"Boyuna değil, kaç sürahi aldığına bakılır."},
+{t:"Uzun ince tank 6, geniş alçak tank 9 sürahi aldı. Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Geniş tank daha çok su alır.","Uzun tank daha çok su alır.","Fark 3 sürahidir."],yan:1,dogru:"geniş",alt:"Doğrusu ne olmalı?",kw:70,b:"Boyuna değil, kaç sürahi aldığına bakılır."},
 {t:"Depoda iki tank var. Biri 24, öteki 17 sürahi su aldı.",k:"problem",r:{k:"serit",par:[["17",17],["?",7]],ust:"24"},S:[["Fark kaç sürahi?",7],["İkisi birlikte kaç sürahi?",41]],b:"17'den 24'e kadar sayabilir."},
 {t:"İki kabı bardakla ölç. Arkadaşın önce hangisi çok alır, tahmin etsin.",k:"kur",n:0,et:"Tahmini:",sat2:"Ölçümüm:",c:"Aynı bardakla ölçülürse karşılaştırılabilir.",b:"Ölçerken hep aynı bardağı kullanın."}],{h:[162,142,236,136,136]});
 S(3,5,"yarım litre, çeyrek litre",[
 {t:"Her kap 1 litrelik. Doluluğu yaz: yarım, çeyrek, üç çeyrek, tam.",k:"kolon",ad:["Dolu:"],kw:92,L:[T(4,1,2,{yaz:[4],ust:"1 L"}),T(4,1,1,{yaz:[4],ust:"1 L"}),T(4,1,4,{yaz:[4],ust:"1 L"}),T(4,1,3,{yaz:[4],ust:"1 L"})].map(f=>f),cev:"yarım, çeyrek, tam, üç çeyrek",b:"Kap 4 eş parçaya ayrılmış. Bir parça çeyrektir."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:50,L:["1 litre = ? yarım litre","1 litre = ? çeyrek litre","2 litre = ? yarım litre","yarım litre = ? çeyrek litre"],cev:[2,4,4,2],b:"İki yarım bir bütün, iki çeyrek bir yarım."},
-{t:"Kapları boya: yarım, çeyrek ve yarımdan fazla.",k:"resim",ciz:yan([T(4,1,0,{yaz:[4],ust:"1 L"}),T(4,1,0,{yaz:[4],ust:"1 L"}),T(4,1,0,{yaz:[4],ust:"1 L"})]),cev:"2 çizgi, 1 çizgi, 3 çizgi ya da daha çok.",b:"Yarımdan fazla için iki çizginin üstüne çıksın."},
+{t:"Boya: ilk kap yarım, ikincisi çeyrek, üçüncüsü yarımdan fazla dolsun.",k:"resim",ciz:yan([T(4,1,0,{yaz:[4],ust:"1 L"}),T(4,1,0,{yaz:[4],ust:"1 L"}),T(4,1,0,{yaz:[4],ust:"1 L"})]),cev:"2 çizgi, 1 çizgi, 3 çizgi ya da daha çok.",b:"Yarımdan fazla için iki çizginin üstüne çıksın."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 yarım litre 1 litredir.","3 çeyrek litre 1 litredir.","4 çeyrek litre 1 litredir."],yan:1,dogru:4,alt:"Kaç çeyrek 1 litre eder?",b:"Bütün 4 çeyrekten oluşur."},
-{t:"Çorbaya yarım litre su, çeyrek litre süt konacak.",k:"problem",r:{k:"z",c:yan([T(4,1,2,{yaz:[4],ust:"1 L"}),T(4,1,1,{yaz:[4],ust:"1 L",c:"#fff1d6"})])},S:[["Hepsi kaç çeyrek litre?",3],["1 litre için kaç çeyrek daha gerekir?",1]],b:"Yarım litre yerine 2 çeyrek düşünsün."},
+{t:"Çorbaya yarım litre su, çeyrek litre süt konacak.",k:"problem",r:{k:"z",c:yan([T(4,1,2,{yaz:[4],ust:"1 L"}),T(4,1,1,{yaz:[4],ust:"1 L",c:"#fff1d6"})])},S:[["Toplam kaç çeyrek litre var?",3],["1 litre için kaç çeyrek daha gerekir?",1]],b:"Yarım litre yerine 2 çeyrek düşünsün."},
 {t:"Bir kabı göz kararı yarıya doldur. Arkadaşın ölçüp kontrol etsin.",k:"kur",n:0,et:"Kabım:",sat2:"Ölçüm sonucu:",c:"Yarı dolu kaptaki su, boş kalan yer kadardır.",b:"Ölçek yoksa bardakla sayın."}],{h:[164,132,236,140,136]});
 S(3,6,"kenar sayısına göre sınıflama",[
 {t:"Kayaların kenar sayısını yaz.",k:"kolon",ad:["Kenar:"],L:[P("yamuk"),P("besgen"),P("cesit"),P("sekizgen"),P("altigen")],cev:"4, 5, 3, 8, 6",b:"Bir kenara işaret koyup dönene kadar saysın."},
 {t:"Elek kuralı: 4 kenarlılar sola, ötekiler sağa. Kutuya sol ya da sağ yaz.",k:"satir",C:2,kw:64,L:[["Kare","sol"],["Üçgen","sağ"],["Dikdörtgen","sol"],["Beşgen","sağ"]],b:"Dönmüş ya da eğik olması kenar sayısını değiştirmez."},
 {t:"Beşgeni ve altıgeni boya.",k:"resim",ciz:R=>[["ucgen",0,0],["besgen",1,0],["kare",2,0],["altigen",0,1],["yamuk",1,1],["cesit",2,1]].map(([a,i,j])=>Z.cok({x:R.x+R.w*i/3+6,y:R.y+R.h*j/2+4,w:R.w/3-12,h:R.h/2-10},Z.sek[a],{f:"#fff"})).join(""),cev:"Üst sırada ortadaki, alt sırada soldaki.",b:"Önce 5 ve 6 kenarlıları saysın."},
-{t:"Kurala uymayan oluğu bul.",k:"kartyan",yay:1,L:["3 kenarlılar: üçgen","4 kenarlılar: kare, yamuk","5 kenarlılar: beşgen, altıgen"],yan:2,dogru:6,alt:"Altıgen kaç kenarlı?",b:"Altı, adında yazıyor."},
+{t:"Kurala uymayan satırı bul.",k:"kartyan",yay:1,L:["3 kenarlılar: üçgen","4 kenarlılar: kare, yamuk","5 kenarlılar: beşgen, altıgen"],yan:2,dogru:6,alt:"Doğrusu kaç?",b:"Altı, adında yazıyor."},
 {t:"Elekten 6 üçgen ve 4 kare geçti.",k:"problem",r:{k:"z",c:yan([P("ucgen"),P("kare")])},S:[["Üçgenlerin toplam kaç kenarı var?",18],["Hepsinin toplam kaç kenarı var?",34]],b:"6 × 3 = 18, 4 × 4 = 16."},
 {t:"Bir ayırma kuralı düşün, üç şekil yaz. Arkadaşın kuralı bulsun.",k:"kur",n:0,et:"Şekillerim:",sat2:"Kural:",c:"Kural üç şekle de uymalı.",b:"Kenar sayısı, köşe, eğri çizgi kural olabilir."}],{h:[140,128,244,140,136]});
 S(3,7,"çevreleri karşılaştırma",[
@@ -3974,7 +3975,7 @@ S(3,8,"noktaları birleştirme",[
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["4 noktayı birleştirip kapatırsan şekil kaç kenarlı olur?",4],["6 noktayı birleştirip kapatırsan şekil kaç kenarlı olur?",6],["Üçgen çizmek için en az kaç nokta gerekir?",3],["Beşgene bir köşe daha eklenirse şekil kaç kenarlı olur?",6]],b:"Kapalı şekilde nokta kadar kenar olur."},
 {t:"30'dan başla, 30'ar sayarak birleştir. Ne çıktı?",k:"nokta",sek:"tekne",L:[30,60,90,120,150,180,210,240],faz:[45,100,200],b:"30'ar sayar. Aradaki sayılar kullanılmaz."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["3 nokta birleşip kapanınca üçgen olur.","5 nokta birleşip kapanınca beşgen olur.","8 nokta birleşip kapanınca 7 kenar olur."],yan:2,dogru:8,alt:"Kaç kenar?",b:"Kapanış çizgisi sayılmamış."},
-{t:"Şamandıralar beşgen olacak. Her iki şamandıra arası 8 metre.",k:"problem",r:{k:"z",c:P("besgen",{nok:1,k:["8","8","8","8","8"]})},S:[["Kaç metre halat gerekir?",40],["1 şamandıra çıkıp dört kenar kalırsa kaç metre?",32]],b:"5 × 8 ve 4 × 8."},
+{t:"Şamandıralar beşgen olacak. Her iki şamandıra arası 8 metre.",k:"problem",r:{k:"z",c:P("besgen",{nok:1,k:["8","8","8","8","8"]})},S:[["Kaç metre halat gerekir?",40],["4 kenar için kaç metre halat gerekir?",32]],b:"5 × 8 ve 4 × 8."},
 {t:"Bir şeklin noktalarını koy, sayı yaz. Arkadaşın birleştirsin.",k:"kurciz",w:420,et:["Şekil:"],b:"Ev, balık ya da yıldız olabilir."}],{h:[148,168,232,130,134]});
 S(3,9,"çokgenlerin adı",[
 {t:"Salların kütüklerini say, adını yaz.",k:"kolon",ad:["Adı:"],kw:96,L:[P("besgen"),P("ucgen"),P("sekizgen"),P("altigen")],cev:"5 beşgen, 3 üçgen, 8 sekizgen, 6 altıgen",b:"Adı kenar sayısını söyler."},
@@ -3984,46 +3985,46 @@ S(3,9,"çokgenlerin adı",[
 {t:"Usta 30 kütükle beşgen ve altıgen sallar yapacak.",k:"problem",r:{k:"z",c:yan([P("besgen"),P("altigen")])},S:[["Hepsi beşgen olsa kaç sal yapar?",6],["Hepsi altıgen olsa kaç sal yapar?",5]],b:"30 ÷ 5 ve 30 ÷ 6."},
 {t:"Bir çokgen çiz. Arkadaşın adını ve köşe sayısını yazsın.",k:"kurciz",w:380,et:["Adı:","Köşe:"],b:"Kenarları cetvelle çizsin."}],{h:[150,168,226,138,130]});
 S(3,10,"köşeleri harfle adlandırma",[
-{t:"Şekle bak, eksik harfleri yaz: köşeler sırayla A, B, C, D.",k:"resim2",ciz:yan([P("dikd",{h:["A","?","C","D"]}),P("kare",{h:["?","B","C","?"]}),P("yamuk",{h:["A","B","?","D"]})]),cev:"B; A ve D; C",b:"Harfler şeklin çevresinde sırayla gider."},
+{t:"Köşeler sırayla A, B, C, D adını alır. Eksik harfleri yaz.",k:"resim2",ciz:yan([P("dikd",{h:["A","?","C","D"],pay:26}),P("kare",{h:["?","B","C","?"],pay:26}),P("yamuk",{h:["A","B","?","D"],pay:26})]),cev:"B; A ve D; C",b:"Harfler şeklin çevresinde sırayla gider."},
 {t:"Köşeleri sırayla A, B, C, D olan dikdörtgende kenar mı, köşegen mi?",k:"satir",C:2,kw:90,L:[["AB","kenar"],["AC","köşegen"],["BC","kenar"],["BD","köşegen"]],b:"Yan yana harfler kenar, atlayan harfler köşegendir."},
 {t:"Köşeleri adlandır: solda alttan başla, A, B, C, D. AC köşegenini çiz.",k:"resim",ciz:R=>Z.cok(R,Z.sek.dikd,{pay:26,f:"#fff",nok:1}),cev:"A sol alt, B sağ alt, C sağ üst, D sol üst. A ile C birleşir.",b:"Harfleri dönerek yazsın, karşıya atlamasın."},
-{t:"KLMN karesinde yanlış cümleyi bul.",k:"kartyan",fs:14.5,ciz:P("kare",{h:["K","L","M","N"],pay:12}),L:["KL bir kenardır.","LN bir köşegendir.","MN bir köşegendir."],yan:2,dogru:"kenar",alt:"MN nedir?",kw:72,b:"M ile N yan yana."},
+{t:"KLMN karesinde yanlış cümleyi bul.",k:"kartyan",fs:14.5,ciz:P("kare",{h:["K","L","M","N"],pay:12}),L:["KL bir kenardır.","LN bir köşegendir.","MN bir köşegendir."],yan:2,dogru:"kenar",alt:"Doğrusu ne olmalı?",kw:72,b:"M ile N yan yana."},
 {t:"ABCD parkında AB 40 m, BC 25 m. Ela A'dan B'ye, sonra C'ye yürüdü.",k:"problem",r:{k:"z",c:P("dikd",{h:["A","B","C","D"]})},S:[["Kaç metre yürüdü?",65],["Parkın çevresi kaç metre?",130]],b:"Karşılıklı kenarlar eşit: 65 + 65."},
-{t:"Bir dörtgen çiz, harflerini koy. Arkadaşın köşegenlerini yazsın.",k:"kurciz",w:400,et:["Köşegenler:"],b:"Harfleri sırayla koymayı unutmasın."}],{h:[140,122,254,146,140]});
+{t:"Bir dörtgen çiz, harflerini koy. Arkadaşın köşegenlerini yazsın.",k:"kurciz",w:400,et:["Köşegenler:"],b:"Harfleri sırayla koymayı unutmasın."}],{h:[152,122,254,146,140]});
 S(3,11,"ölçme araçları",[
 {t:"Hangi araç? Kutuya cetvel, şerit metre, gönye ya da pergel yaz.",k:"satir",C:1,kw:110,L:[["Defterin boyunu ölçmek","cetvel"],["Köprünün boyunu ölçmek","şerit metre"],["Daire çizmek","pergel"],["Dik köşe çizmek","gönye"]],b:"Uzun yerler için uzun araç gerekir."},
 {t:"Cetveldeki uzunlukları oku, yaz.",k:"kolon",ad:["cm:"],L:[[0,5],[1,7],[2,6]].map(([a,b])=>R=>Z.cetm(R,8,a,b)),cev:"5, 6, 4",b:"0'dan başlamıyorsa bitişten başlangıcı çıkarsın."},
 {t:"Aracı yaptığı işle birleştir.",k:"esle",w:92,ws:122,sol:["pergel","gönye","cetvel"],sag:["düz çizgi, kısa boy","daire","dik köşe"],es:[1,2,0],b:"Varsa araçları eline alıp denesin."},
-{t:"Yanlış seçilen aracı bul.",k:"kartyan",yay:1,L:["Silginin boyu: cetvel","Bahçenin eni: şerit metre","Saat çemberi çizmek: gönye"],yan:2,dogru:"pergel",alt:"Hangi araç?",kw:74,b:"Gönye dik köşe için kullanılır."},
+{t:"Yanlış seçilen aracı bul.",k:"kartyan",yay:1,L:["Silginin boyu: cetvel","Bahçenin eni: şerit metre","Saat çemberi çizmek: gönye"],yan:2,dogru:"pergel",alt:"Doğrusu hangi araç?",kw:74,b:"Gönye dik köşe için kullanılır."},
 {t:"Tahta 3 metre. Usta şerit metreyle 85 ve 90 santimetrelik iki parça kesti.",k:"problem",r:{k:"serit",par:[["85",85],["90",90],["?",125]],ust:"300 cm"},S:[["Kaç santimetre kesti?",175],["Kaç santimetre kaldı?",125]],b:"3 metre 300 santimetredir."},
 {t:"Bir iş yaz. Arkadaşın hangi araçla yapılacağını söylesin.",k:"kur",n:0,et:"İşim:",sat2:"Araç:",c:"Araç işe uygun olmalı.",b:"Terzi, marangoz, aşçı neler ölçer, düşünün."}],{h:[168,140,212,140,136]});
 S(3,12,"cismin izi",[
 {t:"Cisimler ön yüzüyle, silindir altıyla kuma basıldı. İzin adını yaz.",k:"kolon",ad:["İz:"],kw:92,L:[C("kup"),C("ucgenp"),C("silindir"),C("prizma")].map((f,i)=>i===2?R=>f(R)+"":f),cev:"kare, üçgen, daire, dikdörtgen",b:"Silindirin altına ve üstüne baksın."},
 {t:"Bir cismin bütün izleri verildi. Cismin adını yaz.",k:"satir",C:1,fs:15.5,kw:116,L:[["6 tane kare iz bırakıyor.","küp"],["2 üçgen ve 3 dikdörtgen iz bırakıyor.","üçgen prizma"],["2 daire iz bırakıyor, bir yüzü de eğri.","silindir"]],b:"Bütün yüzlerin izlerini düşünsün."},
 {t:"Üçgen prizmanın iki farklı izini çiz.",k:"resim",ciz:R=>C("ucgenp")(Z.kabi(R,1,.45,0,0))+kut(R.x+R.w*.27,R.y+R.h*.74,R.w*.42,R.h*.46,{d:"6 5",k:1.7,c:"#7d8aa5"})+kut(R.x+R.w*.75,R.y+R.h*.74,R.w*.42,R.h*.46,{d:"6 5",k:1.7,c:"#7d8aa5"}),cev:"Bir üçgen, bir dikdörtgen.",b:"Tabanı üçgen, yan yüzleri dikdörtgendir."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Kürenin düz bir izi yoktur.","Küpün bütün izleri karedir.","Silindirin 6 izi vardır."],yan:2,dogru:2,alt:"Kaç daire izi var?",b:"Silindirde yalnız iki düz yüz var."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Kürenin düz bir izi yoktur.","Küpün bütün izleri karedir.","Silindirin 6 izi vardır."],yan:2,dogru:2,alt:"Doğrusu kaç?",b:"Silindirde yalnız iki düz yüz var."},
 {t:"4 küpün ve 2 üçgen prizmanın bütün yüzleri boyandı.",k:"problem",r:{k:"z",c:yan([C("kup"),C("ucgenp")])},S:[["Küplerde kaç yüz boyandı?",24],["Hepsinde kaç yüz boyandı?",34]],b:"4 × 6 = 24, 2 × 5 = 10."},
 {t:"Bir eşyanın izini çiz. Arkadaşın cismi tahmin etsin.",k:"kurciz",w:400,et:["Cisim:"],b:"Kibrit kutusu, silgi, bardak olabilir."}],{h:[166,142,242,138,124]});
 S(3,13,"çevre bulma",[
 {t:"Kano adayı dolaşıyor. Çevreyi metre olarak yaz.",k:"kolon",ad:["Çevre:"],kw:60,L:[P("yamuk",{k:["10","5","6","5"]}),P("besgen",{k:["6","6","6","6","6"]}),P("dikd",{k:["9","5","9","5"]})],cev:"26, 30, 28",b:"Dört kenarın dördünü de toplasın. 9 ve 5 iki kez geçer."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir karenin kenarı 9 metre. Çevresi kaç metre?",36],["Eşkenar üçgenin bir kenarı 12 metre. Çevresi kaç metre?",36],["Bir karenin çevresi 40 metre. Bir kenarı kaç metre?",10],["Dikdörtgenin kenarları 8 metre ve 6 metre. Çevresi kaç metre?",28]],b:"Karede bir kenarı 4 ile çarpar."},
 {t:"Eksik kenarı bul, birleştir. Hepsinin çevresi 20 m.",k:"esle",w:140,ws:70,sol:["6, 6, ?","5, 5, 5, ?","7, 4, ?","3, 7, 3, ?"],sag:["5","9","8","7"],es:[2,0,1,3],b:"Bilinen kenarları toplayıp 20'den çıkarsın."},
-{t:"Kano 4, 7, 4 ve 7 metrelik kıyılarda bir tur attı. Yanlışı bul.",k:"kartyan",yay:1,L:["Bir tur 22 metredir.","İki tur 44 metredir.","Üç tur 88 metredir."],yan:2,dogru:66,alt:"Üç tur kaç m?",b:"22 × 3 = 66."},
+{t:"Kano 4, 7, 4 ve 7 metrelik kıyılarda bir tur attı. Yanlışı bul.",k:"kartyan",yay:1,L:["Bir tur 22 metredir.","İki tur 44 metredir.","Üç tur 88 metredir."],yan:2,dogru:66,alt:"Doğrusu kaç m?",b:"22 × 3 = 66."},
 {t:"Kenarı 15 metre olan kare adanın 3 kenarı dolaşıldı.",k:"problem",r:{k:"z",c:P("kare",{k:["15","15","15","15"]})},S:[["Kaç metre gidildi?",45],["Tur bitmesi için kaç metre kaldı?",15]],b:"Bir kenar kaldı."},
 {t:"Girintili bir ada çiz. Arkadaşın çevresini saysın.",k:"kurciz",izgara:1,w:420,et:["Çevre:"],b:"Kareli zemindeki kıyı çizgilerini birer birer saysın."}],{h:[182,168,222,132,108]});
 S(3,14,"uygun aracı seçme",[
-{t:"Aynı boy farklı şeylerle ölçüldü. Herkese aynı gelen ölçümü seç.",k:"satir",C:1,fs:15.5,kw:50,L:[["A: 10 karış. B: 2 metre. C: 13 ayak.","B"],["A: 45 santimetre. B: 5 karış. C: 3 kalem.","A"]],b:"Karış herkeste farklıdır, metre herkeste aynıdır."},
+{t:"Aynı boy farklı şeylerle ölçüldü. Kim ölçerse ölçsün aynı çıkan ölçümü seç.",k:"satir",C:1,fs:15.5,kw:50,L:[["A: 10 karış. B: 2 metre. C: 13 ayak.","B"],["A: 45 santimetre. B: 5 karış. C: 3 kalem.","A"]],b:"Karış herkeste farklıdır, metre herkeste aynıdır."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:58,L:["2 m = ? cm","150 cm = 1 m ? cm","3 m 20 cm = ? cm","400 cm = ? m"],cev:[200,50,320,4],b:"1 metre 100 santimetredir."},
 {t:"Ölçülecek şeyi aracıyla birleştir.",k:"esle",w:104,ws:130,sol:["silgi","okul koridoru","iki şehir arası"],sag:["kilometre sayacı","cetvel","şerit metre"],es:[1,2,0],b:"Küçükten büyüğe düşünsün."},
-{t:"Aynı köprü ölçüldü. Tutmayan ölçümü bul.",k:"kartyan",yay:1,L:["Ada: 3 m 50 cm","Can: 350 cm","Efe: 3 m 5 cm"],yan:2,dogru:350,alt:"Efe kaç cm bulmalıydı?",b:"3 m 5 cm, 305 santimetredir."},
+{t:"Aynı köprü ölçüldü. Tutmayan ölçümü bul.",k:"kartyan",yay:1,L:["Ada: 3 m 50 cm","Can: 350 cm","Efe: 3 m 5 cm"],yan:2,dogru:350,alt:"Doğrusu kaç?",b:"3 m 5 cm, 305 santimetredir."},
 {t:"Pencerenin eni 120 cm. Perde iki yandan 15'er cm geniş olacak.",k:"problem",r:{k:"serit",par:[["15",30],["120",90],["15",30]],ust:"perde"},S:[["Perde kaç santimetre olmalı?",150],["2 metre kumaştan kaç cm artar?",50]],b:"120 + 15 + 15."},
 {t:"Masayı karışınla ölç, arkadaşın da ölçsün. Neden farklı çıktı?",k:"kur",n:0,et:"Ölçümlerimiz:",sat2:"Nedeni:",c:"Karışlarımızın boyu farklı.",b:"Sonra cetvel ya da metreyle birlikte ölçün."}],{h:[166,142,234,136,134]});
 S(3,15,"1 litreden az, 1 litreden çok",[
 {t:"1 litreden az mı, çok mu, 1 litreye eşit mi? Yaz.",k:"satir",C:2,kw:62,L:[["Çay bardağı","az"],["Damacana","çok"],["4 çeyrek litre","eşit"],["Yarım litrelik şişe","az"]],b:"1 litrelik süt kutusunu gözünün önüne getirsin."},
 {t:"Kaptaki suyu litre olarak yaz.",k:"kolon",ad:["Litre:"],L:[T(5,1,3,{yaz:[1,3,5]}),T(10,2,8,{yaz:[2,6,10]}),T(4,1,1),T(20,5,15)],cev:"3, 8, 1, 15",b:"Önce çizgilerin kaçar arttığına baksın."},
 {t:"1 litre yapan kapları birleştir.",k:"esle",w:120,ws:120,sol:["yarım litre","çeyrek litre","üç çeyrek litre"],sag:["çeyrek litre","yarım litre","üç çeyrek litre"],es:[1,2,0],b:"Bir bütün 4 çeyrektir."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 yarım litre, 1 litredir.","3 yarım litre, 1 litreden çoktur.","3 çeyrek litre, 1 litreden çoktur."],yan:2,dogru:"az",alt:"Az mı, çok mu?",kw:54,b:"3 çeyrekte bir çeyrek eksik."},
-{t:"Büfede 6 tane yarım litrelik ayran ve 2 litrelik bir limonata var.",k:"problem",r:{k:"z",c:R=>Array.from({length:6},(_,i)=>Z.tank(R.x+20+(i%3)*30,R.y+R.h*(.27+Math.floor(i/3)*.48),20,R.h*.38,1,1,1,{yaz:[]})).join("")+Z.tank(R.x+R.w*.78,R.y+R.h/2,54,R.h*.86,2,1,2)},S:[["Ayranlar kaç litre?",3],["Hepsi kaç litre?",5]],b:"İki yarım bir litre: 6 yarım, 3 litre."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 yarım litre, 1 litredir.","3 yarım litre, 1 litreden çoktur.","3 çeyrek litre, 1 litreden çoktur."],yan:2,dogru:"az",alt:"Doğrusu ne olmalı?",kw:54,b:"3 çeyrekte bir çeyrek eksik."},
+{t:"Büfede 6 tane yarım litrelik ayran ve 2 litrelik bir limonata var.",k:"problem",r:{k:"z",c:R=>Array.from({length:6},(_,i)=>Z.tank(R.x+20+(i%3)*30,R.y+R.h*(.27+Math.floor(i/3)*.48),20,R.h*.38,1,1,1,{yaz:[]})).join("")+Z.tank(R.x+R.w*.78,R.y+R.h/2,54,R.h*.86,2,1,2)},S:[["Ayranlar kaç litre?",3],["Toplam kaç litre?",5]],b:"İki yarım bir litre: 6 yarım, 3 litre."},
 {t:"Evde 1 litreden az alan iki kap bul. Arkadaşın toplamı tahmin etsin.",k:"kur",n:0,et:"Kaplarım:",sat2:"Tahmini:",c:"Etiketteki ölçüye bakıp kontrol edilir.",b:"Kapların üstündeki L yazısını arayın."}],{h:[122,156,220,146,136]});
 K.ay=1;})();
 
@@ -4053,25 +4054,25 @@ S(3,18,"cisimlerin özellikleri",[
 {t:"Kutuda 28 cisim var. 9'u küre, 11'i silindir, kalanı küp.",k:"problem",r:{k:"serit",par:[["9",9],["11",11],["?",8]],ust:"28"},S:[["Kaç küp var?",8],["Yuvarlanabilen kaç cisim var?",20]],b:"Küre ve silindir yuvarlanır: 9 + 11."},
 {t:"Evden bir eşya seç. Arkadaşın kayar mı, yuvarlanır mı söylesin.",k:"kur",n:0,et:"Eşyam:",sat2:"Cevabı:",c:"Eğik bir tepside denenip görülür.",b:"Kitabı eğip rampa yapın, deneyin."}],{h:[158,142,236,136,136]});
 S(3,19,"ayrıtlar",[
-{t:"Kafeslerde kaç demir var? Kesik çizgiler arkadaki demirlerdir, onları da say.",k:"kolon",ad:["Demir:"],L:[C("kup",{tel:1}),C("ucgenp",{tel:1}),C("prizma",{tel:1})],cev:"12, 9, 12",b:"Alttakileri, üsttekileri, sonra aradakileri saysın."},
+{t:"Kafeste kaç demir var? Kesik çizgili demirleri de say.",k:"kolon",ad:["Demir:"],L:[C("kup",{tel:1}),C("ucgenp",{tel:1}),C("prizma",{tel:1})],cev:"12, 9, 12",b:"Alttakileri, üsttekileri, sonra aradakileri saysın."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir küpün kaç ayrıtı vardır?",12],["Küp kafesin 4 ayrıtı daha takılmadı. Kaç ayrıtı takılı?",8],["Bir üçgen prizmanın kaç ayrıtı vardır?",9],["2 küpün toplam kaç ayrıtı vardır?",24]],b:"Ayrıt, iki yüzün birleştiği çizgidir."},
 {t:"Kafesin eksik demirlerini çiz. Kaç tane eksik?",k:"resim2",alt:"Eksik demir:",kw:56,ciz:R=>C("kup",{tel:1,eks:[2,6,8],nok:1})(R),cev:"3 demir",b:"Köşeleri noktalı. Boşta kalan köşeleri birleştirsin."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Küpün üst yüzünde 4 ayrıt var.","Küpün 6 yüzü, 12 ayrıtı var.","Küpün bütün ayrıtları farklı boydadır."],yan:2,dogru:"eşit",alt:"Ayrıtlar nasıldır?",kw:66,b:"Bütün yüzleri eş kare olduğu için ayrıtları eşittir."},
-{t:"Küp kafesin her demiri 2 metre.",k:"problem",r:{k:"z",c:C("kup",{tel:1})},S:[["Toplam kaç metre demir gerekir?",24],["5 demir takıldı. Kaç demir kaldı?",7]],b:"12 × 2 ve 12 − 5."},
-{t:"Kürdan ve oyun hamuruyla küp kur. Kaç kürdan kullandın?",k:"kur",n:0,et:"Kürdan:",sat2:"Hamur topu:",c:"12 kürdan, 8 hamur topu.",b:"Kürdanlar ayrıt, hamurlar köşedir."}],{h:[152,168,230,128,134]});
+{t:"Küp kafesin her demiri 2 metre.",k:"problem",r:{k:"z",c:C("kup",{tel:1})},S:[["Toplam kaç metre demir var?",24],["5'i takıldı. Kaç demir kaldı?",7]],b:"12 × 2 ve 12 − 5."},
+{t:"Kürdan ve oyun hamuruyla küp kur. Kaç kürdan kullandın?",k:"kur",n:0,et:"Kürdan:",sat2:"Hamur topu:",c:"12 kürdan, 8 hamur topu.",b:"Kürdanlar ayrıt, hamurlar köşedir."}],{h:[176,164,218,122,134]});
 S(3,20,"litre ve yarım litre",[
 {t:"Bir şişe 1 litre, bir bardak yarım litre alıyor. Toplam kaç litre?",k:"satir",C:1,kw:60,L:[["1 şişe ve 2 bardak",2],["2 şişe ve 4 bardak",4],["6 bardak",3]],b:"İki bardağı bir şişe diye saysın."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:50,fs:17,L:["2 buçuk litre = ? yarım litre","5 yarım litre = 2 litre ? yarım","4 litre = ? yarım litre","1 buçuk litre = ? yarım litre"],cev:[5,1,8,3],b:"Buçuk, bir yarım demek."},
-{t:"3 litre limonata kur. En az kapla hangileri olur? Boya.",k:"boya",res:"kutu",C:3,L:["2 L","yarım L","1 L","çeyrek L","yarım L","çeyrek L"],dog:(q,i)=>i===0||i===2,b:"En büyük kaptan başlasın: 2 L, sonra 1 L."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["4 yarım litre, 2 litredir.","2 buçuk litre, 5 yarım litredir.","3 yarım litre, 3 litredir."],yan:2,dogru:6,alt:"3 litre kaç yarım litre?",b:"Her litrede 2 yarım: 3 × 2."},
+{t:"En az sayıda kapla 3 litre limonata yap. Seçtiğin kapları boya.",k:"boya",res:"kutu",C:3,L:["2 L","yarım L","1 L","çeyrek L","yarım L","çeyrek L"],dog:(q,i)=>i===0||i===2,b:"En büyük kaptan başlasın: 2 L, sonra 1 L."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["4 yarım litre, 2 litredir.","2 buçuk litre, 5 yarım litredir.","3 yarım litre, 3 litredir."],yan:2,dogru:6,alt:"Doğrusu kaç?",b:"Her litrede 2 yarım: 3 × 2."},
 {t:"Tezgâhta 4 litre limonata var. Her bardak yarım litre.",k:"problem",r:{k:"z",c:T(4,1,4)},S:[["Kaç bardak dolar?",8],["5 bardak satıldı. Kaç bardaklık kaldı?",3]],b:"4 litre 8 yarım litre eder."},
-{t:"Bir litre miktarı söyle. Arkadaşın yarım litrelik kaç şişe, bulsun.",k:"kur",den:"? litre = ? şişe",kw:56,et:"Nasıl bulduk:",b:"İki ile çarpınca bulunur."}],{h:[152,134,232,140,120]});
+{t:"Bir litre miktarı söyle. Arkadaşın yarım litrelik kaç şişe ettiğini bulsun.",k:"kur",den:"? litre = ? şişe",kw:56,et:"Nasıl bulduk:",b:"İki ile çarpınca bulunur."}],{h:[152,134,232,140,120]});
 S(3,21,"litre farkı",[
 {t:"Havuzlardaki suyu oku, farkı yaz.",k:"kolon",ad:["Fark:"],L:[yan([T(10,2,8,{yaz:[10]}),T(10,2,4,{yaz:[10]})]),yan([T(20,5,15,{yaz:[20]}),T(20,5,5,{yaz:[20]})])],cev:"4, 10",b:"Soldakinde çizgiler 2'şer, sağdakinde 5'er artar."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir havuzda 24 litre, öbüründe 16 litre su var. Fark kaç litre?",8],["Bir havuzda 45 litre, öbüründe 30 litre su var. Fark kaç litre?",15],["İki havuzun farkı 20 litre. Bu su 5 litrelik kaç kova eder?",4],["İki havuzun farkı 12 litre. Bu su 3 litrelik kaç kova eder?",4]],b:"Farkı kovaya bölünce kova sayısı çıkar."},
 {t:"Eşitlemek için büyükten küçüğe kaç litre taşınmalı? Birleştir.",k:"esle",w:120,ws:70,sol:["10 L ve 6 L","20 L ve 8 L","15 L ve 5 L"],sag:["5 L","2 L","6 L"],es:[1,2,0],b:"Farkın yarısı taşınır: 10 ile 6'nın farkı 4, yarısı 2."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["18 L, 11 L'den 7 L fazladır.","30 L, 12 L'den 18 L fazladır.","25 L, 16 L'den 11 L fazladır."],yan:2,dogru:9,alt:"Kaç litre fazla?",b:"16'dan 25'e sayınca 9 eder."},
-{t:"Mavi havuz 40 L, sarı havuz 25 L su aldı.",k:"problem",r:{k:"serit",par:[["25",25],["?",15]],ust:"40 L"},S:[["Fark kaç litre?",15],["Fark 5 L'lik kovayla kaç kovada dolar?",3]],b:"40 − 25 = 15, 15 ÷ 5 = 3."},
+{t:"Mavi havuz 40 L, sarı havuz 25 L su aldı.",k:"problem",r:{k:"serit",par:[["25",25],["?",15]],ust:"40 L"},S:[["Fark kaç litre?",15],["Bu farkı 5 L'lik kaç kova doldurur?",3]],b:"40 − 25 = 15, 15 ÷ 5 = 3."},
 {t:"İki havuzun litresini yaz. Arkadaşın farkı bulsun.",k:"kur",den:"? L ve ? L",kw:56,et:"Fark:",b:"Büyük sayıdan küçüğü çıkarır."}],{h:[166,168,238,136,104]});
 S(3,22,"litre ve yarım litrelik ibrik",[
 {t:"İbrik yarım litrelik. Kovayı kaç ibrik doldurur?",k:"kolon",ad:["İbrik:"],L:["1 L","3 L","5 L","2 L"].map(t=>R=>N("kova",R.x+R.w/2,R.y+R.h/2-6,Math.min(R.h-18,56))+Y(t,R.x+R.w/2,R.y+R.h-6,16)),cev:"2, 6, 10, 4",b:"Her litre için 2 ibrik."},
@@ -4090,8 +4091,8 @@ S(3,23,"köşe sayısı",[
 S(3,24,"yüz sayısı",[
 {t:"Kolinin bütün yüzleri boyanacak. Kaç yüz var?",k:"kolon",ad:["Yüz:"],L:[C("kup"),C("prizma"),C("ucgenp")],cev:"6, 6, 5",b:"Görünmeyen alt, arka ve yan yüzleri unutmasın."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Küpün kaç yüzü karedir?",6],["Üçgen prizmanın kaç yüzü üçgendir?",2],["3 küpün toplam kaç yüzü vardır?",18],["Küpün 4 yüzü boyandı. Boyanmayan kaç yüzü kaldı?",2]],b:"Bir kutuyu eline alıp saysın."},
-{t:"Resimde küpün 3 yüzü görünüyor. Görünmeyen yüzleri birleştir.",k:"esle",w:92,ws:92,sol:["ön yüz","üst yüz","sağ yüz"],sag:["alt yüz","sol yüz","arka yüz"],es:[2,0,1],b:"Karşılıklı yüzler hiç birbirine değmez."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Küpün karşılıklı yüzleri eştir.","Her yüzün 5 komşu yüzü vardır.","Küpün 6 yüzü vardır."],yan:1,dogru:4,alt:"Bir yüzün kaç komşusu var?",kw:50,b:"6 yüzden kendisi ve karşısı çıkar."},
+{t:"Küpün her yüzünü tam karşısındaki yüzle birleştir.",k:"esle",w:92,ws:92,sol:["ön yüz","üst yüz","sağ yüz"],sag:["alt yüz","sol yüz","arka yüz"],es:[2,0,1],b:"Karşılıklı yüzler hiç birbirine değmez."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Küpün karşılıklı yüzleri eştir.","Her yüzün 5 komşu yüzü vardır.","Küpün 6 yüzü vardır."],yan:1,dogru:4,alt:"Doğrusu kaç?",kw:50,b:"6 yüzden kendisi ve karşısı çıkar."},
 {t:"Bir yüzü boyamak 5 dakika sürüyor. Küp koli boyanacak.",k:"problem",r:{k:"z",c:C("kup")},S:[["Bütün yüzler kaç dakika sürer?",30],["Alt yüz boyanmazsa kaç dakika sürer?",25]],b:"6 × 5 ve 5 × 5."},
 {t:"Bir kutunun her yüzüne sayı yaz. Arkadaşın karşı yüzleri bulsun.",k:"kur",n:0,et:"Karşı yüzler:",sat2:"Toplamları:",c:"Üç çift karşı yüz vardır.",b:"Zarda karşı yüzler hep 7 eder, bakın."}],{h:[158,168,222,130,134]});
 S(3,25,"ayrıtlardan yürüme",[
@@ -4104,7 +4105,7 @@ S(3,25,"ayrıtlardan yürüme",[
 S(3,26,"tahmin ve ölçüm",[
 {t:"Tahmin ile ölçüm arasındaki farkı yaz.",k:"cizelge",ad:["Tahmin","Ölçüm","Fark"],kw0:90,L:[["10 m","25 m","40 m","60 m"],["12 m","21 m","47 m","52 m"],["2 m","4 m","7 m","8 m"]],bos:[[2,1],[2,2],[2,3]],b:"Büyükten küçüğü çıkarsın. Fark küçükse tahmin iyidir."},
 {t:"Gerçek boya en yakın tahmini kim yaptı? Adını yaz.",k:"satir",C:1,fs:15.5,kw:84,L:[["Çit 34 metre. Ela 30, Can 36, Efe 40 metre dedi.","Can"],["Kapı 210 santimetre. Ela 200, Can 230, Efe 180 santimetre dedi.","Ela"]],b:"Farklar: Ela 4, Can 2, Efe 6. Kapıda 10, 20, 30."},
-{t:"Hangi uzunluk uyar? Birleştir.",k:"esle",w:100,ws:80,sol:["kapının boyu","kalemin boyu","otobüsün boyu"],sag:["12 m","2 m","15 cm"],es:[1,2,0],b:"Bir büyük adım yaklaşık yarım metredir."},
+{t:"Hangi uzunluk uyar? Birleştir.",k:"esle",w:122,ws:76,sol:["kapının boyu","kalemin boyu","otobüsün boyu"],sag:["12 m","2 m","15 cm"],es:[1,2,0],b:"Bir büyük adım yaklaşık yarım metredir."},
 {t:"Akla uygun olmayan tahmini bul.",k:"kartyan",yay:1,L:["Sınıfın eni 7 metre.","Silginin boyu 4 santimetre.","Masanın boyu 1 santimetre."],yan:2,dogru:"metre",alt:"Hangi birim olmalı?",kw:70,b:"Tırnak eni yaklaşık 1 santimetredir."},
 {t:"Bahçenin eni 48 m. Ayşe adımla 45 m, Mert 52 m tahmin etti.",k:"problem",r:{k:"kart",L:["45 m","48 m","52 m"]},S:[["Ayşe kaç metre yanıldı?",3],["Mert kaç metre yanıldı?",4]],b:"48 − 45 ve 52 − 48."},
 {t:"Odanın enini tahmin et, sonra ölç. Arkadaşın farkı bulsun.",k:"kur",n:0,et:"Tahmin ve ölçüm:",sat2:"Fark:",c:"Büyük sayıdan küçüğü çıkarılır.",b:"Metreniz yoksa adımla ölçün."}],{h:[166,142,230,138,136]});
@@ -4119,7 +4120,7 @@ S(3,28,"dal parçasıyla ölçme",[
 {t:"Sırık kaç dal boyunda? Say, yaz.",k:"kolon",ad:["Dal:"],L:[5,3,6].map(n=>R=>{const u=Math.min((R.w-10)/n,28),x=R.x+(R.w-u*n)/2,y=R.y+R.h/2;let s=`<rect x="${x}" y="${y-22}" width="${u*n}" height="14" rx="6" ${st("#a5dba0",1.8)}/>`;for(let i=0;i<n;i++)s+=`<rect x="${x+i*u+1}" y="${y+4}" width="${u-2}" height="9" rx="4" ${st("#e3b27a",1.6)}/>`;return s}),cev:"5, 3, 6",b:"Dallar uç uca, boşluksuz dizilmeli."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir dal 10 cm. Uç uca 7 dal kaç cm eder?",70],["Sırık 60 cm, bir dal 20 cm. Sırık kaç dal boyunda?",3],["Bir uzun dal, 2 kısa dal eder. 5 uzun dal kaç kısa dal eder?",10],["Karenin bir kenarı 4 dal. Çevresi kaç dal?",16]],b:"Dal büyüdükçe dal sayısı azalır."},
 {t:"Aynı sırık ölçüldü. Dalı uzundan kısaya sırala, harflerini yaz.",k:"resim2",alt:"Sıra:",kw:110,ciz:R=>[["A",12],["B",4],["C",6]].map(([h,n],i)=>{const u=(R.w-44)/n,y=R.y+R.h*(i+.5)/3;return Y(h,R.x+14,y,18)+Array.from({length:n},(_,j)=>`<rect x="${R.x+32+j*u+1}" y="${y-6}" width="${u-2}" height="12" rx="4" ${st("#e3b27a",1.6)}/>`).join("")}).join(""),cev:"B, C, A",b:"En az sayıda dal kullanan ölçümde dal en uzundur."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Aynı sırıkta kısa dal daha çok sayılır.","Ölçerken dallar aynı boyda olmalı.","Dallar arasında boşluk bırakılır."],yan:2,dogru:0,alt:"Kaç boşluk olmalı?",b:"Boşluk ya da üst üste binme ölçümü bozar."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Aynı sırıkta kısa dal daha çok sayılır.","Ölçerken dallar aynı boyda olmalı.","Dallar arasında boşluk bırakılır."],yan:2,dogru:0,alt:"Doğrusu kaç boşluk?",b:"Boşluk ya da üst üste binme ölçümü bozar."},
 {t:"Bahçe kapısının eni 8 kısa dal. 2 kısa dal, 1 uzun dal boyunda.",k:"problem",r:{k:"kart",L:["8 kısa dal","? uzun dal"]},S:[["Kaç uzun dal eder?",4],["Kısa dal 15 cm ise kapı kaç cm?",120]],b:"8 ÷ 2 = 4, 8 × 15 = 120."},
 {t:"Masayı kaşıkla ölç, sonra kalemle ölç. Hangisi daha çok çıktı?",k:"kur",n:0,et:"Kaşık ve kalem:",sat2:"Nedeni:",c:"Kısa olan araç daha çok sayılır.",b:"Uç uca koyarak ölçün."}],{h:[158,168,224,128,134]});
 S(3,29,"çit ile çevre",[
@@ -4149,7 +4150,7 @@ S(4,1,"üçgen türleri",[
 {t:"Üçgenin kenar uzunlukları verildi. Kenarlarına göre türünü yaz.",k:"satir",C:2,kw:100,L:[["5 cm, 5 cm, 8 cm","ikizkenar"],["9 cm, 9 cm, 9 cm","eşkenar"],["4 cm, 6 cm, 7 cm","çeşitkenar"],["10 cm, 6 cm, 10 cm","ikizkenar"]],b:"Eş olan sayıları yuvarlak içine alsın."},
 {t:"Çubukları üçgen olan ve olmayan diye ayır. Üçgen olanları boya.",k:"boya",res:"kutu",C:2,L:["3, 4, 5","2, 3, 9","6, 6, 6","1, 2, 5"],dog:(q,i)=>i===0||i===2,b:"Kısa iki çubuğun toplamı uzun çubuktan büyük olmalı."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Eşkenar üçgenin 3 kenarı eştir.","İkizkenar üçgenin 2 kenarı eştir.","Çeşitkenar üçgenin 2 kenarı eştir."],yan:2,dogru:0,alt:"Kaç kenarı eştir?",b:"Çeşitkenarda bütün kenarlar farklıdır."},
-{t:"Çelik çubukla kenarı 7 m olan eşkenar üçgen yapıldı.",k:"problem",r:{k:"z",c:P("ucgen",{k:["7","7","7"]})},S:[["Kaç metre çubuk gerekti?",21],["Aynı çubukla taban 5 m olsa eş kenar kaç m?",8]],b:"21 − 5 = 16, 16 ÷ 2 = 8."},
+{t:"Çelik çubukla kenarı 7 m olan eşkenar üçgen yapıldı.",k:"problem",r:{k:"z",c:P("ucgen",{k:["7","7","7"]})},S:[["Kaç metre çubuk gerekti?",21],["Aynı çubukla tabanı 5 m olan ikizkenarın eş kenarı kaç m?",8]],b:"21 − 5 = 16, 16 ÷ 2 = 8."},
 {t:"Üç kenar uzunluğu yaz. Arkadaşın üçgenin türünü söylesin.",k:"kur",den:"? cm, ? cm, ? cm",kw:50,et:"Türü:",b:"Kapanan bir üçgen olsun: iki kısa kenar toplamı uzundan büyük."}],{h:[168,132,226,142,116]});
 S(4,2,"simetriğini çizme",[
 {t:"Turuncu çizgi ayna. Resim simetrik mi? Kutuya evet ya da hayır yaz.",k:"kolon",ad:[""],kw:74,L:[kare(7,5,{S:[[[1,1],[3,1],[3,3]],[[5,1],[3,1],[3,3]]],ayna:[[3,0],[3,4]]}),kare(7,5,{S:[[[1,1],[3,1],[3,3]],[[3,1],[5,1],[5,3]]],ayna:[[3,0],[3,4]]}),kare(7,5,{S:[[[0,1],[2,1],[2,3],[0,3]],[[4,1],[6,1],[6,3],[4,3]]],ayna:[[3,0],[3,4]]})],cev:"evet, hayır, evet",b:"Aynanın iki yanında eşit uzaklıkta mı, kare sayarak baksın."},
@@ -4177,7 +4178,7 @@ S(4,5,"simetri doğruları",[
 {t:"Kaç simetri doğrusu var? Yaz.",k:"satir",C:2,L:[["Kare",4],["Dikdörtgen",2],["Eşkenar üçgen",3],["Paralelkenar",0]],b:"Her birini kâğıttan kesip katlasın."},
 {t:"Bütün simetri doğrularını çiz.",k:"resim",ciz:yan([P("dikd",{f:"#fff",pay:14}),P("kare",{f:"#fff",pay:14})]),cev:"Dikdörtgende 2, karede 4 doğru.",b:"Dikdörtgende yalnız ortadan yatay ve dikey."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Karenin köşegenleri simetri doğrusudur.","İkizkenar üçgenin 1 simetri doğrusu vardır.","Dikdörtgenin 4 simetri doğrusu vardır."],yan:2,dogru:2,alt:"Kaç tane?",b:"Köşegenden katlayınca köşeler tutmaz."},
-{t:"Vitraya 5 kare ve 4 eşkenar üçgen cam konacak. Simetri doğruları çizilecek.",k:"problem",r:{k:"z",c:yan([P("kare"),P("ucgen")])},S:[["Karelere kaç doğru çizilir?",20],["Hepsine kaç doğru çizilir?",32]],b:"5 × 4 = 20, 4 × 3 = 12."},
+{t:"Vitraya 5 kare ve 4 eşkenar üçgen cam konacak. Simetri doğruları çizilecek.",k:"problem",r:{k:"z",c:yan([P("kare"),P("ucgen")])},S:[["Karelere kaç doğru çizilir?",20],["Toplam kaç doğru çizilir?",32]],b:"5 × 4 = 20, 4 × 3 = 12."},
 {t:"Bir harf ya da şekil çiz. Arkadaşın simetri doğrusunu bulsun.",k:"kurciz",w:380,et:["Kaç tane:"],b:"A, M, H, O harflerini deneyin."}],{h:[186,124,236,142,120]});
 S(4,6,"milimetre",[
 {t:"Çatlak kaç santimetre, kaç milimetre? Cetvelden oku.",k:"kolon",ad:["cm:","mm:"],kw:44,L:[[0,3.4],[0,2.7]].map(([a,b])=>R=>Z.cetm(R,5,a,b)),cev:"3 cm 4 mm, 2 cm 7 mm",b:"Küçük çizgilerin her biri 1 milimetre."},
@@ -4185,7 +4186,7 @@ S(4,6,"milimetre",[
 {t:"Çatlak 2'den başlıyor. Boyu kaç milimetre?",k:"resim2",alt:"mm:",kw:60,ciz:R=>Z.cetm(R,6,2,4.5),cev:"25 mm",b:"4 cm 5 mm'den 2 cm çıkar: 2 cm 5 mm."},
 {t:"Yanlış çevrilen ölçüyü bul.",k:"kartyan",yay:1,L:["4 cm 2 mm = 42 mm","6 cm = 60 mm","3 cm 5 mm = 305 mm"],yan:2,dogru:35,alt:"Kaç mm?",b:"3 × 10 = 30, 5 daha 35."},
 {t:"İki çatlak var: biri 48 mm, öteki 2 cm 5 mm.",k:"problem",r:{k:"serit",par:[["48 mm",48],["2 cm 5 mm",36]]},S:[["Toplam kaç milimetre?",73],["Fark kaç milimetre?",23]],b:"Önce 2 cm 5 mm'yi 25 mm yapsın."},
-{t:"Küçük bir eşyayı ölç. Arkadaşın milimetreye çevirsin.",k:"kur",den:"? cm ? mm",kw:52,et:"Hepsi:",b:"Silgi, pil, düğme ölçebilirsiniz."}],{h:[164,132,226,136,116]});
+{t:"Küçük bir eşyayı ölç. Arkadaşın milimetreye çevirsin.",k:"kur",den:"? cm ? mm",kw:52,et:"Milimetre olarak:",b:"Silgi, pil, düğme ölçebilirsiniz."}],{h:[164,132,226,136,116]});
 S(4,7,"uzunlukları sıralama",[
 {t:"Her satırda direkleri kısadan uzuna sırala, harflerini yaz.",k:"satir",C:1,fs:15.5,kw:110,L:[["A direği 3 m, B direği 280 cm, C direği 3 m 20 cm","B, A, C"],["D direği 95 cm, E direği 1 m, F direği 105 cm","D, E, F"],["K direği 50 mm, L direği 4 cm, M direği 6 cm","L, K, M"]],b:"Hepsini aynı birime çevirip sıralasın."},
 {t:"Küçüktür, büyüktür ya da eşittir işareti koy.",k:"islem",C:2,kw:40,L:["2 m ? 190 cm","4 cm ? 45 mm","300 cm ? 3 m","1 km ? 900 m"],cev:[">","<","=",">"],b:"1 m 100 cm, 1 cm 10 mm, 1 km 1000 m."},
@@ -4199,47 +4200,47 @@ S(4,8,"kare ve dikdörtgen",[
 {t:"Bir kare ve ondan 2 birim uzun bir dikdörtgen çiz.",k:"resim",ciz:kare(13,7),cev:"Örnek: 3'e 3 kare, 5'e 3 dikdörtgen.",b:"Köşelerin dik olmasına kareli kâğıt yardım eder."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Karenin bütün kenarları eşittir.","Dikdörtgenin karşılıklı kenarları eşittir.","Dikdörtgenin 2 dik açısı vardır."],yan:2,dogru:4,alt:"Kaç dik açı?",b:"Dört köşesi de diktir."},
 {t:"Köprü tablası 14 m uzun, 6 m enli dikdörtgen.",k:"problem",r:{k:"z",c:P("dikd",{k:["14","6","14","6"]})},S:[["Çevresi kaç metre?",40],["Aynı çevreli karenin bir kenarı kaç metre?",10]],b:"40 ÷ 4 = 10."},
-{t:"Şekli tarif et: kenar ve köşe. Arkadaşın çizsin.",k:"kurciz",izgara:1,w:420,et:["Adı:"],b:"\"Karşılıklı kenarları eşit\" gibi ipuçları versin."}],{h:[146,168,232,134,134]});
+{t:"Aklından kare ya da dikdörtgen tut, kenarlarını anlat. Arkadaşın çizsin.",k:"kurciz",izgara:1,w:420,et:["Adı:"],b:"\"Karşılıklı kenarları eşit\" gibi ipuçları versin."}],{h:[146,168,232,134,134]});
 S(4,9,"açı türleri",[
 {t:"Açının türünü yaz: dar, dik, geniş, doğru.",k:"kolon",ad:[""],kw:80,L:[A(45),A(90),A(130),A(180)],cev:"dar, dik, geniş, doğru",b:"Kâğıdın köşesi dik açıdır. Onunla karşılaştırsın."},
 {t:"Açının ölçüsü verildi. Türünü yaz: dar, dik, geniş ya da doğru.",k:"satir",C:2,kw:80,L:[["35 derece","dar"],["90 derece","dik"],["120 derece","geniş"],["180 derece","doğru"]],b:"90'dan küçük dar, 90 ile 180 arası geniş."},
 {t:"Kolu tamamla: solda dar, sağda geniş açı çiz.",k:"resim",ciz:R=>[0,1].map(i=>{const x=R.x+R.w*(i?.75:.12),y=R.y+R.h*.8;return cz(x,y,x+R.w*(i?.18:.3),y,{k:3})+nk(x,y,4.5)}).join(""),cev:"Dar açı dik köşeden az, geniş açı çok açılır.",b:"Köşe nokta olan yerde."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Dar açı dik açıdan küçüktür.","Geniş açı dik açıdan büyüktür.","Doğru açı 90 derecedir."],yan:2,dogru:180,alt:"Kaç derece?",b:"Doğru açı düz bir çizgi gibidir: iki dik açı."},
 {t:"Köprü kolu 40 derece açıldı. Sonra 35 derece daha açıldı.",k:"problem",r:{k:"z",c:A(75)},S:[["Şimdi kaç derece?",75],["Dik olması için kaç derece daha gerekir?",15]],b:"90 − 75 = 15."},
-{t:"Kollarını açıp bir açı yap. Arkadaşın türünü söylesin.",k:"kur",n:0,et:"Yaptıklarım:",sat2:"En çok olan:",c:"Dar, dik, geniş ya da doğru olabilir.",b:"Makas, kapı, kitap da açı yapar."}],{h:[158,130,226,136,136]});
+{t:"Kollarınla birkaç açı yap. Arkadaşın türlerini söylesin.",k:"kur",n:0,et:"Yaptıklarım:",sat2:"En çok olan:",c:"Dar, dik, geniş ya da doğru olabilir.",b:"Makas, kapı, kitap da açı yapar."}],{h:[158,130,226,136,136]});
 S(4,10,"dikdörtgenin kenarları",[
 {t:"KOVA dikdörtgeninde eksik uzunluğu yaz.",k:"resim2",ciz:yan([P("dikd",{h:["K","O","V","A"],pay:22}),R=>Z.yaz2(R,["KO = 15 cm, VA = 15 cm","OV = 8 cm, AK = ....... cm"],17)]),cev:"AK = 8 cm",b:"Karşılıklı kenarlar eşittir."},
-{t:"KOVA dikdörtgeninde KO 15 cm, OV 8 cm. Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["AK kenarı kaç cm?",8],["KO ile OV kenarlarının toplamı kaç cm?",23],["Dikdörtgenin çevresi kaç cm?",46],["KO kenarı OV kenarından kaç cm uzun?",7]],b:"Çevre için 23'ü iki kez alabilir."},
+{t:"KOVA dikdörtgeninde KO 15 cm, OV 8 cm. Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["İki kısa kenarın toplamı kaç cm?",16],["KO ile OV kenarlarının toplamı kaç cm?",23],["Dikdörtgenin çevresi kaç cm?",46],["KO kenarı OV kenarından kaç cm uzun?",7]],b:"Çevre için 23'ü iki kez alabilir."},
 {t:"Eş uzunlukları birleştir. Dikdörtgenin adı BALI.",k:"esle",w:80,ws:80,sol:["BA","AL","köşegen BL"],sag:["AI","LI","IB"],es:[1,2,0],b:"Harfler sırayla B, A, L, I. İki köşegen de eşittir."},
 {t:"EFGH dikdörtgeninde yanlış cümleyi bul.",k:"kartyan",yay:1,L:["EF ile GH eşittir.","FG ile HE eşittir.","EF ile FG karşılıklı kenardır."],yan:2,dogru:"GH",alt:"EF'nin karşısı:",b:"EF ile FG'nin ortak köşesi var, komşudurlar."},
-{t:"Teknenin çevresi 50 cm, uzun kenarı 16 cm.",k:"problem",r:{k:"z",c:P("dikd",{k:["16","?","16","?"]})},S:[["Kısa kenar kaç cm?",9],["Uzun kenar kısadan kaç cm uzun?",7]],b:"50'nin yarısı 25, 25 − 16 = 9."},
-{t:"Dört harfli bir ada dikdörtgen çiz. Arkadaşın eş kenarları yazsın.",k:"kurciz",w:380,et:["Eş kenarlar:"],b:"Dört harf de farklı olsun: KEDİ, BALI gibi."}],{h:[166,160,224,128,134]});
+{t:"Dikdörtgen bir çerçevenin çevresi 50 cm, uzun kenarı 16 cm.",k:"problem",r:{k:"z",c:P("dikd",{k:["16","?","16","?"]})},S:[["Kısa kenar kaç cm?",9],["Uzun kenar kısadan kaç cm uzun?",7]],b:"50'nin yarısı 25, 25 − 16 = 9."},
+{t:"Dikdörtgen çiz, köşelerine dört harfli bir ad yaz. Arkadaşın eş kenarları yazsın.",k:"kurciz",w:380,et:["Eş kenarlar:"],b:"Dört harf de farklı olsun: KEDİ, BALI gibi."}],{h:[166,160,224,128,134]});
 S(4,11,"simetri doğrusu bulma",[
 {t:"Simetri doğrusu kaçıncı çizgi? Numarasını yaz.",k:"kolon",ad:["No:"],L:[["ikiz",[.35,.5,.65],1],["yamuk",[.35,.5,.65],1]].map(([a,k])=>R=>Z.cok({x:R.x,y:R.y+4,w:R.w,h:R.h-20},Z.sek[a])+k.map((t,i)=>cz(R.x+R.w/2+(t-.5)*110,R.y+2,R.x+R.w/2+(t-.5)*110,R.y+R.h-16,{k:1.9,c:"#e0651f",d:"5 4"})+Y(i+1,R.x+R.w/2+(t-.5)*110,R.y+R.h-7,14)).join("")).concat([R=>[["1",.3],["2",.55],["3",.8]].map(([t,k],i)=>"").join("")+Z.cok({x:R.x,y:R.y+4,w:R.w,h:R.h-20},Z.sek.dikd)+[-34,-17,0].map((d,i)=>cz(R.x+R.w/2+d,R.y+2,R.x+R.w/2+d,R.y+R.h-16,{k:1.9,c:"#e0651f",d:"5 4"})+Y(i+1,R.x+R.w/2+d,R.y+R.h-7,14)).join("")]),cev:"2, 2, 3",b:"İki yanı üst üste gelen çizgiyi arasın."},
 {t:"Hangi harflerin dikey simetri doğrusu var? Boya.",k:"boya",res:"kutu",C:5,L:["A","F","M","S","T","L","V","R","O","Z"],dog:(q,i)=>[0,2,4,6,8].includes(i),b:"Harfi ortadan yukarıdan aşağı katladığını düşünsün."},
 {t:"Kelebeğin öbür kanadını çiz.",k:"resim",ciz:kare(13,8,{S:[[[6,3],[3,6],[1,6],[1,4],[3,3]],[[6,3],[4,1],[2,1],[3,3]]],ayna:[[6,0],[6,7]]}),cev:"Sağ yan, sol yanın ayna görüntüsüdür.",b:"Köşeleri tek tek taşısın, sonra birleştirsin."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Kelebeğin 1 simetri doğrusu vardır.","Karenin 4 simetri doğrusu vardır.","Çeşitkenar üçgenin 1 simetri doğrusu vardır."],yan:2,dogru:0,alt:"Kaç tane?",b:"Kenarları farklı, hiçbir katlamada tutmaz."},
-{t:"Kelebeğin bir kanadında 14 benek var. İki kanat simetrik.",k:"problem",r:{k:"z",c:R=>N("kelebek",R.x+R.w/2,R.y+R.h/2,R.h*.86)},S:[["İki kanatta kaç benek var?",28],["Her kanada 3 benek daha gelse kaç benek olur?",34]],b:"17 + 17."},
+{t:"Kelebeğin bir kanadında 14 benek var. İki kanat simetrik.",k:"problem",r:{k:"z",c:R=>N("kelebek",R.x+R.w/2,R.y+R.h/2,R.h*.86)},S:[["İki kanatta kaç benek var?",28],["Her kanada 3 benek daha gelse toplam kaç benek olur?",34]],b:"17 + 17."},
 {t:"Yarım bir maske çiz. Arkadaşın öbür yarısını tamamlasın.",k:"kurciz",izgara:1,w:440,et:["Adı:"],b:"Simetri doğrusunu ortaya çizsin."}],{h:[166,130,234,138,136]});
 S(4,12,"düzlem ve düzlemsel şekil",[
 {t:"Düzleme mi, sınırlı bir şekle mi örnek? Düzlem ya da şekil yaz.",k:"satir",C:2,kw:84,L:[["Durgun, uçsuz bucaksız deniz","düzlem"],["Trafik levhası","şekil"],["Her yöne uzayan düz zemin","düzlem"],["Kitabın kapağı","şekil"]],b:"Düzlem her yöne sonsuz uzar. Levhanın kenarı vardır."},
 {t:"Düzlemsel şekillerin adını yaz.",k:"kolon",ad:[""],kw:100,L:[P("ucgen"),P("dikd"),P("besgen"),R=>`<circle cx="${R.x+R.w/2}" cy="${R.y+R.h/2}" r="${R.h/2-5}" ${st("#e5f4fc",2.6)}/>`],cev:"üçgen, dikdörtgen, beşgen, daire",b:"Hepsi düz bir kâğıda sığar."},
 {t:"Düzlemsel olanları boya.",k:"boya",res:"kutu",C:3,L:["kare","küp","üçgen","top","daire","silindir"],dog:(q,i)=>[0,2,4].includes(i),b:"Küp, top ve silindir yer kaplar, elle tutulur."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Düzlem her yöne uzar.","Kare düzlemsel bir şekildir.","Düzlemin 4 kenarı vardır."],yan:2,dogru:0,alt:"Kaç kenarı var?",b:"Düzlemin sınırı olmadığı için kenarı da yoktur."},
-{t:"Göle 5 üçgen ve 7 kare levha dikildi.",k:"problem",r:{k:"z",c:yan([P("ucgen"),P("kare")])},S:[["Levhaların toplam kaç köşesi var?",43],["Karelerin köşeleri üçgenlerden kaç fazla?",13]],b:"5 × 3 = 15, 7 × 4 = 28."},
-{t:"Çevrende düz bir yüzey bul. Arkadaşın hangi şekil, söylesin.",k:"kur",n:0,et:"Bulduklarım:",sat2:"Şekilleri:",c:"Masa üstü dikdörtgen, tabak daire olabilir.",b:"Pencere, saat, kapak bakılabilir."}],{h:[146,160,212,136,136]});
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Düzlem her yöne uzar.","Kare düzlemsel bir şekildir.","Düzlemin 4 kenarı vardır."],yan:2,dogru:0,alt:"Doğrusu kaç?",b:"Düzlemin sınırı olmadığı için kenarı da yoktur."},
+{t:"Göl kıyısına 5 üçgen ve 7 kare levha dikildi.",k:"problem",r:{k:"z",c:yan([P("ucgen"),P("kare")])},S:[["Levhaların toplam kaç köşesi var?",43],["Karelerin köşeleri, üçgenlerinkinden kaç fazla?",13]],b:"5 × 3 = 15, 7 × 4 = 28."},
+{t:"Çevrende düz bir yüzey bul. Arkadaşın hangi şekil olduğunu söylesin.",k:"kur",n:0,et:"Bulduklarım:",sat2:"Şekilleri:",c:"Masa üstü dikdörtgen, tabak daire olabilir.",b:"Pencere, saat, kapak bakılabilir."}],{h:[146,160,212,136,136]});
 S(4,13,"üçgenin kenarlarını ölçme",[
 {t:"Çevreyi santimetre olarak yaz.",k:"kolon",ad:["Çevre:"],kw:60,L:[P("ucgen",{k:["9","9","9"]}),P("ikiz",{k:["6","10","10"]}),P("dikucgen",{k:["8","10","6"]})],cev:"27, 26, 24",b:"Üç kenarı toplasın."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Eşkenar üçgenin çevresi 24 cm. Bir kenarı kaç cm?",8],["Üçgenin çevresi 20 cm, iki kenarı 7'şer cm. Üçüncü kenar kaç cm?",6],["Üçgenin çevresi 22 cm, iki kenarı 5 ve 8 cm. Üçüncü kenar kaç cm?",9],["Eşkenar üçgenin bir kenarı 15 cm. Çevresi kaç cm?",45]],b:"Çevreden bilinenleri çıkarsın."},
 {t:"Çevresi 24 cm olan ikizkenar üçgenleri boya.",k:"boya",res:"kutu",C:2,L:["7, 7, 9","9, 9, 6","10, 7, 7","6, 8, 10","5, 9, 10","10, 10, 4"],dog:(q,i)=>[1,2,5].includes(i),cev:"9, 9, 6; 10, 7, 7; 10, 10, 4",b:"İki şey aranıyor: iki eş kenar ve toplam 24. 7, 7, 9 ikizkenar ama 23 eder."},
 {t:"Kenarlar ve çevre yazıyor. Yanlışı bul.",k:"kartyan",yay:1,L:["6, 6, 6: çevre 18 cm","4, 9, 9: çevre 22 cm","5, 6, 8: çevre 18 cm"],yan:2,dogru:19,alt:"Çevre kaç cm?",b:"5 + 6 = 11, 11 + 8 = 19."},
 {t:"Yelken ikizkenar üçgen. Tabanı 6 m, eş kenarları 9'ar m.",k:"problem",r:{k:"z",c:P("ikiz",{k:["6","9","9"]})},S:[["Çevresine kaç metre ip gerekir?",24],["Aynı iple eşkenar üçgen yapılsa bir kenar kaç m?",8]],b:"24 ÷ 3."},
-{t:"Bir çevre seç, iki kenar yaz. Arkadaşın üçüncü kenarı bulsun.",k:"kur",n:3,kw:60,et:"Üçüncü kenar:",b:"İlk kutu çevre, sonrakiler kenar."}],{h:[164,168,230,138,112]});
+{t:"Bir çevre seç, iki kenar yaz. Arkadaşın üçüncü kenarı bulsun.",k:"kur",n:3,kw:60,et:"Üçüncü kenar:",yaz:["çevre","kenar","kenar"],b:"İlk kutu çevre, sonrakiler kenar."}],{h:[164,168,230,138,112]});
 S(4,14,"uzunluk tahmini",[
 {t:"Kano 4 metre. Nehir kaç metre? Kanoları sayarak bul.",k:"kolon",ad:["Metre:"],kw:56,L:[3,5,2].map(n=>R=>{const u=Math.min((R.w-10)/n,46),x=R.x+(R.w-u*n)/2,y=R.y+R.h/2;return`<rect x="${x}" y="${y-20}" width="${u*n}" height="40" fill="#cfe8f7"/>`+Array.from({length:n},(_,i)=>`<path d="M${x+i*u+2} ${y-5}Q${x+(i+.5)*u} ${y+18} ${x+(i+1)*u-2} ${y-5}Z" ${st("#e3b27a",1.8)}/>`).join("")}),cev:"12, 20, 8",b:"Kano sayısını 4 ile çarpar."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir adım 50 cm. 6 adım kaç metre eder?",3],["Bir kano 4 metre. 32 metrelik nehre uç uca kaç kano sığar?",8],["Bir kapının boyu 2 metre. 6 kapı üst üste kaç metre olur?",12],["Bir karış 15 cm. 4 karış kaç cm eder?",60]],b:"Bilinen bir uzunluğu kaç kez koyacağını düşünür."},
 {t:"Uygun tahminle birleştir.",k:"esle",w:104,ws:80,sol:["futbol sahası","sınıf kapısı","otomobil"],sag:["4 m","100 m","2 m"],es:[1,2,0],b:"Kendi boyuyla karşılaştırsın."},
-{t:"Akla uygun olmayan tahmini bul.",k:"kartyan",yay:1,L:["Üç katlı ev 10 metre.","Çatal 20 santimetre.","Masanın yüksekliği 7 metre."],yan:2,dogru:70,alt:"7 değil, kaç cm?",b:"Masa bele gelir. 70 cm dolayındaki her sayı doğrudur."},
+{t:"Akla uygun olmayan tahmini bul.",k:"kartyan",yay:1,L:["Üç katlı ev 10 metre.","Çatal 20 santimetre.","Masanın yüksekliği 7 metre."],yan:2,dogru:70,alt:"Doğrusu kaç cm olabilir?",b:"Masa bele gelir. 70 cm dolayındaki her sayı doğrudur."},
 {t:"Nehir 26 metre. Ela 24, Can 30 metre tahmin etti.",k:"problem",r:{k:"kart",L:["24 m","26 m","30 m"]},S:[["Can kaç metre yanıldı?",4],["Köprünün iki yanı 2'şer metre taşarsa köprü kaç m?",30]],b:"30 − 26 ve 26 + 2 + 2."},
 {t:"Koridoru göz kararı tahmin et, sonra ölç.",k:"kur",n:0,et:"Tahmin:",sat2:"Ölçüm:",c:"Fark küçüldükçe tahmin iyileşir.",b:"Bilinen bir boyla karşılaştırarak tahmin etsin."}],{h:[166,168,216,128,134]});
 S(4,15,"uygun uzunluk birimi",[
@@ -4264,18 +4265,18 @@ S(4,16,"küp açınımı",[
 {t:"Katlanınca küp olur mu? Evet ya da hayır yaz.",k:"kolon",ad:[""],kw:74,L:[[[0,1],[1,1],[2,1],[3,1],[1,0],[2,2]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],[[0,0],[1,0],[2,0],[3,0],[4,0],[2,1]]].map(H=>R=>Z.acin(R,H)),cev:"evet, hayır, evet, hayır",b:"Kesip katlayarak deneyin. 5 kare yan yana olunca iki yüz üst üste gelir."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir küpün açınımında kaç kare vardır?",6],["Küpün bir kare yüzünün kenarı 5 cm. Bu yüzün çevresi kaç cm?",20],["4 küp yapmak için kaç kare gerekir?",24],["30 kareyle kaç küp yapılır?",5]],b:"Her küpe 6 kare."},
 {t:"5 kare var. Küp olması için bir kare daha çiz.",k:"resim",ciz:R=>Z.nokta(R,8,6,{kare:1,u:44,S:[[[1,2],[2,2],[2,3],[1,3]],[[2,2],[3,2],[3,3],[2,3]],[[3,2],[4,2],[4,3],[3,3]],[[4,2],[5,2],[5,3],[4,3]],[[2,3],[3,3],[3,4],[2,4]]],f:["#cfe8f7","#cfe8f7","#cfe8f7","#cfe8f7","#cfe8f7"]}),cev:"Sıranın altına, dört yerden birine.",b:"Üstte bir kapak var, altta bir kapak daha gerek."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Küp açınımı 6 eş kareden oluşur.","Küpün birden çok açınımı vardır.","Yan yana 6 kare küp olur."],yan:2,dogru:4,alt:"Sırada en çok kaç kare?",kw:58,b:"4 kare yan yüzleri sarar, 2 kare kapak olur."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Küp açınımı 6 eş kareden oluşur.","Küpün birden çok açınımı vardır.","Yan yana dizili 6 kare katlanınca küp olur."],yan:2,dogru:4,alt:"Yan yana en çok kaç kare olur?",kw:58,b:"4 kare yan yüzleri sarar, 2 kare kapak olur."},
 {t:"Kum kalıbı küp olacak. Kare parçaların kenarı 10 cm.",k:"problem",r:{k:"z",c:R=>Z.acin(R,[[0,1],[1,1],[2,1],[3,1],[1,0],[1,2]])},S:[["Kaç kare parça gerekir?",6],["Üstü açık kalıp için kaç parça gerekir?",5]],b:"Üst yüz olmayınca bir parça eksilir."},
-{t:"Kendi küp açınımını çiz. Arkadaşın kapanır mı, tahmin etsin.",k:"kurciz",izgara:1,w:400,et:["Tahmini:"],b:"Kareli kâğıda çizip kesin, katlayın."}],{h:[148,168,234,128,134]});
+{t:"Kendi küp açınımını çiz. Arkadaşın küp olup olmayacağını tahmin etsin.",k:"kurciz",izgara:1,w:400,et:["Tahmini:"],b:"Kareli kâğıda çizip kesin, katlayın."}],{h:[148,168,234,128,134]});
 S(4,17,"açının köşesi ve adı",[
 {t:"Açının köşesi hangi harf? Yaz.",k:"kolon",ad:["Köşe:"],L:[A(60,0,{h:["A","B","C"]}),A(90,0,{h:["K","L","M"]}),A(130,0,{h:["V","Z","Y"]})],cev:"B, L, Z",b:"Köşe, iki kolun birleştiği noktadır."},
-{t:"Açının adında köşe harfi hep ortadadır. Soruları cevapla.",k:"satir",C:1,fs:15.5,kw:70,L:[["ABC açısının köşesi hangi harf?","B"],["PRS açısının köşesi hangi harf?","R"],["Köşesi E olan açının kolları D ve F'den geçiyor. Açının adı ne?","DEF"],["VZY açısı tersten okunursa adı ne olur?","YZV"]],b:"Köşenin harfi hep ortaya yazılır."},
+{t:"Açının adında köşe harfi hep ortadadır. Soruları cevapla.",k:"satir",C:1,fs:15.5,kw:70,L:[["ABC açısının köşesi hangi harf?","B"],["PRS açısının köşesi hangi harf?","R"],["Köşesi E olan açının kolları D ve F'den geçiyor. Açının adı ne?","DEF (FED de olur)"],["VZY açısı tersten okunursa adı ne olur?","YZV"]],b:"Köşenin harfi hep ortaya yazılır."},
 {t:"Harfleri yerleştir: açının adı KLM olsun.",k:"resim",ciz:A(55,0,{}),cev:"L köşeye, K ve M kollara yazılır.",b:"K ile M yer değiştirebilir, L değiştiremez."},
 {t:"Köşesi E olan açının adını yanlış yazan kartı bul.",k:"kartyan",yay:1,L:["DEF","FED","EDF"],yan:2,dogru:"E",alt:"Ortada hangi harf olmalı?",kw:52,cev:"EDF yanlış, ortadaki harf E olmalı.",b:"EDF açısının köşesi D olur."},
-{t:"Lazer 25 derecelik açıyla başladı. Üç kez 20'şer derece açıldı.",k:"problem",r:{k:"z",c:A(85,0,{h:["V","Z","Y"]})},S:[["VZY açısı kaç derece oldu?",85],["90 derece olması için kaç derece gerekir?",5]],b:"3 × 20 = 60, 25 + 60 = 85."},
+{t:"Lazer 25 derecelik açıyla başladı. Üç kez 20'şer derece açıldı.",k:"problem",r:{k:"z",c:A(85,0,{h:["V","Z","Y"]})},S:[["VZY açısı kaç derece oldu?",85],["90 derece olması için kaç derece daha gerekir?",5]],b:"3 × 20 = 60, 25 + 60 = 85."},
 {t:"Bir açı çiz, harflerini koy. Arkadaşın adını okusun.",k:"kurciz",w:380,et:["Adı:"],b:"Üç farklı harf kullansın."}],{h:[170,168,220,138,116]});
 S(4,18,"kareli kâğıtta çizim",[
-{t:"Şekillerin çevresi kaç birim? Karelerin kenarlarını say.",k:"kolon",ad:["Çevre:"],L:[kare(7,5,{S:[[[2,1],[4,1],[4,3],[2,3]]]}),kare(7,5,{S:[[[1,1],[5,1],[5,3],[1,3]]]}),kare(7,5,{S:[[[0,1],[6,1],[6,2],[0,2]]]})],cev:"8, 12, 14",b:"İçteki çizgiler değil, dış kenarlar sayılır."},
+{t:"Şekillerin çevresi kaç birim? Yalnız dış kenardaki birimleri say.",k:"kolon",ad:["Çevre:"],L:[kare(7,5,{S:[[[2,1],[4,1],[4,3],[2,3]]]}),kare(7,5,{S:[[[1,1],[5,1],[5,3],[1,3]]]}),kare(7,5,{S:[[[0,1],[6,1],[6,2],[0,2]]]})],cev:"8, 12, 14",b:"İçteki çizgiler değil, dış kenarlar sayılır."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir karenin kenarı 7 birim. Çevresi kaç birim?",28],["Dikdörtgenin kenarları 8 birim ve 3 birim. Çevresi kaç birim?",22],["Bir karenin çevresi 20 birim. Bir kenarı kaç birim?",5],["Dikdörtgenin çevresi 16 birim, uzun kenarı 6 birim. Kısa kenarı kaç birim?",2]],b:"Yarı çevre bir uzun, bir kısa kenardır."},
 {t:"Kenarı 3 birim olan kareyi, kenarları 2 ve 5 birim olan dikdörtgeni çiz.",k:"resim",ciz:kare(14,8),cev:"Karenin çevresi 12, dikdörtgenin 14 birim.",b:"Köşeleri çizgilerin kesiştiği yere koysun."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Kenarı 4 olan karenin çevresi 16.","Kenarları 7 ve 1 olan dikdörtgenin çevresi 16.","Kenarları 6 ve 3 olan dikdörtgenin çevresi 16."],yan:2,dogru:18,alt:"Çevre kaç birim?",b:"6 + 3 = 9, iki katı 18."},
@@ -4292,7 +4293,7 @@ S(4,20,"santimetre ve milimetre",[
 {t:"Kirpi tünelden geçebilir mi? Evet ya da hayır yaz.",k:"satir",C:1,fs:15.5,kw:80,L:[["Tünelin eni 4 cm, kirpinin eni 35 mm.","evet"],["Tünelin eni 6 cm, kirpinin eni 64 mm.","hayır"],["Tünelin eni 5 cm 5 mm, kirpinin eni 50 mm.","evet"]],b:"İkisini de milimetreye çevirsin."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:50,L:["8 cm = ? mm","45 mm = 4 cm ? mm","6 cm 3 mm = ? mm","90 mm = ? cm"],cev:[80,5,63,9],b:"10 milimetre 1 santimetre."},
 {t:"Eşit uzunlukları birleştir.",k:"esle",w:104,ws:100,sol:["72 mm","70 mm","27 mm"],sag:["2 cm 7 mm","7 cm 2 mm","7 cm"],es:[1,2,0],b:"Onlar basamağı santimetreyi gösterir."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["38 mm, 4 cm'den kısadır.","5 cm, 49 mm'den uzundur.","9 cm 1 mm, 90 mm'den kısadır."],yan:2,dogru:91,alt:"9 cm 1 mm kaç mm?",b:"91 mm, 90 mm'den uzundur."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["38 mm, 4 cm'den kısadır.","5 cm, 49 mm'den uzundur.","9 cm 1 mm, 90 mm'den kısadır."],yan:2,dogru:91,alt:"Doğrusu kaç mm?",b:"91 mm, 90 mm'den uzundur."},
 {t:"Tünel 4 cm geniş. Büyük kirpi 52 mm.",k:"problem",r:{k:"serit",par:[["40 mm",40],["?",12]],ust:"52 mm"},S:[["Tünel en az kaç mm genişlemeli?",12],["Tünel 6 cm olsa kaç mm boşluk kalır?",8]],b:"52 − 40 ve 60 − 52."},
 {t:"Milimetreyle bir boy yaz. Arkadaşın santimetreye çevirsin.",k:"kur",den:"? mm",kw:70,et:"cm ve mm:",b:"47 mm gibi, 4 cm 7 mm olacak."}],{h:[166,142,226,138,114]});
 S(4,21,"metre ve santimetre",[
@@ -4301,18 +4302,18 @@ S(4,21,"metre ve santimetre",[
 {t:"1 metreden uzun olanları boya.",k:"boya",res:"kutu",C:2,L:["98 cm","1 m 2 cm","150 cm","1000 mm","2 m","89 cm"],dog:(q,i)=>[1,2,4].includes(i),b:"1000 mm tam 1 metredir, uzun değil."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 m 30 cm = 230 cm","4 m 5 cm = 405 cm","3 m 6 cm = 360 cm"],yan:2,dogru:306,alt:"Kaç cm?",b:"6 santimetre, 60 değil."},
 {t:"Cambazın ipi 4 m. İki ucuna 35'er cm düğüm atıldı.",k:"problem",r:{k:"serit",par:[["35",70],["?",260],["35",70]],ust:"4 m"},S:[["Düğümlere kaç cm gitti?",70],["Kaç santimetre kaldı?",330]],b:"400 − 70."},
-{t:"Boyunu metre ve santimetreyle yaz. Arkadaşın cm'ye çevirsin.",k:"kur",den:"? m ? cm",kw:56,et:"Hepsi:",b:"Kapı kenarında kitapla ölçün."}],{h:[134,156,220,134,116]});
+{t:"Boyunu metre ve santimetreyle yaz. Arkadaşın cm'ye çevirsin.",k:"kur",den:"? m ? cm",kw:56,et:"Santimetre olarak:",b:"Kapı kenarında kitapla ölçün."}],{h:[134,156,220,134,116]});
 S(4,22,"açı sayma",[
 {t:"Işınlar O'dan çıkıyor. Kaç açı var? Küçükleri ve büyükleri say.",k:"kolon",ad:["Açı:"],L:[isin([20,100]),isin([20,80,140]),isin([10,60,110,160])],cev:"1, 3, 6",b:"Her iki ışın bir açı yapar. 4 ışında 3 + 2 + 1."},
 {t:"Işın sayısı arttıkça açı sayısını yaz.",k:"cizelge",ad:["Işın","Açı"],kw0:80,L:[[2,3,4,5,6],[1,3,6,10,15]],bos:[[1,2],[1,3],[1,4]],b:"Her yeni ışın eskilerin hepsiyle yeni açı yapar: +2, +3, +4, +5."},
 {t:"OA, OB, OC ışınları var. Açıların adlarını yaz.",k:"resim2",alt:"Adları:",kw:150,ciz:isin([15,75,140],{h:["A","B","C"],o:1}),cev:"AOB, BOC, AOC",b:"Ortadaki harf hep O. En büyüğü unutulur: AOC."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 ışın 1 açı yapar.","3 ışın 3 açı yapar.","4 ışın 4 açı yapar."],yan:2,dogru:6,alt:"Kaç açı?",b:"3 küçük, 2 orta, 1 büyük açı."},
-{t:"Fıskiyede 5 su ışını var. Komşu iki ışın arası 20 derece.",k:"problem",r:{k:"z",c:isin([50,70,90,110,130])},S:[["En dıştaki iki ışın arası kaç derece?",80],["Bir ışın daha eklense kaç derece olur?",100]],b:"5 ışın arasında 4 aralık var: 4 × 20."},
+{t:"Fıskiyede 5 su ışını var. Komşu iki ışın arası 20 derece.",k:"problem",r:{k:"z",c:isin([50,70,90,110,130])},S:[["En dıştaki iki ışın arası kaç derece?",80],["Yana bir ışın eklense en dıştakilerin arası kaç derece?",100]],b:"5 ışın arasında 4 aralık var: 4 × 20."},
 {t:"Bir noktadan 4 ışın çiz. Arkadaşın açıları saysın.",k:"kurciz",w:380,et:["Açı:"],b:"Sırayla ışın adıyla sayarsa hiçbirini unutmaz."}],{h:[170,126,232,136,134]});
 S(4,23,"küplerle yapı",[
 {t:"Yapılarda kaç küp var? Arkada saklanan küpleri de say.",k:"kolon",ad:["Küp:"],L:[[[2,1],[1,1]],[[3,2],[1,1]],[[2,2],[2,1]]].map(H=>R=>Z.yapi(R,H,24)),cev:"5, 7, 7",b:"Üstte küp varsa altında da küp vardır."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Bir katta 6 küp var. 3 katta kaç küp olur?",18],["Yapının katlarında 9, 4 ve 1 küp var. Toplam kaç küp var?",14],["Eni 2, boyu 2, yüksekliği 2 küp olan yapıda kaç küp vardır?",8],["Yapıda 20 küp var, 13'ü görünüyor. Kaç küp saklı?",7]],b:"Kat kat saymak kolaylaştırır."},
-{t:"Yapıya üstten bak. Her kareye üst üste kaç küp olduğunu yaz.",k:"resim",ciz:R=>Z.yapi({x:R.x,y:R.y,w:R.w*.5,h:R.h},[[3,1],[2,1]],30)+[[0,0],[1,0],[0,1],[1,1]].map(([i,j])=>kut(R.x+R.w*.75+(i-.5)*46,R.y+R.h/2+(j-.5)*46,46,46,{r:0})).join("")+Y("arka",R.x+R.w*.75,R.y+R.h/2-57,15)+Y("ön",R.x+R.w*.75,R.y+R.h/2+58,15),cev:"Arka sıra 3, 1; ön sıra 2, 1. Hepsi 7.",b:"Alttaki iki kare öndeki sıradır."},
+{t:"Renkli yüzler ön tarafta. Her karede kaç küp üst üste, yaz.",k:"resim",ciz:R=>Z.yapi({x:R.x,y:R.y,w:R.w*.5,h:R.h},[[3,1],[2,1]],30)+[[0,0],[1,0],[0,1],[1,1]].map(([i,j])=>kut(R.x+R.w*.75+(i-.5)*46,R.y+R.h/2+(j-.5)*46,46,46,{r:0})).join("")+Y("arka",R.x+R.w*.75,R.y+R.h/2-57,15)+Y("ön",R.x+R.w*.75,R.y+R.h/2+58,15),cev:"Arka sıra 3, 1; ön sıra 2, 1. Hepsi 7.",b:"Alttaki iki kare öndeki sıradır."},
 {t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["2 katlı, her katı 4 küp: 8 küp","3 katlı, her katı 5 küp: 15 küp","Katları 6, 3, 1 küp: 9 küp"],yan:2,dogru:10,alt:"Kaç küp?",b:"6 + 3 + 1 = 10."},
 {t:"23 Nisan kürsüsünün altında 12, ortasında 6, üstünde 2 küp var.",k:"problem",r:{k:"kart",L:["12","6","2"]},S:[["Kaç küp kullanıldı?",20],["Her küp 3 kilo. Kürsü kaç kilo?",60]],b:"12 + 6 + 2 = 20, 20 × 3."},
 {t:"Kesme şekerle bir yapı kur. Arkadaşın küpleri saysın.",k:"kur",n:0,et:"Tahmini:",sat2:"Sayımı:",c:"Kat kat sayınca saklı küpler unutulmaz.",b:"Önce bakarak tahmin etsin, sonra bozup saysın."}],{h:[154,168,220,136,134]});
@@ -4327,7 +4328,7 @@ S(4,25,"açı çizme",[
 {t:"Turuncu kol kaç dereceyi gösteriyor? Yaz.",k:"kolon",ad:["Derece:"],kw:56,L:[IL(60),IL(120)],cev:"60, 120",b:"Alttaki kol 0'da. Oradan başlayarak okunur."},
 {t:"Soruları cevapla.",k:"satir",C:1,fs:15.5,L:[["Panel 40 derece açıktı, 25 derece daha açıldı. Şimdi kaç derece?",65],["Panel 135 derece açıktı, 45 derece kapandı. Şimdi kaç derece?",90],["Panel 90 dereceden 60 dereceye indi. Kaç derece kapandı?",30],["Panel iki kez 70'er derece açıldı. Toplam kaç derece açıldı?",140]],b:"Açılınca toplar, kapanınca çıkarır."},
 {t:"Açıölçerde 90 dereceyi gösteren kolu çiz. Yanına 45 dereceyi de çiz.",k:"resim",ciz:R=>IL([0])(R),cev:"90 tam tepede; 45, 30 ile 60'ın ortasında.",b:"Çizgiler 10'ar artar. 45, 40 ile 50 arasındadır."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["60 derece dar açıdır.","135 derece geniş açıdır.","85 derece dik açıdır."],yan:2,dogru:90,alt:"Dik açı kaç derece?",b:"85, dikten biraz küçük: dar açı."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["60 derece dar açıdır.","135 derece geniş açıdır.","85 derece dik açıdır."],yan:2,dogru:90,alt:"Doğrusu kaç derece?",b:"85, dikten biraz küçük: dar açı."},
 {t:"Panel sabah 30 derece. Öğlen 25 derece daha açıldı, akşam 135 oldu.",k:"problem",r:{k:"kart",L:["30","?","135"]},S:[["Öğlen kaç derece?",55],["Öğlenden akşama kaç derece açılır?",80]],b:"30 + 25 = 55, 135 − 55 = 80."},
 {t:"Bir derece söyle. Arkadaşın göz kararı açıyı çizsin.",k:"kurciz",w:400,et:["Derece:"],b:"Dik açıyla karşılaştırıp tartışın."}],{h:[184,168,220,142,98]});
 S(4,26,"uzunluk problemleri",[
@@ -4341,14 +4342,14 @@ S(4,27,"eksik açı",[
 {t:"Eksik açıyı bul. Soldaki dik açı, sağdaki doğru açı.",k:"kolon",ad:["? ="],kw:58,L:[parca(90,40),parca(180,110)],cev:"50, 70",b:"90 − 40 ve 180 − 110."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:54,L:["90 − 35 = ?","? + 65 = 90","180 − 125 = ?","80 + ? = 180"],cev:[55,25,55,100],b:"Çıkarma ile bulunur."},
 {t:"Dik açı yapan çiftleri birleştir.",k:"esle",w:96,ws:96,sol:["30 derece","15 derece","55 derece"],sag:["75 derece","35 derece","60 derece"],es:[2,0,1],b:"Toplam 90 olmalı."},
-{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["20 ile 70 dik açı yapar.","100 ile 80 doğru açı yapar.","45 ile 55 dik açı yapar."],yan:2,dogru:45,alt:"45'in yanına kaç gelir?",b:"45 + 45 = 90."},
-{t:"Bahçe kapısı doğru açı kadar açılıyor. İki kişi 50 ve 60 derece açtı, kalanını üçüncü kişi açtı.",k:"problem",r:{k:"serit",par:[["50",50],["60",60],["?",70]],ust:"180"},S:[["Üçüncü kişi kaç derece açtı?",70],["Kapı iki eş adımda açılsa biri kaç derece?",90]],b:"180 − 110 = 70."},
+{t:"Yanlış cümleyi bul.",k:"kartyan",yay:1,L:["20 ile 70 dik açı yapar.","100 ile 80 doğru açı yapar.","45 ile 55 dik açı yapar."],yan:2,dogru:45,alt:"İkinci açı kaç olmalı?",b:"45 + 45 = 90."},
+{t:"Bahçe kapısı doğru açı kadar açılıyor. İki kişi 50 ve 60 derece açtı, kalanını üçüncü kişi açtı.",k:"problem",r:{k:"serit",par:[["50",50],["60",60],["?",70]],ust:"180"},S:[["Üçüncü kişi kaç derece açtı?",70],["Kapı iki eş adımda açılsa bir adım kaç derece olur?",90]],b:"180 − 110 = 70."},
 {t:"90'dan küçük bir açı yaz. Arkadaşın dik açıya tamamlasın.",k:"kur",den:"? + ? = 90",kw:60,et:"Kontrol:",b:"Toplayarak kontrol etsin."}],{h:[180,126,210,144,116]});
 S(4,28,"açıölçer okuma",[
 {t:"Açıölçerdeki açıyı oku.",k:"kolon",ad:["Derece:"],kw:56,L:[IL(40),IL(150)],cev:"40, 150",b:"Kol 0'dan başlıyor. Yazısız çizgiler 10'ar artar."},
 {t:"Açının bir kolu 0'da değil. İki sayının farkını al, açıyı yaz.",k:"satir",C:1,fs:15.5,L:[["Kollar 20 dereceyi ve 80 dereceyi gösteriyor.",60],["Kollar 30 dereceyi ve 120 dereceyi gösteriyor.",90],["Kollar 50 dereceyi ve 170 dereceyi gösteriyor.",120],["Kollar 10 dereceyi ve 55 dereceyi gösteriyor.",45]],b:"Büyükten küçüğü çıkarsın."},
 {t:"İki kol 30 ve 100 dereceyi gösteriyor. Aradaki açı kaç derece?",k:"resim2",alt:"Derece:",kw:60,ciz:IL([30,100]),cev:"70 derece",b:"100 − 30."},
-{t:"Yanlış okunan açıyı bul.",k:"kartyan",yay:1,L:["Dar açı: 70 derece","Dik açı: 90 derece","Geniş açı: 60 derece"],yan:2,dogru:120,alt:"Doğrusu kaç derece?",kw:58,b:"Ters yandan okununca 180 − 60 = 120."},
+{t:"Açılardan biri açıölçerin ters yanından okunmuş. Bul.",k:"kartyan",yay:1,L:["Dar açı: 70 derece","Dik açı: 90 derece","Geniş açı: 60 derece"],yan:2,dogru:120,alt:"Doğrusu kaç derece?",kw:58,b:"Ters yandan okununca 180 − 60 = 120."},
 {t:"Yaprağın iki damarı arası 48 derece. Kelebek kanadı 95 derece açık.",k:"problem",r:{k:"kart",L:["48","95"]},S:[["Fark kaç derece?",47],["Yaprak açısının iki katı kaç derece?",96]],b:"95 − 48 ve 48 + 48."},
 {t:"Bir açı çiz. Arkadaşın açıölçerle ölçsün.",k:"kurciz",w:400,et:["Ölçüm:"],b:"Önce dar mı, geniş mi diye konuşsunlar."}],{h:[180,168,224,142,98]});
 S(4,29,"küpün ayrıtları",[
@@ -4446,7 +4447,7 @@ S(1,8,"cisimler: küre, küp, silindir",[
 {t:"Boş kutuya küre, küp ya da silindir yaz.",k:"islem",C:2,kw:80,L:["zar: ?","portakal: ?","konserve: ?","misket: ?"],cev:["küp","küre","silindir","küre"],b:"Evde bu eşyaları eline alıp baksın."},
 {t:"Eşyayı ona benzeyen eşyayla birleştir.",k:"esle",sol:["top","kutu","bardak"],sag:["zar","pil","misket"],es:[2,0,1],b:"İkisi de aynı cisme benzemeli."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["top küredir","zar küptür","bardak küptür","misket küredir"],yan:2,soru:"Bardak nedir?",dogru:"silindir",kw:80,c:"Bardak silindire benzer.",b:"Yuvarlak iki ucu, eğri bir yanı var."},
-{t:"Rafta 6 küre, 5 küp, 3 silindir var.",k:"problem",r:{k:"sahne",P:[["topu",20,42,50],["sandik",50,42,50],["bardak",80,42,50]],T:[["6",20,90,18],["5",50,90,18],["3",80,90,18]]},S:[["Hepsi kaç cisim?",14],["Yuvarlanmayan küpler dışında kaç tane var?",9]].map((q,i)=>i?["Küp olmayan kaç cisim var?",9]:q),b:"6 ile 3'ü toplasın."},
+{t:"Rafta 6 küre, 5 küp, 3 silindir var.",k:"problem",r:{k:"sahne",P:[["topu",20,42,50],["sandik",50,42,50],["bardak",80,42,50]],T:[["6",20,90,18],["5",50,90,18],["3",80,90,18]]},S:[["Toplam kaç cisim var?",14],["Yuvarlanmayan küpler dışında kaç tane var?",9]].map((q,i)=>i?["Küp olmayan kaç cisim var?",9]:q),b:"6 ile 3'ü toplasın."},
 {t:"Bir cisim çiz. Arkadaşın benzeyen bir eşya bulsun.",k:"kurciz",w:400,et:["Eşya:"],b:"Çizmek zorsa eşyayı gösterebilir."}],{h:[158,136,234,142,118]});
 S(1,9,"dönen şekiller",[
 {t:"Kaç üçgen, kaç kare, kaç dikdörtgen var? Dönmüş olanları da say.",k:"sahne2",P:["ucgen","kare","ucgen2","dikd","ucgen3","kare","dikd","ucgen4","ucgen","dikd"].map((q,i)=>[q,7+(i%5)*12,25+Math.floor(i/5)*48,42]),T:[["üçgen",76,17,16],["kare",76,50,16],["dikdörtgen",74,83,15]],Q:[[92,17,50,30],[92,50,50,30],[92,83,50,30]],c:"5, 2, 3",b:"Kâğıdı çevirerek de bakabilir."},
@@ -4623,7 +4624,7 @@ S(2,1,"okla yol tarifi",[
 {t:"Balık kovaya hangi yöne kaç kare gitti? Say, yaz.",k:"rota",L:[{C:5,R:4,b:[0,0],y:[[3,"sağ"],[2,"yukarı"]],son:"kova"},{C:5,R:4,b:[4,0],y:[[3,"yukarı"],[2,"sol"]],son:"kova"}],b:"Durduğu kareyi değil, geçtiği adımları saysın."},
 {t:"Kaç adım? Yaz.",k:"islem",C:2,L:["3 sağ, 2 yukarı: ?","4 sol, 1 aşağı: ?","2 sağ, 2 yukarı, 1 sağ: ?","5 yukarı, 3 sol: ?"],cev:[5,5,5,8],b:"Bütün adımları toplasın."},
 {t:"Robotun yolunu çiz. Vardığı kareye yıldız yap.",k:"izgara",C:5,R:4,kart:["3 sağ","2 yukarı"],koy:[{x:0,y:3,res:"robot"},{x:1,y:1,res:"kaya"}],cev:"Yıldız: soldan 4. sütun, alttan 3. sıra",b:"İlk adım yandaki karedir."},
-{t:"Ev 4 adım sağda, 1 adım yukarıda. Uymayan yolu bul.",k:"bozukislem",L:["1 yukarı, 4 sağ","2 sağ, 1 yukarı, 2 sağ","3 sağ, 1 yukarı","4 sağ, 1 yukarı"],yan:2,dogru:4,soru:"Hepsi kaç sağ olmalı?",kw:52,c:"3. yolda 1 sağ eksik.",b:"Sırası değişse de adımlar aynı olmalı."},
+{t:"Ev 4 adım sağda, 1 adım yukarıda. Uymayan yolu bul.",k:"bozukislem",L:["1 yukarı, 4 sağ","2 sağ, 1 yukarı, 2 sağ","3 sağ, 1 yukarı","4 sağ, 1 yukarı"],yan:2,dogru:4,soru:"Toplam kaç sağ olmalı?",kw:52,c:"3. yolda 1 sağ eksik.",b:"Sırası değişse de adımlar aynı olmalı."},
 {t:"Robot önce 3 adım sağa, sonra 2 adım sağa, sonra 4 adım sola gitti.",k:"problem",r:{k:"sahne",P:[["robot",50,50,84]]},S:[["Kaç adım attı?",9],["Başladığı yerden kaç kare sağda?",1]],b:"5 sağ, 4 sol: 1 sağ kalır."},
 {t:"Odada bir yol yaz. Arkadaşın robot gibi yürüsün.",k:"kur",n:0,et:"Yolum:",sat2:"Vardığı yer:",c:"Yol, varılan yere götürmeli.",b:"Adım boyunuz aynı olsun."}],{h:[172,134,232,138,134]});
 S(2,2,"simetri",[
@@ -4631,7 +4632,7 @@ S(2,2,"simetri",[
 {t:"Camın eşi tamam olsun. Kaç parça eklenmeli?",k:"islem",C:2,L:["sol 5, sağ 3: ?","sol 6, sağ 2: ?","sol 4, sağ 4: ?","sol 8, sağ 5: ?"],cev:[2,4,0,3],b:"İki yanda aynı sayıda parça olmalı."},
 {t:"Sağ yarıya ayna eşini boya.",k:"ciz",f:(R,X,V)=>yari(X(50),V(50),Math.min(R.w/11,R.h/5.6),5,[[4,0],[3,1],[4,1],[2,2],[4,2],[3,3],[4,4]]),c:"Sırayla 6; 6, 7; 6, 8; 7; 6. sütunlar, 7 kare boyanır",b:"Çizgiye uzaklıklar aynı olmalı."},
 {t:"Yukarıdan aşağıya, tam ortadan katlanıyor. Eş olmayanı bul.",k:"bozukislem",L:["daire","kare","L harfi","A harfi"],yan:2,soru:"L'nin iki yanı eş mi?",dogru:"hayır",kw:64,c:"L harfinin iki yanı eş değil.",b:"Kâğıda yazıp katlayarak denesin."},
-{t:"Bir kelebeğin sol kanadında 6, sağ kanadında 4 benek var.",k:"problem",r:{k:"sahne",P:[["kelebek",50,50,90,1]],T:[["6",27,44,18],["4",73,44,18]]},S:[["Eş olması için kaç benek eklenmeli?",2],["O zaman hepsi kaç benek olur?",12]],b:"6 ile 6."},
+{t:"Bir kelebeğin sol kanadında 6, sağ kanadında 4 benek var.",k:"problem",r:{k:"sahne",P:[["kelebek",50,50,90,1]],T:[["6",27,44,18],["4",73,44,18]]},S:[["Eş olması için kaç benek eklenmeli?",2],["O zaman toplam kaç benek olur?",12]],b:"6 ile 6."},
 {t:"Yarım bir resim çiz. Arkadaşın ayna eşini tamamlasın.",k:"kurciz",w:400,et:["Resim:"],b:"Kelebek, kalp ya da ev kolaydır."}],{h:[178,130,240,136,116]});
 S(2,3,"metre ve santimetre",[
 {t:"Kutuya m ya da cm yaz. Hangi birim uyar?",k:"sahne",P:[["otobus",13,34,56,0],["kalem",38,34,54,1],["ev",62,34,56],["kulah",87,34,50,2]],Q:[[13,84,56,34],[38,84,56,34],[62,84,56,34],[87,84,56,34]],c:"m, cm, m, cm",b:"Uzun şeyler metreyle ölçülür."},
@@ -4652,14 +4653,14 @@ S(2,5,"yarım ve çeyrek",[
 {t:"Eşit olanı tamamla.",k:"islem",C:2,kw:46,L:["1 yarım = ? çeyrek","1 bütün = ? çeyrek","4 çeyrek = ? yarım","2 bütün = ? yarım"],cev:[2,4,2,4],b:"Çeyreği ikiye katlarsan yarım olur."},
 {t:"Pastayı eş parçalara böl, yazan kadarını boya.",k:"ciz",f:(R,X,V)=>[[26,21],[74,21],[26,71],[74,71]].map(([x,y])=>`<circle cx="${X(x)}" cy="${V(y)}" r="${Math.min(32,R.h*.17)}" fill="#fff" ${DIL}/>`).join(""),T:[["yarım",26,45,15],["çeyrek",74,45,15],["bütün",26,95,15],["üç çeyrek",74,95,15]],c:"Yarım: 2'de 1. Çeyrek: 4'te 1. Üç çeyrek: 4'te 3.",b:"Önce ortadan bir çizgi çeksin."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["2 yarım = 1 bütün","2 çeyrek = 1 yarım","3 çeyrek = 1 bütün","4 çeyrek = 1 bütün"],yan:2,dogru:4,soru:"1 bütün kaç çeyrek?",kw:54,c:"4 çeyrek 1 bütün eder.",b:"3 çeyrekte bir parça eksik."},
-{t:"Kutuda bir yarım ve bir çeyrek pasta var.",k:"problem",r:{k:"sahne",f:(R,X,V)=>dilim(X(28),V(50),Math.min(R.h*.42,40),2,4)+dilim(X(74),V(50),Math.min(R.h*.42,40),1,4)},S:[["Hepsi kaç çeyrek eder?",3],["Bütün olması için kaç çeyrek gerekir?",1]],b:"Yarım yerine iki çeyrek koysun."},
+{t:"Kutuda bir yarım ve bir çeyrek pasta var.",k:"problem",r:{k:"sahne",f:(R,X,V)=>dilim(X(28),V(50),Math.min(R.h*.42,40),2,4)+dilim(X(74),V(50),Math.min(R.h*.42,40),1,4)},S:[["Toplam kaç çeyrek eder?",3],["Bütün olması için kaç çeyrek gerekir?",1]],b:"Yarım yerine iki çeyrek koysun."},
 {t:"Bir pasta çiz, dörde böl. Arkadaşın söylediğin kadarını boyasın.",k:"kurciz",w:400,et:["Boya:"],b:"Yarım, çeyrek ya da üç çeyrek deyin."}],{h:[154,136,252,136,118]});
 S(2,6,"büyüyen örüntüler",[
 {t:"Her adımda kaç taş var? Say, yaz.",k:"sahne",f:(R,X,V)=>[[3,10],[5,34],[7,60],[9,87]].map(([n,x])=>Array.from({length:n},(_,i)=>{const u=15,w=(n+1)/2;return i<w?kut(X(x)+(i-(w-1)/2)*u,V(50),u,u,{r:0,k:1.4,f:"#ffc35c"}):kut(X(x)-(w-1)/2*u,V(50)-(i-w+1)*u*.0-(i-w+1)*11,u,11,{r:0,k:1.4,f:"#8fd0f0"})}).join("")).join(""),Q:[[10,86,50,30],[34,86,50,30],[60,86,50,30],[87,86,50,30]],c:"3, 5, 7, 9",b:"Her adımda 2 taş ekleniyor."},
 {t:"Kuralı bul, sonraki adımı yaz.",k:"sozcuk",L:[["6","8","10","?12"],["3","6","9","?12"],["5","9","13","?17"]],b:"Yan yana iki sayının farkına baksın."},
 {t:"1, 3, 6, 10 taş. 5. adımı çiz.",k:"ciz",f:(R,X,V)=>[1,2,3,4].map((n,k)=>Array.from({length:n},(_,j)=>Array.from({length:j+1},(_,i)=>`<circle cx="${X([10,30,54,82][k])+(i-j/2)*13}" cy="${V(8)+j*12}" r="5" fill="#ffc35c" stroke="#1b2a4a" stroke-width="1.4"/>`).join("")).join("")).join("")+kut(X(50),V(68),R.w*.8,R.h*.56,{d:"6 5",k:1.7,c:"#7d8aa5"}),c:"5. adımda 15 taş var.",b:"Alta 5 taşlık yeni bir sıra ekleniyor."},
 {t:"Her adımda 4 artıyor. Yanlış satırı bul.",k:"bozukislem",L:["2, 6, 10, 14","5, 9, 13, 17","1, 5, 8, 13","4, 8, 12, 16"],yan:2,dogru:9,soru:"5'ten sonra kaç gelir?",kw:54,c:"1, 5, 9, 13 olmalı.",b:"Aradaki farkları yazsın."},
-{t:"Usta ilk gün 4 taş, her gün bir öncekinden 3 fazla taş döşedi.",k:"problem",r:{k:"sahne",T:[["1. gün 4",50,30,19],["her gün + 3",50,68,18]]},S:[["3. gün kaç taş döşedi?",10],["Üç günde hepsi kaç taş?",21]],b:"4, 7, 10. Sonra üçünü toplasın."},
+{t:"Usta ilk gün 4 taş, her gün bir öncekinden 3 fazla taş döşedi.",k:"problem",r:{k:"sahne",T:[["1. gün 4",50,30,19],["her gün + 3",50,68,18]]},S:[["3. gün kaç taş döşedi?",10],["Üç günde toplam kaç taş?",21]],b:"4, 7, 10. Sonra üçünü toplasın."},
 {t:"Büyüyen bir desen yaz. Arkadaşın 5. adımı bulsun.",k:"kur",n:4,et:"5. adım:",b:"Her adımda aynı sayı eklensin."}],{h:[150,142,248,142,104]});
 S(2,7,"mevsimler ve aylar",[
 {t:"Aylar kaçıncı sırada? Yaz.",k:"islem",C:2,L:["ocak: ?","haziran: ?","ekim: ?","mayıs: ?"],cev:[1,6,10,5],b:"Ocaktan başlayıp parmakla saysın."},
@@ -4747,14 +4748,14 @@ S(2,18,"tek ve çift",[
 {t:"İki yan yana sayıdan çift olanı yaz.",k:"sozcuk",cift:1,L:[["36 ve 37","?36","52 ve 51","?52"],["89 ve 90","?90","43 ve 44","?44"]],b:"Birler basamağına baksın."},
 {t:"Tek sayıları boya.",k:"boya",res:"kutu",C:3,L:[24,31,47,50,65,78,83,92,19],dog:q=>q%2===1,b:"1, 3, 5, 7, 9 ile biter."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["tek + tek = çift","çift + çift = çift","tek + çift = çift","çift + tek = tek"],yan:2,soru:"3 + 4 tek mi, çift mi?",dogru:"tek",kw:60,c:"Tek ile çiftin toplamı tektir.",b:"Küçük sayılarla denesin: 3 + 4 = 7."},
-{t:"Bayram sofrasına 7 kişi, sonra 9 kişi oturdu.",k:"problem",kw:66,r:{k:"serit",par:[["7",7],["9",9]],ust:"?"},S:[["Hepsi kaç kişi?",16],["Bu sayı tek mi, çift mi?","çift"]],b:"İki eşsiz birbirine eş oldu."},
+{t:"Bayram sofrasına 7 kişi, sonra 9 kişi oturdu.",k:"problem",kw:66,r:{k:"serit",par:[["7",7],["9",9]],ust:"?"},S:[["Toplam kaç kişi var?",16],["Bu sayı tek mi, çift mi?","çift"]],b:"İki eşsiz birbirine eş oldu."},
 {t:"Bir sayı yaz. Arkadaşın tek mi, çift mi, nedenini söylesin.",k:"kur",n:1,et:"Nedeni:",b:"Büyük sayı da yazabilir: 85."}],{h:[150,130,244,140,104]});
 S(2,19,"iki katı ve yarısı",[
 {t:"İki yanda eşit sayıda bayrak var. Toplamı yaz.",k:"ikiz",L:[[8,8,"flama"],[6,6,"flama"],[9,9,"flama"],[7,7,"flama"]],b:"Bir yanı sayıp iki katını alsın."},
 {t:"Boş kutuları doldur.",k:"islem",C:2,L:["12'nin yarısı = ?","10'un iki katı = ?","? sayısının yarısı 8","? sayısının iki katı 30"],cev:[6,20,16,15],b:"Yarısı ile iki katı birbirinin tersi."},
 {t:"İki katına çıka çıka git. Boş taşlara yaz.",k:"yol",L:[3,6,12,24,48],bos:[2,4],b:"Her adımda sayıyı kendisiyle toplasın."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["18'in yarısı 9","15'in iki katı 30","14'ün yarısı 8","20'nin iki katı 40"],yan:2,dogru:7,soru:"14'ün yarısı kaç?",kw:54,c:"14'ün yarısı 7.",b:"8 ile 8, 16 eder."},
-{t:"19 Mayıs gösterisinde sol yanda 7, sağ yanda 7 sporcu var.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5,6].map(i=>["flama",12+i*12,28,34,0]).concat([0,1,2,3,4,5,6].map(i=>["flama",12+i*12,72,34,1]))},S:[["Hepsi kaç sporcu?",14],["1 sporcu ortaya gelirse kaç olur?",15]],b:"7 ile 7, bir daha."},
+{t:"19 Mayıs gösterisinde sol yanda 7, sağ yanda 7 sporcu var.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5,6].map(i=>["flama",12+i*12,28,34,0]).concat([0,1,2,3,4,5,6].map(i=>["flama",12+i*12,72,34,1]))},S:[["Toplam kaç sporcu var?",14],["1 sporcu ortaya gelirse kaç olur?",15]],b:"7 ile 7, bir daha."},
 {t:"Bir sayı söyle. Arkadaşın iki kez iki katını alsın.",k:"kur",n:3,et:"Yolu:",b:"5, 10, 20 gibi."}],{h:[152,138,236,142,104]});
 S(2,20,"toplama ve çıkarma ilişkisi",[
 {t:"Üstteki tuğla alttakilerin toplamı. Eksik sayıyı yaz.",k:"ucgen",L:[["?",23,17],[40,18,"?"],[50,"?",35],["?",26,14]],b:"Üstü bulmak için toplar, altı bulmak için çıkarır."},
@@ -4817,7 +4818,7 @@ S(2,28,"onluk ve birlik",[
 {t:"Paketleri ve tekleri yaz. Bir paket 10 kitap.",k:"islem",C:1,kw:46,L:["43 = ? paket 3 tek","36 = 2 paket ? tek","70 = ? paket 0 tek"],cev:[4,16,7],b:"36'da bir paket açılmış: 16 tek."},
 {t:"Siparişi sayısıyla birleştir.",k:"esle",w:138,ws:74,sol:["5 paket 2 tek","2 paket 5 tek","5 paket 12 tek","2 paket 15 tek"],sag:["25","52","35","62"],es:[1,0,3,2],b:"10 tek bir paket eder."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["64: 6 paket 4 tek","30: 3 paket 0 tek","58: 8 paket 5 tek","41: 4 paket 1 tek"],yan:2,dogru:5,soru:"58'de kaç paket var?",kw:54,c:"58: 5 paket 8 tek.",b:"Soldaki rakam paket sayısı."},
-{t:"Fuardan 6 paket kitap geldi. 24 kitap satıldı.",k:"problem",r:{k:"sahne",P:[0,1,2,3,4,5].map(i=>["kitap",18+(i%3)*32,28+Math.floor(i/3)*46,38,i%3])},S:[["Kaç kitap gelmişti?",60],["Kaç kitap kaldı?",36]],b:"60'tan 20, sonra 4 çıkarsın."},
+{t:"Fuardan 10'arlı 6 paket kitap geldi. 24 kitap satıldı.",k:"problem",r:{k:"serit",par:[["10",10],["10",10],["10",10],["10",10],["10",10],["10",10]],ust:"?"},S:[["Kaç kitap gelmişti?",60],["Kaç kitap kaldı?",36]],b:"60'tan 20, sonra 4 çıkarsın."},
 {t:"Bir sayı söyle. Arkadaşın iki farklı biçimde paketlesin.",k:"kur",n:0,et:"Sayım:",sat2:"İki yol:",c:"34: 3 paket 4 tek ya da 2 paket 14 tek.",b:"Bir paketi açmayı düşünsün."}],{h:[160,140,234,140,136]});
 S(2,29,"sayıları sıralama",[
 {t:"Göğüs numaralarını küçükten büyüğe sırala.",k:"sirayaz",L:[[65,18,59],[38,83,28],[70,67,76]],c:"18, 59, 65; 28, 38, 83; 67, 70, 76",b:"Önce onluklara baksın."},
@@ -4838,7 +4839,7 @@ S(2,31,"onluklarla işlem",[
 {t:"Topla ya da çıkar, yaz.",k:"islem",C:3,L:["40 + 20 = ?","90 − 40 = ?","30 + 50 = ?","70 − 20 = ?","60 + 40 = ?","100 − 30 = ?"],b:"4 onluk, 2 onluk diye düşünsün."},
 {t:"Toplamı 100 olanları birleştir.",k:"esle",sol:["70","40","10","50"],sag:["90","50","30","60"],es:[2,3,0,1],b:"7 ile 3, 10 eder gibi."},
 {t:"Yanlış olan satırı bul.",k:"bozukislem",L:["20 + 60 = 80","80 − 50 = 30","50 + 30 = 90","100 − 60 = 40"],yan:2,dogru:80,soru:"50 + 30 kaç?",kw:54,c:"50 + 30 = 80 olmalı.",b:"5 onluk ile 3 onluk, 8 onluk."},
-{t:"Depoda 30 kitap var. Sabah 20, öğlen 40 kitap geldi.",k:"problem",r:{k:"serit",par:[["30",30],["20",20],["40",40]],ust:"?"},S:[["Hepsi kaç kitap?",90],["100 olması için kaç kitap gerekir?",10]],b:"Onar onar saysın."},
+{t:"Depoda 30 kitap var. Sabah 20, öğlen 40 kitap geldi.",k:"problem",r:{k:"serit",par:[["30",30],["20",20],["40",40]],ust:"?"},S:[["Toplam kaç kitap var?",90],["100 olması için kaç kitap gerekir?",10]],b:"Onar onar saysın."},
 {t:"Üç onluk sayı yaz. Arkadaşın toplasın.",k:"kur",den:"? + ? + ? = ?",et:"Kaç onluk:",b:"Toplam 100'ü geçmesin."}],{h:[150,138,240,142,104]});
 K.ay=1;})();
 
@@ -4946,7 +4947,7 @@ S(3,14,"sıra sıra çarpma",[
 {t:"Boş kutuları doldur.",k:"islem",C:3,L:["6 × 7 = ?","8 × 5 = ?","? × 9 = 36","7 × 7 = ?","9 × ? = 72","6 × 8 = ?"],b:"Bilinen çarpımdan bir sıra ekleyerek de bulur."},
 {t:"24 çocuğu üç farklı düzende sırala, çiz ya da yaz.",k:"resim",ciz:kare(14,8),cev:"2 × 12, 3 × 8, 4 × 6 gibi.",b:"Her düzende sıralar eşit olmalı."},
 {t:"Yanlış işlemi bul.",k:"bozukislem",L:["5 × 9 = 45","7 × 6 = 42","8 × 7 = 54","4 × 8 = 32"],b:"7 × 7 = 49, 7 daha 56."},
-{t:"Gösteride iki blok var: 5 × 8 ve 4 × 6.",k:"problem",r:{k:"z",c:yan([IZ(5,8),IZ(4,6,()=>"#cfe8f7")])},S:[["Hepsi kaç çocuk?",64],["Birinci blok kaç çocuk fazla?",16]],b:"40 + 24 ve 40 − 24."},
+{t:"Gösteride iki blok var: 5 × 8 ve 4 × 6.",k:"problem",r:{k:"z",c:yan([IZ(5,8),IZ(4,6,()=>"#cfe8f7")])},S:[["Toplam kaç çocuk var?",64],["Birinci blok kaç çocuk fazla?",16]],b:"40 + 24 ve 40 − 24."},
 {t:"Bir düzen yaz. Arkadaşın aynı sayıyla başka düzen bulsun.",k:"kur",den:"? × ? = ?",et:"Onun düzeni:",b:"12, 18, 24, 36 gibi sayılar uygundur."}],{h:[156,132,236,136,112]});
 S(3,15,"Romen rakamları",[
 {t:"Romen rakamlarını oku, sayısını yaz.",k:"kolon",ad:["Sayı:"],L:["VII","IX","XIV","XIX"].map(t=>R=>kut(R.x+R.w/2,R.y+R.h/2,Math.min(R.w-14,110),R.h-12,{f:"#ece7d8",r:4})+Y(t,R.x+R.w/2,R.y+R.h/2,28)),cev:"7, 9, 14, 19",b:"I, V'nin solunda çıkarılır, sağında eklenir."},
@@ -5005,7 +5006,7 @@ S(3,21,"kilogram ve gram",[
 {t:"Boş kutuları doldur.",k:"islem",C:2,kw:58,fs:17,L:["1 kilogram = ? gram","yarım kilogram = ? gram","600 g + ? g = 1000 g","1000 g − 250 g = ? g"],cev:[1000,500,400,750],b:"1 kilogram 1000 gramdır."},
 {t:"Eşyayı uygun ağırlıkla birleştir.",k:"esle",w:92,ws:76,sol:["kedi","yumurta","un paketi"],sag:["1 kg","4 kg","60 g"],es:[1,2,0],b:"Mutfak tartısında deneyin."},
 {t:"Yanlış etiketi bul.",k:"kartyan",yay:1,L:["Muz: 120 gram","Kavun: 2 kilogram","Kalem: 5 kilogram"],yan:2,dogru:"gram",alt:"Birimi ne olmalı?",kw:66,b:"5 kilogram bir kediden ağırdır."},
-{t:"Çantada 500 gram kitap, 250 gram defter ve 150 gram kalem kutusu var.",k:"problem",r:{k:"kart",L:["500 g","250 g","150 g"]},S:[["Hepsi kaç gram?",900],["1 kilograma kaç gram kaldı?",100]],b:"1000 − 900."},
+{t:"Çantada 500 gram kitap, 250 gram defter ve 150 gram kalem kutusu var.",k:"problem",r:{k:"kart",L:["500 g","250 g","150 g"]},S:[["Toplam kaç gram?",900],["1 kilograma kaç gram kaldı?",100]],b:"1000 − 900."},
 {t:"Bir eşyanın ağırlığını tahmin et, sonra tart.",k:"kur",n:0,et:"Tahmin:",sat2:"Ölçüm:",c:"Fark azaldıkça tahmin iyileşir.",b:"Mutfak tartısı yoksa paketlerin üstüne bakın."}],{h:[124,134,218,138,136]});
 S(3,22,"100'e ve 1000'e tamamlama",[
 {t:"Her pano 100 kare. Boyanmamış kaç kare var?",k:"kolon",ad:["Boyasız:"],L:[70,63,48].map(n=>R=>{const u=Math.min(R.w,R.h)/10-.3,x=R.x+(R.w-u*10)/2,y=R.y+(R.h-u*10)/2;let s="";for(let i=0;i<100;i++)s+=`<rect x="${x+i%10*u}" y="${y+Math.floor(i/10)*u}" width="${u}" height="${u}" ${st(i<n?"#ffc35c":"#fff",.7)}/>`;return s}),cev:"30, 37, 52",b:"Tam boş satırları onar, kalanları birer sayar."},
@@ -5211,7 +5212,7 @@ const ks=(p,q)=>R=>{const r=Math.min(R.w,R.h)-6;return K.y.kesSek(R.x+R.w/2,R.y+
 const GR=(L,ad,son)=>R=>Z.sut(R,L,ad,son);
 const IK2=(L,ad,son)=>R=>Z.anah(R.x+R.w*.2,R.y+8,["Sabah","Akşam"])+Z.sut({x:R.x,y:R.y+18,w:R.w,h:R.h-18},L,ad,son);
 S(4,17,"ikili sütun grafiği",[
-{t:"Grafik otoparktaki arabaları gösteriyor. Oku, cevapla.",k:"liste",gen:.54,ciz:IK2([["Pzt",[20,40]],["Sal",[30,50]],["Çar",[10,30]]],10,50),S:[["Salı akşam kaç araba?",50],["Pazartesi hepsi kaç?",60],["Çarşamba fark kaç?",20]],b:"Önce rengi, sonra günü bulsun."},
+{t:"Grafik otoparktaki arabaları gösteriyor. Oku, cevapla.",k:"liste",gen:.54,ciz:IK2([["Pzt",[20,40]],["Sal",[30,50]],["Çar",[10,30]]],10,50),S:[["Salı akşam kaç araba?",50],["Pazartesi toplam kaç?",60],["Çarşamba fark kaç?",20]],b:"Önce rengi, sonra günü bulsun."},
 {t:"Grafikteki sayıları tabloya yaz, toplamları bul.",k:"cizelge",ad:["Gün","Sabah","Akşam","Toplam"],kw0:90,L:[["Pzt","Sal","Çar"],[20,30,10],[40,50,30],[60,80,40]],bos:[[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[3,2]],b:"Tablo ile grafik aynı bilgiyi anlatır."},
 {t:"Perşembe sütunlarını çiz: sabah 20, akşam 40.",k:"resim",ciz:IK2([["Çar",[10,30]],["Per",[null,null]],["Cum",[40,50]]],10,50),cev:"Soldaki sütun 20, sağdaki 40 çizgisine kadar.",b:"İki sütun yan yana, renkleri farklı olmalı."},
 {t:"İlk sorudaki grafiğe göre yanlış cümleyi bul.",k:"kartyan",yay:1,L:["Her gün akşam daha kalabalık.","Üç sabah toplam 60 araba.","Fark her gün 10 araba."],yan:2,dogru:20,alt:"Fark kaç?",b:"40 − 20, 50 − 30, 30 − 10."},
