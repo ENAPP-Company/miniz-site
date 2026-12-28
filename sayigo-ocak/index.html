@@ -26056,10 +26056,20 @@ Object.keys(DEFE4C).forEach(b=>{const id=b+4,eski=DEFE4C[b][3];if(!GFACT[id])ret
   e4boru4:"📈",e4bters4:"🔄",e4aalti4:"🧾",e4bfaz4:"📶",e4ason4:"🛤"};
  if(typeof SKIN!=="undefined"&&typeof G!=="undefined"){SKIN[9]=SKIN[9]||{};for(const k in ik)if(G[k])SKIN[9][k]=[G[k].name,ik[k]]}}
 // Tuval ekrana sığsın diye daraldığında yanlarda beyaz boşluk kalıyordu ("yapıştırılmış resim" görüntüsü): boşluğu tuvalin kenar renkleriyle doldur.
-setInterval(()=>{try{const c=document.querySelector("#area canvas");if(!c)return;const a=c.parentElement,dar=c.getBoundingClientRect().width<a.getBoundingClientRect().width-6;
-  if(!dar){if(a._kr){a.style.background="";a._kr=0}return}
-  const x=c.getContext("2d"),h=c.height,st=[],sg=[],N=64,kol=(X,L)=>{const ad=X<9?"_sl":"_sg",D=(c[ad]||(c[ad]=[])).filter(q=>q.length===h*4);D.push(x.getImageData(X,0,1,h).data);while(D.length>5)D.shift();c[ad]=D;const k1=document.createElement("canvas");k1.width=1;k1.height=h;const x1=k1.getContext("2d"),I1=x1.createImageData(1,h);for(let y=0;y<h*4;y+=4){const u=D.map(d=>[d[y],d[y+1],d[y+2]]).sort((a,b)=>a[0]+a[1]+a[2]-b[0]-b[1]-b[2])[D.length>>1];I1.data[y]=u[0];I1.data[y+1]=u[1];I1.data[y+2]=u[2];I1.data[y+3]=255}x1.putImageData(I1,0,0);L.push(k1.toDataURL())};kol(2,st);kol(c.width-3,sg);
-  const cr=c.getBoundingClientRect(),ar=a.getBoundingClientRect();a.style.background=[[st,"left"],[sg,"right"]].map(q=>`url(${q[0][0]}) ${q[1]} ${Math.round(cr.top-ar.top)}px / 50.2% ${Math.round(cr.height)}px no-repeat`).join(",");a._kr=1}catch(e){}},700);
+{// yan şerit: iki sabit <canvas>; arka plan resmi değiştirilmez (iPhone'da her değişimde beyaz yanıp sönüyordu)
+let sC=null,sI=-1,sD=[[],[]],sn=0;const sS=[0,1].map(()=>{const k=document.createElement("canvas");k.setAttribute("aria-hidden","true");k.dataset.serit="1";k.style.cssText="position:absolute;display:none;pointer-events:none;aspect-ratio:auto;max-width:none;margin:0;border-radius:0";return k}),sKapa=()=>sS.forEach(k=>{if(k.style.display!=="none")k.style.display="none"});
+setInterval(()=>{try{const c=document.querySelector("#area canvas");if(!c||!c.offsetParent){sKapa();return}const ic=document.querySelector("#area").getBoundingClientRect(),a=document.querySelector("#area").parentElement,cr=c.getBoundingClientRect(),ko=a.getBoundingClientRect(),ar={left:ic.left,right:ic.right,width:ic.width},ox=ko.left+a.clientLeft,oy=ko.top+a.clientTop,g=typeof game!=="undefined"&&game?game.i:0;
+  if(cr.width>=ar.width-6){sKapa();return}
+  if(sC!==c||sI!==g){sC=c;sI=g;sD=[[],[]];sn=0}
+  if(getComputedStyle(a).position==="static")a.style.position="relative";
+  const h=c.height,yer=()=>sS.forEach((k,i)=>{if(k.parentNode!==a)a.appendChild(k);const L=i?cr.right-ox-1:ic.left-ox,w=i?ar.right-cr.right+1:cr.left-ar.left+1,t=cr.top-oy,st=k.style,z=[L+"px",t+"px",w+"px",cr.height+"px"].join();if(k._z!==z){k._z=z;st.left=L+"px";st.top=t+"px";st.width=w+"px";st.height=cr.height+"px"}});
+  if(sn++%5&&sD[0].length>4){yer();return}
+  const x=c.getContext("2d"),p=Math.max(3,Math.round(h*.014)),yk=(u,v)=>Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1])+Math.abs(u[2]-v[2]);
+  for(let i=0;i<2;i++){const d=x.getImageData(i?c.width-3:2,0,1,h).data;if(d[3]<200||d[(h>>1)*4+3]<200)return;const D=sD[i];D.push(d);while(D.length>5)D.shift();
+    const R=[];for(let y=0;y<h;y++)R.push(D.map(q=>[q[y*4],q[y*4+1],q[y*4+2]]).sort((u,v)=>u[0]+u[1]+u[2]-v[0]-v[1]-v[2])[D.length>>1]);
+    const T=R.map((r,y)=>{if(y<p||y>=h-p)return r;const u=R[y-p],v=R[y+p];return yk(u,v)<26&&yk(r,u)>14&&yk(r,v)>14?[(u[0]+v[0])>>1,(u[1]+v[1])>>1,(u[2]+v[2])>>1]:r}); // ince dalga çizgisi şeride düz çizgi olarak uzamasın
+    const k=sS[i],kx=k.getContext("2d");if(k.width!==1||k.height!==h){k.width=1;k.height=h}const I=kx.createImageData(1,h);T.forEach((r,y)=>{I.data[y*4]=r[0];I.data[y*4+1]=r[1];I.data[y*4+2]=r[2];I.data[y*4+3]=255});kx.putImageData(I,0,0)}
+  yer();sS.forEach(k=>{if(k.style.display!=="block")k.style.display="block"})}catch(e){}},140)}
 
 }catch(e){console.error("EYLUL HATA eylul_son",e)}}
 
@@ -79517,9 +79527,9 @@ Z.OYUN=OYUN;Z.GOREV=GOREV;
 (function(){try{
   const alan=document.querySelector("#area");if(!alan)return;let son=null,bek=0;
   const dugme=()=>{let m=0;for(const e of document.querySelectorAll("#screen-play button"))if(e.offsetParent&&/Tamam|Kontrol/.test(e.textContent)){const b=e.getBoundingClientRect().bottom+scrollY;if(b>m)m=b}return m};
-  const bak=()=>{bek=0;try{const c=[...alan.querySelectorAll("canvas")].find(q=>q.offsetParent);if(!c||innerHeight<480||innerWidth>innerHeight)return;const alt=dugme();if(!alt)return;
+  const bak=()=>{bek=0;try{const c=[...alan.querySelectorAll("canvas")].find(q=>q.offsetParent);if(!c||innerHeight<480||(innerWidth>innerHeight&&(innerHeight<600||innerWidth<700)))return;const alt=dugme();if(!alt)return;
     const r=c.getBoundingClientRect(),tas=alt+6-innerHeight;if(tas<=0||!r.width||!r.height)return;
-    const tam=c.parentElement.getBoundingClientRect().width,nw=Math.max(Math.round(tam*.6),Math.floor((r.height-tas)*r.width/r.height));
+    const tam=c.parentElement.getBoundingClientRect().width,nw=Math.max(Math.round(tam*(innerWidth>innerHeight?.42:.6)),Math.floor((r.height-tas)*r.width/r.height));
     if(nw<r.width-1){c.style.width=nw+"px";c.style.height="auto";c.style.marginInline="auto";if(son!==c){son=c}}}catch(e){}};
   const iste=()=>{if(!bek)bek=requestAnimationFrame(()=>requestAnimationFrame(bak))};
   new MutationObserver(iste).observe(alan,{childList:true,subtree:true});
@@ -105758,7 +105768,7 @@ const bak=()=>{const b=document.getElementById("ocakbar");if(b){cub(b);new Mutat
 ;(function(){try{if(/[?&](oyun|ornek)/.test(location.search))return;
 try{const _s=Storage.prototype.setItem;Storage.prototype.setItem=function(){if(this===window.localStorage)return;return _s.apply(this,arguments)}}catch(e){} // inceleme, cihazdaki kaydı değiştirmez
 const AYLAR=[["Ocak","01",31]],st={g:1,d:1,a:0,f:0};let GUN=31;try{const k=JSON.parse(sessionStorage.getItem("ocakliste")||"null");if(k&&k.g)Object.assign(st,k)}catch(e){}st.a=AYLAR[st.a]?st.a:0;GUN=AYLAR[st.a][2];if(st.d>GUN)st.d=1;
-const css=document.createElement("style");css.textContent='#ocakbar{position:sticky;top:0;z-index:99999;background:#2b2a4a;color:#fff;padding:8px 10px;font:700 15px Nunito,system-ui,sans-serif;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#ocakbar div{display:flex;gap:6px;align-items:center}#ocakbar button,#ocakbar select{font:inherit;border:0;border-radius:10px;min-height:40px;background:#4a4880;color:#fff;flex:1;padding:0 6px}#ocakbar button.on{background:#ffd85c;color:#2b2a4a}#ocakbar select{-webkit-appearance:none;appearance:none;background:#fff;color:#2b2a4a;flex:1.7;text-align:center;text-align-last:center}';document.head.appendChild(css);
+const css=document.createElement("style");css.textContent='@media(min-width:900px) and (orientation:landscape){#ocakbar{flex-direction:row!important;gap:12px!important;padding:5px 10px!important;font-size:13px!important}#ocakbar>div{flex:1 1 auto}#ocakbar button,#ocakbar select{min-height:44px!important;padding:4px 7px!important;white-space:nowrap}#ocakbar~* .banner{margin-top:4px}}@media(max-width:600px){#ocakbar{gap:4px!important;padding:5px 8px!important;font-size:14px!important}#ocakbar button,#ocakbar select{min-height:36px!important}}#ocakbar{position:sticky;top:0;z-index:99999;background:#2b2a4a;color:#fff;padding:8px 10px;font:700 15px Nunito,system-ui,sans-serif;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#ocakbar div{display:flex;gap:6px;align-items:center}#ocakbar button,#ocakbar select{font:inherit;border:0;border-radius:10px;min-height:40px;background:#4a4880;color:#fff;flex:1;padding:0 6px}#ocakbar button.on{background:#ffd85c;color:#2b2a4a}#ocakbar select{-webkit-appearance:none;appearance:none;background:#fff;color:#2b2a4a;flex:1.7;text-align:center;text-align-last:center}';document.head.appendChild(css);
 const bar=document.createElement("div");bar.id="ocakbar";document.body.insertBefore(bar,document.body.firstChild);
 const ds=d=>"2027-"+AYLAR[st.a][1]+"-"+String(d).padStart(2,"0"),yaz=()=>{try{sessionStorage.setItem("ocakliste",JSON.stringify(st))}catch(e){}};
 const ac=()=>{yaz();store.grade=st.g;store.full=true;try{if(typeof cleanup==="function")cleanup()}catch(e){}startPlay(ds(st.d));{const hd=st.f?4:0;if(game.i!==hd){try{cleanup()}catch(e){}game.i=hd;game.tries=0;if(!hd){game.log=[];game.score=0}nextRound()}}ciz();scrollTo(0,0)};
