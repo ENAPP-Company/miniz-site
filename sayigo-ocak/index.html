@@ -80460,41 +80460,41 @@ Z.FIN.ksif2=(g,r)=>{const m=Z.sec(r,[2,3]),yer=Z.karis(r,[0,1,2,3]).slice(0,m).s
 Z.FIN_SINIF.ksif2=2;
 }catch(e){console.error("FIN1 ksif",e)}
 
-try{/* ---------- bbal3, bbal4 · sahil yolu: kiralık bisikletler büyük numaradan küçüğe ---------- */
+try{/* ---------- bbal3, bbal4 · sahil yolu: kiralık tekneler büyük numaradan küçüğe ---------- */
 const BS=(n,i,alt)=>({x:180+(i-(n-1)/2)*(352/n),y:alt?150:36});
 const plaka=(x,s,cx,cy,yan,iyi)=>{s=String(s);const w=s.length*11.5+14;etiket(x,"",cx,cy,w,26,{cizgi:iyi?"#22b573":"#5b6473",k:iyi?3:2});[...s].forEach((h,i)=>{const X=cx+(i-(s.length-1)/2)*11.5;if(yan&&i===0){x.fillStyle="#ffc93d";x.fillRect(X-6,cy-11,12,22)}Z.yazi(x,h,X,cy+.5,19,"#14264d")})};
 SAHNE.fBisiklet={H:216,kur(S){S.sec=[]},bitir(S){S.sec=S.v.sira.slice()},
   tik(S,ok,n){const s=S.v.sira.slice();if(!ok){const a=s[n];s[n]=s[n+1];s[n+1]=a}return s.map(i=>[BS(S.v.A.length,i).x,40])},
   dokun(p,S,karar){if(S.as||S.bekle||S.coz[0])return;const n=S.v.A.length,i=Math.floor((p.x-4)/(352/n));if(i<0||i>=n)return;if(p.y>104){if(i<S.sec.length)S.sec.splice(i,1);return}if(S.sec.includes(i))return;try{sfx.pop()}catch(e){}S.sec.push(i);
     if(S.sec.length===n){S.bekle=true;const ok=S.sec.every((q,k)=>q===S.v.sira[k]);setTimeout(()=>{S.bekle=false;karar(ok);if(!ok)S.sec=[]},700)}},
-  ciz(x,S){const v=S.v,t=S.t,n=v.A.length;x.fillStyle="#e9dcc0";x.fillRect(0,0,FW,216);x.fillStyle="#cdbb93";x.fillRect(0,64,FW,4);x.fillStyle="#9fb3c4";x.beginPath();x.roundRect(3,106,354,106,10);x.fill();
+  ciz(x,S){const v=S.v,t=S.t,n=v.A.length;x.fillStyle="#bfe9fb";x.fillRect(0,0,FW,216);x.fillStyle="#3aa0d8";x.fillRect(0,30,FW,186);x.fillStyle="#8a5a2b";x.fillRect(0,99,FW,7);x.fillStyle="#c39a68";x.fillRect(0,97,FW,5);x.fillStyle="#8fd3f2";x.beginPath();x.roundRect(3,108,354,105,10);x.fill();
     if(!S.yer)S.yer=v.A.map((_,i)=>BS(n,i));const g=S.yard===2&&!S.coz[S.as],son=S.coz[1],bas=son||(g&&S.as===1?S.yardT:0);
     for(let i=0;i<n;i++){const y=BS(n,i,1);x.save();x.strokeStyle="#f4f8fb";x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();x.roundRect(y.x-176/n+3,112,352/n-6,94,7);x.stroke();x.restore();if(S.sec[i]==null)Z.yazi(x,(i+1)+".",y.x,158,20,"#2f4a63")}
-    v.A.forEach((q,i)=>{const k=S.sec.indexOf(i),h=k<0?BS(n,i):BS(n,k,1),p=S.yer[i];p.x+=(h.x-p.x)*.2;p.y+=(h.y-p.y)*.2;const X=p.x+(S.as===0?kayma(S):0);Z.nesne(x,"e_1f6b2",X,p.y+27,n>4?40:46);plaka(x,q,X,p.y+43,g&&S.as===0,S.coz[0])});
+    v.A.forEach((q,i)=>{const k=S.sec.indexOf(i),h=k<0?BS(n,i):BS(n,k,1),p=S.yer[i];p.x+=(h.x-p.x)*.2;p.y+=(h.y-p.y)*.2;const X=p.x+(S.as===0?kayma(S):0);Z.nesne(x,"hr_sailboat",X,p.y+28+Math.sin(t/24+i)*1.2,n>4?54:58,{golge:false});plaka(x,q,X,p.y+43,g&&S.as===0,S.coz[0])});
     if(bas)for(let i=0;i<n-1;i++){if(t-bas<10+i*24)continue;const a=BS(n,i,1),b=BS(n,i+1,1),m=(a.x+b.x)/2;Z.ok(x,a.x+8,92,b.x-8,92,"#c2410c",3);Z.hap(x,">",m,74,19,{pd:7,zemin:"#ffd85c",cizgi:null})}}};
 const bisikletFin=n=>(g,r)=>{let A;for(let i=0;i<900;i++){if(n===4){const a=Z.ri(r,2,8),b=Z.ri(r,1,9),c=Z.ri(r,1,9);A=[a*100+b*10+c,a*100+c*10+b,b*100+a*10+c,c*100+b*10+a]}else{const a=Z.ri(r,2,8),b=Z.ri(r,1,8),c=Z.ri(r,1,9);A=[a*1000+b*100+c*10+3,a*1000+c*100+b*10+3,(a+1)*1000+b*100+c*10+3,a*1000+b*100+c*10+8,b*1000+a*100+c*10+3]}
     A=Z.karis(r,A);if(new Set(A).size===n&&A.some((q,i)=>i&&q>A[i-1])&&A.some((q,i)=>i&&q<A[i-1]))break}
-  const sira=A.map((_,i)=>i).sort((a,b)=>A[b]-A[a]),bg="Kiralık bisikletler büyük numaradan küçüğe dizilecek.";
-  return{tur:"C",kalip:"fBisiklet",yeni:1,kutla:3600,baglam:bg,veri:{A,sira},asama:[{baglam:bg,dokun:1,sure:2400,soru:"Bisikletlere sırayla dokun.",cevapTxt:"bisikletlerin sırası",yardim:["En büyük numara hangisi?","Yanan rakamlardan başlayıp yeniden oku."]},
-    Object.assign({baglam:"Bisikletleri dizdik.",soru:"Sıranın doğru olduğunu nasıl anlarız?",yardim:["Ortadaki bisikletler de doğru yerde mi?","Yan yana duran numaralara bak."]},bakariz(r,["Numaralar hep küçülüyor mu diye bakarız.","İlk numara hepsinden büyük mü diye bakarız.","Son numara hepsinden küçük mü diye bakarız."]))],ozet:sira.map(i=>A[i]).join(" > ")}};
+  const sira=A.map((_,i)=>i).sort((a,b)=>A[b]-A[a]),bg="Kiralık tekneler büyük numaradan küçüğe dizilecek.";
+  return{tur:"C",kalip:"fBisiklet",yeni:1,kutla:3600,baglam:bg,veri:{A,sira},asama:[{baglam:bg,dokun:1,sure:2400,soru:"Teknelere sırayla dokun.",cevapTxt:"teknelerin sırası",yardim:["En büyük numara hangisi?","Yanan rakamlardan başlayıp yeniden oku."]},
+    Object.assign({baglam:"Tekneleri dizdik.",soru:"Sıranın doğru olduğunu nasıl anlarız?",yardim:["Ortadaki tekneler de doğru yerde mi?","Yan yana duran numaralara bak."]},bakariz(r,["Numaralar hep küçülüyor mu diye bakarız.","İlk numara hepsinden büyük mü diye bakarız.","Son numara hepsinden küçük mü diye bakarız."]))],ozet:sira.map(i=>A[i]).join(" > ")}};
 Z.FIN.bbal3=bisikletFin(4);Z.FIN.bbal4=bisikletFin(5);Object.assign(Z.FIN_SINIF,{bbal3:3,bbal4:4});
 
-/* bbal1, bbal2 · çocuk kiralanacak bisikletleri gösterir, sonra yalnız onları büyükten küçüğe dizer */
+/* bbal1, bbal2 · çocuk kiralanacak tekneleri gösterir, sonra yalnız onları büyükten küçüğe dizer */
 SAHNE.fBisiklet2={H:216,kur(S){S.isar=[];S.sec=[];S.yer=null},
   tik(S,ok,n){const v=S.v,X=i=>[BS(5,i).x,40];if(!S.as)return isarFark(S,[0,1,2,3,4],ok?v.sira:n?v.sira.slice(1):v.sira.concat([v.tuzak])).map(X);const s=v.sira.slice();if(!ok){const a=s[n];s[n]=s[n+1];s[n+1]=a}return s.map(X)},
   dokun(p,S,karar){const v=S.v,m=v.sira.length;if(!S.as){const i=Math.floor((p.x-4)/70.4);if(p.y<104&&i>=0&&i<5)isarle(S,i);return}if(S.bekle||S.coz[1])return;if(p.y>104){const k=Math.floor((p.x-4)/(352/m));if(k>=0&&k<S.sec.length)S.sec.splice(k,1);return}
     const i=Math.floor((p.x-4)/70.4);if(!v.sira.includes(i)||S.sec.includes(i))return;try{sfx.pop()}catch(e){}S.sec.push(i);if(S.sec.length===m){S.bekle=true;const ok=S.sec.every((q,k)=>q===v.sira[k]);setTimeout(()=>{S.bekle=false;karar(ok);if(!ok)S.sec=[]},700)}},
   tamam(S,karar){isarTam(S,karar,S.v.sira)},
-  ciz(x,S){const v=S.v,t=S.t,m=v.sira.length,g=S.yard===2&&!S.coz[S.as];x.fillStyle="#e9dcc0";x.fillRect(0,0,FW,216);x.fillStyle="#cdbb93";x.fillRect(0,64,FW,4);x.fillStyle="#9fb3c4";x.beginPath();x.roundRect(3,106,354,106,10);x.fill();
+  ciz(x,S){const v=S.v,t=S.t,m=v.sira.length,g=S.yard===2&&!S.coz[S.as];x.fillStyle="#bfe9fb";x.fillRect(0,0,FW,216);x.fillStyle="#3aa0d8";x.fillRect(0,30,FW,186);x.fillStyle="#8a5a2b";x.fillRect(0,99,FW,7);x.fillStyle="#c39a68";x.fillRect(0,97,FW,5);x.fillStyle="#8fd3f2";x.beginPath();x.roundRect(3,108,354,105,10);x.fill();
     if(!S.yer)S.yer=v.A.map((_,i)=>BS(5,i));if(!S.as){etiket(x,`${Z.ek(v.s,"den")} büyük numaralar`,180,158,240,40,{px:20,cizgi:"#5b4a2a",k:3,r:9});if(g)isikKutu(x,60,138,240,40,t,9)}
     else for(let i=0;i<m;i++){const y=BS(m,i,1);x.save();x.strokeStyle="#f4f8fb";x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();x.roundRect(y.x-176/m+4,112,352/m-8,94,7);x.stroke();x.restore();if(S.sec[i]==null)Z.yazi(x,(i+1)+".",y.x,158,20,"#2f4a63")}
-    v.A.forEach((q,i)=>{const k=S.sec.indexOf(i),h=k<0?BS(5,i):BS(m,k,1),p=S.yer[i],ic=v.sira.includes(i);p.x+=(h.x-p.x)*.2;p.y+=(h.y-p.y)*.2;const X=p.x+kayma(S);x.save();if(S.coz[0]&&!ic)x.globalAlpha=.3;Z.nesne(x,"e_1f6b2",X,p.y+27,44);plaka(x,q,X,p.y+43,g&&S.as===1&&ic,S.coz[1]&&ic);x.restore();if(S.isar.includes(i)&&k<0)isarCer(x,S,X-33,p.y-27,66,88,9)});
+    v.A.forEach((q,i)=>{const k=S.sec.indexOf(i),h=k<0?BS(5,i):BS(m,k,1),p=S.yer[i],ic=v.sira.includes(i);p.x+=(h.x-p.x)*.2;p.y+=(h.y-p.y)*.2;const X=p.x+kayma(S);x.save();if(S.coz[0]&&!ic)x.globalAlpha=.3;Z.nesne(x,"hr_sailboat",X,p.y+28+Math.sin(t/24+i)*1.2,54,{golge:false});plaka(x,q,X,p.y+43,g&&S.as===1&&ic,S.coz[1]&&ic);x.restore();if(S.isar.includes(i)&&k<0)isarCer(x,S,X-33,p.y-27,66,88,9)});
     if(S.coz[1])for(let i=0;i<m-1;i++){if(t-S.coz[1]<10+i*24)continue;const a=BS(m,i,1),b=BS(m,i+1,1);Z.ok(x,a.x+38,150,b.x-38,150,"#c2410c",3.5)}}};
 const kiraFin=iki=>(g,r)=>{let A,s,sira,tuzak;for(let i=0;i<3000;i++){if(iki){const a=Z.ri(r,3,8),b=Z.ri(r,1,a-1);s=a*10+Z.ri(r,1,8);A=[b*10+9,s,...Z.karis(r,Array.from({length:98-s},(_,k)=>s+1+k)).slice(0,3)];if(!A.slice(2).some(q=>Math.floor(q/10)===a))continue}else{s=Z.ri(r,8,14);A=[s-Z.ri(r,1,4),s,...Z.karis(r,Array.from({length:20-s},(_,k)=>s+1+k)).slice(0,3)]}
     const tu=s;A=Z.karis(r,A);sira=[0,1,2,3,4].filter(i=>A[i]>s).sort((a,b)=>A[b]-A[a]);tuzak=A.indexOf(tu);if(sira.some((q,i)=>i&&q<sira[i-1])&&sira.length===3)break}
-  const bg="Tabeladaki bisikletler kiralanacak.";
-  return{tur:"A",kalip:"fBisiklet2",yeni:1,kutla:3600,baglam:bg,veri:{A,s,sira,tuzak},asama:[{baglam:bg,dokun:1,tamam:1,soru:"Hangi bisikletler kiralanacak? Dokun.",cevapTxt:"kiralanacak bisikletler",yardim:[`Numarası ${s} olan da kiralanacak mı?`,"Işık yanan tabelayı yeniden oku."]},
-    {baglam:"Seçtiğin bisikletler büyük numaradan küçüğe dizilecek.",dokun:1,soru:"Bisikletlere sırayla dokun.",yardim:["Seçtiklerin içinde en büyük numara hangisi?","Yanan rakamlardan başlayıp yeniden oku."]}],ozet:sira.map(i=>A[i]).join(", ")}};
+  const bg="Tabeladaki tekneler kiralanacak.";
+  return{tur:"A",kalip:"fBisiklet2",yeni:1,kutla:3600,baglam:bg,veri:{A,s,sira,tuzak},asama:[{baglam:bg,dokun:1,tamam:1,soru:"Hangi tekneler kiralanacak? Dokun.",cevapTxt:"kiralanacak tekneler",yardim:[`Numarası ${s} olan da kiralanacak mı?`,"Işık yanan tabelayı yeniden oku."]},
+    {baglam:"Seçtiğin tekneler büyük numaradan küçüğe dizilecek.",dokun:1,soru:"Teknelere sırayla dokun.",yardim:["Seçtiklerin içinde en büyük numara hangisi?","Yanan rakamlardan başlayıp yeniden oku."]}],ozet:sira.map(i=>A[i]).join(", ")}};
 Z.FIN.bbal1=kiraFin(0);Z.FIN.bbal2=kiraFin(1);Object.assign(Z.FIN_SINIF,{bbal1:1,bbal2:2});
 }catch(e){console.error("FIN1 bisiklet",e)}
 
@@ -99753,7 +99753,7 @@ S(3,7,"sayıları sıralama",[
 {t:"Kutulara küçüktür, büyüktür ya da eşittir işareti koy.",k:"islem",C:3,kw:40,L:["407 ? 470","615 ? 561","399 ? 401","7 × 8 ? 54","9 × 4 ? 6 × 6","8 × 6 ? 7 × 7"],cev:["<",">","<",">","=","<"],b:"İşaretin açık yanı büyük sayıya bakar. Alt sırada önce çarpımları bulup yanına yazsın."},
 {t:"Sayıları balonlara yaz. Her ok büyük sayıdan küçük sayıya gitsin.",k:"oklar",S:[698,968,689,896,869],D:[[0,0],[100,4],[50,48],[100,96],[0,96]],K:[[0,2],[2,1],[1,3],[3,4],[2,4],[0,4]],b:"Hiç ok girmeyen balon en büyük sayıdır. Onu bulunca okları sırayla izlesin."},
 {t:"Yanlış karşılaştırmayı bul, doğru işareti yaz.",k:"bozukislem",L:["399 < 402","6 × 8 > 45","640 < 604","910 > 901"],yan:2,dogru:">",soru:"Doğru işaret:",b:"640 ile 604'te yüzlükler eşit. Karar onluklarda: 4 onluk, 0 onluktan büyük."},
-{t:"Kiralık bisikletler büyük numaradan küçüğe dizilecek.",k:"problem",r:{k:"kart",L:["452","425","542","524"]},S:[["İkinci sırada hangi numara olur?",524],["463 numaralı bisiklet de gelirse kaçıncı olur?",3]],b:"Önce dört numarayı sıraya yazsın: 542, 524, 452, 425. 463'ün yeri 524 ile 452'nin arası."},
+{t:"Kiralık tekneler büyük numaradan küçüğe dizilecek.",k:"problem",r:{k:"kart",L:["452","425","542","524"]},S:[["İkinci sırada hangi numara olur?",524],["463 numaralı tekne de gelirse kaçıncı olur?",3]],b:"Önce dört numarayı sıraya yazsın: 542, 524, 452, 425. 463'ün yeri 524 ile 452'nin arası."},
 {t:"Yakın üç sayı seç, sırala. Arkadaşın araya giren bir sayı bulsun.",k:"kur",den:"? > ? > ?",et:"Araya giren:",kw:70,b:"Sayılar gerçekten büyükten küçüğe mi? Araya giren sayı iki komşusunun arasında olmalı."}]);
 S(3,8,"haritada yer bulma",[
 {t:"Kareleri say, her şeyin yerini yaz. Balık C10'da, sen öbürlerini bul.",k:"harita34",sut:["A","B","C","D","E","F"],sat:[10,20,30],gen:1.7,koy:[{y:"C10",res:"balik",r:1},{y:"E30",res:"yengec",r:2},{y:"A20",res:"kabuk",r:0},{y:"F10",res:"yildiz",r:3},{y:"B30",res:"capa"}],sor:[{res:"yengec",r:2},{res:"kabuk",r:0},{res:"yildiz",r:3},{res:"capa"}],b:"Önce alttaki harf, sonra soldaki sayı yazılır. Bir parmağı harfte, öbürü sayıda buluşsun."},
