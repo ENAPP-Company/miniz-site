@@ -25780,18 +25780,27 @@ Object.keys(DEFE4C).forEach(b=>{const id=b+4,eski=DEFE4C[b][3];if(!GFACT[id])ret
  if(typeof SKIN!=="undefined"&&typeof G!=="undefined"){SKIN[9]=SKIN[9]||{};for(const k in ik)if(G[k])SKIN[9][k]=[G[k].name,ik[k]]}}
 // Tuval ekrana sığsın diye daraldığında yanlarda beyaz boşluk kalıyordu ("yapıştırılmış resim" görüntüsü): boşluğu tuvalin kenar renkleriyle doldur.
 {// yan şerit: iki sabit <canvas>; arka plan resmi değiştirilmez (iPhone'da her değişimde beyaz yanıp sönüyordu)
-let sC=null,sI=-1,sD=[[],[]],sn=0;const sS=[0,1].map(()=>{const k=document.createElement("canvas");k.setAttribute("aria-hidden","true");k.dataset.serit="1";k.style.cssText="position:absolute;display:none;pointer-events:none;aspect-ratio:auto;max-width:none;margin:0;border-radius:0";return k}),sKapa=()=>sS.forEach(k=>{if(k.style.display!=="none")k.style.display="none"});
+let sC=null,sI=-1,sH=0,sE=[],sD=[[],[]],sn=0;const sS=[0,1].map(()=>{const k=document.createElement("canvas");k.setAttribute("aria-hidden","true");k.dataset.serit="1";k.style.cssText="position:absolute;display:none;pointer-events:none;aspect-ratio:auto;max-width:none;margin:0;border-radius:0";return k}),sKapa=()=>sS.forEach(k=>{if(k.style.display!=="none")k.style.display="none"});
 const sIs=()=>{try{const c=document.querySelector("#area canvas");if(!c||!c.offsetParent){sKapa();return}const ic=document.querySelector("#area").getBoundingClientRect(),a=document.querySelector("#area").parentElement,cr=c.getBoundingClientRect(),ko=a.getBoundingClientRect(),ar={left:ic.left,right:ic.right,width:ic.width},ox=ko.left+a.clientLeft,oy=ko.top+a.clientTop,g=typeof game!=="undefined"&&game?game.i:0;
   if(cr.width>=ar.width-6){sKapa();return}
-  if(sC!==c||sI!==g){sC=c;sI=g;sD=[[],[]];sn=0}
+  if(sC!==c||sI!==g||sH!==c.height){sC=c;sI=g;sH=c.height;sD=[[],[]];sn=0;sE=[]}
   if(getComputedStyle(a).position==="static")a.style.position="relative";
   const h=c.height,yer=()=>sS.forEach((k,i)=>{if(k.parentNode!==a)a.appendChild(k);const L=i?cr.right-ox-1:ic.left-ox,w=i?ar.right-cr.right+1:cr.left-ar.left+1,t=cr.top-oy,st=k.style,z=[L+"px",t+"px",w+"px",cr.height+"px"].join();if(k._z!==z){k._z=z;st.left=L+"px";st.top=t+"px";st.width=w+"px";st.height=cr.height+"px"}});
   if(sn++%5&&sD[0].length>4){yer();return}
   const x=c.getContext("2d"),p=Math.max(3,Math.round(h*.014)),yk=(u,v)=>Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1])+Math.abs(u[2]-v[2]);
-  for(let i=0;i<2;i++){const d=x.getImageData(i?c.width-3:2,0,1,h).data;if(d[3]<200||d[(h>>1)*4+3]<200){yer();return}const D=sD[i];D.push(d);while(D.length>5)D.shift();
+  const sT=[];for(let i=0;i<2;i++){const d=x.getImageData(g>3?(i?c.width-1:0):i?c.width-3:2,0,1,h).data;if(d[3]<200||d[(h>>1)*4+3]<200){yer();return}const D=sD[i];D.push(d);while(D.length>5)D.shift();
     const R=[];for(let y=0;y<h;y++)R.push(D.map(q=>[q[y*4],q[y*4+1],q[y*4+2]]).sort((u,v)=>u[0]+u[1]+u[2]-v[0]-v[1]-v[2])[D.length>>1]);
     const T=R.map((r,y)=>{if(y<p||y>=h-p)return r;const u=R[y-p],v=R[y+p];return yk(u,v)<26&&yk(r,u)>14&&yk(r,v)>14?[(u[0]+v[0])>>1,(u[1]+v[1])>>1,(u[2]+v[2])>>1]:r}); // ince dalga çizgisi şeride düz çizgi olarak uzamasın
-    const k=sS[i],kx=k.getContext("2d");if(k.width!==1||k.height!==h){k.width=1;k.height=h}const I=kx.createImageData(1,h);T.forEach((r,y)=>{I.data[y*4]=r[0];I.data[y*4+1]=r[1];I.data[y*4+2]=r[2];I.data[y*4+3]=255});kx.putImageData(I,0,0)}
+    sT[i]=T}
+  // yalnız bir kenara değen nesnenin (kart çerçevesi gibi) rengi şeride uzamasın: öbür kenarın zemin rengi alınır
+  const sN=sT.map((T,i)=>{const O=sT[1-i],N=T.slice(),M=Math.round(h*.3);for(let y=1;y<h-1;y++){const u=N[y-1];if(yk(T[y],u)<=34&&yk(T[Math.min(h-1,y+2)],u)<=34)continue;let z=y+1;while(z<h&&z-y<=M&&yk(T[z],u)>44&&(z<y+3||yk(T[z],O[z])>40))z++;if(z>=h||z-y>M)continue;const es=yk(T[z],u)>44;const m=(y+z)>>1;if(yk(O[m],T[m])<=48)continue;if(!es&&Math.min(yk(O[m],u),yk(O[m],T[z]))>70)continue;if(es&&yk(O[Math.max(0,y-2)],u)>45)continue;if(es){for(let q=Math.max(0,y-2);q<=z;q++)N[q]=O[q];y=z;continue}const v=T[Math.min(h-1,z+1)],k0=Math.max(0,y-2),k1=Math.min(h-1,z+1);const u2=N[Math.max(0,k0-1)];for(let q=k0;q<k1;q++){const f=(q-k0+1)/(k1-k0+1);N[q]=[0,1,2].map(e=>Math.round(u2[e]+(v[e]-u2[e])*f))}y=z}
+    for(let y=0;y<h*.12;y++)if(yk(T[y],O[y])>60&&yk(T[Math.min(h-1,y+Math.round(h*.14))],O[Math.min(h-1,y+Math.round(h*.14))])<45)N[y]=O[y];return N});
+  // deniz altı basamak ve harita sahneleri: kenara kaya ya da kart değer; şerit sahnenin kendi deniz renginden çizilir
+  const gid=typeof game!=="undefined"&&game&&game.g&&g<4?game.g.id:"";if(/^(omer|bhar|mtep)[1-4]$/.test(gid)){const kum=q=>q[0]>210&&q[2]<215&&q[0]-q[2]>35;let y0=Math.round(h*(gid[0]==="o"?.667:.87));for(let y=Math.round(h*.6);y<h;y++)if(kum(sN[0][y])||kum(sN[1][y])){y0=y;break}for(let i=0;i<2;i++){let s=sN[i];if(!kum(s[Math.min(h-1,y0+4)]))s=sN[1-i];sN[i]=s.map((q,y)=>{if(y>=y0)return q;const f=y/h/.88;return[110-63*f,207-74*f,242-52*f].map(Math.round)})}}
+  if(gid==="boy"){const tv=L=>{let s=0;for(let y=1;y<h;y++)s+=yk(L[y],L[y-1]);return s},e=tv(sN[0])<=tv(sN[1])?0:1;sN[1-e]=sN[e]}
+  // bulut, balık gibi geçen nesne şeride iz bırakmasın: en sade görünüm tutulur, kalıcı değişiklikte yenilenir
+  for(let i=0;i<2;i++){let s=0;for(let y=1;y<h;y++)s+=yk(sN[i][y],sN[i][y-1]);if(!sE[i]||s<=sE[i].s+25||++sE[i].n>14)sE[i]={s,n:0,T:sN[i]};else sN[i]=sE[i].T}
+  for(let i=0;i<2;i++){const T=sN[i],k=sS[i],kx=k.getContext("2d");if(k.width!==1||k.height!==h){k.width=1;k.height=h}const I=kx.createImageData(1,h);T.forEach((r,y)=>{I.data[y*4]=r[0];I.data[y*4+1]=r[1];I.data[y*4+2]=r[2];I.data[y*4+3]=255});kx.putImageData(I,0,0)}
   yer();sS.forEach(k=>{if(k.style.display!=="block")k.style.display="block"})}catch(e){}};setInterval(()=>{window._seritDur||sIs()},140);window._seritYer=()=>{if(window._seritDur)return;const z=document.querySelector("#area canvas");if(!z||!z.offsetParent)return;const n=sn;if(sD[0].length)sn=1;sIs();if(sD[0].length)sn=n}}
 
 }catch(e){console.error("EYLUL HATA eylul_son",e)}}
@@ -67965,7 +67974,7 @@ if(window._TARA1_OKTI){const TO=window._TARA1_OKTI,_ok=TO.kurab1;TO.kurab1=I=>{i
 // Kilit yalnız DOKUNUŞLARI engeller: judge() hiçbir zaman engellenmez (otomatik testler takılmaz).
 // Temel choices() içindeki kalıcı eleme kaldırıldı: yanlış şık kırmızı kalır, kilit açılınca yeniden seçilebilir.
 const TKLT_SN=0; // kilidin kendiliğinden açılma süresi (saniye); 0 = kendiliğinden açılmaz (kullanıcı kararı 16 Aralık: yalnız sahne/ipucu açar)
-const TKLT_NOT="🔒 Sahneye dokun ve ipucuna bak. Sonra yeniden seç.";
+const TKLT_NOT="🔒 Resme dokun, sonra yeniden dene.";
 const TKLT_UTIL=/Geri al|Geri$|Temizle|Baştan|Başa dön|Boşalt|Sil$|^Sil|Grupları sil|^↩|🔊|Haritaya/i;
 const TKLT_IPUCU=/Tekrar izle|İpucu|Defteri|Hazırım|Cevabı göster/i;
 const TKLT_SUBMIT=/^(Tamam|Kontrol|Gönder|Öde|▶ ?Git\b|Git\b|🔥|Ateşle|✂ ?Kes)/;
@@ -68003,7 +68012,7 @@ function tkltKilitle(){if(!game)return;game.kilit=true;const s=tkltSt.son,area=d
 {const dur=e=>{e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()};
   const durt=()=>{const n=document.querySelector(".tklt-not");if(n){n.classList.remove("shake");void n.offsetWidth;n.classList.add("shake")}try{sfx.bad()}catch(e){}};
   const ac=()=>{tkltAc();try{beep(660,.06,"triangle",.05)}catch(e){}};
-  addEventListener("pointerdown",e=>{const sp=document.getElementById("screen-play");if(!sp||!sp.contains(e.target))return;
+  addEventListener("pointerdown",e=>{if(tkltSt.sw&&!tkltKilitli()){tkltSt.sw=false;clearTimeout(tkltSt.swT)}/* kilidi açan dokunuştan hemen sonraki yeni dokunuş yutulmasın */const sp=document.getElementById("screen-play");if(!sp||!sp.contains(e.target))return;
     if(typeof game!=="undefined"&&game)tkltSt.son={el:(e.target.closest&&e.target.closest("button"))||e.target,g:game,i:game.i};
     if(!tkltKilitli())return;const area=document.getElementById("area");const b=e.target.closest&&e.target.closest("button");
     if(b){const k=tkltTur(b);if(k==="lock"){tkltSt.sw=true;dur(e);durt();return}if(k==="unlock")ac();return}
