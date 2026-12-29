@@ -42,7 +42,7 @@ addEventListener("DOMContentLoaded",()=>{if(SY.kopuk){SY.bozuk();return}const a=
 })();
 </script><link rel="preload" as="script" href="../sayigo-resim/rdebfcc242394.js"><link rel="preload" as="script" href="../sayigo-resim/k7db36bcff539.js">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sayıgo · Okti ile her gün bir matematik oyunu</title>
+<title>Sayıgo · Okti ile her gün bir matematik oyunu (ses denemesi: elevenlabs.io)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#7c5cff">
 <link rel="manifest" href="manifest.webmanifest">
@@ -945,4 +945,10 @@ const B=y=>y.replace(/\.$/,"").replace(/  \/  /g," ve ").replace(/(=\s?\d+), (?=
 </script><style id="bantkapat-s">body.kucuk #screen-play .msg:not(:empty){padding:7px 38px 7px 14px;cursor:pointer;gap:0;row-gap:0;line-height:1.25}body.kucuk #screen-play .msg .tklt-not{margin-top:2px;line-height:1.2}body.kucuk #screen-play .msg:not(:empty)::after{content:"✕";position:absolute;right:6px;top:4px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#6b5b2e;opacity:.75}@media(max-height:600px){body.kucuk #screen-play .msg:not(:empty){font-size:.88rem;line-height:1.2;padding:4px 36px 5px 12px}}</style><script id="bantkapat">
 (function(){try{const m=document.getElementById("msg");let kT=0,kR=null;["pointerdown","mousedown","touchstart","click"].forEach(ad=>addEventListener(ad,e=>{if(!kR)return;if(Date.now()-kT>700){kR=null;return}const q=e.touches&&e.touches[0]||e;if(q.clientX>=kR.left&&q.clientX<=kR.right&&q.clientY>=kR.top&&q.clientY<=kR.bottom){if(ad==="pointerdown"||ad==="touchstart")kT=Date.now();e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false}));/* ✕ çift basılınca alttaki düğmeye geçmesin */document.addEventListener("click",e=>{if(!m.contains(e.target)||!document.body.classList.contains("kucuk")||!m.textContent)return;e.stopPropagation();kR=m.getBoundingClientRect();kT=Date.now();try{window.TKLT&&TKLT.ac()}catch(_){}setMsg("","")},true);
 const o=setMsg;let no=0;setMsg=function(t){const r=o.apply(this,arguments),k=++no;if(typeof t==="string"&&/^Kaldığın yerden/.test(t))setTimeout(()=>{if(k===no&&document.body.classList.contains("kucuk"))setMsg("","")},3500);return r}}catch(e){console.error("bantkapat",e)}})();
-</script></body></html>
+</script><script id="ses-deneme">/* 1. sınıf 1 Ocak kayıtlı ses denemesi (İnci, elevenlabs.io); yalnız inceleme sayfasında */
+(function(){try{const S={"7'den başla, birer birer ileri say. Kabarcıkları sırayla ipe diz, balık kurtulsun.": "ses/inci-1-1-1.mp3", "İkinci balık için 11'den geriye, birer birer say.": "ses/inci-1-1-2.mp3", "Bu ip ikişer gidiyor. 6'dan başla, ikişer ikişer ileri say.": "ses/inci-1-1-3.mp3", "Son balık en uzun ipin ucunda. 16'dan geriye ikişer ikişer say.": "ses/inci-1-1-4.mp3", "Bir sonraki sayı 1 fazladır.": "ses/inci-1-1-5.mp3"};const nrm=s=>String(s||"").replace(/\s+/g," ").trim();let A=null,no=0;
+const dur=()=>{no++;if(A){try{A.pause()}catch(e){}A=null}document.body.classList.remove("speaking")};
+const bul=()=>{if(!game||game.date!=="2027-01-01"||+store.grade!==1)return null;const f=game.facts[game.i],m=document.getElementById("msg");if(!f)return null;const h=nrm(f.hint);if(m&&/hint/.test(m.className)&&S[h]&&nrm(m.textContent).includes(h))return S[h];return S[nrm(f.q)]||null};
+const b=document.getElementById("btn-say");b.addEventListener("click",e=>{const calan=!!A,s=bul();if(!s){dur();return}e.stopImmediatePropagation();e.preventDefault();dur();try{TTS.cancel()}catch(z){}if(calan)return;const my=no,a=A=new Audio(s);a.onplaying=()=>{if(my===no)document.body.classList.add("speaking")};a.onended=a.onerror=()=>{if(my===no)dur()};const p=a.play();if(p)p.catch(()=>{if(my===no)dur()})},true);
+const n=nextRound,s=startPlay,f=finish;nextRound=function(){dur();return n.apply(this,arguments)};startPlay=function(){dur();return s.apply(this,arguments)};finish=function(){dur();return f.apply(this,arguments)};
+window._sesDeneme={bul,dur,S}}catch(e){console.error("SES",e)}})();</script></body></html>
