@@ -76227,7 +76227,7 @@ GOREV.pbal1="Hamleleri planla, balon balığı simide varsın";
 const KP={W:380,H:384,bg:denizBg,IY:304,
   yer(i){const c=i%3,r=Math.floor(i/3);return{x:98+c*106+(r%2?14:-8),y:36+r*60}},
   ara(f){return Math.min(46,314/f.dizi.length)},ipx(f,k){return 8+this.ara(f)*(k+.5)},
-  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S._pt=null;S.ip=[f.dizi[0]];S.P={};S.say=null;
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S._pt=null;S.ip=[f.dizi[0]];S.P={};S.B={};S.isz=null;S.say=null;
     A.btn("↩ Geri al",()=>{if(S.locked||(S.say&&!S.say.bitti))return;if(S.say)this.don(S);if(S.ip.length>1){S.ip.pop();S.msg=null;ses("pop")}});
     A.btn("Tamam",()=>{if(S.locked||(S.say&&!S.say.bitti))return;if(S.say)this.don(S);if(S.ip.length<f.dizi.length){bosSoz(S,S.ip.length<2?"Önce kabarcıkları ipe diz.":"İpte daha boş yer var.");return}S.msg=null;const bad=S.ip.findIndex((v,k)=>v!==f.dizi[k]);S.say={t0:S.t,bad,k:-1,bitti:false}},"")},
   don(S){S.say=null;S.ip=S.ip.slice(0,1)},
@@ -76245,11 +76245,13 @@ const KP={W:380,H:384,bg:denizBg,IY:304,
     S.gor=yak(S.gor==null?1:S.gor,S.say||ok?0:1,d,.14);if(S.gor>.03)f.kab.forEach((v,i)=>{if(S.ip.includes(v))return;const q=this.yer(i),R=20+v*.55,X=q.x+Math.sin(S.t*.03+i*2)*3*a,y=q.y+Math.sin(S.t*.045+i*1.7)*4*a;x.save();x.globalAlpha=S.gor;const g=x.createRadialGradient(X-R*.35,y-R*.4,R*.1,X,y,R);g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(.4,"rgba(200,235,255,.55)");g.addColorStop(1,"rgba(150,190,255,.6)");x.fillStyle=g;x.beginPath();x.arc(X,y,R,0,PI2);x.fill();x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=2;x.stroke();yaz(x,v,X,y+1,20,"#17406e","900");x.restore()});
     // ip: önce ip, üstüne yuvalar (çizgi sayının altından görünmez); ikişerde atlanan sayı küçük düğüm
     x.beginPath();x.moveTo(6,Y);x.lineTo(346,Y);halatCiz(x,4.5);if(f.ad===2)for(let k=0;k<n-1;k++){x.save();x.fillStyle="#fff3d0";x.strokeStyle="#8a5a2b";x.lineWidth=1.4;x.beginPath();x.arc(this.ipx(f,k)+ar/2,Y,4,0,PI2);x.fill();x.stroke();x.restore()}
+    // inci boyu: bütün sütunlar aynı boy; kabarcıklar ekrandayken en uzun sütun onlara değmez, Tamam'da kabarcıklar gidince büyür
+    {for(const v in S.B)if(!S.ip.includes(+v))delete S.B[v];const sr=Math.ceil(Math.max(...f.dizi,...S.ip)/2),hd=Math.min(ar/2-1.5,17.7,(C||ok?170:94)/sr);S.isz=S.isz==null?hd:yak(S.isz,hd,d,.14)}
     for(let k=0;k<n;k++){const X=this.ipx(f,k),v=S.ip[k],bad=k===kotu;let cx=X,cy=Y;if(v!=null&&k){const P=S.P[v]||(S.P[v]={x:X,y:Y});P.x=yak(P.x,X,d,.2);P.y=yak(P.y,Y,d,.2);cx=P.x+(bad?Math.sin(S.t/3)*2.5:0);cy=P.y}
       if(v==null||Math.abs(cy-Y)>8){x.save();x.fillStyle="#3f8fc0";x.strokeStyle="#fff";x.lineWidth=2;x.setLineDash([4,3]);x.beginPath();x.arc(X,Y,16,0,PI2);x.fill();x.stroke();x.restore()}
       if(v!=null){x.save();x.fillStyle=k<kac&&C?"#dff8ea":k===0?"#fff3c4":"#fff";x.strokeStyle=bad?"#ff7a1a":ok?"#1f9d68":"#2f6fa8";x.lineWidth=bad?4:2.2;x.beginPath();x.arc(cx,cy,17,0,PI2);x.fill();x.stroke();x.restore();yaz(x,v,cx,cy+1,18,bad?"#c2410c":"#17406e","900")}
-      // inciler: sayı kadar, ikişer ikişer yükselir
-      if(v!=null&&k<kac){const u=C||ok?clamp((S.t-(C?C.t0:0)-6-k*17)/14,0,1):1,m=Math.round(v*(k===0?1:u));for(let q=0;q<m;q++)spr(x,"e_26aa",X+(q%2?8.9:-8.9),Y-27-Math.floor(q/2)*17.6-(ok?Math.abs(Math.sin((z-k*6)/10))*2.5*a:0),17.7)}}
+      // inciler: sayı ipe girer girmez üstünde o kadar inci belirir (ikişerli sıra); Tamam'da sayılırken sırayla zıplar
+      if(v!=null){const B=S.B;if(!k)B[v]=1;else if(B[v]==null)B[v]=0;if(k&&Math.abs(cy-Y)<8)B[v]=Math.min(1,B[v]+d/16);const s=S.isz,m=Math.round(v*B[v]),c=C&&!C.bitti?clamp((S.t-C.t0-6-k*17)/17,0,1):0,zip=k<=(C?C.k:-1)?Math.sin(c*Math.PI)*6*a:0;for(let q=0;q<m;q++)spr(x,"e_26aa",cx+(q%2?s/2:-s/2),Y-19-s/2-Math.floor(q/2)*s-zip-(ok?Math.abs(Math.sin((z-k*6)/10))*2.5*a:0),s)}}
     // (yanlıştaki turuncu yay kaldırıldı: incilerin arkasında kalıyordu; turuncu sayı boşluğu zaten gösteriyor)
     // ipin ucundaki balık: ip doğru dizilince kabarcığından çıkar
     {const X=347,u=ok?yum((z-10)/70):0,y=Y-30+Math.sin(S.t/22)*2.5*a;spr(x,"hr_fish",X-u*150,y-u*205+Math.sin(S.t/9)*(ok?4:1.2),36,{renk:"turuncu"});if(!ok||z<10){x.save();x.fillStyle="rgba(210,240,255,.35)";x.strokeStyle="rgba(255,255,255,.95)";x.lineWidth=2.4;x.beginPath();x.arc(X,y,25,0,PI2);x.fill();x.stroke();x.restore()}}
