@@ -71049,9 +71049,9 @@ function bbGun(g){return function(r){
   const farkli=(n,var_)=>{const L=var_?var_.slice():[];for(let d=0;L.length<n&&d<400;d++){const c=islem();if(!L.some(z=>z.v===c.v||z.t===c.t))L.push(c)}return L};
   const i4=farkli(4),i5=farkli(5,i4),y5=farkli(5);
   const ad=g===3?"Çarpımları sıralama":"Bölümleri sıralama";
-  return[bbTur(r,s4.map(bbSayi),1,{t:"Sayı sıralama",q:"Büyük balık küçüğü yer. Kartları koy: her ok büyük sayılı balıktan küçük sayılı balığa gitsin.",hint:"Hiç ok çıkmayan balık en küçük sayıyı alır."}),
+  return[bbTur(r,s4.map(bbSayi),1,{t:"Sayı sıralama",q:"Büyük sayılı balık, küçük sayılı balığı yer. Okların yönüne dikkat ederek sayıları balıklara yerleştir.",hint:"Ok, büyük sayıdan küçük sayıya gider."}),
     bbTur(r,s4.concat(yeni).map(bbSayi),1,{t:"Yakın sayılar",q:"Bir balık daha geldi, oklar değişti. Kartları yeniden yerleştir: her ok büyükten küçüğe gitsin.",hint:(g===3?"Yüzlükleri":"Binlikleri")+" aynı olan iki sayıda sonraki basamağa bak."}),
-    bbTur(r,i4,1,{t:ad,q:g===3?"Kartlarda sıra sıra küçük balık var. Çok balıklı kartı büyük balığa koy, oklar büyükten küçüğe gitsin.":"Balıklar ağlara eşit paylaşılacak. Bir ağa düşen sayıya göre yerleştir: oklar büyükten küçüğe gitsin.",hint:g===3?"Her kartta sıra sayısı ile bir sıradaki balığı çarp, sonra sırala.":"Her kartta balık sayısını ağ sayısına böl, sonra sırala."}),
+    bbTur(r,i4,1,{t:ad,q:g===3?"Kartlarda sıra sıra küçük balık var. Kartları yerleştir, oklar çok balıktan az balığa gitsin.":"Balıklar ağlara eşit paylaşılacak. Bir ağa düşen sayıya göre yerleştir: oklar büyükten küçüğe gitsin.",hint:g===3?"Her kartta sıra sayısı ile bir sıradaki balığı çarp, sonra sırala.":"Her kartta balık sayısını ağ sayısına böl, sonra sırala."}),
     bbTur(r,i5,1,{t:ad,q:"Yeni balık bir kart daha getirdi. Beş kartı da oklara uygun yerleştir.",hint:"Hiç ok gelmeyen balık en büyük sonucu alır."}),
     bbTur(r,y5,1,{t:ad,q:"Kartları öyle koy ki her ok büyük sonuçtan küçük sonuca uzansın.",hint:"Önce kartlardaki işlemleri hesapla, sonra sırala."})]}}
 [3,4].forEach(g=>{OYUN["bbal"+g]={sinif:g,uret:bbGun(g),spec:F=>Object.assign({},BB,{bg:denizBg})}});
@@ -72355,8 +72355,8 @@ YAMA.dalgic={s:[2],kur:dgKur,H:DG_PH};
 // tur verisi (oyun başlarken, game.facts üzerinde; dailyFacts'e dokunulmaz): turlar birbirine bağlanır
 Object.assign(VERI,{bbal2:F=>{const r=zbRas("bbal2"),o=zbKar(r,[1,2,3,4,5,6,7,8,9]).slice(0,4),v=o.map(q=>q*10+zbRi(r,1,9)),ayni=(q,D)=>{let w;do w=Math.floor(q/10)*10+zbRi(r,1,9);while(D.includes(w));return w};
     const u=v[zbRi(r,0,1)],w=v[zbRi(r,2,3)],V3=[u,w];V3.push(ayni(u,V3));V3.push(ayni(w,V3));const V4=V3.concat(ayni(u,V3));
-    const a=bbTur(r,v.slice(0,3),0),b=bbTur(r,v,0,a.nd),c=bbTur(r,V3,1,b.nd),d=bbTur(r,V4,0,c.nd),Q=["Büyük balık küçüğü yer. Sayı kartlarını balıklara yerleştir, oklar küçük balığa gitsin.","Yeni bir balık geldi! Kartları yerleştir, her balığın oku kendinden küçüğe gitsin.","İki balığın sayısı değişti, sayılar birbirine yaklaştı. Okları izle, kartları yeniden yerleştir.","Beşinci balık da geldi! Kartları yerleştir, her ok büyük sayıdan küçüğe gitsin."],
-      H=["Hiç ok çıkmayan balık en küçük sayıyı alır.","Hiç ok gelmeyen balık en büyük sayıyı alır. Oradan okları izle.","Onlukları aynıysa birliklere bak.","Önce en büyük sayının, sonra en küçük sayının yerini bul."],K=["Üç balık","Dört balık","Yakın sayılar","Beş balık"];
+    const a=bbTur(r,v.slice(0,3),0),b=bbTur(r,v,0,a.nd),c=bbTur(r,V3,1,b.nd),d=bbTur(r,V4,0,c.nd),Q=["Büyük sayılı balık, küçük sayılı balığı yer. Okların yönüne dikkat ederek sayıları balıklara yerleştir.","Yeni bir balık geldi! Kartları yerleştir, her balığın oku kendinden küçüğe gitsin.","İki balığın sayısı değişti, sayılar birbirine yaklaştı. Okları izle, kartları yeniden yerleştir.","Beşinci balık da geldi! Kartları yerleştir, her ok büyük sayıdan küçüğe gitsin."],
+      H=["Ok, büyük sayıdan küçük sayıya gider.","Hiç ok gelmeyen balık en büyük sayıyı alır. Oradan okları izle.","Onlukları aynıysa birliklere bak.","Önce en büyük sayının, sonra en küçük sayının yerini bul."],K=["Üç balık","Dört balık","Yakın sayılar","Beş balık"];
     zbTur(F,[a,b,c,d].map((z,i)=>Object.assign({},z.o,{q:Q[i],hint:H[i],t:K[i]})))},
   dalgic:F=>{const n=Math.min(4,F.length);for(let i=n-1;i>=1;i--){const o=F[i-1],f=F[i];if(!f||!o||f._sozel||f.fin||o._sozel||typeof f.a!=="number"||typeof o.a!=="number"||f.a===o.a||f.start)continue;
       const s=o.a,d=Math.abs(f.a-s),in_=f.a>s,q=in_?(i%2?`Dalgıç ${s} metrede. Sıradaki inci ${d} metre daha derinde. Dalgıcı götür.`:`Sıradaki inci ${d} metre daha aşağıda. Dalgıcı ${s} metreden oraya indir.`):(i%2?`Dalgıç ${s} metrede. Sıradaki inci ${d} metre yukarıda. Dalgıcı götür.`:`Sıradaki inci ${d} metre yukarıda. Dalgıcı ${s} metreden oraya çıkar.`);
@@ -75409,7 +75409,7 @@ function sandikCiz(x,cx,by,w,acik,t,bos){const h=w*.5,L=cx-w/2,top=by-h;x.save()
 //    - turlar tek harita: harita yeni sütunlarla büyür, önceki turun sandıkları yerinde kalır, ıslanan sayılar silinir; her kelime batık gemiyi yükseltir
 //    - 2. sınıfta satırlar beşer, 3. sınıfta 6–9'ar, 4. sınıfta 125/150'şer; silinen sayıyı çocuk artıştan bulur (KARAR: BH_PLAN.adim=[1] eski 1-2-3'e döner)
 // =====================================================================================
-const BH_CAN=[["hr_fish","balık"],["hr_crab","yengeç"],["hr_turtle","kaplumbağa"],["hr_jellyfish","denizanası"],["hr_dolphin","yunus"]],BH_HARF="ABCDEF";
+const BH_CAN=[["hr_fish","balık"],["hr_crab","yengeç"],["hr_turtle","kaplumbağa"],["hr_jellyfish","denizanası"],["hr_dolphin","yunus"]],BH_HARF="ABCDEF",BH_BUL=["Balığı","Yengeci","Kaplumbağayı","Denizanasını","Yunusu"];
 const BH_REN=["kirmizi","sari","yesil","mor","turuncu","mavi"],BH_RAD=["Kırmızı","Sarı","Yeşil","Mor","Turuncu","Mavi"],BH_HEX=["#e5485d","#d99a00","#23994f","#7c4ddb","#ea6a12","#2563c9"];
 const BH_KEL={3:["KUM","SAL","ADA","KOY","BOT","SİS","DİP"],4:["İNCİ","GEMİ","ÇIPA","KAYA","KIYI","OLTA"],5:["DALGA","YOSUN","LİMAN","FENER","DENİZ","MİDYE","BALIK"],6:["HAZİNE","PUSULA","KAPTAN","MERCAN","YENGEÇ","SANDAL"]};
 const BH_SUS=["hr_palm_tree","hr_sailboat","e_1f6df","e_1faa8","hr_palm_tree","hr_sailboat"];
@@ -75418,7 +75418,7 @@ const BH_PLAN={1:{R:4,adim:[1],T:[{C:3,k:3,sil:[],harf:[]},{C:4,k:3,sil:[],harf:
   2:{R:5,adim:[5],T:[{C:4,k:3,sil:[],harf:[]},{C:5,k:3,sil:[3],harf:[]},{C:6,k:4,sil:[3,4],harf:[]},{C:6,k:5,sil:[3,4,5],harf:[]}]},
   3:{R:5,adim:[6,7,8,9],T:[{C:4,k:4,sil:[3],harf:[]},{C:5,k:4,sil:[1,3],harf:[]},{C:6,k:5,sil:[1,3,5],harf:[]},{C:6,k:5,sil:[1,3,5],harf:[2,4]}]},
   4:{R:5,adim:[125,150],T:[{C:5,k:4,sil:[1,4],harf:[]},{C:6,k:5,sil:[1,3,4],harf:[]},{C:6,k:5,sil:[1,3,4],harf:[3]},{C:6,k:6,sil:[1,3,4],harf:[2,3]}]}};
-const BH_SORU={1:["Batık geminin sandıklarını bulalım. Karttaki canlıdan sayı kadar yukarı çık, bayrağı dik.","Harita büyüdü! Her bayrağı kartındaki kareye dik, gizli kelimeyi bul.","Harita ıslandı, bir sayı silindi. Kareleri say, bayrakları kartlardaki yere dik.","Bir sayı daha silindi. Bayrakları dik, son kelimeyle gemiyi su üstüne çıkar."],
+const BH_SORU={1:["Hazineyi bulalım! Karttaki canlıyı bul. Kartta yazan sayı kadar yukarı çık ve bayrağı yerleştir.","Harita büyüdü! Her bayrağı kartındaki kareye dik, gizli kelimeyi bul.","Harita ıslandı, bir sayı silindi. Kareleri say, bayrakları kartlardaki yere dik.","Bir sayı daha silindi. Bayrakları dik, son kelimeyle gemiyi su üstüne çıkar."],
   2:["Batık geminin sandıklarını bulalım. Bayrağı karttaki harfle sayının buluştuğu kareye dik.","Harita büyüdü ama bir sayı silindi. Sayılar beşer artıyor, bayrakları dik.","İki sayı silindi. Sayıların nasıl arttığına bak, dört bayrağı karesine dik.","Haritada yalnız iki sayı kaldı. Beş bayrağı dik, gemiyi su üstüne çıkar."],
   3:["Batık geminin sandıklarını bulalım. Sayılar eşit artıyor, her bayrağı kartındaki kareye dik.","Harita büyüdü, bir sayı daha silindi. Eksik sayıları düşün, bayrakları kartlardaki karelere dik.","Haritada yalnız iki sayı kaldı. Öbür sayıları kendin bul, beş bayrağı karesine dik.","Şimdi harfler de silindi. Beş bayrağı doğru kareye dik, gemiyi su üstüne çıkar."],
   4:["Batık geminin sandıklarını bul. Sayılar eşit artıyor, silinenleri düşün, bayrakları dik.","Haritada yalnız iki sayı kaldı. Aradaki artışı bul, bayrakları kartlardaki karelere dik.","Bir harf de silindi. Beş bayrağı kartlardaki karelere dik, gizli kelimeyi bul.","Son kelime altı harfli. Altı bayrağı karesine dik, gemiyi su üstüne çıkar."]};
@@ -75551,7 +75551,7 @@ const yrd=!!S.orn&&!S.an&&!ok,yrdS=yrd&&S.akt>=0?this.sut(f,f.hedef[S.akt]):-1;
       if(dolu)yaz(x,S.harf[k],b.x+b.w/2,b.y+b.h/2+1+(ok?-Math.abs(Math.sin((T-S.okT)/7-k*.6))*4:0),20,"#7a4a00","900");else if(S.ac[k]==null)yaz(x,"?",b.x+b.w/2,b.y+b.h/2+1,16,"#c9a77a","900")}
     for(let k=0;k<n;k++){if(S.ac[k]==null)continue;const v=clamp((T-S.ac[k]-14)/34,0,1);if(v>=1)continue;const c=K(f.hedef[k]),b=this.harfYer(f,A,k),e=1-Math.pow(1-v,3),px=ara(c.x+c.w/2,b.x+b.w/2,e),py=ara(c.y+c.h/2-10,b.y+b.h/2,e)-Math.sin(v*Math.PI)*26;x.fillStyle="#fff3bf";x.beginPath();x.arc(px,py,13,0,PI2);x.fill();x.strokeStyle="#e0a100";x.lineWidth=2;x.stroke();yaz(x,S.harf[k],px,py+1,17,"#7a4a00","900")}
     const hk=S.akt>=0?f.hedef[S.akt]:0;
-    serit(x,W,H,{h:50,ow:52,soz:S.an?"Bakalım sandıklar orada mı?":sozSec(S,ok,"Gizli kelime: "+f.kel+"! "+(f.gs===3?"Gemi su üstünde!":"Gemi yükseliyor."),S.akt>=0?(yrd?"Önce "+(f.ikon?BH_CAN[this.sut(f,hk)][1]+" nerede? Sonra "+this.sat(f,hk)+" kare yukarı say.":BH_HARF[this.sut(f,hk)]+" harfini bul, sonra "+this.sat(f,hk)*f.adim+" hizasına çık."):BH_RAD[S.akt]+" bayrak: "+this.ad(f,hk)+"."):S.duz?"Yanlış bayrağa dokun, yerini değiştir.":"Bütün bayraklar dikildi."),mood:ok?"wow":"happy",hop:ok?T-S.okT:0})}};
+    serit(x,W,H,{h:50,ow:52,soz:S.an?"Bakalım sandıklar orada mı?":sozSec(S,ok,"Gizli kelime: "+f.kel+"! "+(f.gs===3?"Gemi su üstünde!":"Gemi yükseliyor."),S.akt>=0?(yrd?"Önce "+(f.ikon?BH_CAN[this.sut(f,hk)][1]+" nerede? Sonra "+this.sat(f,hk)+" kare yukarı say.":BH_HARF[this.sut(f,hk)]+" harfini bul, sonra "+this.sat(f,hk)*f.adim+" hizasına çık."):f.ikon?BH_BUL[this.sut(f,hk)]+" bul, "+this.sat(f,hk)+". kareye "+BH_RAD[S.akt].toLocaleLowerCase("tr")+" bayrağı koy.":BH_RAD[S.akt]+" bayrak: "+this.ad(f,hk)+"."):S.duz?"Yanlış bayrağa dokun, yerini değiştir.":"Bütün bayraklar dikildi."),mood:ok?"wow":"happy",hop:ok?T-S.okT:0})}};
 [1,2,3,4].forEach(g=>{OYUN["bhar"+g]={sinif:g,uret:bhGun(g),spec:F=>Object.assign({},BH,{bg:denizBg}),denet(f,i,F){const P=BH_PLAN[g].T[i],H=f.hedef,top=H.concat(f.eski,f.sus.map(q=>q[0]),[f.gemi]);if(new Set(top).size!==top.length)return"kare çakışıyor";if(H.length!==P.k||[...f.kel].length!==P.k)return"kart sayısı";
     if(top.some(c=>c<0||c>=f.R*f.C))return"kare dışarıda";if(i&&f.C<F[i-1].C)return"harita küçüldü";if(i&&f.eski.length!==F[i-1].hedef.length)return"zincir";return null}};GOREV["bhar"+g]="Bayrakları haritadaki karelere dik, sandıkları aç"});
 /*bhar]*/
@@ -76331,14 +76331,24 @@ const BL={W:380,H:372,bg:denizBg,
   P(f,i){return(f.n===3?[[190,42],[312,160],[68,160]]:f.n===4?[[86,50],[294,50],[294,166],[86,166]]:[[190,38],[322,88],[266,182],[114,182],[58,88]])[i]},
   alan(f,i){const p=this.P(f,i);return{x:p[0]-42,y:p[1]-34,w:84,h:72}},
   tray(f,i){const w=66,g=8,x0=(380-f.n*w-(f.n-1)*g)/2;return{x:x0+i*(w+g),y:250,w,h:50}},
-  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S._pt=null;S.at={};S.sel=null;S.ye=null;S.bu=0;
-    A.btn("↩ Boşalt",()=>{if(S.locked||(S.ye&&!S.ye.bitti))return;S.at={};S.sel=null;S.ye=null;S.msg=null;ses("pop")});
-    A.btn("Tamam",()=>{if(S.locked||(S.ye&&!S.ye.bitti))return;const k=Object.keys(S.at).length;if(k<f.n){bosSoz(S,k?"Kartsız balık kaldı.":"Önce kartları balıklara koy.");return}S.sel=null;S.msg=null;
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S._pt=null;S.at={};S.sel=null;S.ye=null;S.bu=0;S.dm=f.ornek?{t0:S.t}:null;
+    A.btn("↩ Boşalt",()=>{if(S.dm){S.dm=null;return}if(S.locked||(S.ye&&!S.ye.bitti))return;S.at={};S.sel=null;S.ye=null;S.msg=null;ses("pop")});
+    A.btn("Tamam",()=>{if(S.dm){S.dm=null;return}if(S.locked||(S.ye&&!S.ye.bitti))return;const k=Object.keys(S.at).length;if(k<f.n){bosSoz(S,k?"Kartsız balık kaldı.":"Önce kartları balıklara koy.");return}S.sel=null;S.msg=null;
       let bad=-1;for(let e=f.n-2;e>=0;e--)if(f.kart[S.at[f.yol[e]]]<=f.kart[S.at[f.yol[e+1]]]){bad=e;break}S.ye={t0:S.t,bad,bitti:false}},"")},
-  down(p,S,A){const f=S.f;if(S.locked||(S.ye&&!S.ye.bitti))return;S.ye=null;for(let i=0;i<f.n;i++){if(Object.values(S.at).includes(i))continue;if(hit(p,this.tray(f,i),3)){S.sel=S.sel===i?null:i;S.msg=null;ses("pop");return}}
+  down(p,S,A){const f=S.f;if(S.dm){S.dm=null;ses("pop");return}if(S.locked||(S.ye&&!S.ye.bitti))return;S.ye=null;for(let i=0;i<f.n;i++){if(Object.values(S.at).includes(i))continue;if(hit(p,this.tray(f,i),3)){S.sel=S.sel===i?null:i;S.msg=null;ses("pop");return}}
     for(let k=0;k<f.n;k++){if(!hit(p,this.alan(f,k)))continue;const es=S.at[k];if(S.sel!=null){S.at[k]=S.sel;S.sel=es!=null?es:null;S.msg=null;mesajSil();ses("pop")}else if(es!=null){S.sel=es;delete S.at[k];S.msg=null;ses("pop")}else soyle(S,"Önce aşağıdan bir karta dokun.");return}},
+  // örnek (Barış abi): ilk turdan önce 5 sayılı balık 2 sayılı balığı yer; balıklar aynı boyda, büyük olan sayı. Dokununca geçilir
+  ORN:360,
+  ornek(x,S,A){const e=S.t-S.dm.t0,W=A.W,H=A.H,a=azHareket()?.35:1,P=[92,140],Q=[288,140],git=yum((e-150)/60),don=yum((e-250)/40),ye=e>196,u=ye?clamp((e-196)/14,0,1):0,gx=P[0]+(Q[0]-P[0]-46)*git*(1-don)+(190-P[0])*don,al=clamp(e/18,0,1);
+    x.save();x.globalAlpha=al;hap(x,"Örnek",190,34,18,"#7c5cff","#fff");
+    if(!ye){const b=clamp((e-60)/34,0,1);if(b>0){x.save();x.globalAlpha=al*b*(1-git);this.okCiz(x,P,Q,"#ffe27a");x.restore()}}
+    if(u<1){const k=1-u,sa=git>.2&&!ye?Math.sin(S.t/3)*2*a:0;spr(x,"hr_fish",Q[0]+sa,Q[1]-6,64*k,{renk:"sari",flip:false});if(k>.6)kart(x,{x:Q[0]-27+sa,y:Q[1]+30,w:54,h:34},2,25,{line:"#7c5cff",lw:2.6})}
+    spr(x,"hr_fish",gx,P[1]-6-(don>=1?Math.abs(Math.sin(e/9))*5*a:0),64,{renk:"kirmizi",flip:don<1});kart(x,{x:gx-27,y:P[1]+30,w:54,h:34},5,25,{line:ye?"#1f9d68":"#7c5cff",lw:2.6});
+    if(ye)hap(x,"5, 2'den büyük. Onu yer!",190,236,18,"#1f7a55","#fff");
+    x.restore();kum(x,W,H-58,58);kabarcikCiz(x,S);serit0(x,W,H,{h:54,ow:54,soz:"Ok, büyük sayıdan küçük sayıya gider.",mood:ye?"wow":"happy",hop:0});if(e>=this.ORN){S.dm=null}},
   okCiz(x,p,q,col){const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,t=1/Math.sqrt(ux*ux/2100+uy*uy/1500),sx=p[0]+ux*t,sy=p[1]+4+uy*t,ex=q[0]-ux*(t+2),ey=q[1]+4-uy*(t+2),bx=ex-ux*17,by=ey-uy*17;x.save();x.lineCap="round";x.lineJoin="round";[["rgba(10,25,50,.7)",9.5,4],[col,5.5,0]].forEach(k=>{x.strokeStyle=k[0];x.fillStyle=k[0];x.lineWidth=k[1];x.beginPath();x.moveTo(sx,sy);x.lineTo(bx,by);x.stroke();x.beginPath();x.moveTo(ex,ey);x.lineTo(bx-uy*11,by+ux*11);x.lineTo(bx+uy*11,by-ux*11);x.closePath();x.fill();if(k[2]){x.lineWidth=k[2];x.stroke()}});x.restore()},
   draw(x,S,A){const f=S.f,W=A.W,H=A.H,d=tik(S),ok=S.locked&&S.okT!=null,z=ok?S.t-S.okT:0,a=azHareket()?.35:1,Y=S.ye,AD=30,n=f.n,deg=k=>f.kart[S.at[k]];
+    if(S.dm&&!S.locked){this.ornek(x,S,A);return}
     S.bu=yak(S.bu,Y||ok?1:0,d,.12);const es=Y?S.t-Y.t0-26:0,sira=Y?n-2-Math.floor(es/AD):n; // sira: şu an yiyen halka (sondan başa)
     if(Y&&!Y.bitti){const bitis=Y.bad>=0?(n-1-Y.bad)*AD:(n-1)*AD;if(es>=bitis+6){Y.bitti=true;Y.t1=S.t;if(Y.bad<0){S.okT=S.t;const p=this.P(f,f.yol[0]);kabarcik(S,p[0],p[1],16);A.done()}else{soyle(S,deg(f.yol[Y.bad])+", "+ek(deg(f.yol[Y.bad+1]),"den")+" küçük. Yiyemedi, kaçtı!");A.fail()}}}
     else if(Y&&!ok&&!kilitli()&&S.t-Y.t1>30)S.ye=null;
@@ -76356,12 +76366,12 @@ const BL={W:380,H:372,bg:denizBg,
 OYUN.bbal1={sinif:1,spec:F=>Object.assign({},BL),denet(f){return new Set(f.kart).size!==f.n||f.kart.some(v=>v<1||v>20)||new Set(f.yol).size!==f.n?"kart "+f.kart:null},uret(r){
   const T=(kart_,q,ip,t)=>{const n=kart_.length,b=ri(r,0,n-1),y=r()<.5?1:-1;let k=karis(r,kart_);for(let d=0;d<20&&k.every((v,i)=>!i||v<k[i-1]);d++)k=karis(r,kart_);return{n,kart:k,yol:[...Array(n).keys()].map(i=>((b+y*i)%n+n)%n),a:"bb1-"+k.join("."),t,q,hint:ip,ansTxt:"büyükten küçüğe "+kart_.slice().sort((p,q)=>q-p).join(", "),celebMs:3200}};
   const m1=ri(r,8,10),s1=[m1,ri(r,4,6),ri(r,1,3)],m2=ri(r,15,17),s2=[m1,m2,ri(r,11,13),ri(r,2,6)],alt=karis(r,[1,2,3]).slice(0,2),m3=m2+1,s3=[m2,m3,m2-alt[0],m2-alt[1]],s4=[m3,m3+1,ri(r,11,12),ri(r,8,10),ri(r,2,7)];
-  return[T(s1,"Büyük balık, okun gösterdiği küçük balığı yer. Sayı kartlarını balıklara koy.","Hiç ok gelmeyen balık en büyük sayıyı alır.","Karşılaştırma"),
-    T(s2,"Kazanan "+m1+" yeni balıklarla karşılaştı. Dört kartı oklara göre yerleştir.","Önce en büyük ve en küçük sayının yerini bul.","Karşılaştırma"),
-    T(s3,m2+" kazandı ama yeni sayılar ona çok yakın. Her ok büyükten küçüğe gitsin.","Sayarken sonra gelen sayı daha büyüktür.","Yakın sayılar"),
-    T(s4,"Beş balık oldu, "+m3+" yine oyunda. Kartları koy, her ok küçük sayıya gitsin.","Hiç ok gelmeyen en büyük, hiç ok çıkmayan en küçüktür.","Karşılaştırma"),
+  return[Object.assign(T(s1,"Büyük sayılı balık, küçük sayılı balığı yer. Okların yönüne dikkat ederek sayıları balıklara yerleştir.","Ok, büyük sayıdan küçük sayıya gider.","Karşılaştırma"),{ornek:1}),
+    T(s2,"Yeni balıklar geldi. Dört sayıyı oklara göre balıklara yerleştir.","Önce en büyük ve en küçük sayının yerini bul.","Karşılaştırma"),
+    T(s3,"Bu kez sayılar birbirine çok yakın. Her ok büyük sayıdan küçük sayıya gitsin.","Sayarken sonra gelen sayı daha büyüktür.","Yakın sayılar"),
+    T(s4,"Beş balık yarışıyor! Sayıları öyle yerleştir ki her ok büyük sayıdan küçük sayıya doğru gitsin.","Hiç ok gelmeyen en büyük, hiç ok çıkmayan en küçüktür.","Karşılaştırma"),
     T([9,5,2],"Kartları balıklara koy: her ok büyük sayıdan küçük sayıya gitsin.","Hiç ok gelmeyen balık en büyük sayıyı alır.","Karşılaştırma")]}};
-GOREV.bbal1="Sayı kartlarını koy, büyük balık küçüğü yesin";
+GOREV.bbal1="Sayıları yerleştir, büyük sayılı balık küçük sayılı balığı yesin";
 /*bbal1]*/
 
 /*[agla1*/
@@ -80388,8 +80398,8 @@ SAHNE.fDolap={H:232,tik(S,ok){const v=S.v,D=DL(v);return S.u.asama[S.as].dokun?[
       if((q===v.q&&sat&&v.resim)||(g&&A.plan&&!v.sil.includes(q)))isikKutu(x,36-(v.resim?18:25),cy-17,v.resim?36:50,34,t,8)}
     if(!v.resim&&((g&&A.dokun)||acik)){const bas=acik||S.yardT,[a,b]=v.gor;for(let q=a;q<b;q++){const e=t-bas-6-(q-a)*18;if(e<0&&acik)continue;const y0=D.Y+(v.R-.5-q)*D.h,y1=y0-D.h;x.save();x.globalAlpha=e<0?.3:1;x.strokeStyle=x.fillStyle="#c2410c";x.lineWidth=3;x.lineCap="round";x.beginPath();x.moveTo(13,y0);x.quadraticCurveTo(-6,(y0+y1)/2,13,y1);x.stroke();x.beginPath();x.arc(13,y1,4,0,TAU);x.fill();x.restore()}}
     Z.nesne(x,"zf_ada_ayakta",335,H-4,72+Math.sin(t/18)*.6)}};
-Z.FIN.bhar1=(g,r)=>{const sut=Z.karis(r,["hr_fish","hr_crab","hr_turtle","hr_dolphin"]),c=Z.ri(r,0,3),q=Z.ri(r,0,2),bg="Ada, anahtarındaki dolabı arıyor.",v={C:4,R:3,resim:1,sut,say:[1,2,3],c,q,sil:[],kon:0};
-  return{tur:"C",kalip:"fDolap",yeni:1,kutla:3400,baglam:bg,veri:v,asama:[{baglam:bg,dokun:1,sure:2400,soru:"Ada'nın dolabı hangisi? Dokun.",cevapTxt:"Ada'nın dolabı",yardim:["Anahtarda neler var?","Işık yanan yerlere bak."]},
+Z.FIN.bhar1=(g,r)=>{const sut=Z.karis(r,["hr_fish","hr_crab","hr_turtle","hr_dolphin"]),c=Z.ri(r,0,3),q=Z.ri(r,0,2),bg="Ada dolabını arıyor. Anahtarındaki resme ve sayıya bak.",v={C:4,R:3,resim:1,sut,say:[1,2,3],c,q,sil:[],kon:0};
+  return{tur:"C",kalip:"fDolap",yeni:1,kutla:3400,baglam:bg,veri:v,asama:[{baglam:bg,dokun:1,sure:2400,soru:"Doğru dolabı bul!",cevapTxt:"Ada'nın dolabı",yardim:["Anahtarda neler var?","Işık yanan yerlere bak."]},
     Object.assign({baglam:"Ada'nın dolabını bulduk.",kontrol:1,soru:"Dolabın doğru olduğunu nasıl anlarız?",yardim:["Bu sırada başka dolaplar da var mı?","Işıklar nerede buluşuyor?"]},bakariz(r,["Resim ve sayı doğru mu diye bakarız.","Altındaki resim doğru mu diye bakarız.","Yanındaki sayı doğru mu diye bakarız."]))],ozet:"Dolabın resmi de sayısı da doğru"}};
 Z.FIN.bhar4=(g,r)=>{const s=Z.sec(r,[120,125,150,175,225,250]),bas=s*Z.sec(r,[1,2]),say=[0,1,2,3].map(i=>bas+i*s),gor=Z.sec(r,[[0,2],[1,3],[0,3]]),sil=[0,1,2,3].filter(i=>!gor.includes(i)),q=Z.sec(r,sil),c=Z.ri(r,0,4),v={C:5,R:4,sut:["A","B","C","D","E"],say,c,q,sil,gor,kon:1},ad=v.sut[c]+say[q],[a,b]=gor.map(i=>say[i]),bg="Ada, anahtarındaki dolabı arıyor. Sıraların sayıları eşit artıyor.";
   return{tur:"B",kalip:"fDolap",yeni:1,kutla:4000,baglam:bg,veri:v,asama:[Object.assign({baglam:bg,plan:1,soru:"Dolabı bulmak için önce ne yapmalıyız?",cevapTxt:"önce iki sayının farkını buluruz",yardim:["Anahtardaki sayı yanda yazıyor mu?","Işık yanan sayıların arasına bak."]},bakariz(r,[`${a} ile ${Z.ek(b,"in")} farkını buluruz.`,`${a} ile ${Z.ek(b,"in")} toplamını buluruz.`,`${Z.ek(a,"e")} her sırada 100 ekleriz.`])),
