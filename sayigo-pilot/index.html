@@ -851,7 +851,7 @@ const _f=finish;finish=function(){const G=game;
     const my=++no,t0=performance.now(),yer=()=>{const r=c.getBoundingClientRect(),o=a.getBoundingClientRect();P.style.left=r.left-o.left-a.clientLeft+"px";P.style.top=r.top-o.top-a.clientTop+"px";P.style.width=r.width+"px";P.style.height=r.height+"px"};
     yer();P.style.transition="none";P.style.opacity="1";let dolu=0;
     const bak=()=>{if(my!==no)return;const g=performance.now()-t0;if(!c.isConnected){c=bul();dolu=0;if(!c){P.style.opacity="0";return}}yer();try{const p=c.getContext("2d").getImageData(c.width>>1,c.height>>1,1,1).data;if(p[3]>200&&!dolu++)window._seritYer()}catch(e){dolu++}
-      if((dolu>2&&g>70)||g>450){P.style.transition="opacity .18s linear";P.style.opacity="0"}else requestAnimationFrame(bak)};requestAnimationFrame(bak)};
+      if((dolu>2&&g>70)||g>450){const s0=performance.now(),sol=()=>{if(my!==no)return;const o=1-(performance.now()-s0)/180;if(o>0.02){P.style.opacity=o.toFixed(3);requestAnimationFrame(sol)}else{P.style.opacity="0";P.getContext("2d").clearRect(0,0,P.width,P.height)}};sol()}else requestAnimationFrame(bak)};requestAnimationFrame(bak)};
   let ic=0;const sar=f=>function(){if(ic)return f.apply(this,arguments);ic=1;window._seritDur=1;let e=null;try{e=cek()}catch(z){}try{return f.apply(this,arguments)}finally{ic=0;window._seritDur=0;try{fitStage(false);ort(e)}catch(z){}}};
   nextRound=sar(nextRound);startPlay=sar(startPlay);
 }catch(e){console.error("gecis",e)}})();
