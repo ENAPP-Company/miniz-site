@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><script id="sy-resim">(function(){
 /* Resimler ayrı paketlerde: tablolar "sy:<ad>" taşır, paket gelince resim yerine oturur. */
-const P=["rdebfcc242394.js", "rde124cf80380.js", "r991c6f022217.js", "r644eaa4e2132.js", "r80b78b3704c2.js", "re2301072f376.js", "r7a499547a542.js", "r7828367297c5.js"],ILK=1,KOD=["k142c7adb26fa.js", "kdf7be3b84d51.js", "k5e3d1d721a6f.js", "k900955a97067.js", "kbdd5a1b95146.js", "k96160f780bf2.js", "kdf766f6e5397.js", "k3200c319f8b1.js", "k9634b81797d3.js", "k7c2e4e0d7a94.js", "kbab4b96a966d.js", "kbfa306ac0f94.js", "k37b84059649d.js", "k590fb0d2ddc7.js", "k8daa2f6d4354.js", "kd5fbb92bd583.js", "k516427ec3e15.js", "kb13715536afd.js", "ka47b9e0dc7fb.js", "k4dda68fd9ce2.js", "k5294b0be3164.js", "kf0bbbf942353.js", "kb7b833f0f750.js", "k2358f4518478.js", "kbb18ec706414.js", "kf8283008b280.js", "k3011d51ca8a5.js", "k4ed503592b73.js", "kb7801f99ce45.js", "k9c9afeb7c808.js", "kac07116e68ee.js", "k47042743cf9f.js"],R={},B={},bek=new Map(),T=Image.prototype,ds=Object.getOwnPropertyDescriptor(T,"src");
+const P=["rdebfcc242394.js", "rde124cf80380.js", "r991c6f022217.js", "r644eaa4e2132.js", "r80b78b3704c2.js", "re2301072f376.js", "r7a499547a542.js", "r7828367297c5.js"],ILK=1,KOD=["k60cd9370c19d.js", "kdf7be3b84d51.js", "k5e3d1d721a6f.js", "k900955a97067.js", "kbdd5a1b95146.js", "k96160f780bf2.js", "kdf766f6e5397.js", "k3200c319f8b1.js", "k9634b81797d3.js", "k7c2e4e0d7a94.js", "kbab4b96a966d.js", "kbfa306ac0f94.js", "k37b84059649d.js", "k590fb0d2ddc7.js", "k8daa2f6d4354.js", "kd5fbb92bd583.js", "k516427ec3e15.js", "kb13715536afd.js", "ka47b9e0dc7fb.js", "k4dda68fd9ce2.js", "k5294b0be3164.js", "kf0bbbf942353.js", "kb7b833f0f750.js", "k2358f4518478.js", "kbb18ec706414.js", "kf8283008b280.js", "k3011d51ca8a5.js", "k4ed503592b73.js", "kb7801f99ce45.js", "k9c9afeb7c808.js", "kac07116e68ee.js", "k47042743cf9f.js"],R={},B={},bek=new Map(),T=Image.prototype,ds=Object.getOwnPropertyDescriptor(T,"src");
 Object.defineProperty(T,"src",{configurable:true,enumerable:true,
  get(){return bek.has(this)?"":ds.get.call(this)},
  set(v){if(typeof v==="string"&&v.startsWith("sy:")){const k=v.slice(3);if(R[k]){bek.delete(this);ds.set.call(this,R[k])}else{bek.set(this,k);if(!B[k])B[k]=[];B[k].push(this)}}else{bek.delete(this);ds.set.call(this,v)}}});
@@ -40,7 +40,7 @@ document.addEventListener("click",e=>{if(SY.hazir||!e.isTrusted||(ek&&ek.contain
 SY.bozuk=()=>{SY.kopuk=true;const a=document.getElementById("sy-acilis");if(a){a.querySelector("b").textContent="İnternet bağlantısı koptu";a.querySelector(".c").style.display="none";const d=a.querySelector("button");d.style.display="inline-block";d.onclick=()=>location.reload()}};
 addEventListener("DOMContentLoaded",()=>{if(SY.kopuk){SY.bozuk();return}const a=document.getElementById("sy-acilis");if(a)a.remove();hepsi()});
 })();
-</script><link rel="preload" as="script" href="../sayigo-resim/rdebfcc242394.js"><link rel="preload" as="script" href="../sayigo-resim/k142c7adb26fa.js">
+</script><link rel="preload" as="script" href="../sayigo-resim/rdebfcc242394.js"><link rel="preload" as="script" href="../sayigo-resim/k60cd9370c19d.js">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sayıgo · Okti ile her gün bir matematik oyunu</title>
 <meta name="robots" content="noindex">
@@ -316,7 +316,7 @@ input[type=text]{font:inherit;width:100%;padding:12px 14px;border:2px solid var(
   <p class="footer-note">Sayıgo · ENAPP · İlerleme bu cihazda saklanır, aile koduyla yedeklenir</p>
 </div>
 
-<script src="../sayigo-resim/k142c7adb26fa.js" charset="utf-8" onerror="SY.bozuk()"></script>
+<script src="../sayigo-resim/k60cd9370c19d.js" charset="utf-8" onerror="SY.bozuk()"></script>
 
 <script id="devam-js">(function(){if(typeof startPlay!=="function")return;
 const key=()=>game&&game.g?[game.date,store.grade,game.g.id].join("|"):"";
@@ -659,7 +659,7 @@ body.kucuk #screen-play .msg{position:fixed;top:env(safe-area-inset-top,0px);lef
 body.kucuk #screen-play .msg:not(.good):not(.hint){background:var(--card)}
 body.kucuk #screen-play .msg:empty{display:none}`;
  document.head.appendChild(st);
- const kucukMu=()=>Math.min(innerWidth,screen.width||innerWidth)<=380||innerHeight<=700;
+ const kucukMu=()=>!window._gn&&(Math.min(innerWidth,screen.width||innerWidth)<=380||innerHeight<=700);
  const ayarla=()=>{try{document.body.classList.toggle("kucuk",kucukMu())}catch(e){}};
  const K=()=>document.body.classList.contains("kucuk");
  ayarla();
@@ -678,7 +678,7 @@ body.kucuk #screen-play .msg:empty{display:none}`;
    if(tas>2){const oran=r.width/r.height;const nw=Math.max(Math.round(r.width*.86),Math.floor((r.height-tas)*oran));if(nw<r.width-1){c.style.width=nw+"px";c.style.marginInline="auto"}}}catch(e){}};
  const _nr=nextRound;
  nextRound=function(){ayarlaBir();tasi();const r=_nr.apply(this,arguments);try{soruSigdir();fitStage(true);setTimeout(()=>fitStage(false),60)}catch(e){}return r};
- let _son="";function ayarlaBir(){const k=innerWidth+"x"+(typeof game!=="undefined"&&game?game.date+game.g.id:"");if(k!==_son){_son=k;ayarla()}}
+ let _son="";function ayarlaBir(){const k=(window._gn?"g":"")+innerWidth+"x"+(typeof game!=="undefined"&&game?game.date+game.g.id:"");if(k!==_son){_son=k;ayarla()}}
  addEventListener("orientationchange",()=>setTimeout(()=>{ayarla();tasi();soruSigdir();fitStage(true)},200));
  // ipucu kutusu üst satırdan uzunsa soru kartı yalnız aradaki fark kadar aşağı iner, böylece soru örtülmez
  try{const ms=document.querySelector("#msg"),sp=document.querySelector("#screen-play");const it=()=>{try{if(!K()||!ms.textContent){sp.style.paddingTop="";return}sp.style.paddingTop="";const sg=sp.querySelector(".stage");const fark=Math.round(ms.getBoundingClientRect().height+4-(sg.getBoundingClientRect().top+scrollY));sp.style.paddingTop=fark>0?fark+"px":""}catch(e){}};new MutationObserver(it).observe(ms,{childList:true,subtree:true,characterData:true})}catch(e){}
@@ -868,4 +868,22 @@ const bas=()=>{ac()};if(document.readyState==="complete")setTimeout(bas,300);els
   let ic=0;const sar=f=>function(){if(ic)return f.apply(this,arguments);ic=1;window._seritDur=1;let e=null;try{e=cek()}catch(z){}try{return f.apply(this,arguments)}finally{ic=0;window._seritDur=0;try{fitStage(false);ort(e)}catch(z){}}};
   nextRound=sar(nextRound);startPlay=sar(startPlay);
 }catch(e){console.error("gecis",e)}})();
+</script><script id="genis">/* geniş ekran düzeni · 29.12.2026 */
+(function(){try{const AY=[1],R=document.documentElement,B=document.body,sp=document.querySelector("#screen-play"),kur=document.createElement("style");kur.textContent="\nbody.gn{overflow:hidden}\nhtml.gn{font-size:calc(min(2.5vh,1.4vw)*var(--gk,1))}\nbody.gn .footer-note,body.gn #rotate-note,body.gn .topbar,body.gn #userbar,body.gn #tabs{display:none!important}\nbody.gn #screen-play{position:fixed;left:0;top:var(--gust,0px);bottom:0;width:36vw;margin:0;padding:2vh 1.4vw 2vh max(1.4vw,env(safe-area-inset-left,0px))!important;display:flex!important;flex-direction:column;gap:1.5vh;box-sizing:border-box;z-index:1}\nbody.gn #screen-play[hidden]{display:none!important}\nbody.gn #screen-play>.row{gap:.7rem;flex-wrap:nowrap}body.gn.board #screen-play>.row{flex-wrap:wrap}\nbody.gn #play-date{font-size:1.05rem!important;line-height:1.25;padding:.45rem .8rem}\nbody.gn #btn-quit{font-size:1rem;min-height:2.8rem;padding:.4rem .9rem;flex:none;border-radius:1rem}\nbody.gn #screen-play .progress{flex:none}body.gn #screen-play .progress span{height:.5rem}\nbody.gn #screen-play .stage{will-change:auto;position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:visible;border-radius:1.4rem;margin:0}\nbody.gn #screen-play .banner{padding:1rem;gap:.8rem;flex:none;border-radius:1.4rem 1.4rem 0 0}\nbody.gn #q{font-size:1.45rem!important;line-height:1.35!important}\nbody.gn #zb2sekme{height:auto}body.gn #zb2sekme span{font-size:1.1rem;padding:.5rem .2rem;height:auto;border-radius:.8rem}\nbody.gn #screen-play .banner-side{gap:.4rem}\nbody.gn #btn-say{width:3rem;height:3rem;min-height:0;font-size:1.3rem;padding:0}\nbody.gn #score{font-size:1rem;padding:.35rem .7rem}\nbody.gn #area{display:flex;flex-direction:column;justify-content:flex-end;flex:1 1 auto;min-height:0;padding:1rem;box-sizing:border-box}\nbody.gn.zb2-fin #area{justify-content:flex-start}\nbody.gn #area canvas,body.gn #area canvas.toca1ov{position:fixed!important;margin:0!important;width:var(--gw)!important;height:var(--gh)!important;max-width:none!important;max-height:none!important;left:var(--gx)!important;top:var(--gy)!important;right:auto!important;bottom:auto!important;border-radius:1.4rem;z-index:1}\nbody.gn #area canvas.toca1ov{z-index:2}\nbody.gn [data-serit]:not(#syPerde){display:none!important}body.gn #syPerde{border-radius:1.4rem;z-index:3!important}\nbody.gn #area .tiles-row{margin:0!important;gap:.8rem;flex-wrap:nowrap;width:100%}\nbody.gn #area .tiles-row button{flex:1 1 0;min-width:0;font-size:1.25rem;min-height:3.6rem;padding:.5rem .4rem;border-radius:1rem}\nbody.gn #zb2fin{padding:0;margin:0;width:100%}\nbody.gn #zb2fin .zb2-baglam{font-size:1.2rem;line-height:1.35;margin:0}\nbody.gn #zb2fin .zb2-soru{font-size:1.45rem;line-height:1.35;margin:.5rem 0 1rem}\nbody.gn #zb2fin .zb2-sik{display:flex;flex-direction:column;gap:.8rem}\nbody.gn #zb2fin .zb2-sik .zb2-opt{width:100%;flex:none;font-size:1.35rem!important;line-height:1.25!important;min-height:3.5rem!important;padding:.6rem .9rem!important;border-radius:1rem;white-space:normal}body.gn #zb2fin .zb2-sik.alt .zb2-opt{font-size:1.2rem!important}body.gn #zb2fin .zb2-sik{gap:.8rem!important}\nbody.gn #screen-play .msg{font-size:1.2rem;line-height:1.35;min-height:3.4rem;padding:.7rem 1rem;flex:none;box-sizing:border-box;position:static}\nbody.gn #screen-play .msg{order:1;border-top:0}body.gn #area{order:2}body.gn.zb2-fin #screen-play .msg{order:3;border-top:1px solid var(--line);border-radius:0 0 1.4rem 1.4rem;min-height:4.7rem}\nbody.gn #screen-play .msg:empty{visibility:hidden}\nbody.gn .stage.good,body.gn .stage.bad{animation:none}body.gn .stage.good #area canvas{animation:popIn .35s}body.gn .stage.bad #area canvas{animation:shake .35s}\nbody.gn.board #board-bar{gap:.5rem;width:100%}body.gn.board #board-bar button{flex:1 1 40%;font-size:1rem;min-height:2.8rem;padding:.3rem .5rem}\n";document.head.appendChild(kur);
+let ay=0;const uy=()=>AY.includes(ay)&&innerWidth>=800&&innerWidth>=innerHeight*1.2&&innerHeight>500;
+const ust=()=>{const b=document.getElementById("ocakbar");return b?Math.ceil(b.getBoundingClientRect().height):0};
+const olc=o=>{const u=ust(),W=innerWidth,sol=W*.36,G=W-sol-W*.012,H=innerHeight-u-innerHeight*.04,w=Math.floor(Math.min(G,H*o)),h=Math.round(w/o);return{u,w,h,x:Math.round(sol+(G-w)/2),y:Math.round(u+(innerHeight-u-h)/2)}};
+window._gnW=(W,H)=>window._gn?olc(W/H).w:0;
+const ac=v=>{window._gn=v;B.classList.toggle("gn",v);R.classList.toggle("gn",v);if(!v)R.style.removeProperty("--gk")};
+const yer=()=>{const c=[...document.querySelectorAll("#area canvas")].find(q=>!q.dataset.serit&&!q.classList.contains("toca1ov"));if(!c||!c.width)return;const m=olc(c.width/c.height),s=R.style;s.setProperty("--gust",m.u+"px");s.setProperty("--gw",m.w+"px");s.setProperty("--gh",m.h+"px");s.setProperty("--gx",m.x+"px");s.setProperty("--gy",m.y+"px");
+ for(const k of [1,.94,.88,.82,.76,.7,.64]){s.setProperty("--gk",k);const st=sp.querySelector(".stage"),alt=innerHeight-innerHeight*.012,e=[...st.children].filter(q=>!q.dataset.serit),ar=document.getElementById("area"),son=Math.max(...e.map(q=>q.getBoundingClientRect().bottom)),ic=[...ar.children].filter(q=>q.tagName!=="CANVAS"&&q.offsetParent),us=ar.getBoundingClientRect().top,as=ar.getBoundingClientRect().bottom;
+  if(son<=alt&&ic.every(q=>{const r=q.getBoundingClientRect();return r.top>=us-1&&r.bottom<=as+1})&&[...sp.querySelectorAll("button")].every(b=>!b.offsetParent||b.scrollWidth<=b.clientWidth+1))break}};
+window._gnYer=yer;
+const kis=()=>{if(!AY.includes(ay)||sp.hidden||innerWidth>innerHeight||!B.classList.contains("zb2-fin"))return;const c=document.querySelector("#area canvas"),D=[...document.querySelectorAll("#area button")].filter(q=>q.offsetParent);if(!c||!D.length)return;const r=c.getBoundingClientRect(),tas=Math.max(...D.map(q=>q.getBoundingClientRect().bottom))+scrollY+5-innerHeight;if(tas<=0||!r.width)return;const nw=Math.max(Math.round(c.parentElement.getBoundingClientRect().width*.62),Math.floor((r.height-tas)*r.width/r.height));if(nw<r.width-1){c.style.width=nw+"px";c.style.marginInline="auto"}};
+const _s=startPlay;startPlay=function(d){try{ay=+String(d).slice(5,7);ac(uy())}catch(e){}const r=_s.apply(this,arguments);if(window._gn)yer();return r};
+const _f=fitStage;fitStage=function(){const v=uy()&&!sp.hidden;if(v!==!!window._gn){ac(v);if(!v)setTimeout(()=>dispatchEvent(new Event("orientationchange")),0)}if(!v){const r=_f.apply(this,arguments);try{kis()}catch(e){}return r}yer()};
+const _m=setMsg;setMsg=function(){const r=_m.apply(this,arguments);if(window._gn)yer();return r};
+new MutationObserver(()=>{if(sp.hidden){if(window._gn)ac(false)}else if(uy()&&!window._gn){ac(true);yer()}}).observe(sp,{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{if(window._gn)yer()}).observe(document.getElementById("area"),{childList:true,subtree:true});
+}catch(e){console.error("genis",e)}})();
 </script></body></html>
