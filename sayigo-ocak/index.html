@@ -76369,13 +76369,13 @@ GOREV.bbal1="Sayı kartlarını koy, büyük balık küçüğü yesin";
 // 12) AĞLARA AYIR (agla1, 8 Ocak): ağın içi ve dışı aynı, kural artık SAYI (eskiden renk ve iri-ufak; Denetçi: miktar yok).
 //    - her balığın altında incileri var (en çok 9, tek tek sayılır, sayı yazmaz). Balığa dokun: ağa çıkar; yeniden dokun: denize iner
 //    - yanlışta yalnız yanlışın ağda mı denizde mi olduğu görünür (o bölge turuncu); hangi balık olduğu söylenmez
-//    - turlar aynı balıklarla sürer, ağ önceki turdaki gibi kalır, kural değişir: 5'ten çok → 4'ten az → 3'ten çok 8'den az → en çok incili üç balık (iki yeni balık)
+//    - turlar aynı balıklarla sürer, ağ her turda boş başlar (kullanıcı 29.12), kural değişir: 5'ten çok → 4'ten az → 3'ten çok 8'den az → en çok incili üç balık (iki yeni balık)
 // =====================================================================================
 const AK_R=[["hr_fish","mavi"],["hr_tropical_fish",""],["hr_fish","turuncu"],["hr_fish","turkuaz"],["hr_fish","kirmizi"],["hr_fish","sari"]];
 const AK={W:380,H:338,bg:denizBg,KY:[14,152],
   X(i){return 40+i*60},uy(f,i){const v=f.inci[i];if(f.kural==="cok3")return f.inci.filter(q=>q>v).length<3;return v>f.alt&&v<f.ust},
-  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S._pt=null;S.bak=null;if(!S.ag||f.sifir)S.ag=[0,0,0,0,0,0];(f.yeni||[]).forEach(i=>{S.ag[i]=0;if(S.P)S.P[i]={y:300}});S.bas=S.ag.slice();if(!S.P)S.P=S.ag.map(v=>({y:this.KY[v?0:1]}));
-    A.btn("Tamam",()=>{if(S.locked||(S.bak&&!S.bak.bitti))return;if(S.ag.every((v,i)=>v===S.bas[i])){bosSoz(S,S.ag.some(v=>v)?"Kural değişti. Ağdakileri yeniden ayır.":"Ağ boş. Önce balıkları ayır.");return}S.msg=null;S.bak={t0:S.t,bad:S.ag.findIndex((v,i)=>!!v!==this.uy(f,i)),bitti:false}},"")},
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S._pt=null;S.bak=null;S.ag=[0,0,0,0,0,0];(f.yeni||[]).forEach(i=>{S.ag[i]=0;if(S.P)S.P[i]={y:300}});S.bas=S.ag.slice();if(!S.P)S.P=S.ag.map(v=>({y:this.KY[v?0:1]}));
+    A.btn("Tamam",()=>{if(S.locked||(S.bak&&!S.bak.bitti))return;if(S.ag.every((v,i)=>v===S.bas[i])){bosSoz(S,"Ağ boş. Önce balıkları ayır.");return}S.msg=null;S.bak={t0:S.t,bad:S.ag.findIndex((v,i)=>!!v!==this.uy(f,i)),bitti:false}},"")},
   down(p,S,A){if(S.locked||(S.bak&&!S.bak.bitti))return;S.bak=null;const i=Math.round((p.x-40)/60);if(i<0||i>5||p.y>276)return;S.ag[i]=S.ag[i]?0:1;S.msg=null;mesajSil();ses("pop")},
   draw(x,S,A){const f=S.f,W=A.W,H=A.H,d=tik(S),ok=S.locked&&S.okT!=null,z=ok?S.t-S.okT:0,a=azHareket()?.35:1,K=S.bak;
     if(K&&!K.bitti&&S.t-K.t0>54){K.bitti=true;K.t1=S.t;if(K.bad<0){S.okT=S.t;kabarcik(S,190,70,16);A.done()}else{K.agda=S.ag.some((v,i)=>v&&!this.uy(f,i));soyle(S,K.agda?"Ağda kurala uymayan balık var!":"Kurala uyan balık denizde kaldı!");A.fail()}}
@@ -76397,8 +76397,8 @@ OYUN.agla1={sinif:1,spec:F=>Object.assign({},AK),denet(f){const k=f.inci.filter(
   for(let dn=0;dn<600;dn++){const v=karis(r,[1,2,3,4,5,6,7,8,9]).slice(0,6);if(!v.includes(5)||!v.includes(4)||!v.includes(8)||!v.includes(3))continue;const T=(o,q,ip)=>Object.assign({inci:v,alt:0,ust:99,a:"agla-"+(o.inci||v).join("")+"-"+(o.kural||"")+(o.alt||0)+"."+(o.ust||0),t:"Sayıya göre ayırma",q,hint:ip,ansTxt:"ağdaki balıklar kurala uyuyor",celebMs:3000},o);
     const y=karis(r,[0,1,2,3,4,5]).slice(0,2),v4=v.slice(),hav=karis(r,[1,2,3,4,5,6,7,8,9].filter(q=>!v.includes(q)));y.forEach((i,k)=>v4[i]=hav[k]);
     const F=[T({alt:5,sifir:1},"Okti inci topluyor. 5'ten çok incisi olan balıkları ağa al.","İncileri say. 5 inci, 5'ten çok değildir."),
-      T({ust:4},"Şimdi ağda yalnız 4'ten az incisi olan balıklar kalsın.","4'ten az: 4'ün kendisi olmaz."),
-      T({alt:3,ust:8},"Bu kez ağda incisi 3'ten çok ama 8'den az olanlar kalsın.","İki kurala da uymalı: önce 3'ten çok mu, sonra 8'den az mı?"),
+      T({ust:4},"Ağ boşaldı. Şimdi 4'ten az incisi olan balıkları ağa al.","4'ten az: 4'ün kendisi olmaz."),
+      T({alt:3,ust:8},"Bu kez incisi 3'ten çok ama 8'den az olan balıkları ağa al.","İki kurala da uymalı: önce 3'ten çok mu, sonra 8'den az mı?"),
       T({inci:v4,kural:"cok3",yeni:y},"İki yeni balık geldi. En çok incisi olan üç balığı ağa al.","Önce en çok incili balığı bul, sonra kalanlara bak."),
       T({alt:5,sifir:1},"5'ten çok incisi olan balıkları ağa al.","İncileri say.")];
     if(F.some(f=>OYUN.agla1.denet(f)))continue;const kum_=f=>f.inci.map((q,i)=>AK.uy(f,i)?1:0).join("");if(kum_(F[0])===kum_(F[1])||kum_(F[1])===kum_(F[2]))continue;const on=kum_(F[2]).split("").map((q,i)=>y.includes(i)?"0":q).join("");if(on===kum_(F[3]))continue;return F}
@@ -80753,14 +80753,14 @@ SAHNE.fTahta={H:226,kur(S){S.isar=[];S.sec=[]},
     etiket(x,v.yazi,180,20,v.anla?250:230,31,{px:19,cizgi:"#5b4a2a",k:2.5});if(g&&!S.as&&v.anla)isikKutu(x,55,4,250,31,t,7);
     for(let i=v.p;i<10;i++){const is=S.isar.includes(i),bos=S.coz[0]||!v.anla;if(bos&&i>=v.G)continue;x.save();x.fillStyle=is?(S.coz[0]?"rgba(190,255,215,.75)":"rgba(228,218,253,.9)"):"rgba(255,255,255,.35)";x.strokeStyle=is?(S.coz[0]?"#22b573":"#6a3fe0"):"#fff";x.lineWidth=is?3:1.6;if(!is)x.setLineDash([4,3]);x.beginPath();x.roundRect(X+i*U+2+kx,Y+1,U-4,24,4);x.fill();x.stroke();x.restore()}
     tahtaCiz(x,X,Y,v.p,v.p*v.m);const uz=v.G-v.p;if((g&&(S.as||!v.anla)))isikKutu(x,X+v.p*U,Y-3,uz*U,32,t,7);
-    if(gel>0){const bx=lerp(410,X+v.G*U+40,gel);Z.nesne(x,"hr_sailboat",bx,Y+37+Math.sin(t/24),84,{golge:false})}
+    if(gel>0){const bx=lerp(410,X+v.G*U+(v.kap?31:40),gel);Z.nesne(x,"hr_sailboat",bx,Y+(v.kap?33:37)+Math.sin(t/24),v.kap?64:84,{golge:false})}
     if(S.as||!v.anla){let s=v.p;v.P.forEach((n,j)=>{const b=SAHNE.fTahta.py(v,j),i=S.sec.indexOf(j),ic=i>=0;let px=b.x,py=b.y;if(son&&ic){let o=v.p;for(let q=0;q<i;q++)o+=v.P[S.sec[q]];const u=Z.yum((t-son-i*14)/30);px=lerp(b.x,X+o*U,u);py=lerp(b.y,Y,u)}tahtaCiz(x,px+(ic?kx:0),py,n,n*v.m,!S.as?.55:son&&!ic?.35:1);if(ic&&!son)isarCer(x,S,b.x-3+kx,b.y-3,b.w+6,b.h+4,6)})}
-    const e=son?t-son-60:-1,hx=X+v.G*U-14;if(e<0)Z.nesne(x,"zf_ada_ayakta",18,Y+1,40);else if(e<80)Z.nesne(x,"zf_ada_yuru",lerp(18,hx,e/80),Y+1-Math.abs(Math.sin(e/4))*2,40,{flip:true});else Z.nesne(x,"zf_ada_ayakta",hx,Y+1,40)}};
+    const e=son?t-son-60:-1,hx=X+v.G*U-(v.kap?24:14);if(v.kap){const ky=e>0&&e<100;Z.nesne(x,"hr_turtle",lerp(25,hx,Z.sinir(e/100,0,1)),Y+1-(ky?Math.abs(Math.sin(e/5))*1.5:0),30,{flip:true,rot:ky?Math.sin(e/5)*.04:0})}else if(e<0)Z.nesne(x,"zf_ada_ayakta",18,Y+1,40);else if(e<80)Z.nesne(x,"zf_ada_yuru",lerp(18,hx,e/80),Y+1-Math.abs(Math.sin(e/4))*2,40,{flip:true});else Z.nesne(x,"zf_ada_ayakta",hx,Y+1,40)}};
 const tahtaFin=(sinif,anla)=>(g,r)=>{const m=[0,1,10,10,25][sinif],br=sinif===1?"adım":"santim";let G,p,P,coz;for(let q=0;q<4000;q++){const lo=m>1?2:1;G=Z.ri(r,7,m>1?10:9);p=Z.ri(r,lo,3);const u=G-p;P=[0,0,0,0].map(()=>Z.ri(r,lo,lo+4));if(P[0]+P[1]>12||P[2]+P[3]>12||new Set(P).size<4)continue;const C=[];for(let b=1;b<16;b++){const k=[0,1,2,3].filter(j=>b>>j&1);if(k.reduce((a,j)=>a+P[j],0)===u)C.push(k)}if(C.length===1&&C[0].length===2&&Math.max(...P)<u){coz=C[0];break}}
-  const git=Array.from({length:G-p},(_,i)=>p+i),yazi=anla?`Tekne ${G*m} ${br} ötede`:`Aralık ${G*m} ${br}`,bg=anla?"Tekne gelince Ada iskeleden tekneye yürüyecek.":sinif===2?"Ada tahtaların üstünden tekneye yürüyecek.":"Ada tekneye yürüyecek. Aralık tahtayla tam dolacak.",b2="Ada tahtaların üstünden yürüyecek.";
+  const git=Array.from({length:G-p},(_,i)=>p+i),yazi=anla?`Tekne ${G*m} ${br} ötede`:`Aralık ${G*m} ${br}`,bg=sinif===1?"Tekne gelince Ada iskeleden tekneye yürüyecek.":anla?"Oyuncak tekne gelince kaplumbağa tekneye yürüyecek.":sinif===2?"Kaplumbağa tahtaların üstünden oyuncak tekneye yürüyecek.":"Aralık tam dolunca kaplumbağa oyuncak tekneye yürüyecek.",b2=sinif===1?"Ada tahtaların üstünden yürüyecek.":"Kaplumbağa tahtaların üstünden yürüyecek.";
   const coza={baglam:b2,dokun:1,tamam:1,soru:"Hangi tahtalar boşluğu tam doldurur? Dokun.",yardim:["Boş kalan yer ne kadar uzun?","Işık yanan boşluğa ve tahtaların boyuna bak."]};
   const a=anla?{baglam:bg,dokun:1,tamam:1,soru:"Nerelere tahta konmalı? Dokun.",cevapTxt:"boş kalan yerler",yardim:["İskeleden başlayınca konmuş tahta da sayılır mı?","Işık yanan tabelayı yeniden oku."]}:Object.assign({baglam:bg,soru:"Doğru tahtaları seçmek için önce ne yapmalıyız?",cevapTxt:"önce boş kalan yeri buluruz",yardim:["Aralıkta hazır tahta var mı?","Işık yanan yere bak."]},bakariz(r,["Boş kalan yerin boyunu buluruz.","En uzun tahtayı seçip koyarız.","Bütün tahtaların boyunu toplarız."]));
-  return{tur:anla?"A":"B",kalip:"fTahta",yeni:1,kutla:4200,baglam:bg,veri:{G,p,P,coz,git,m,anla,yazi},asama:[a,coza],ozet:`${coz.map(j=>P[j]*m).join(" ve ")}, boşluk ${(G-p)*m} ${br}`}};
+  return{tur:anla?"A":"B",kalip:"fTahta",yeni:1,kutla:4200,baglam:bg,veri:{G,p,P,coz,git,m,anla,yazi,kap:sinif>1},asama:[a,coza],ozet:`${coz.map(j=>P[j]*m).join(" ve ")}, boşluk ${(G-p)*m} ${br}`}};
 Z.FIN.omer1=tahtaFin(1,1);Z.FIN.omer2=tahtaFin(2,0);Z.FIN.omer3=tahtaFin(3,1);Z.FIN.omer4=tahtaFin(4,0);Object.assign(Z.FIN_SINIF,{omer1:1,omer2:2,omer3:3,omer4:4});
 }catch(e){console.error("FIN1 tahta",e)}
 
