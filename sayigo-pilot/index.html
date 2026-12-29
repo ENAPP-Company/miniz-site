@@ -80024,6 +80024,7 @@ const kayma=S=>{const e=S.t-S.badT;return e<26?Math.sin(e*.9)*3:0};
 /* ---------- Akvaryum: iki karta dokun, sonra bölmeyi bul ---------- */
 const AK={H:228,kart:i=>({x:6+i*117,y:4,w:114,h:62}),TX:87,TY:84,cs:62};
 SAHNE.fAkv={H:AK.H,
+  tik(S,ok){const {TX,TY,cs}=AK;return S.as?[]:S.v.kartlar.filter(q=>q.kim===S.v.sor).map(q=>[TX+((q.x-1)%3+.5)*cs,TY+(Math.floor((q.x-1)/3)+.5)*cs])},
   // Anla: çocuk kartları okur, kırmızı balığın giremeyeceği BOŞ bölmelere dokunur (kaç tane ve hangi kart olduğu söylenmez), Tamam'a basar
   kur(S){S.isar=[]},
   dokun(p,S){if(S.as!==0)return;const {TX,TY,cs}=AK,a=Math.floor((p.x-TX)/cs),b=Math.floor((p.y-TY)/cs);if(a<0||a>2||b<0||b>1)return;const k=b*3+a+1;if(!S.v.bos.includes(k))return;
@@ -80264,7 +80265,7 @@ const hvOlc=(L,ay)=>{const n=L.length,D=6,C=60,R=28,ust=new Int8Array(C*R).fill(
   for(let k=0;k<n-1;k++){if(k+1===ay)continue;const K=[];for(let j=1;j<R-1;j++)for(let i=1;i<C-1;i++)if(ust[j*C+i]===k&&alt[j*C+i]===k+1&&[1,-1,C,-C].some(d=>ust[j*C+i+d]===k+1))K.push({x:i*D+3,y:j*D+3});if(K.length<5)return null;kes.push(K[K.length>>1])}return{nok,kes}};
 const havlu=(x,h,o)=>{o=o||{};const [c,k]=HV.RENK[h.r],W=h.w,H=h.h;x.save();x.translate(h.x,h.y+(o.dy||0));x.rotate(h.a);if(o.olcek)x.scale(o.olcek,o.olcek);x.fillStyle="rgba(60,40,10,.28)";x.beginPath();x.roundRect(-W/2+2,-H/2+4,W,H,6);x.fill();x.fillStyle=c;x.beginPath();x.roundRect(-W/2,-H/2,W,H,6);x.fill();x.fillStyle=h.r==="beyaz"?"#9db4d8":"rgba(255,255,255,.85)";[-W/2+9,W/2-15].forEach(q=>x.fillRect(q,-H/2+1,6,H-2));x.strokeStyle=o.isik?"#fff":k;x.lineWidth=o.isik?5:2.2;x.beginPath();x.roundRect(-W/2,-H/2,W,H,6);x.stroke();if(o.isik){x.strokeStyle="#ff9800";x.lineWidth=2.5;x.stroke()}x.restore()};
 const hvYuva=(n,i)=>{const p=n>5?46:n>4?53:62,w=p-5;return{x:177-(n*p-5)/2+i*p,y:180,w,h:38}};
-SAHNE.fHavlu={H:226,kur(S){S.sec=[]},gorsel(S){if(S.as===1)S.yurT=S.t},
+SAHNE.fHavlu={H:226,tik(S,ok){return S.as?[]:S.v.nok.map(q=>[q.x,q.y])},kur(S){S.sec=[]},gorsel(S){if(S.as===1)S.yurT=S.t},
   dokun(p,S,karar){if(S.as!==0||S.bekle||S.coz[0])return;const L=S.v.L,n=L.length;let k=L.findIndex(h=>hvIc(h,p.x,p.y));if(k<0)for(let i=0;i<S.sec.length;i++)if(Z.vur(p,hvYuva(n,i),2))k=S.sec[i];if(k<0)return;try{sfx.pop()}catch(e){}
     const j=S.sec.indexOf(k);if(j>=0){S.sec.splice(j,1);return}S.sec.push(k);if(S.sec.length===n){S.bekle=true;const ok=S.sec.every((q,i)=>q===i);setTimeout(()=>{S.bekle=false;karar(ok);if(!ok)S.sec=[]},700)}},
   ciz(x,S){const v=S.v,t=S.t,L=v.L,n=L.length,AD=36;Z.kum(x,FW,-8,226);const son=S.coz[1],bas=son||(S.yard===2&&S.as===1?S.yurT:0),e=bas?t-bas-8:-1,don=!son&&e>n*AD+40;
@@ -80355,7 +80356,7 @@ Z.FIN.aile1=kasaFin(1,"C");Z.FIN_SINIF.aile1=1;Z.FIN.aile2=kasaFin(2,"B");Z.FIN.
 
 try{/* ---------- bhar1, bhar4 · yüzme havuzu: soyunma dolapları. Altta resim ya da harf, yanda sayı (aşağıdan yukarı) ---------- */
 const DL=v=>v.C===4?{X:66,Y:46,w:58,h:48}:{X:66,Y:46,w:47,h:38};
-SAHNE.fDolap={H:232,kur(S){S.yan=null},
+SAHNE.fDolap={H:232,tik(S,ok){const v=S.v,D=DL(v);return S.u.asama[S.as].dokun?[[D.X+(v.c+.5)*D.w,D.Y+(v.R-.5-v.q)*D.h]]:[]},kur(S){S.yan=null},
   dokun(p,S,karar){const v=S.v,D=DL(v);if(!S.u.asama[S.as].dokun||S.coz[S.as])return;const c=Math.floor((p.x-D.X)/D.w),q=v.R-1-Math.floor((p.y-D.Y)/D.h);if(c<0||q<0||c>=v.C||q>=v.R)return;S.yan={c,q,t:S.t};karar(c===v.c&&q===v.q)},
   ciz(x,S){const v=S.v,t=S.t,D=DL(v),H=232,W=v.C*D.w,B=v.R*D.h,A=S.u.asama[S.as],acik=S.coz[v.kon],g=S.yard===2;x.fillStyle="#e3f3f7";x.fillRect(0,0,FW,H);x.fillStyle="#b9d6de";x.fillRect(0,D.Y+B+3,FW,H-D.Y-B-3);
     const kx=(v.C*D.w)/2+D.X;if(!v.iki){x.save();x.fillStyle="#fffbe8";x.strokeStyle="#c8a21a";x.lineWidth=2.2;x.beginPath();x.roundRect(kx-62,3,124,37,11);x.fill();x.stroke();x.restore();Z.spr(x,"e_1f511",kx-41,21,28);
@@ -105810,4 +105811,33 @@ const _m=setMsg;setMsg=function(){const r=_m.apply(this,arguments);if(window._gn
 new MutationObserver(()=>{if(sp.hidden){if(window._gn)ac(false)}else if(uy()&&!window._gn){ac(true);yer()}}).observe(sp,{attributes:true,attributeFilter:["hidden"]});
 new MutationObserver(()=>{if(window._gn)yer()}).observe(document.getElementById("area"),{childList:true,subtree:true});
 }catch(e){console.error("genis",e)}})();
+</script><script id="ogretmen">/* Cevabı göster · 29.12.2026 */
+(function(){try{const AY=[1],REN={yesil:"yeşil",sari:"sarı",mavi:"mavi",mor:"mor",kirmizi:"kırmızı",turuncu:"turuncu",beyaz:"beyaz",pembe:"pembe"};
+const st=document.createElement("style");st.textContent="#msg{white-space:pre-line}.ogrA{outline:.3rem solid #22b573!important;outline-offset:.15rem;background:#d8f3df!important}#ogrIsik{position:absolute;pointer-events:none;z-index:4}#ogrIsik i{position:absolute;box-sizing:border-box;border-radius:50%;border:.28em solid #14a35f;box-shadow:0 0 0 .16em #fff,0 0 .9em .3em rgba(34,181,115,.75);animation:ogrN 1.1s ease-in-out infinite alternate}#ogrIsik b{position:absolute;right:-.55em;top:-.55em;min-width:1.5em;height:1.5em;padding:0 .3em;box-sizing:border-box;border-radius:1em;background:#14a35f;color:#fff;font:800 1em/1.5em Nunito,sans-serif;text-align:center;border:.1em solid #fff;font-style:normal;white-space:nowrap}@keyframes ogrN{to{transform:scale(1.08)}}";document.head.appendChild(st);
+const satir=(L,C)=>{const o=[];for(let i=0;i<L.length;i+=C)o.push((i/C+1)+". sıra: "+L.slice(i,i+C).join(", "));return"\n"+o.join("\n")};
+const TUR=["balık","yengeç","denizanası"],RK=["sarı","kırmızı","mor"],SU=["balık","ahtapot","yengeç","denizanası"];
+const tur=f=>{const a=String(f.a||"");
+ if(f.kb||/^bbal/.test(a)||/^ag-/.test(a))return SAYIGO_ANLAT(f);
+ if(/^agla-/.test(a)&&f.inci){if(f.kural==="cok3")return"ağa giren balıkların incileri "+f.inci.slice().sort((x,y)=>y-x).slice(0,3).join(", ");return SAYIGO_ANLAT(f)}
+ if(/^mtep-/.test(a)&&f.sol&&f.pieces){const ad=f.pieces.length===4?(k,c)=>["pembe balık","mavi balık","yengeç","kaplumbağa"][k*2+c]:(k,c)=>RK[c]+" "+TUR[k],L=[];f.pieces.forEach((p,i)=>L[f.sol[i]]=ad(p.k,p.c));return satir(L,f.C)}
+ if(f.grid&&f.sol&&f.ansTxt==="Sudoku tamamlandı")return f.grid.map((r,i)=>r.some(q=>q==null)?(i+1)+". sıra: "+f.sol[i].map(q=>SU[q]).join(", "):"").filter(Boolean).map(q=>"\n"+q).join("");
+ if(f.cozTxt)return f.cozTxt;
+ if(/^aile-/.test(a)&&f.yol&&f.R){const L=[];f.yol.forEach((k,i)=>L[k]=i+1);return satir(L,f.C)}
+ if(/^aile-/.test(a)&&f.cz&&f.haz){const L=[];for(let k=0;k<f.R*f.C;k++)L.push(f.cz[k]!=null?f.cz[k]:f.haz[k]!=null?f.haz[k]:"boş");return satir(L,f.C)}
+ if(/^boy-/.test(a)&&f.cuk){const s=f.cuk.slice().sort((x,y)=>y-x);return"çukurlara soldan sağa: "+f.cuk.map(q=>{const k=s.indexOf(q);return k===0?"en uzun":k===s.length-1?"en kısa":(k+1)+". uzun"}).join(", ")+" balık"}
+ if(/^(boya|esit)-/.test(a)&&f.ozet)return f.ozet.replace(/(\d)  (?=\d)/g,"$1, ").replace(/(\d) (?=\d)/g,"$1, ").replace(/\s{2,}/g,". ");
+ if(/^kat-/.test(a)&&f.kt){const n=f.boyu/f.kt[1];return n===Math.round(n)?"sağ kulede "+n+" kat: "+Array(n).fill(f.kt[1]).join(" + ")+" = "+f.boyu:""}
+ if(/^ver-/.test(a)&&f.k){const [p,q]=f.k,y=f.yuv;if(f.fark){const x=(y-q%y)%y;return"iki kıyıya da "+x+" inci: "+(p+x)+" − "+(q+x)+" = "+f.top}const sol=y===100,x=sol?(y-p%y)%y:(y-q%y)%y;return x+" inci geçer: "+(sol?p+x:p-x)+" + "+(sol?q-x:q+x)+" = "+f.top}
+ return""};
+let S0=null;const sil=()=>{const e=document.getElementById("ogrIsik");if(e)e.remove();document.querySelectorAll(".ogrA").forEach(b=>b.classList.remove("ogrA"));S0=null};
+const yer=()=>{const e=document.getElementById("ogrIsik"),c=S0&&S0.c;if(!e||!c)return;const s=e.parentElement,r=c.getBoundingClientRect(),o=s.getBoundingClientRect();e.style.left=r.left-o.left-s.clientLeft+"px";e.style.top=r.top-o.top-s.clientTop+"px";e.style.width=r.width+"px";e.style.height=r.height+"px";e.style.fontSize=r.width/360*13+"px"};
+setInterval(()=>{if(!S0)return;if(!game||game!==S0.g||game.i!==S0.i||!S0.c.isConnected||(S0.S&&(S0.S.as!==S0.as||S0.S.coz&&S0.S.coz[S0.as])))sil();else yer()},120);
+const isik=(P,sira)=>{const c=document.querySelector("#area canvas"),s=c.closest(".stage"),B=[];P.forEach((q,i)=>{const e=B.find(z=>Math.hypot(z.x-q[0],z.y-q[1])<6);if(e)e.n.push(i+1);else B.push({x:q[0],y:q[1],n:[i+1]})});let m=99;B.forEach((a,i)=>B.forEach((b,j)=>{if(i<j)m=Math.min(m,Math.hypot(a.x-b.x,a.y-b.y))}));const R=Math.max(11,Math.min(20,m/2-1)),H=c.height/c.width*360,e=document.createElement("div");e.id="ogrIsik";if(getComputedStyle(s).position==="static")s.style.position="relative";
+ B.forEach(q=>{q.x=Math.max(R,Math.min(360-R,q.x));q.y=Math.max(R,Math.min(H-R,q.y));const i=document.createElement("i");i.style.cssText=`left:${(q.x-R)/3.6}%;top:${(q.y-R)/H*100}%;width:${2*R/3.6}%;height:${2*R/H*100}%`;if(sira){const b=document.createElement("b");b.textContent=q.n.join(" ve ");i.appendChild(b)}e.appendChild(i)});s.appendChild(e);yer();return c};
+const fin=()=>{const S=window._kA&&_kA.S,u=S&&S.u;if(!u||!u.asama)return"";const as=S.as,a=u.asama[as],K=zb2.SAHNE[u.kalip],oz=as?u.ozet:u.kalip==="fHavlu"?u.ozet:a.cevapTxt||u.ozet;S0={g:game,i:game.i,S,as,c:document.querySelector("#area canvas")};
+ if(a.siklar&&!a.dokun){const b=document.querySelectorAll("#zb2fin .zb2-opt")[a.dogru];if(b)b.classList.add("ogrA");return a.siklar[a.dogru]}
+ const sira=/[sS]ırayla|sırası/.test(a.soru);let P=[];try{if(K.tik){const T=Object.assign({},S);try{K.kur&&K.kur(T)}catch(e){}if(S.v.ilk&&S.v.coz&&T.sec)T.sec=S.v.coz.slice(0,1);T.as=as;T.v=S.v;T.u=u;P=K.tik(T,true,as)||[];if(!P.length)P=K.tik(S,true,as)||[]}}catch(e){console.error("ogr",e)}
+ if(!P.length)return oz;isik(P,sira&&P.length>1);return as||!a.cevapTxt||/→|\d\. bölmede$|bakar$|abelada \d+$/.test(oz)?oz+". Resimde yanıyor":oz+" resimde yanıyor"};
+const _m=setMsg;setMsg=function(t,k){try{if(typeof t==="string"&&t.startsWith("✅ Cevap: ")&&game&&AY.includes(+String(game.date).slice(5,7))){sil();const y=(game.i<4?tur(game.facts[game.i]):fin())||t.slice(9);if(y)t="✅ Cevap: "+y.replace(/\.$/,"").replace(/(^|\d\. (?=yalnız|ortaya|dışarıya|dışarıda|ağa))([a-zçğıöşü])/g,(m,x,c)=>x+c.toLocaleUpperCase("tr"))+(/[!?]$/.test(y)?"":".")}}catch(e){console.error("ogretmen",e)}const z=_m.call(this,t,k);try{if(typeof t==="string"&&t.startsWith("✅ Cevap: ")){const e=document.getElementById("msg"),q=e.getBoundingClientRect();if(q.bottom>innerHeight)window.scrollBy(0,Math.min(q.bottom-innerHeight+12,q.top-8))}}catch(e){}return z};
+}catch(e){console.error("ogretmen",e)}})();
 </script></body></html>
