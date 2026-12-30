@@ -289,7 +289,7 @@ const KR={W:380,H:398,bg:kusBg,s:58,ox:16,oy:7,
   kaya(x,c,t,i,vur){const q=this.mer(c),e=vur?Math.sin(t/2)*1.5:0;x.save();x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.ellipse(q.x,q.y+11,23+Math.sin(t/24+i)*1.4,9,0,0,PI2);x.fill();x.restore();sprG(x,"hr_rock",q.x+e,q.y+17,40,{flip:i%2===1})},
   ok(x,cx,cy,d,b,col){x.save();x.translate(cx,cy);x.rotate(d*Math.PI/2);x.fillStyle=col;x.beginPath();x.moveTo(0,-b);x.lineTo(b*.85,-b*.1);x.lineTo(b*.32,-b*.1);x.lineTo(b*.32,b*.9);x.lineTo(-b*.32,b*.9);x.lineTo(-b*.32,-b*.1);x.lineTo(-b*.85,-b*.1);x.closePath();x.fill();x.restore()},
   // yan yana adım kartları; n kartlık yer
-  kartYer(n,i,top){const g=6,w=Math.min(top||74,(364-(n-1)*g)/n);return{x:190-(n*w+(n-1)*g)/2+i*(w+g),y:246,w,h:46}},
+  kartYer(n,i,top){const g=4,w=Math.min(top||74,(372-(n-1)*g)/n);return{x:190-(n*w+(n-1)*g)/2+i*(w+g),y:246,w,h:46}},
   dugYer(n,i){const g=10,w=Math.min(112,(364-(n-1)*g)/n);return{x:190-(n*w+(n-1)*g)/2+i*(w+g),y:299,w,h:40}}};
 // ayna: yatay (m) ve dikey (v) çevirme; her çevirmede sağ ile sol yer değişir
 const krC=(c,m,v)=>[m?5-c[0]:c[0],v?3-c[1]:c[1]],krD=(d,m,v)=>(m&&d%2?4-d:v&&d%2===0?2-d:d)%4;
@@ -302,24 +302,24 @@ const krC=(c,m,v)=>[m?5-c[0]:c[0],v?3-c[1]:c[1]],krD=(d,m,v)=>(m&&d%2?4-d:v&&d%2
 // =====================================================================================
 const YG=Object.assign({},KR,{
   ad(k){return k==="R"?"sağa dön":k==="L"?"sola dön":k+" ilerle"},
-  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S.an=null;S.sec=null;S.kr=f.tip==="yaz"?[]:f.kart.slice();S.iz=[];S.gel=S.t;
-    A.btn("↩ Geri al",()=>{if(S.locked||S.an)return;S.msg=null;if(f.tip==="izle"){if(S.sec){S.sec=null;ses("pop")}return}if(S.iz.length){S.kr=S.iz.pop();ses("pop")}});
+  init(f,S,A){A.c.noTheme=true;S.msg=null;S.kb=[];S.okT=null;S.an=null;S.sec=null;S.kr=f.tip==="yaz"?[]:f.kart.slice();S.iz=[];S.gel=S.t;S.ad=0;S.yr=null;
+    A.btn("↩ Geri al",()=>{if(S.locked||S.an)return;S.msg=null;if(f.tip==="izle"){if(S.yr)return;if(S.sec){S.sec=null;ses("pop")}else if(S.ad>0){S.ad--;ses("pop")}return}if(S.iz.length){S.kr=S.iz.pop();ses("pop")}});
     A.btn("Tamam",()=>{if(S.locked||S.an)return;if(f.tip==="izle"&&!S.sec){soyle(S,"Önce geminin varacağı kareye dokun.");return}if(f.tip==="duzelt"&&S.kr.join()===f.kart.join()){soyle(S,"Hangi adım değişmeli? Bul, karta dokun.");return}if(f.tip==="yaz"&&!S.kr.length){soyle(S,"Önce adımları sırayla ekle.");return}
-      S.msg=null;const dog=f.tip==="izle"?String(S.sec)===String(f.hd):null,P=this.yol(f,f.tip==="izle"?f.kart:S.kr);let n=P.L.length;if(f.tip==="izle"&&!dog)n=P.L.findIndex(q=>q.k>=Math.floor(f.kart.length/2));
+      S.msg=null;S.ad=0;S.yr=null;const dog=f.tip==="izle"?String(S.sec)===String(f.hd):null,P=this.yol(f,f.tip==="izle"?f.kart:S.kr);let n=P.L.length;if(f.tip==="izle"&&!dog)n=P.L.findIndex(q=>q.k===f.kart.length-1);
       S.an={t0:S.t,P,n,ok:f.tip==="izle"?dog:!P.carp&&String(P.son)===String(f.hd),sis:f.tip==="izle"&&!dog,bitti:false,AD:20,top:n*20+14}},"")},
   // yönergeyi uygular: her parça bir kare ya da bir dönüş. carp: kayaya ya da haritanın dışına
   yol(f,K){let c=f.bas.slice(),d=f.yon,carp=null;const L=[];for(let k=0;k<K.length&&!carp;k++){const q=K[k];if(q==="R"||q==="L"){const y=q==="R"?1:-1;L.push({k,don:y,c:c.slice(),d});d=mod4(d+y);continue}
       for(let i=0;i<+q;i++){const n=[c[0]+YV[d][0],c[1]+YV[d][1]];if(this.dis(n)||f.kaya.some(z=>String(z)===String(n))){carp=n;L.push({k,a:c.slice(),b:n,d,carp:1});break}L.push({k,a:c.slice(),b:n,d});c=n}}return{L,son:c,yon:d,carp}},
   down(p,S,A){const f=S.f;if(S.locked||S.an)return;
-    if(f.tip==="izle"){const c=this.kare(p);if(!c){soyle(S,"Denizdeki karelerden birine dokun.");return}if(String(c)===String(f.bas)||f.kaya.some(z=>String(z)===String(c))){soyle(S,"Burası dolu. Boş bir kareye dokun.");return}S.sec=S.sec&&String(S.sec)===String(c)?null:c;S.msg=null;S.dT=S.t;ses("pop");mesajSil();return}
+    if(f.tip==="izle"){if(S.yr)return;const kn=f.kart.length;for(let i=0;i<kn;i++)if(hit(p,this.kartYer(kn,i,kn===3?96:74),2)){if(i<S.ad){S.ad=i;S.msg=null;ses("pop");mesajSil();return}if(i===kn-1){soyle(S,S.ad<i?"Önce "+(S.ad+1)+". karta dokun.":"Son adımı sen bul. Şamandırayı koy.");return}if(i>S.ad){soyle(S,"Önce "+(S.ad+1)+". karta dokun.");return}const G=this.yol(f,f.kart.slice(0,i+1)).L.filter(q=>q.k===i);S.yr={t0:S.t,L:G,k:i};S.msg=null;ses("pop");mesajSil();return}const c=this.kare(p);if(!c){soyle(S,"Denizdeki karelerden birine dokun.");return}if(String(c)===String(f.bas)||f.kaya.some(z=>String(z)===String(c))){soyle(S,"Burası dolu. Boş bir kareye dokun.");return}if(S.ad&&String(c)===String(this.yol(f,f.kart.slice(0,S.ad)).son)){soyle(S,"Gemi şimdi burada. Kalan kartlarla nereye gider?");return}S.sec=S.sec&&String(S.sec)===String(c)?null:c;S.msg=null;S.dT=S.t;ses("pop");mesajSil();return}
     if(f.tip==="duzelt"){for(let i=0;i<S.kr.length;i++)if(hit(p,this.kartYer(5,i),3)){S.iz.push(S.kr.slice());const k=S.kr[i];S.kr[i]=k==="R"?"L":k==="L"?"R":k%4+1;S.msg=null;S.dK=i;S.dT=S.t;ses("pop");mesajSil();return}soyle(S,"Değişmesi gereken karta dokun.");return}
     for(let i=0;i<3;i++)if(hit(p,this.dugYer(3,i),3)){const k=["L","1","R"][i],n=S.kr.length,s=S.kr[n-1];if(k==="1"&&n&&s!=="R"&&s!=="L"){if(+s>=5){soyle(S,"Bir kartta en çok 5 adım olur.");return}S.iz.push(S.kr.slice());S.kr[n-1]=+s+1}else{if(n>=5){soyle(S,"En çok beş adım yazılır.");return}S.iz.push(S.kr.slice());S.kr.push(k==="1"?1:k)}S.msg=null;S.dK=S.kr.length-1;S.dT=S.t;ses("pop");mesajSil();return}},
   kartCiz(x,b,k,no,o){kart(x,b,"",12,{bg:o.et?"#fff3bf":o.ok?"#e2f8ea":"#fffdf5",line:o.et?"#f08a24":o.ok?"#2f9e44":"#1f5fa8",lw:o.et?3.5:2});if(k==null){yaz(x,"?",b.x+b.w/2,b.y+b.h/2+1,20,"#9aa7bd","900");return}const cx=b.x+b.w/2+7;if(k==="R"||k==="L")donOk(x,cx,b.y+17,8,k==="R"?1:-1,k==="R"?"#178a52":"#c2255c",3);else this.ok(x,cx,b.y+16,0,10,"#1f5fa8");
-    x.save();x.fillStyle="#1f5fa8";x.beginPath();x.arc(b.x+11,b.y+12,8.5,0,PI2);x.fill();x.restore();yaz(x,no,b.x+11,b.y+13,13.4,"#fff","900");yaz(x,this.ad(k),b.x+b.w/2,b.y+36,b.w>80?15:13.4,"#22314d","900")},
+    x.save();x.fillStyle="#1f5fa8";x.beginPath();x.arc(b.x+11,b.y+12,8.5,0,PI2);x.fill();x.restore();yaz(x,no,b.x+11,b.y+13,13.4,"#fff","900");yaz(x,this.ad(k),b.x+b.w/2,b.y+36,b.w>80?15:13,"#22314d","900")},
   // şamandıra: suda yatan can simidi, ortasında bayrak direği
   samandira(x,c,t,al){const q=this.mer(c),y=q.y+Math.sin(t/16)*1.8;x.save();if(al!=null)x.globalAlpha*=al;x.fillStyle="rgba(8,60,100,.28)";x.beginPath();x.ellipse(q.x,y+17,19,6,0,0,PI2);x.fill();spr(x,"e_1f6df",q.x,y+4,36);x.strokeStyle="#5b3a1a";x.lineWidth=2.6;x.lineCap="round";x.beginPath();x.moveTo(q.x,y+7);x.lineTo(q.x,y-22);x.stroke();const s=Math.sin(t/11)*2;x.fillStyle="#ffc21a";x.strokeStyle="#a86f00";x.lineWidth=1.3;x.beginPath();x.moveTo(q.x+1,y-22);x.quadraticCurveTo(q.x+9,y-24+s,q.x+17,y-17+s);x.quadraticCurveTo(q.x+9,y-13+s,q.x+1,y-10);x.closePath();x.fill();x.stroke();x.restore()},
   draw(x,S,A){const f=S.f,W=A.W,H=A.H,T=S.t,an0=S.an,a=azHareket()?.3:1;
-    if(an0&&!an0.bitti&&T-an0.t0>=an0.top+(an0.ok?0:26)){an0.bitti=true;an0.bitT=T;if(an0.ok){S.okT=T;const q=this.mer(f.hd);kabarcik(S,q.x,q.y,7);bitir(S,A)}else{soyle(S,an0.sis?"Gemi ilk dönüşten sonra hangi yöne bakıyor?":an0.P.carp?"Gemi hangi kartta durdu? O kartta kaç kare gidebilir?":"Gemi nerede durdu? Posta kutusu geminin hangi yanında?");A.fail()}}
+    if(an0&&!an0.bitti&&T-an0.t0>=an0.top+(an0.ok?0:26)){an0.bitti=true;an0.bitT=T;if(an0.ok){S.okT=T;const q=this.mer(f.hd);kabarcik(S,q.x,q.y,7);bitir(S,A)}else{soyle(S,an0.sis?"Son karta gelince gemi hangi yöne bakıyor? Kaç kare ilerleyecek?":an0.P.carp?"Gemi hangi kartta durdu? O kartta kaç kare gidebilir?":"Gemi nerede durdu? Posta kutusu geminin hangi yanında?");A.fail()}}
     if(S.an&&S.an.bitti&&!S.an.ok&&kilitGecti(S.an,S)){S.an=null;S.sec=null;S.kr=f.tip==="yaz"?[]:f.kart.slice();S.iz=[]}
     const an=S.an,ok=S.locked&&S.okT!=null,z=ok?T-S.okT:0;this.izgara(x,S);
     // kayalar (önceki turların posta kutuları çizilmez: yolu kapalı gösterirdi)
@@ -328,26 +328,26 @@ const YG=Object.assign({},KR,{
     else if(S.sec&&!ok){const q=this.mer(S.sec),v=clamp((T-S.dT)/10,0,1);x.save();x.strokeStyle="#ffd43b";x.lineWidth=3.5;x.strokeRect(q.x-this.s/2+2,q.y-this.s/2+2,this.s-4,this.s-4);x.restore();this.samandira(x,S.sec,T,v)}
     if(ok&&f.tip==="izle"){const q=this.mer(f.hd),X=q.x+YV[f.son_][0]*15,Y=q.y+YV[f.son_][1]*15;ada(x,X,Y+3,23*yum(z/20),19*yum(z/20),2.4,T,{cim:1});if(z>12)sprG(x,"hr_mailbox",X-5,Y+15,34)}
     // gemi
-    let px=this.mer(f.bas),aci=f.yon*Math.PI/2,iz=0,kk=-1;if(an){const s=clamp((T-an.t0)/an.AD,0,an.n),i=Math.min(an.n-1,Math.floor(s)),u=clamp(s-i,0,1),q=an.P.L[i];if(q){kk=s>=an.n&&an.bitti?-1:q.k;
+    if(S.yr&&T-S.yr.t0>=S.yr.L.length*22){S.ad=S.yr.k+1;S.yr=null}const once=f.tip==="izle"&&!an?this.yol(f,f.kart.slice(0,S.ad)):{son:f.bas,yon:f.yon};let px=this.mer(once.son),aci=once.yon*Math.PI/2,iz=0,kk=-1;if(S.yr&&!an){const u0=(T-S.yr.t0)/22,j=Math.min(S.yr.L.length-1,Math.floor(u0)),q=S.yr.L[j],u=yum(clamp(u0-j,0,1));kk=S.yr.k;if(q.don){px=this.mer(q.c);aci=(q.d+q.don*u)*Math.PI/2}else{const A0=this.mer(q.a),B0=this.mer(q.b);px={x:A0.x+(B0.x-A0.x)*u,y:A0.y+(B0.y-A0.y)*u};aci=q.d*Math.PI/2;iz=1}}if(an){const s=clamp((T-an.t0)/an.AD,0,an.n),i=Math.min(an.n-1,Math.floor(s)),u=clamp(s-i,0,1),q=an.P.L[i];if(q){kk=s>=an.n&&an.bitti?-1:q.k;
         if(q.don){px=this.mer(q.c);aci=(q.d+q.don*yum(u))*Math.PI/2}else{const A0=this.mer(q.a),B0=this.mer(q.b),v=q.carp?Math.min(yum(u),this.dis(q.b)?.15:.42):yum(u);px={x:A0.x+(B0.x-A0.x)*v,y:A0.y+(B0.y-A0.y)*v};aci=q.d*Math.PI/2;iz=u<1?1:0;if(q.carp&&u>=1)px.x+=Math.sin(T/2.4)*1.2}}}
     const sv=ok?YV[f.son_]:[0,0],kq=ok?yum(z/16):0;if(ok)px={x:px.x-sv[0]*15*kq,y:px.y-sv[1]*15*kq};   // gemi adanın önünde durur
     const gir=!an&&f.tip!=="yok"?yum((T-S.gel)/30):1;x.save();x.globalAlpha=gir;tekneUst(x,px.x,px.y+(iz?0:Math.sin(T/15)*4.4*a),aci+(an?0:Math.sin(T/19)*.12*a),48,{iz,dis:["#1b5aa6","#58a6f2"],ic:"#eef5ff"});if(!ok||z<10)spr(x,"hr_package",px.x,px.y+3,18);x.restore();
-    if(!an&&!ok){const v=YV[f.yon],e=4.5*Math.sin(T/9)*a;this.ok(x,px.x+v[0]*(37+e),px.y+v[1]*(37+e),f.yon,8,"#fff")}   // geminin burnu hangi yöne bakıyor
+    if(!an&&!ok&&!S.yr){const v=YV[once.yon],e=4.5*Math.sin(T/9)*a;this.ok(x,px.x+v[0]*(37+e),px.y+v[1]*(37+e),once.yon,8,"#fff")}   // geminin burnu hangi yöne bakıyor
     if(ok){const q=this.mer(f.hd),u=yum((z-10)/26);if(z>=10)spr(x,"hr_package",px.x+(q.x+sv[0]*15+12-px.x)*u,px.y+3+(q.y+sv[1]*15+11-px.y-3)*u-Math.sin(u*Math.PI)*24,18+4*u)}
     // sis: yanlış kareye konmuş şamandıra; geminin nereye gideceği görünmez
     if(an&&an.sis){const v=yum((T-an.t0-an.top+16)/24);if(v>0)for(let i=0;i<7;i++){const g=x.createRadialGradient(0,0,4,0,0,30);g.addColorStop(0,"rgba(245,250,255,"+.85*v+")");g.addColorStop(1,"rgba(245,250,255,0)");x.save();x.translate(px.x+Math.cos(i*2.4)*24+Math.sin(T/30+i)*4,px.y+Math.sin(i*2.4)*18);x.fillStyle=g;x.beginPath();x.arc(0,0,30,0,PI2);x.fill();x.restore()}}
     // adım kartları
     const n=f.tip==="izle"?f.kart.length:5;for(let i=0;i<n;i++){const b=Object.assign({},this.kartYer(n,i,n===3?96:74)),k=S.kr[i];if(k==null){x.save();x.setLineDash([5,4]);x.strokeStyle="rgba(255,255,255,.95)";x.lineWidth=2;x.fillStyle="rgba(255,255,255,.2)";x.beginPath();x.roundRect(b.x,b.y,b.w,b.h,9);x.fill();x.stroke();x.restore();yaz(x,i+1,b.x+b.w/2,b.y+b.h/2+1,17,"#fff","900");continue}
-      const zp=S.dK===i&&T-S.dT<12?-Math.sin((T-S.dT)/12*Math.PI)*5:0;b.y+=zp;this.kartCiz(x,b,k,i+1,{et:kk===i,ok})}
+      const zp=S.dK===i&&T-S.dT<12?-Math.sin((T-S.dT)/12*Math.PI)*5:0;b.y+=zp;this.kartCiz(x,b,k,i+1,{et:kk===i,ok:ok||f.tip==="izle"&&!an&&i<S.ad})}
     if(f.tip==="yaz"&&!ok)[["L","sola dön"],["1","ilerle"],["R","sağa dön"]].forEach((q,i)=>{const b=this.dugYer(3,i);kutuCiz(x,b,"",12,{bg:"#fff7e0",al:an?.45:1});x.save();if(an)x.globalAlpha=.45;if(q[0]==="1")this.ok(x,b.x+20,b.y+20,0,10,"#5b3fd6");else donOk(x,b.x+17,b.y+21,8,q[0]==="R"?1:-1,"#5b3fd6",3);yaz(x,q[1],b.x+70,b.y+21,15,"#5b3fd6","900");x.restore()});
     kabarcikCiz(x,S);
-    serit(x,W,H,{h:54,ow:54,soz:sozSec(S,ok,f.okSoz,an&&!an.bitti?"Gemi yönergeyi uyguluyor…":f.tip==="izle"?(S.sec?"Şamandırayı koydun. Adımları bir daha izle.":"Beyaz ok geminin burnunu gösterir."):f.tip==="duzelt"?"Karta dokununca adım değişir.":S.kr.length?"Yine ilerle dersen bir kare artar.":"Düğmelerle adımları sırayla yaz."),mood:ok?"wow":"happy",hop:z})}});
+    serit(x,W,H,{h:54,ow:54,soz:sozSec(S,ok,f.okSoz,an&&!an.bitti?"Gemi yönergeyi uyguluyor…":f.tip==="izle"?(S.yr?"Gemi "+(S.yr.k+1)+". adımı yapıyor…":S.sec?"Şamandırayı koydun. Hazırsan Tamam'a bas.":S.ad===f.kart.length-1?"Son adımı sen bul. Gemi nerede durur?":S.ad?"Şimdi "+(S.ad+1)+". karta dokun.":"Kartlara sırayla dokun, gemi gitsin."):f.tip==="duzelt"?"Karta dokununca adım değişir.":S.kr.length?"Yine ilerle dersen bir kare artar.":"Düğmelerle adımları sırayla yaz."),mood:ok?"wow":"happy",hop:z})}});
 OYUN.ypus3={sinif:3,spec:F=>Object.assign({},YG),
   denet(f,i,F){if(i>3)return null;const P=YG.yol(f,f.cz);if(P.carp||String(P.son)!==String(f.hd))return"çözüm varmıyor";if(f.cz.length>5)return"uzun";if(f.tip==="duzelt"){const Q=YG.yol(f,f.kart);if(!Q.carp&&String(Q.son)===String(f.hd))return"zaten doğru";let c=0;f.kart.forEach((k,j)=>{const A=k==="R"?["L"]:k==="L"?["R"]:[1,2,3,4].filter(v=>v!==k);A.forEach(v=>{const K=f.kart.slice();K[j]=v;const R=YG.yol(f,K);if(!R.carp&&String(R.son)===String(f.hd))c++})});if(c!==1)return"tek düzeltme değil "+c}
     if(i&&(String(F[i-1].hd)!==String(f.bas)||F[i-1].son_!==f.yon))return"zincir";return null},
   uret(r){const m=r()<.5,v=false,c=q=>krC(q,m,v),don=k=>m!==v&&(k==="R"||k==="L")?(k==="R"?"L":"R"):k,K=L=>L.map(don),yn=d=>krD(d,m,v),hata=r()<.5;
-    const T=[{tip:"izle",bas:[1,3],yon:0,cz:[2,"R",3],hd:[4,1],son_:1,kaya:[[1,0],[3,2]],q:"Gemi üç adımlı yönergeyi izliyor. Dönünce yerinde kalır. Varacağı kareye şamandıra koy.",hint:"Dönünce gemi yerinde kalır, yalnız burnu döner.",okSoz:"Paket yerine ulaştı!"},
-      {tip:"izle",bas:[4,1],yon:1,cz:[1,"L",1,"L",4],hd:[1,0],son_:3,kaya:[[3,2],[2,2]],q:"Yeni yönerge beş adımlı. Geminin duracağı kareye şamandıra koy.",hint:"Dön kartında gemi ilerlemez. Burnu, geminin kendi sağına ya da soluna döner.",okSoz:"İkinci paket de ulaştı!"},
+    const T=[{tip:"izle",bas:[1,3],yon:0,cz:[2,"R",3],hd:[4,1],son_:1,kaya:[[1,0],[3,2]],q:"Kartlara sırayla dokun, gemi gitsin. Son kartta gemi nereye varır? Oraya şamandıra koy.",hint:"Dönünce gemi yerinde kalır, yalnız burnu döner.",okSoz:"Paket yerine ulaştı!"},
+      {tip:"izle",bas:[4,1],yon:1,cz:[1,"L",1,"L",4],hd:[1,0],son_:3,kaya:[[3,2],[2,2]],q:"Yeni yönerge beş adımlı. Kartlara sırayla dokun. Son kartta gemi nereye varır? Oraya şamandıra koy.",hint:"Dön kartında gemi ilerlemez. Burnu, geminin kendi sağına ya da soluna döner.",okSoz:"İkinci paket de ulaştı!"},
       {tip:"duzelt",bas:[1,0],yon:3,cz:[1,"L",2,"L",3],hd:[3,2],son_:1,kaya:hata?[[5,3],[3,3]]:[[5,3],[4,1]],bz:hata?[2,1]:[4,2],q:"Bu yönergede bir adım yanlış yazılmış. Yanlış karta dokun, düzelt: gemi posta kutusuna varsın.",hint:"Baştan uygula. Hangi adımda gemi kutudan uzaklaşıyor?",okSoz:"Hatayı buldun, paket ulaştı!"},
       {tip:"yaz",bas:[3,2],yon:1,cz:[1,"L",2,"R",1],hd:[5,0],son_:1,kaya:[[5,1],[3,1]],q:"Son paketin yönergesini sen yaz. Gemi kayalara çarpmadan beş adımda posta kutusuna varsın.",hint:"Önce yolu gözünle çiz. İlk dönüş nerede olmalı?",okSoz:"Bütün paketler dağıtıldı!"}];
     const F=T.map((t,i)=>{const cz=K(t.cz),kart=cz.slice();if(t.bz)kart[t.bz[0]]=t.bz[1]===cz[t.bz[0]]?t.bz[1]+1:t.bz[1];return{tip:t.tip,bas:c(t.bas),yon:yn(t.yon),cz,kart,hd:c(t.hd),son_:yn(t.son_),kaya:t.kaya.map(c),q:t.q,hint:t.hint,okSoz:t.okSoz,t:"Yönerge izleme",a:"posta-"+i+"-"+cz.join("")+c(t.bas),ansTxt:cz.map(k=>YG.ad(k)).join(", "),celebMs:3000}});
@@ -380,8 +380,8 @@ const BY=Object.assign({},KR,{
     {const q=this.mer(f.hd),zp=ok?-Math.abs(Math.sin(z/8))*6*a:0;if(f.hres==="yuva"){sprG(x,"hr_coral",q.x-11,q.y+20,42,{renk:"pembe"});sprG(x,"hr_coral",q.x+14,q.y+21,32,{renk:"turuncu"})}else spr(x,f.hres,q.x+(ok?(S.yz||1)*20*yum(z/16):0),q.y+Math.sin(T/18)*2.4*a+zp,42)}
     let p=this.mer(f.bas),yuz=S.yz==null?((f.bas[0]>2)===!!(f.ark&&f.ark.length)?1:-1):S.yz;if(L){const A0=this.mer(L.a),B0=this.mer(L.b),v=L.carp?Math.min(yum(u),this.dis(L.b)?.15:.36):yum(u);p={x:A0.x+(B0.x-A0.x)*v,y:A0.y+(B0.y-A0.y)*v};if(L.d===1)yuz=1;if(L.d===3)yuz=-1;S.yz=yuz}
     if(ok&&f.hres!=="yuva")p.x-=yuz*20*yum(z/16);
-    (f.ark||[]).forEach((k,i)=>spr(x,k,p.x-yuz*(33+i*21),p.y+11-(i%2)*8+Math.sin(T/15+i)*2*a,24));
-    spr(x,"hr_fish",p.x,p.y+(an&&!an.bitti?0:Math.sin(T/17)*2.5*a)+(ok?-Math.abs(Math.sin(z/8+1))*5*a:0),45,{renk:"turuncu",flip:yuz>0,yon:"w",rot:an&&!an.bitti?Math.sin(T/3)*.06:0});if(al)spr(x,"e_26aa",p.x+yuz*24,p.y-12,20);
+    const ark=f.ark||[],AN=ark.length;ark.forEach((k,i)=>spr(x,k,p.x+(i-(AN-1)/2)*17,p.y+17+Math.sin(T/15+i)*1.2*a,17));
+    spr(x,"hr_fish",p.x,p.y-(AN?8:0)+(an&&!an.bitti?0:Math.sin(T/17)*(AN?1.6:2.5)*a)+(ok?-Math.abs(Math.sin(z/8+1))*5*a:0),AN?37:45,{renk:"turuncu",flip:yuz>0,yon:"w",rot:an&&!an.bitti?Math.sin(T/3)*.06:0});if(al)spr(x,"e_26aa",p.x+yuz*24,p.y-12,20);
     // yüzülen kareler sayılır: kartın sayısı kadar 1, 2, 3
     if(an&&!ok)for(let i=0;i<Math.min(an.P.L.length,Math.floor(s+.02));i++){const g=an.P.L[i];if(g.carp)continue;const q=this.mer(g.b);x.save();x.globalAlpha=.85;x.fillStyle="#fff";x.beginPath();x.arc(q.x-19,q.y-19,9,0,PI2);x.fill();x.restore();yaz(x,g.no,q.x-19,q.y-18,14,"#1f5fa8","900")}
     // yol kartları: ok, sayı, yön
@@ -398,7 +398,7 @@ OYUN.ypus1={sinif:1,spec:F=>Object.assign({},BY),
       I=["Balıktan başla. Yana kaç kare, sonra "+(v?"yukarı":"aşağı")+" kaç kare var?","Kaya hangi karede? Önce öbür yana git.","Yönün değiştiği yerde yeni ok başlar. Her parçayı ayrı say.","Önce inciye kadar say, sonra yuvaya kadar."];
     const F=T.map((t,i)=>{const cz=t.cz.map(q=>[dn(q[0]),q[1]]);return{bas:c(t.bas),cz,hd:c(t.hd),inci:t.inci?c(t.inci):null,dug:t.dug.map(dn),kaya:t.kaya.map(c),mk:t.mk,hres:i<3?A[i][0]:"yuva",ark:A.slice(0,i).map(q=>q[0]),q:Q[i],hint:I[i],t:"Yön ve konum",okSoz:i<3?A[i][3]+" bulduk, geliyor!":"İnci de yuvada, herkes evde!",yon_:"Oklara dokun, balığa yol çiz.",a:"balikyol-"+i+"-"+c(t.bas)+m+v,ansTxt:cz.map(q=>q[1]+" kare "+BY_AD[q[0]]).join(", "),celebMs:3000}});
     return F.concat([Object.assign(kopya(F[0]),{q:"Kareleri say, balığın yolunu çiz."})])}};
-GOREV.ypus1="Kareleri say, oklarla balığa yol çiz";ADLAR.ypus1=["Balığın Yolu","🐠"];
+GOREV.ypus1="Kareleri say, oklarla balığa yol çiz";ADLAR.ypus1=["Balığın Yolu","🐠"];ADLAR.veral=["Ver-Al Terazisi","⚖️"];
 // =====================================================================================
 // 6) KABUK SERGİSİ (dkatla, 1. sınıf 2 Ocak). KARAR: ayna ve simetri yok; kabuklar sağında, solunda, arasında, üstünde, altında, önünde yönergesiyle yerleştirilir (MAT.1.3.1, MAT.1.3.2).
 //    Sahil: kova, masa, sandık turdan tura eklenir. Her kartta bir kabuk rengi ve yeri yazar; çocuk kabuğa, sonra yerine dokunur ya da sürükler.
@@ -406,7 +406,7 @@ GOREV.ypus1="Kareleri say, oklarla balığa yol çiz";ADLAR.ypus1=["Balığın Y
 //    kartlar yanar ("Kartları yeniden oku"), kilit açılınca bütün kabuklar tepsiye döner.
 //    Yıl içindeki sıra: "Uzamsal İlişkiler" ve "Eş Nesneler" 1. temada (1. sınıf 1. kitap s. 12–37), Ocak'tan önce işlenir.
 // =====================================================================================
-const KS_R={sari:["sarı",46,"#a86f00"],mavi:["mavi",214,"#1f63b5"],kirmizi:["kırmızı",2,"#c2252f"],yesil:["yeşil",130,"#23813f"]},KS_C={};
+const KS_R={mor:["mor",282,"#7a2fb0"],mavi:["mavi",214,"#1f63b5"],kirmizi:["kırmızı",2,"#c2252f"],yesil:["yeşil",130,"#23813f"]},KS_C={};
 function kabukRes(ad){if(KS_C[ad])return KS_C[ad];const im=IM("hr_spiral_shell");if(!im)return null;try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const D=x.getImageData(0,0,c.width,c.height),d=D.data;for(let i=0;i<d.length;i+=4){if(d[i+3]<6)continue;const q=rgb2hsl(d[i],d[i+1],d[i+2]),v=hsl2rgb(KS_R[ad][1]/360,ad==="sari"?.88:.72,clamp(q[2]*(ad==="sari"?.78:.74)+.03,0,1));d[i]=v[0];d[i+1]=v[1];d[i+2]=v[2]}x.putImageData(D,0,0);return KS_C[ad]=c}catch(e){return im}}
 const SR={W:380,H:398,G:264,
   bg(x,W,H,t){let g=x.createLinearGradient(0,60,0,170);g.addColorStop(0,"#a8def8");g.addColorStop(1,"#e4f6ff");x.fillStyle=g;x.fillRect(0,0,W,H);g=x.createLinearGradient(0,140,0,206);g.addColorStop(0,"#3fa7d6");g.addColorStop(1,"#86d4ee");x.fillStyle=g;x.fillRect(0,142,W,68);const a=azHareket()?0:1;x.strokeStyle="rgba(255,255,255,.8)";x.lineWidth=2;for(let k=0;k<3;k++){x.beginPath();for(let i=0;i<=W;i+=10){const y=156+k*15+Math.sin(i/22+t/26*a+k)*2.6;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}
@@ -435,7 +435,7 @@ const SR={W:380,H:398,G:264,
     // yönerge kartları
     f.kb.forEach((k,i)=>{const b=this.kartB(f,i),R=KS_R[k.r],p=yan?.5+.5*Math.sin(T/8):0;kart(x,b,"",12,{bg:ok?"#e2f8ea":yan?"#fff0cc":"#fffdf5",line:ok?"#2f9e44":yan?"#f08a24":S.sec===i?"#7c5cff":"#c9b98a",lw:yan?2+2*p:S.sec===i?3.5:2});this.kabuk(x,k.r,b.x+20,b.y+21,27);if(yazW(x,k.yz,15,"900")<=b.w-46)yaz(x,k.yz,b.x+39,b.y+b.h/2+1,15,R[2],"900","left");else{const s=k.yz.split(" "),u=s.pop();yaz(x,s.join(" "),b.x+39,b.y+13,14,R[2],"900","left");yaz(x,u,b.x+39,b.y+29,14,R[2],"900","left")}});
     // Sol ve Sağ yazıları
-    yaz(x,"Sol",22,194,14,"#0d4a74","900");yaz(x,"Sağ",W-22,194,14,"#0d4a74","900");
+    yaz(x,"Sol",23,217,16,"#5b3a1a","900");yaz(x,"Sağ",W-23,217,16,"#5b3a1a","900");
     // eşyalar
     const gl=f.yeni?yum((T-S.gel)/34):1,yn=k=>f.yeni===k?(1-gl)*-60:0;
     if(E.masa!=null){x.save();x.translate(0,yn("masa"));this.masa(x,E.masa,G);x.restore()}
