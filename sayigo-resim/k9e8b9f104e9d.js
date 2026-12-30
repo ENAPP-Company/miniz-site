@@ -704,7 +704,7 @@ const AK={W:380,H:338,bg:denizBg,KY:[14,152],
       if(bad){x.save();x.fillStyle="rgba(255,160,60,.28)";x.strokeStyle="#ff7a1a";x.lineWidth=4;x.beginPath();x.roundRect(X-30,y-4,60,124,10);x.fill();x.stroke();x.restore()}
       spr(x,AK_R[i][0],X+Math.sin(S.t/25+i)*2*a,y+17-(ok&&S.ag[i]?Math.abs(Math.sin((z-i*5)/9))*4*a:0),50,{renk:AK_R[i][1]||undefined,flip:true,al,rot:Math.sin(S.t/17+i)*.05*a});
       x.save();x.globalAlpha=al;x.fillStyle="rgba(12,60,104,.6)";x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.6;x.beginPath();x.roundRect(X-20,y+38,40,82,9);x.fill();x.stroke();x.restore();
-      for(let q=0;q<v;q++){const ix=X+(q>4?9:-9),iy=y+49+(q%5)*15;spr(x,"e_26aa",ix,iy,15.5,{al});if(bad||(ok&&S.ag[i]))yaz(x,q+1,ix,iy+.5,13,bad?"#c2410c":"#1f7a55","900")}}
+      for(let q=0;q<v;q++){const ix=X+(q%2?9:-9),iy=y+49+Math.floor(q/2)*15;spr(x,"e_26aa",ix,iy,15.5,{al});if(bad||(ok&&S.ag[i]))yaz(x,q+1,ix,iy+.5,13,bad?"#c2410c":"#1f7a55","900")}}
     kabarcikCiz(x,S);
     serit0(x,W,H,{h:54,ow:52,soz:sozSec(S,ok,"Ağdaki balıklar tam doğru!",K&&!K.bitti?"İncileri tek tek sayıyorum…":"Balığa dokun: ağa çıkar ya da iner."),mood:ok?"wow":"happy",hop:z})}};
 OYUN.agla1={sinif:1,spec:F=>Object.assign({},AK),denet(f){const k=f.inci.filter((v,i)=>AK.uy(f,i)).length;return f.inci.some(v=>v<1||v>9)||new Set(f.inci).size!==6?"inci "+f.inci:k<2||k>4?"ağda "+k:null},uret(r){
@@ -713,7 +713,7 @@ OYUN.agla1={sinif:1,spec:F=>Object.assign({},AK),denet(f){const k=f.inci.filter(
     const F=[T({alt:5,sifir:1},"Okti inci topluyor. 5'ten çok incisi olan balıkları ağa al.","İncileri say. 5'ten sonra gelen sayılar hangileri?"),
       T({ust:4},"Ağ boşaldı. Şimdi 4'ten az incisi olan balıkları ağa al.","İncileri say. 4'ten önce gelen sayılar hangileri?"),
       T({alt:3,ust:8},"Bu kez incisi 3'ten çok ama 8'den az olan balıkları ağa al.","İki kurala da uymalı: önce 3'ten çok mu, sonra 8'den az mı?"),
-      T({inci:v4,kural:"cok3",yeni:y},"İki yeni balık geldi. En çok incisi olan üç balığı ağa al.","Önce en çok incili balığı bul, sonra kalanlara bak."),
+      T({inci:v4,kural:"cok3",yeni:y},"İki balığın incisi değişti. En çok incisi olan üç balığı ağa al.","Önce en çok incili balığı bul, sonra kalanlara bak."),
       T({alt:5,sifir:1},"5'ten çok incisi olan balıkları ağa al.","İncileri say.")];
     if(F.some(f=>OYUN.agla1.denet(f)))continue;const kum_=f=>f.inci.map((q,i)=>AK.uy(f,i)?1:0).join("");if(kum_(F[0])===kum_(F[1])||kum_(F[1])===kum_(F[2]))continue;const on=kum_(F[2]).split("").map((q,i)=>y.includes(i)?"0":q).join("");if(on===kum_(F[3]))continue;return F}
   throw new Error("agla1 üretilemedi")}};
