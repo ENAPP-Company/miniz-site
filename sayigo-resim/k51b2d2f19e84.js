@@ -215,7 +215,7 @@ function bbKur(sp,id){
     else if(soz){const d=D[soz.k],ust=N[soz.k].cy<132;if(n===3){const sol=d.x<W/2+4;balonOrta(x,sol?86:294,44,soz.m,ust?d.x-d.w*.42:d.x,ust?d.y-4:d.y-d.w*.3,150)}else balonOrta(x,W/2,132,soz.m,d.x+(d.x<W/2?12:-12),d.y+(ust?d.w*.24:-d.w*.24),190)}
     const uyari=!S.locked&&S.msg&&S.t-S.msg.t<150?S.msg.m:null;
     if(S.locked&&bitti&&ozet)tip(x,ozet,W/2,PH-34,W,14);
-    if(g1){if(A.H>BB_PH+20)oktiSerit(x,W,BB_PH,A.H-BB_PH,S.locked?"Oklar doğru!":uyari?uyari:S.zbBad?"Bir daha bak, yeniden dene!":"Karta, sonra balığa dokun.",{mood:S.locked?"wow":"happy",hop:S.locked?now-S.zbOk:0})}
+    if(g1){if(A.H>BB_PH+20)oktiSerit(x,W,BB_PH,A.H-BB_PH,S.locked?"Oklar doğru!":uyari?uyari:S.zbBad?"Bir daha bak, yeniden dene!":"Önce karta, sonra balığa dokun.",{mood:S.locked?"wow":"happy",hop:S.locked?now-S.zbOk:0})}
     else if(uyari)tip(x,uyari,W/2,16,W,13)});
   return true}
 YAMA.bbal2={s:[2],kur:bbKur,H:BB_PH2};
@@ -507,8 +507,9 @@ function scCoz(T){let c=0;const B=t=>t.k==="d"?[1,2,4,8,16,32,64]:t.k==="op"?[1,
 function scBoz(T,n0,ayni){const L=[],B=[1,2,4,8,16,32,64],ok=t=>SC_MD[t.m]!=null;T.forEach((a,i)=>{if(a.k!=="d"||i<n0)return;B.forEach(p=>{if(!(a.m&p))return;T.forEach((b,j)=>{if(b.k!=="d"||j<n0||(i===j)!==ayni)return;B.forEach(q=>{if(p===q||(i===j?a.m&~p:b.m)&q)return;const N=T.map(z=>Object.assign({},z));N[i].m&=~p;N[j].m|=q;if(!ok(N[i])||!ok(N[j]))return;const y=scYan(N),bas=(k)=>N[k].k==="d"&&N[k].m===63&&N[k+1]&&N[k+1].k==="d"&&(k===0||N[k-1].k!=="d");if(N.some((z,k)=>bas(k))||y[0]==null||y[0]===y[1]||scCoz(N)!==1)return;L.push(N)})})})});return L}
 VERI.scub2=F=>{const r=zbRas("scub2");for(let d=0;d<4000;d++){const a=zbRi(r,5,9),b=zbRi(r,11-a>2?11-a:3,9),c1=a+b,b2=zbRi(r,c1-9>3?c1-9:3,9),c2=c1-b2,b3=zbRi(r,Math.max(3,12-c2),9),c3=c2+b3,b4=zbRi(r,3,8),c4=c3-b4;if(c1>16||c2<3||c3<13||c3>18||c4<4||b===b3||b2===b4)continue;
     const P=[[a,1,b,c1,0,true],[c1,-1,b2,c2,2,true],[c2,1,b3,c3,1,false],[c3,-1,b4,c4,2,false]],B=P.map(q=>{const T=scTok(q[0],q[1],q[2],q[3]),L=scBoz(T,q[4],q[5]);return L.length?{T,z:L[zbRi(r,0,L.length-1)]}:null});if(B.some(z=>!z))continue;
-    const Q=["Okti kefelere eşit yük koyacak ama işlemi yanlış yazdı. Bir çubuğu taşı, teraziyi dengele.","Kefedeki "+c1+" yükten birazı alındı. İşlemi tek çubukla düzelt, terazi dengelensin.","Kefede "+c2+" yük var, üstüne yenisi geldi. Bir çubuğu taşı, işlem doğru olsun.","Kefedeki "+c3+" yükten yine alınacak. Bir çubukla işlemi düzelt, teraziyi dengele."],
-      I=["Çubuk aynı rakamın içinde yer değiştirecek. Önce iki yanı hesapla.","İlk sayı doğru. Çubuğu bir rakamın içinde boş yere kaydır.","Bir rakamdan çubuk al, öbür rakama koy.","İlk sayı doğru. Çubuğu bir rakamdan öbürüne taşı, iki yanı hesapla."];
+    /* 3. tur kolay: çubuk aynı rakamın içinde yer değiştirir (Sinan hoca, 30.12) */let k3=null;for(let q=9;q>2&&!k3;q--){const s=c2+q;if(q===c2||q===b||q===b2||s<11||s>18)continue;const T=scTok(c2,1,q,s),z=scBoz(T,1,true).find(z=>z.every(t=>t.k!=="d"||t.m!==63));if(z){k3=z;P[2]=[c2,1,q,s];B[2]={T,z}}}if(!k3)continue;
+    const Q=["Okti kefelere eşit yük koyacak ama işlemi yanlış yazdı. Bir çubuğu taşı, teraziyi dengele.","Bir çubuğun yerini değiştirerek işlemi düzelt.","Kefede "+c2+" yük var, üstüne yenisi geldi. Bir çubuğun yerini değiştir, işlem doğru olsun.",(()=>{const N=T=>{const R=[""];T.forEach(t=>{if(t.k==="d")R[R.length-1]+=SC_MD[t.m];else R.push("")});return R},n=N(B[3].z);return zbDen(+n[0])+" "+n[1]+" çıkarılmış, yanlışlıkla "+n[2]+" bulunmuş. İşlemdeki bir çubuğun yerini değiştirerek işlemi doğru hâle getir, terazi dengeye gelsin."})()],
+      I=["Çubuk aynı rakamın içinde yer değiştirecek. Önce iki yanı hesapla.","İlk sayı doğru. Çubuğu bir rakamın içinde boş yere kaydır.","İlk sayı doğru. Çubuk aynı rakamın içinde yer değiştirecek.","İlk sayı doğru. Çubuğu bir rakamdan öbürüne taşı, iki yanı hesapla."];
     zbTur(F,P.map((q,i)=>{const s=q[0]+(q[1]>0?" + ":" − ")+q[2]+" = "+q[3];return{toks:B[i].z,sol:B[i].T,solTxt:s,a:"cubuk-"+B[i].z.map(t=>t.m||0).join("."),t:q[1]>0?"Toplama (20)":"Çıkarma (20)",q:Q[i],hint:I[i],ansTxt:"Doğru işlem: "+s}}));return}
   throw new Error("scub2 turu yok")};
 
