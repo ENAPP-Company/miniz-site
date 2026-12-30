@@ -556,7 +556,7 @@ GOREV.kabarcik="Kabarcıkları sayma sırasıyla ipe diz, balığı kurtar";
 // 10) AHTAPOT AİLELERİ (aile1, 5 Ocak): konu ve oynanış aynı (yavruya, sonra kareye dokun; sayılar sırayla komşu karelerde).
 //    - kural soruda tam: sıradaki yavru yanda, altta ya da üstte; "çapraz olmaz" Okti'nin sözünde
 //    - Tamam'da yavrular 1'den başlayıp el ele tutuşur; kopan yerde iki yavru turuncu çerçeve alır, Okti hangi ikisinin komşu olmadığını söyler
-//    - turlar aynı aileyle sürer: tahta büyür (6 → 9 → 12 kare), eski yavruların bir kısmı yerinde kalır; 4. turda yavrular karışır, hazır yavru azalır
+//    - turlar 6, 6, 9, 9 kare (Barış abi, 30.12: 12 kare 1. sınıfı yoruyor); 3. tur 2. turun ailesini büyütür, sonda hazır yavru azalır
 //    - kurala uyan her diziliş kabul edilir
 // =====================================================================================
 const AI={W:380,H:340,bg:denizBg,cs:62,
@@ -572,8 +572,17 @@ const AI={W:380,H:340,bg:denizBg,cs:62,
     for(let c=0;c<f.R*f.C;c++){if(!hit(p,this.kare(f,c),2))continue;if(f.haz[c]!=null){soyle(S,"Bu yavru yerini biliyor, o kalsın.");return}
       if(S.sel!=null){const eski=S.at[c],b=this.tray(f,f.tok.indexOf(S.sel));S.P[S.sel]={x:b.x+b.w/2,y:b.y+25};S.at[c]=S.sel;S.sel=null;if(eski!=null)S.sel=eski;S.msg=null;mesajSil();ses("pop")}else if(S.at[c]!=null){S.sel=S.at[c];delete S.at[c];S.msg=null;ses("pop")}else soyle(S,"Önce aşağıdan bir yavruya dokun.");return}},
   // örnek (Barış abi): ilk turdan önce 1, 2, 3 el ele tutuşur. Dokununca geçilir
-  ORN:400,
-  ornek(x,S,A){const e=S.t-S.dm.t0,W=A.W,H=A.H,a=azHareket()?.35:1,s=66,X0=124,Y0=48,M=c=>({x:X0+(c%2)*s+s/2,y:Y0+Math.floor(c/2)*s+s/2}),al=clamp(e/18,0,1),g2=yum((e-84)/44),g3=yum((e-214)/44),yol=(p,q,u)=>({x:p.x+(q.x-p.x)*u,y:p.y+(q.y-p.y)*u}),b1=M(0),b2=yol({x:160,y:245},M(1),g2),b3=yol({x:220,y:245},M(3),g3),son=e>300;
+  ORN:640,
+  // yanlış örnek (Barış abi, 30.12): 2, 1'in çaprazına konur; eller yetişmez
+  ornekYan(x,S,A,e){const W=A.W,H=A.H,s=66,X0=124,Y0=48,M=c=>({x:X0+(c%2)*s+s/2,y:Y0+Math.floor(c/2)*s+s/2}),al=clamp(e/14,0,1),g=yum((e-62)/40),p1=M(0),h=M(3),p2={x:190+(h.x-190)*g,y:245+(h.y-245)*g},son=e>112,sal=son?Math.sin(e/3)*2:0;
+    x.save();x.globalAlpha=al;hap(x,son?"Çapraz olmaz":"Örnek",190,20,18,son?"#c2410c":"#7c5cff","#fff");x.fillStyle="#86d3ee";x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=2;x.beginPath();x.roundRect(X0-7,Y0-7,2*s+14,2*s+14,16);x.fill();x.stroke();
+    for(let c=0;c<4;c++){x.fillStyle=c===3&&e>42&&g<1?"rgba(255,255,255,.8)":"rgba(255,255,255,.36)";x.beginPath();x.roundRect(X0+(c%2)*s+2,Y0+Math.floor(c/2)*s+2,s-4,s-4,10);x.fill()}
+    if(g<1){x.fillStyle="rgba(10,40,75,.32)";x.beginPath();x.roundRect(150,217,80,56,14);x.fill()}
+    if(son){x.save();x.setLineDash([3,9]);x.lineCap="round";x.strokeStyle="#ff7a1a";x.lineWidth=5;x.beginPath();x.moveTo(p1.x,p1.y);x.lineTo(h.x,h.y);x.stroke();x.restore()}
+    this.yavru(x,1,p1.x-sal,p1.y,48,{});this.yavru(x,2,p2.x+sal,p2.y,48,{});if(e>26&&g<=0)halka(x,{x:166,y:220,w:48,h:50});
+    if(son){const q=clamp((e-112)/12,0,1),L=13*q,cx=X0+s,cy=Y0+s;x.save();x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,18*q,0,PI2);x.fill();x.strokeStyle="#e03131";x.lineWidth=6;x.lineCap="round";x.beginPath();x.moveTo(cx-L*.62,cy-L*.62);x.lineTo(cx+L*.62,cy+L*.62);x.moveTo(cx+L*.62,cy-L*.62);x.lineTo(cx-L*.62,cy+L*.62);x.stroke();x.restore()}
+    x.restore();kum(x,W,H-58,58);kabarcikCiz(x,S);serit0(x,W,H,{h:54,ow:52,soz:son?"1 ile 2 çapraz. El ele tutuşamazlar.":"Şimdi 2'yi 1'in çaprazına koyalım.",mood:"happy",hop:0})},
+  ornek(x,S,A){const e0=S.t-S.dm.t0;if(e0>=400){this.ornekYan(x,S,A,e0-400);if(e0>=this.ORN)S.dm=null;return}const e=e0,W=A.W,H=A.H,a=azHareket()?.35:1,s=66,X0=124,Y0=48,M=c=>({x:X0+(c%2)*s+s/2,y:Y0+Math.floor(c/2)*s+s/2}),al=clamp(e/18,0,1),g2=yum((e-84)/44),g3=yum((e-214)/44),yol=(p,q,u)=>({x:p.x+(q.x-p.x)*u,y:p.y+(q.y-p.y)*u}),b1=M(0),b2=yol({x:160,y:245},M(1),g2),b3=yol({x:220,y:245},M(3),g3),son=e>300;
     x.save();x.globalAlpha=al;hap(x,"Örnek",190,20,18,"#7c5cff","#fff");
     x.fillStyle="#86d3ee";x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=2;x.beginPath();x.roundRect(X0-7,Y0-7,2*s+14,2*s+14,16);x.fill();x.stroke();
     for(let c=0;c<4;c++){const h=(c===1&&e>62&&g2<1)||(c===3&&e>192&&g3<1);x.fillStyle=h?"rgba(255,255,255,.8)":"rgba(255,255,255,.36)";x.beginPath();x.roundRect(X0+(c%2)*s+2,Y0+Math.floor(c/2)*s+2,s-4,s-4,10);x.fill()}
@@ -603,12 +612,12 @@ const AI={W:380,H:340,bg:denizBg,cs:62,
 OYUN.aile1={sinif:1,spec:F=>Object.assign({},AI),denet(f){const n=f.R*f.C;return f.n!==n||f.tok.length+Object.keys(f.haz).length!==n||f.yol.length!==n||f.yol.some((c,i)=>i&&!AI.komsu(f,f.yol[i-1],c))?"yol bozuk":f.n>20?"sayı":null},uret(r){
   // 3×4 tahtada tek yol: ilk 6 kare 2×3'te, ilk 9 kare 3×3'te kalır (tahta büyürken yavrular yerini korur)
   const bul=(kur,ilk)=>{const yol=[],kul=new Set();let son=null;const git=c=>{if(son)return;yol.push(c);kul.add(c);if(yol.length===12)son=yol.slice();else{const R=Math.floor(c/4),K=c%4;karis(r,[[R-1,K],[R+1,K],[R,K-1],[R,K+1]]).forEach(q=>{if(q[0]<0||q[0]>2||q[1]<0||q[1]>3)return;const e=q[0]*4+q[1];if(kul.has(e)||(kur&&((yol.length<6&&(q[0]>1||q[1]>2))||(yol.length<9&&q[1]>2))))return;git(e)})}yol.pop();kul.delete(c)};for(const s of ilk){git(s);if(son)break}return son};
-  const Y=bul(true,karis(r,[0,1,2,4,5,6]));let Y4;for(let d=0;d<30;d++){Y4=bul(false,karis(r,[...Array(12).keys()]));if(Y4&&Y4.join()!==Y.join()&&Y4[0]!==Y[0])break}if(!Y||!Y4)throw new Error("aile yolu");
+  const alti=q=>q.slice(0,6).join(),yeni=(...E)=>{for(let d=0;d<80;d++){const q=bul(true,karis(r,[0,1,2,4,5,6]));if(q&&E.every(e=>alti(e)!==alti(q)&&e[0]!==q[0]))return q}throw new Error("aile yolu")},Y=yeni(),Y2=yeni(Y),Y4=yeni(Y,Y2);
   const T=(yol,n,R,C,haz,q,ip)=>{const yy=yol.slice(0,n).map(c=>Math.floor(c/4)*C+c%4),H={};haz.forEach(v=>H[yy[v-1]]=v);return{R,C,n,yol:yy,haz:H,tok:karis(r,[...Array(n).keys()].map(i=>i+1).filter(v=>!haz.includes(v))),a:"aile-"+n+"-"+yy.join("."),t:"Sayı sırası",q,hint:ip,ansTxt:"1'den "+ek(n,"e")+" bütün yavrular el ele",celebMs:3200}};
   return[Object.assign(T(Y,6,2,3,[1,5],"1'den 6'ya kadar bir sayı yolu oluştur. Her sayı, kendinden önceki sayının yanında, altında ya da üstünde olsun.","1'in yanına, altına ya da üstüne hangi sayı gelir?"),{ornek:1}),
-    T(Y,9,3,3,[1,3,7,9],"Üç kardeş daha geldi. 1'den 9'a kadar sayı yolunu tamamla.","Hazır duran iki yavrunun arasına hangi sayı girer?"),
-    T(Y,12,3,4,[1,5,7,9,11],"Aile 12 yavru oldu. 1'den 12'ye kadar sayı yolunu tamamla.","Hazır yavruların bir öncesini ve bir sonrasını bul."),
-    T(Y4,12,3,4,[1,5,9,11],"Yavruları 1'den 12'ye kadar sırayla yerleştir. Sıradaki sayı yanda, altta ya da üstte olsun.","5'ten geriye doğru da sayabilirsin: 4 nereye gelir?"),
+    T(Y2,6,2,3,[2,5],"Yavrular yer değiştirdi. 1'den 6'ya kadar sayı yolunu yeniden oluştur.","2'den önce hangi sayı gelir? O, 2'nin neresinde durabilir?"),
+    T(Y2,9,3,3,[1,3,7,9],"Üç kardeş daha geldi. 1'den 9'a kadar sayı yolunu tamamla.","Hazır duran iki yavrunun arasına hangi sayı girer?"),
+    T(Y4,9,3,3,[1,5,8],"Yavruları 1'den 9'a kadar sırayla yerleştir. Sıradaki sayı yanda, altta ya da üstte olsun.","5'ten geriye doğru da sayabilirsin: 4 nereye gelir?"),
     T(Y,6,2,3,[1,5],"1'den 6'ya kadar sayı yolunu oluştur. Sıradaki sayı yanda, altta ya da üstte olsun.","Çapraz kareler komşu sayılmaz.")]}};
 GOREV.aile1="Yavruları sayı sırasıyla yan yana ya da alt alta diz";
 /*aile1]*/
@@ -695,7 +704,7 @@ const AK={W:380,H:338,bg:denizBg,KY:[14,152],
       if(bad){x.save();x.fillStyle="rgba(255,160,60,.28)";x.strokeStyle="#ff7a1a";x.lineWidth=4;x.beginPath();x.roundRect(X-30,y-4,60,124,10);x.fill();x.stroke();x.restore()}
       spr(x,AK_R[i][0],X+Math.sin(S.t/25+i)*2*a,y+17-(ok&&S.ag[i]?Math.abs(Math.sin((z-i*5)/9))*4*a:0),50,{renk:AK_R[i][1]||undefined,flip:true,al,rot:Math.sin(S.t/17+i)*.05*a});
       x.save();x.globalAlpha=al;x.fillStyle="rgba(12,60,104,.6)";x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.6;x.beginPath();x.roundRect(X-20,y+38,40,82,9);x.fill();x.stroke();x.restore();
-      for(let q=0;q<v;q++){const ix=X+(q>4?9:-9),iy=y+49+(q%5)*15;spr(x,"e_26aa",ix,iy,15.5,{al});if(bad||(ok&&S.ag[i]))yaz(x,q+1,ix,iy+.5,13,bad?"#c2410c":"#1f7a55","900")}}
+      for(let q=0;q<v;q++){const ix=X+(q%2?9:-9),iy=y+49+Math.floor(q/2)*15;spr(x,"e_26aa",ix,iy,15.5,{al});if(bad||(ok&&S.ag[i]))yaz(x,q+1,ix,iy+.5,13,bad?"#c2410c":"#1f7a55","900")}}
     kabarcikCiz(x,S);
     serit0(x,W,H,{h:54,ow:52,soz:sozSec(S,ok,"Ağdaki balıklar tam doğru!",K&&!K.bitti?"İncileri tek tek sayıyorum…":"Balığa dokun: ağa çıkar ya da iner."),mood:ok?"wow":"happy",hop:z})}};
 OYUN.agla1={sinif:1,spec:F=>Object.assign({},AK),denet(f){const k=f.inci.filter((v,i)=>AK.uy(f,i)).length;return f.inci.some(v=>v<1||v>9)||new Set(f.inci).size!==6?"inci "+f.inci:k<2||k>4?"ağda "+k:null},uret(r){
