@@ -217,5 +217,5 @@ async function cocuk(s,id){const n=bekle(),r=await yk("ok_sinif_rapor",{p_sinif:
 
 /* ================= açılış ================= */
 function ac(){const h=location.hash,k=h.match(/^#kart=([0-9a-f]{40,90})$/i),c=h.match(/^#kod=([A-Za-z0-9]{6})$/);if(k){const o=S.ogr();return o?S.bosalt().then(()=>kartla(k[1])):kartla(k[1])}if(c&&!S.ogr()){history.replaceState(null,"",location.pathname);return kodSor(c[1].toUpperCase())}
- if(h==="#kapi")return kapi();if(S.ogr()){if(h)history.replaceState(null,"",location.pathname);return ogrAc()}if(S.oku(UY))return yetAc();kapi()}
+ if(h==="#kapi")return kapi();if(h==="#yetkili")return S.oku(UY)?yetAc():postaSor();if(h==="#ogrenci"&&!S.ogr()){history.replaceState(null,"",location.pathname);return kodSor()}if(S.ogr()){if(h)history.replaceState(null,"",location.pathname);return ogrAc()}if(S.oku(UY))return yetAc();kapi()}
 addEventListener("hashchange",()=>{if(/^#(kart|kod)=/.test(location.hash))ac()});addEventListener("pageshow",e=>{if(e.persisted&&S.ogr()&&!document.body.classList.contains("y"))ogrAc()});ac()})();
