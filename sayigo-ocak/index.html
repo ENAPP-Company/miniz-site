@@ -10930,7 +10930,7 @@ A("isik@1@10",{konu:"Bir fazlası, iki fazlası"});
     store.homeDone=store.homeDone||{};store.gozlem=store.gozlem||{};const key=game.date+":"+gid;const done=!!store.homeDone[key];const gz=store.gozlem[game.date]||"";const x=kd(h,hid);
     const SINAN_BEKLEYEN=["bbal2","bbal3","bbal4"];const who=HOME[hid].yeni===2||SINAN_BEKLEYEN.includes(gid)&&HOME[hid].t==="Büyük Balık Küçüğü Yer"?`<b>Evde birlikte matematik</b><small>Sayıgo ekibi</small>`:U.onayli?`<b><i>${U.ad.replace(/^((?:Prof\.|Doç\.|Dr\.|\s)+).*$/,"$1").trim()}</i>${U.ad.replace(/^((?:Prof\.|Doç\.|Dr\.|\s)+)/,"")}<em>öneriyor</em></b><small>Evde birlikte matematik</small>`:`<b>Uzman önerisi · Evde birlikte</b><small>Sayıgo eğitim ekibi</small>`;
     box.innerHTML=`<div class="uz-card"><div class="uz-hd"><span class="av">🎓</span><div>${who}</div></div><div class="uz-bd">
-      <h3>${h.t}</h3><div class="uz-meta"><span>📘 ${h.konu}</span><span>👨‍👧 Veli + çocuk · 5–10 dk</span></div>
+      <h3>${h.t}</h3><div class="uz-meta"><span>📘 ${h.konu}</span><span>👨‍👧 Veli + çocuk, 5–10 dk</span></div>
       <div class="uz-box"><b class="l">🧺 MALZEME</b>${h.mat}</div>
       ${window.homeVis?homeVis(hid):""}
       <ol>${h.s.map(s=>`<li>${s}</li>`).join("")}</ol>
@@ -75621,7 +75621,7 @@ const KS={W:380,H:378,P:{x:12,y:42,w:356,h:204},Y:256,
     if(q.k)return q.j?`Bütün balıklar ${q.j} kovaya eşit paylaşılacak. Bir kovada kaç olur?`:m?`Sepetlerden ${m} balık mağaraya girecek. Kaç balık kalır?`:`${q.k} sepet var. Her sepette ${q.m} balık var. Hepsi kaç balık?`;
     if(q.j&&m)return`${m} balık mağaraya girecek. Kalanları ${q.j} kovaya eşit paylaştır.`;if(q.j)return`${q.j} kovaya eşit paylaştır. Bir kovada kaç balık olur?`;return`${m} balık mağaraya girecek. Dışarıda kaç kalır?`},
   down(p,S,A){const f=S.f;if(S.locked||S.yan&&S.yan.bek)return;this.don(S);
-    for(const d of[-1,1])if(hit(p,this.ok(d),4)){const i=S.sel;if(!this.acik(S,i)){soyle(S,f.ip[i].hazir?"Bu sayı önceki kilitten geldi, değişmez.":"Bu sayı doğru, yerine oturdu.");return}const v=S.v[i]+d;if(v<0||v>9)return;S.v[i]=v;S.msg=null;ses("pop");mesajSil();return}
+    for(const d of[-1,1])if(hit(p,this.ok(d),4)){const i=S.sel;if(!this.acik(S,i)){soyle(S,f.ip[i].hazir?"Bu sayı önceki kilitten geldi, değişmez.":"Bu sayı doğru, yerine oturdu.");return}const v=(S.v[i]+d+10)%10;S.v[i]=v;S.msg=null;ses("pop");mesajSil();return}
     for(let i=0;i<f.ip.length;i++)if(hit(p,this.cark(f,i),3)){if(S.sel!==i){S.sel=i;S.selT=S.t}S.msg=null;ses("pop");return}},
   // balık sırası: n balık, sıra başına en çok cols
   dizi(x,n,cols,X,Y,w,h,T,a,o){o=o||{};const rows=Math.ceil(n/cols),ara5=cols===10&&n>5?9:0,pw=Math.min(o.mx||46,(w-ara5)/Math.min(cols,Math.max(n,1))),ph=Math.min(o.mx||40,h/rows,pw*1.05),ox=X+(w-ara5-Math.min(n,cols)*pw)/2+pw/2,oy=Y+(h-rows*ph)/2+ph/2,s=Math.min(pw*.94,ph*1.35),L=[];
