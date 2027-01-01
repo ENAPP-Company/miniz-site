@@ -40,6 +40,21 @@ document.addEventListener("click",e=>{if(SY.hazir||!e.isTrusted||(ek&&ek.contain
 SY.bozuk=()=>{SY.kopuk=true;const a=document.getElementById("sy-acilis");if(a){a.querySelector("b").textContent="İnternet bağlantısı koptu";a.querySelector(".c").style.display="none";const d=a.querySelector("button");d.style.display="inline-block";d.onclick=()=>location.reload()}};
 addEventListener("DOMContentLoaded",()=>{if(SY.kopuk){SY.bozuk();return}const a=document.getElementById("sy-acilis");if(a)a.remove();hepsi()});
 })();
+/* yeni sürüm çıkınca açık kalan sayfa kendini yeniler (01.01.2027): oyunun ortasında asla; ana ekranda ve boştayken. İnceleme sayfasında gün değişince ya da uzun aradan dönünce. Bir sürüm için tek deneme. */
+(function(){const SURUM="240a139cfcc0";if(!/^[0-9a-f]{12}$/.test(SURUM)||/[?&](oyun|ornek)/.test(location.search))return;
+let yeni="",gizli=0,son=Date.now(),dok=Date.now(),gun=null,uzun=false;
+const gor=id=>{const e=document.getElementById(id);return!!e&&!e.hidden},inc=()=>!!document.getElementById("ocakbar"),
+ ogun=()=>{try{const q=JSON.parse(sessionStorage.getItem("ocakliste")||"{}");return q.g+"|"+q.d}catch(e){return""}},
+ bak=()=>{son=Date.now();fetch("surum.txt?"+son,{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(!/^[0-9a-f]{12}$/.test(t)||t===SURUM){yeni="";return}if(yeni!==t){yeni=t;gun=ogun()}dene()}).catch(()=>{})},
+ acik=()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2),h=document.getElementById("screen-home");return!!(e&&h&&(h.contains(e)||e===document.body||e===document.documentElement))},
+ uygun=()=>{const a=document.activeElement;if(document.hidden||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return false;
+  if(inc())return uzun||ogun()!==gun;
+  return gor("screen-home")&&!gor("screen-play")&&!gor("screen-done")&&gor("tab-bugun")&&acik()&&Date.now()-dok>3000},
+ dene=()=>{if(!yeni||!uygun())return;try{if(sessionStorage.getItem("sysurum")===yeni){yeni="";return}sessionStorage.setItem("sysurum",yeni)}catch(e){yeni="";return}location.reload()};
+["pointerdown","keydown"].forEach(k=>addEventListener(k,()=>{dok=Date.now();uzun=false},true));
+document.addEventListener("visibilitychange",()=>{if(document.hidden){gizli=Date.now();return}const d=gizli?Date.now()-gizli:0;gizli=0;if(d>=3e5)uzun=true;if(d>=2e4)bak()});
+addEventListener("pageshow",e=>{if(e.persisted){uzun=true;bak()}});
+setInterval(()=>{if(document.hidden)return;if(Date.now()-son>6e5)bak();else dene()},1000);SY.surumBak=bak})();
 </script><link rel="preload" as="script" href="../sayigo-resim/rdebfcc242394.js"><link rel="preload" as="script" href="../sayigo-resim/kb3a0796a7103.js">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sayıgo · Okti ile her gün bir matematik oyunu (ses denemesi: elevenlabs.io)</title>
