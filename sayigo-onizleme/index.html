@@ -70307,19 +70307,19 @@ function dhGun23(sinif){return function(r){const k=sinif===2?1:10,ad=DH_AD[sinif
       dhTur(sinif,"cikar",T3,b4,{t:sinif===2?"Onluk bozarak çıkarma":"Yüzlük bozarak çıkarma",devam:1,q:dz(S.cikar[1](b4)),hint:ipC}),
       dhTur(sinif,"topla",ya,yb,{t:"Eldeli toplama",q:dz(S.topla[2]),hint:ipT})]}
   throw new Error("dh üretilemedi")}}
-function dhGun4(r){for(let dnm=0;dnm<600;dnm++){const a1=ri(r,1,2)*10+ri(r,2,4),k1=3,a2=ri(r,2,4)*10+ri(r,5,9),k2=3,T2=a2*k2;
-    const ds=[2,4,5,6,7,8,9].filter(d=>T2%d===0&&T2/d>=11&&T2/d<=99);if(!ds.length)continue;const d3=sec(r,ds);const q4=ri(r,13,29),d4=ri(r,4,8),T4=q4*d4;if(T4<=T2||T4>T2+70||q4%10===0)continue;const a5=ri(r,3,4)*10+ri(r,6,9);
+function dhGun4(r){for(let dnm=0;dnm<600;dnm++){const a1=ri(r,1,2)*10+ri(r,2,4),k1=3,a2=ri(r,2,4)*10+ri(r,5,9),k2=3,T2=10*ri(r,9,16);
+    const ds=[2,4,5,6,7,8,9].filter(d=>d>=3&&T2%d===0&&T2/d>=20&&T2/d%10===0);if(!ds.length)continue;const d3=sec(r,ds);const q4=10*ri(r,2,5),d4=ri(r,4,8),T4=q4*d4;if(T4<=T2||T4>T2+120||q4===T2/d3||d4===d3)continue;const a5=ri(r,3,4)*10+ri(r,6,9);
     return[dhTur(4,"carp",a1,k1,{t:"Çarpma",q:`Kaptan ${k1} kese buldu, her birinde ${a1} altın var. Toplam kaç altın var? Sandığa o kadar yuva koy.`,hint:"Önce desteleri, sonra tek altınları say. 10 tek bir deste eder."}),
       dhTur(4,"carp",a2,k2,{t:"Eldeli çarpma",q:`Kaptan her keseye altın ekledi. Şimdi ${k2} kesenin her birinde ${a2} altın var. Toplam kaç altın var? O kadar yuva koy.`,hint:"Tek altınlar 10'u geçince deste yap. 10 deste bir tabla eder."}),
-      dhTur(4,"bol",T2,d3,{t:"Bölme",devam:1,q:`Kesedeki ${T2} altın ${d3} torbaya eşit paylaştırılacak. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Bir torbadaki altını torba sayısıyla çarp: kesedeki sayıyı vermeli."}),
-      dhTur(4,"bol",T4,d4,{t:"Bölme",q:`Keseye ${T4-T2} altın daha geldi, ${T4} oldu. ${d4} torbaya eşit paylaştır. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Önce onlukları paylaştır, artanı bozup tek altınlarla paylaştır."}),
+      dhTur(4,"bol",T2,d3,{t:"Bölme",q:`Kesedeki ${T2} altın ${d3} torbaya eşit paylaştırılacak. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Bir torbadaki altını torba sayısıyla çarp: kesedeki sayıyı vermeli."}),
+      dhTur(4,"bol",T4,d4,{t:"Bölme",q:`Keseye ${T4-T2} altın daha geldi, ${T4} oldu. ${d4} torbaya eşit paylaştır. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Kaç deste altın var? Desteleri torbalara paylaştır."}),
       dhTur(4,"carp",a5,3,{t:"Eldeli çarpma",q:`Kaptan 3 kese daha buldu, her birinde ${a5} altın var. Toplam kadar yuva koy.`,hint:"Tek altınlar 10'u geçince deste yap. 10 deste bir tabla eder."})]}
   throw new Error("dh4 üretilemedi")}
 const dhSpec=F=>Object.assign({},DH,{H:Math.max.apply(null,[300].concat(F.filter(f=>f&&f.mod).map(f=>DH.gerek(f)))),bg:denizBg});
 OYUN.dhata={sinif:2,uret:dhGun23(2),spec:dhSpec};OYUN.dhata3={sinif:3,uret:dhGun23(3),spec:dhSpec};OYUN.dhata4={sinif:4,uret:dhGun4,spec:dhSpec};
 try{HOME.dhata={t:"Altın Sandığı",konu:"100'e kadar toplama ve çıkarma, onluk ve birlik",mat:"Fasulye ya da düğme, 10'luk gruplar için lastik ya da küçük kaplar",s:["İki avuç fasulye sayın; onarlı gruplar yapın, artanları tek bırakın.","İki grubu birleştirin: tekler 10 olunca yeni bir onluk yapın.","Sonra birkaçını geri alın; yetmezse bir onluğu bozun."],q:"12 tek fasulyeyi nasıl daha kolay sayarız?"};
   HOME.dhata3={t:"Altın Sandığı",konu:"Üç basamaklı toplama ve çıkarma",mat:"Kâğıttan yüzlük kareler, onluk şeritler, birlik kareler",s:["İki sayıyı yüzlük, onluk, birlik kâğıtlarıyla kurun.","Birleştirin: 10 birlik bir onluk, 10 onluk bir yüzlük eder.","Sonra bir sayı çıkarın; yetmeyen basamak için büyüğünü bozun."],q:"10 onluk neden bir yüzlükle aynıdır?"};
-  HOME.dhata4={t:"Eşit Torbalar",konu:"Çarpma ve bölme",mat:"Fasulye, birkaç küçük kap",s:["3 kaba 24'er fasulye koyun, toplamı onluk gruplarla sayın.","Sonra hepsini 4 kaba eşit paylaştırın.","Bir kaptakini kap sayısıyla çarpıp kontrol edin."],q:"Bölmeyi çarpmayla nasıl kontrol ederiz?"};
+  HOME.dhata4={t:"Eşit Torbalar",konu:"Çarpma ve bölme",mat:"Fasulye, birkaç küçük kap",s:["4 kaba 15'er fasulye koyun, toplamı onluk gruplarla sayın.","Sonra hepsini 3 kaba eşit paylaştırın.","Bir kaptakini kap sayısıyla çarpıp kontrol edin."],q:"Bölmeyi çarpmayla nasıl kontrol ederiz?"};
   G.dhata.task="Altınları say, o kadar yuva koy, sandığı tekneye çıkar";G.dhata3.task=G.dhata.task;G.dhata4.task="Altınları say, paylaştır, sandığı hazırla"}catch(e){zbErr("dh home",e)}
 
 // =====================================================================================
@@ -71051,9 +71051,10 @@ function bbGun(g){return function(r){
   let yeni;for(let d=0;d<200;d++){const k=sec(r,s4),fark=(g===3?10:100)*ri(r,1,3)*(r()<.5?1:-1)+ri(r,-4,4);yeni=k+fark;if(yeni>B&&yeni<10*B&&Math.floor(yeni/B)===Math.floor(k/B)&&!s4.includes(yeni))break;yeni=null}
   if(yeni==null)yeni=s4[0]+1;
   // 3) dört işlem kartı 4) bir işlem daha
-  const islem=()=>{if(g===3){const u=ri(r,2,5),c=sec(r,[3,4,5,6,7,8,9,10]);return{v:u*c,t:u+" × "+c,soz:u+" sıra "+c,sira:u,kol:c}}const b=ri(r,2,9),q=ri(r,11,40);return{v:q,t:(b*q)+" ÷ "+b,soz:(b*q)+", "+b+" ağa",top:b*q,ag:b}};
+  const islem=()=>{if(g===3){const u=ri(r,2,5),c=sec(r,[3,4,5,6,7,8,9,10]);return{v:u*c,t:u+" × "+c,soz:u+" sıra "+c,sira:u,kol:c}}const b=ri(r,3,8),q=10*ri(r,2,7);return{v:q,t:(b*q)+" ÷ "+b,soz:(b*q)+", "+b+" ağa",top:b*q,ag:b}};
   const farkli=(n,var_)=>{const L=var_?var_.slice():[];for(let d=0;L.length<n&&d<400;d++){const c=islem();if(!L.some(z=>z.v===c.v||z.t===c.t))L.push(c)}return L};
-  const i4=farkli(4),i5=farkli(5,i4),y5=farkli(5);
+  let i4,i5,y5;/* sıra, kartlardaki büyük sayılardan okunmasın: toplamın sırası bölümün sırasıyla aynı çıkmaz */
+  for(let d=0;d<200;d++){i4=farkli(4);i5=farkli(5,i4);y5=farkli(5);if(g===3)break;const ay=(L,k)=>L.slice().sort((a,b)=>a.v-b.v).every((c,i,A)=>!i||k(A[i-1])<=k(c));if(i5.length===5&&[i4,i5].every(L=>!ay(L,c=>c.top)&&!ay(L,c=>c.ag)&&!ay(L,c=>-c.ag)&&new Set(L.map(c=>c.top)).size===L.length&&new Set(L.map(c=>c.ag)).size>2))break}
   const ad=g===3?"Çarpımları sıralama":"Bölümleri sıralama";
   return[bbTur(r,s4.map(bbSayi),1,{t:"Sayı sıralama",q:"Büyük sayılı balık, küçük sayılı balığı yer. Okların yönüne dikkat ederek sayıları balıklara yerleştir.",hint:"Ok, büyük sayıdan küçük sayıya gider."}),
     bbTur(r,s4.concat(yeni).map(bbSayi),1,{t:"Yakın sayılar",q:"Bir balık daha geldi, oklar değişti. Kartları yeniden yerleştir: her ok büyükten küçüğe gitsin.",hint:(g===3?"Yüzlükleri":"Binlikleri")+" aynı olan iki sayıda sonraki basamağa bak."}),
@@ -71123,7 +71124,7 @@ function msGun(g){return function(r){
       msTur({tip:"n",k:k2,T:n3*k2,t:"Kaç grup",q:"Bir istiridyedeki inci sayısı altında yazıyor. Bu tepsiyi tam doldurmak için kaç istiridye gerekir?",hint:"Her istiridye "+k2+" göz doldurur. "+ek(k2,"er")+" sayarak tepsinin sonuna var."}),
       msTur({tip:"k",n:n4,T:n4*k4,t:"Verilmeyen çarpan",q:"Yeni istiridyeler geldi, hepsi birbirinin aynı. Tepsinin tam dolması için her birinde kaç inci olmalı?",hint:"Gözleri istiridye sayısına böl."}),
       msTur({tip:"n",k:k5,T:n5*k5,t:"Kaç grup",q:"Her istiridyede kaç inci olduğu üstünde yazıyor. Tepsiyi doldurmak için kaç istiridye açılmalı?",hint:"Her istiridye "+k5+" göz doldurur."})]}
-  const k1=ri(r,10,12),c1=ri(r,8,15),k2=ri(r,12,15),c2=ri(r,6,14);let n3=ri(r,5,6),c3=ri(r,4,12);while(n3*k2+c3>100)c3--;if(c3<2){n3=5;c3=ri(r,4,12);while(n3*k2+c3>100)c3--}let k4=ri(r,11,14);if(c3===k2)c3--;if(k4===k2)k4=k4===14?11:k4+1;const c4=ri(r,5,100-6*k4>16?16:Math.max(5,100-6*k4)),k5=ri(r,10,13),c5=ri(r,7,13);
+  const k1=ri(r,7,8),c1=ri(r,8,15),k2=ri(r,6,9),c2=ri(r,6,14);let n3=ri(r,5,6),c3=ri(r,4,12);while(n3*k2+c3>100)c3--;if(c3<2){n3=5;c3=ri(r,4,12);while(n3*k2+c3>100)c3--}let k4=ri(r,6,7);if(c3===k2)c3--;if(k4===k2)k4=13-k4;const c4=ri(r,5,50-6*k4),k5=ri(r,6,9),c5=ri(r,7,13);
   return[msTur({tip:"k",on:1,n:3,c:c1,T:3*k1+c1,t:"İki adımlı eşitlik",q:"Tepside hazır inciler var. İstiridyeler aynı sayıda inciyle tepsiyi tam dolduracak. Birinde kaç inci saklı?",hint:"Hazır incilerin yanında kaç göz boş kalıyor?"}),
     msTur({tip:"k",on:1,n:4,c:c2,T:4*k2+c2,t:"İki adımlı eşitlik",q:"Yeni tepside de hazır inciler duruyor. Kalan gözleri istiridyeler tam dolduracak. Birinde kaç inci saklı?",hint:"Boş göz sayısını bul, sonra istiridye sayısına böl."}),
     msTur({tip:"n",on:1,k:k2,c:c3,T:n3*k2+c3,t:"Kaç grup",q:"Bir istiridyedeki inci sayısı altında yazıyor. Hazır incilerin yanına kaç istiridye açılırsa tepsi tam dolar?",hint:"Hazır incileri çıkar. Kalan gözlerde kaç tane "+k2+" var?"}),
@@ -71298,10 +71299,10 @@ function tdZincir(r,g){const hi=g===3?99:600,KS=[2,3,4,5,10];
       else{const m=sec(r,KS);if(v%m===0&&v/m>=2&&m<v)return{v:v/m,op:{k,n:m}}}}return null};
   const PLAN=g===3?[[["+"],["−"]],[["×","+"],["×","−"]],[["−","÷"],["+","÷"],["÷","+"]],[["÷","+"],["×","−"],["−","×"]]]
     :[[["×"],["÷"]],[["×","−"],["÷","+"],["×","+"]],[["+","÷"],["−","×"],["÷","−"]],[["÷","+","×"],["×","−","÷"],["+","÷","−"]]];
-  for(let dnm=0;dnm<400;dnm++){let v=g===3?5*ri(r,3,12):10*ri(r,2,30);const T=[];let iyi=true;
+  for(let dnm=0;dnm<(g===3?400:20000);dnm++){let v=g===3?5*ri(r,3,12):10*ri(r,2,30);const T=[];let iyi=true;
     for(let i=3;i>=0&&iyi;i--){const kalip=sec(r,PLAN[i]),bas=v,ops=[],yol=[v];for(const k of kalip){const q=uygula(v,k);if(!q){iyi=false;break}v=q.v;ops.push(q.op);yol.push(v)}if(iyi)T[i]={bas,ops,son:v,yol}}
     if(!iyi)continue;const hep=[].concat.apply([],T.map(t=>t.yol));if(new Set(T.map(t=>t.bas)).size<4||T.some(t=>t.bas===t.son)||Math.min.apply(null,hep)<2)continue;
-    if(g===4&&Math.max.apply(null,hep)<120)continue;return T}
+    if(g===4&&(Math.max.apply(null,hep)<120||hep.some(v=>v>9&&v%10)||T.some(t=>t.ops.some((q,j)=>q.k==="×"&&t.yol[j]>90))))continue;return T}
   return null}
 function tdTur(g,t,o){const ters={"+":"−","−":"+","×":"÷","÷":"×"},geri=[];let c=t.son;for(let j=t.ops.length-1;j>=0;j--){const q=t.ops[j],p=t.yol[j];geri.push(c+" "+ters[q.k]+" "+q.n+" = "+p);c=p}
   return Object.assign({ops:t.ops.map(q=>({k:q.k,n:q.n,t:q.k+" "+q.n})),bas:t.bas,son:t.son,dig:g===3?2:3,maks:Math.max.apply(null,t.yol),geri,a:"tdal-"+t.bas+"-"+t.ops.map(q=>q.k+q.n).join(""),ansTxt:"Geriye: "+geri.join(", "),celebMs:2600},o)}
@@ -71457,7 +71458,7 @@ function isGun(g){return function(r){const T=(o,q,t,hint)=>{const f=Object.assig
       T({ne:"tahta",n:n3,per:2,cember:1,R0:54},"Şimdi yuvarlak havuzun çevresi tahtayla kapanacak. Kaç tahta hazırlamalısın?","Çemberde aralık","Çemberde uç yok: aralık sayısı direk sayısına eşit."),
       T({ne:"tahta",n:n4,per:3,cember:1,R0:80},"Büyük havuzda daha çok direk var. Tabelaya bak, tahtaları hazırla.","Çemberde aralık","Bir direkten başla, çevreyi dolaş. Kaç aralık geçtin?"),
       T({ne:"tahta",n:7,per:3},"Aralıkları say, tabeladaki kadar tahta çak. Kaç tahta gerekir?","Direk ve aralık","Aralık sayısı direkten bir eksik.")]}
-  const d1=sec(r,[4,5]),a1=ri(r,5,7),a2=a1+ri(r,3,4),d3=sec(r,[3,4]),n3=ri(r,10,12),d4=sec(r,[6,8]),n4=ri(r,7,9);
+  const d1=sec(r,[4,5]),a1=ri(r,5,6),a2=a1+ri(r,3,4),d3=sec(r,[3,4]),n3=10,d4=sec(r,[6,8]),n4=ri(r,7,9);
   return[T({ne:"direk",n:a1+1,d:d1,L:a1*d1,x1:34+312*a1/a2},"İskelenin iki ucuna da direk dikilecek. Direklerin arası "+d1+" metre olacak. Kaç direk hazırlamalısın?","Metreyle direk","Önce aralık sayısını bul. İki uçta da direk var."),
     T({ne:"direk",n:a2+1,d:d1,L:a2*d1},"İskele uzatıldı, aralık aynı kaldı. Baştan sona kaç direk gerekir?","Metreyle direk","İki uçta da direk var. Direk mi çok, aralık mı?"),
     T({ne:"direk",n:n3,d:d3,L:n3*d3,cember:1,R0:54},"Yuvarlak havuzun çevresine eşit aralıkla direk dikilecek. Kaç direk gerekir?","Çemberde direk","Çemberde uç yok: direk sayısı aralık sayısına eşit."),
@@ -74458,7 +74459,7 @@ function esTur(sol,sag,kova,tasi,D,o){return Object.assign({sol,sag,kova,tasi,D,
 OYUN.esit={sinif:4,uret(r){
     const p1=sec(r,[[8,9],[7,9],[8,8]]),v1=p1[0]*p1[1],D1=ri(r,11,16),s1=v1-D1,c1=ri(r,18,s1-18);
     const p2=sec(r,[[6,8],[7,6],[5,9],[5,8],[4,9],[6,6],[5,7]].filter(q=>Math.abs(v1-q[0]*q[1]-D1)>=5)),v2=p2[0]*p2[1],D2=v1-v2,p3=sec(r,[[4,9],[5,6],[4,8],[6,6],[5,7],[3,9],[5,5],[3,7]].filter(q=>(v1-q[0]*q[1])%2===0&&v1-q[0]*q[1]>=20)),v3=p3[0]*p3[1],D3=(v1-v3)/2,son3=v1-D3;
-    let b4=2,q4=0;for(let k=0;k<400;k++){b4=ri(r,2,4);q4=ri(r,14,son3-18);if((son3-q4)%2===0&&(son3-q4)/2>=9&&(son3-q4)/2!==D3)break}const D4=(son3-q4)/2;
+    let b4=2,q4=0;for(let k=0;k<400;k++){b4=ri(r,3,6);q4=son3%2?ri(r,3,4)*2+1:10*ri(r,1,2);if((son3-q4)%2===0&&(son3-q4)/2>=9&&(son3-q4)/2!==D3)break}const D4=(son3-q4)/2;
     const k1=esKova(r,D1,5,2,[]),k2=esKova(r,D2,5,2,[]),k3=esKova(r,D3,5,2,[]),k4=esKova(r,D4,5,2,[]),tam=(K,D)=>{for(let m=1;m<32;m++){let s=0;const L=[];K.forEach((v,i)=>{if(m>>i&1){s+=v;L.push(v)}});if(s===D)return L}return[D]};
     const L1=tam(k1,D1),L2=tam(k2,D2),L3=tam(k3,D3),L4=tam(k4,D4),t1=p1.join(" × "),e1=(s1-c1)+" + "+c1;
     return[esTur({t:t1,v:v1},{t:e1,v:s1},k1,0,D1,{t:"Eşitliği sağlama",q:"Oyuncak gemi, iki havuzun suyu eşitse geçer. Sağ havuza dökülecek kovaları seç, suları eşitle.",hint:"İki tarafı ayrı ayrı hesapla, aradaki farkı kovalarla tamamla.",ozet:t1+" = "+e1+" + "+L1.join(" + "),ansTxt:"İki taraf da "+v1+" oldu"}),
@@ -100244,11 +100245,11 @@ S(4,1,"bir çokluğun kesri",[
 {t:"Bir inci sayısı ve kesir seç. Arkadaşın sonucu bulsun.",k:"kur",den:"?/? → ?",et:"Kaç incinin:",b:"İnci sayısı paydaya artmadan bölünmeli. Bölünmüyorsa sayıyı değiştirsin."}],{h:[160,144,242,144,112]});
 S(4,2,"çarpma ve bölme",[
 {t:"Bir gruptaki blokları say. Dört grubun hepsi kaç eder?",k:"resim",ciz:R=>{const w=R.w*.68/4;let s="";for(let i=0;i<4;i++)s+=kut(R.x+w*(i+.5),R.y+R.h/2,w-8,R.h-6,{f:"#fffdf6",k:1.6})+Z.paket({x:R.x+w*i+8,y:R.y+6,w:w-16,h:R.h-12},[1,2,6]);return s+Y("Bir grup:",R.x+R.w*.7,R.y+R.h*.25,16,{a:"start"})+B(R.x+R.w-38,R.y+R.h*.25,66)+Y("Dört grup:",R.x+R.w*.7,R.y+R.h*.72,16,{a:"start"})+B(R.x+R.w-38,R.y+R.h*.72,66)},cev:"Bir grup 126, dört grup 504",b:"Büyük kare 100, çubuk 10 eder. 4 × 126'yı 400 + 80 + 24 diye toplayabilir."},
-{t:"İşlemleri yap, sonuçları kutulara yaz.",k:"islem",C:2,kw:64,L:["3 × 138 = ?","24 × 16 = ?","176 ÷ 8 = ?","345 ÷ 15 = ?"],b:"İşlemleri arka yüze alt alta yazsın. Bölmeleri çarparak sağlasın: 15 × 23."},
-{t:"Her işlemi sonucuna çizgiyle bağla.",k:"esle",w:108,sol:["36 × 12","45 × 9","168 ÷ 4","384 ÷ 8"],sag:["42","405","48","432"],es:[3,1,0,2],b:"Önce sonucun kaç basamaklı olacağını tahmin etsin, sonra hesaplasın."},
-{t:"Yanlış işlemi bul, doğrusunu yaz.",k:"bozukislem",L:["27 × 6 = 162","48 × 5 = 240","36 × 14 = 180","252 ÷ 7 = 36"],b:"14'ün 1'i onluktur: 36 × 10 = 360. O 36 sayılmış, 144 ile toplanmış."},
-{t:"Kaptan 176 altını 8 torbaya eşit paylaştırdı.",k:"problem",r:{k:"esya",L:[{res:"torba",n:8,C:4}],s:42},S:[["Bir torbada kaç altın var?",22],["Beş torba verirse kaç altın gider?",110]],b:"160 ÷ 8 = 20, 16 ÷ 8 = 2. İkinci soruda 22'yi 5 ile çarpar."},
-{t:"Bir çarpma yaz. Arkadaşın sonucu bölerek denetlesin.",k:"kur",den:"? × ? = ?",et:"Sağlaması:",kw:70,b:"24 × 16 = 384 yazdıysa sağlaması 384 ÷ 16 = 24 olur."}]);
+{t:"İşlemleri yap, sonuçları kutulara yaz.",k:"islem",C:2,kw:64,L:["3 × 138 = ?","24 × 16 = ?","180 ÷ 9 = ?","350 ÷ 50 = ?"],b:"Çarpmaları arka yüze alt alta yazsın. Bölmeleri çarparak sağlasın: 9 × 20 = 180."},
+{t:"Her işlemi sonucuna çizgiyle bağla.",k:"esle",w:108,sol:["36 × 12","45 × 9","160 ÷ 4","480 ÷ 8"],sag:["40","405","60","432"],es:[3,1,0,2],b:"Önce sonucun kaç basamaklı olacağını tahmin etsin, sonra hesaplasın."},
+{t:"Yanlış işlemi bul, doğrusunu yaz.",k:"bozukislem",L:["27 × 6 = 162","48 × 5 = 240","36 × 14 = 180","280 ÷ 7 = 40"],b:"14'ün 1'i onluktur: 36 × 10 = 360. O 36 sayılmış, 144 ile toplanmış."},
+{t:"Kaptan 240 altını 8 torbaya eşit paylaştırdı.",k:"problem",r:{k:"esya",L:[{res:"torba",n:8,C:4}],s:42},S:[["Bir torbada kaç altın var?",30],["Beş torba verirse kaç altın gider?",150]],b:"24 ÷ 8 = 3, demek 240 ÷ 8 = 30. İkinci soruda 30'u 5 ile çarpar."},
+{t:"Bir çarpma yaz. Arkadaşın sonucu bölerek denetlesin.",k:"kur",den:"? × ? = ?",et:"Sağlaması:",kw:70,b:"40 × 6 = 240 yazdıysa sağlaması 240 ÷ 6 = 40 olur."}]);
 S(4,3,"bölme tablosu, onlukları bölme",[
 {t:"Yunus 480'den 60'ar geri yüzüyor. Durduğu sayıları yaz.",k:"dogru",a:0,son:480,adim:60,bos:[120,240,360],zip:[480,420,360,300,240,180,120,60].map(v=>[v,v-60]),b:"8 atlayışta sıfıra varır: 480 ÷ 60 = 8. Geriye saymada 6'şar saymayı kullansın."},
 {t:"240 yolcu iskelelere eşit dağılıyor. Çizelgeyi tamamla.",k:"cizelge",ad:["İskele sayısı","Birindeki yolcu"],L:[[2,3,4,6,8],[120,80,60,40,30]],bos:[[1,1],[1,2],[0,3],[1,4]],b:"24 ÷ 3 = 8 ise 240 ÷ 3 = 80 olur. Küçük bölmeden yararlansın."},
@@ -100280,16 +100281,16 @@ S(4,6,"100'er ve 1000'er sayma",[
 {t:"Büyük bir sayıdan başla, kuralla say. Arkadaşın kuralı bulsun.",k:"kur",n:5,kw:76,ara:8,et:"Kural:",b:"Kural 100'er ya da 1000'er, ileri ya da geri olabilir. Fark hep aynı mı?"}]);
 S(4,7,"saklı sayı, iki adımlı eşitlik",[
 {t:"Üç istiridyedeki eşit inciler boş gözleri tam doldurur. Say, yaz.",k:"resim",ciz:R=>{const u=(R.h-6)/5;let s=Z.istler({x:R.x,y:R.y,w:R.w*.2,h:R.h},3,{C:2,s:52});for(let i=0;i<30;i++){const x=R.x+R.w*.23+(i%6)*u*1.5,y=R.y+2+Math.floor(i/6)*u;s+=`<rect x="${x}" y="${y}" width="${u*1.5}" height="${u}" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`+(i<6?N("inci",x+u*.75,y+u/2,u*.9):"")}["Dolu göz","Boş göz","Bir istiridyede"].forEach((t,i)=>{const Q=R.y+R.h*(i+.5)/3;s+=Y(t,R.x+R.w*.58,Q,17,{a:"start"})+B(R.x+R.w-50,Q,60,31)});return s},cev:"6, 24, 8",b:"Önce dolu gözler ayrılır, sonra kalan 24 göz 3 istiridyeye bölünür."},
-{t:"Kutulara gelecek saklı sayıları bul.",k:"islem",C:2,L:["3 × ? + 12 = 42","4 × ? + 8 = 56","? × 12 + 11 = 83","5 × ? − 10 = 65"],b:"Önce tek duran sayıyı ters işlemle ayırsın: 42 − 12 = 30, sonra 30 ÷ 3."},
-{t:"Her eşitliği saklı sayısına çizgiyle bağla.",k:"esle",w:128,sol:["2 × ? + 5 = 25","6 × ? + 4 = 46","3 × ? + 9 = 36","4 × ? + 2 = 50"],sag:["12","9","10","7"],es:[2,3,1,0],b:"Bağladığı sayıyı eşitlikte yerine koyup denetlesin."},
-{t:"Okun ucundaki sayılardan biri yanlış. Bul, doğrusunu yaz.",k:"bozukislem",L:["3 × ? + 6 = 30 → 8","5 × ? + 10 = 45 → 7","4 × ? + 8 = 48 → 14","2 × ? + 7 = 25 → 9"],yan:2,dogru:10,b:"8'i çıkarmak yerine eklemiş: 56 ÷ 4 = 14. Doğrusu 40 ÷ 4."},
+{t:"Kutulara gelecek saklı sayıları bul.",k:"islem",C:2,L:["3 × ? + 12 = 42","4 × ? + 8 = 40","? × 9 + 11 = 65","5 × ? − 10 = 35"],b:"Önce tek duran sayıyı ters işlemle ayırsın: 42 − 12 = 30, sonra 30 ÷ 3."},
+{t:"Her eşitliği saklı sayısına çizgiyle bağla.",k:"esle",w:128,sol:["2 × ? + 5 = 25","6 × ? + 4 = 46","3 × ? + 9 = 36","4 × ? + 2 = 34"],sag:["8","9","10","7"],es:[2,3,1,0],b:"Bağladığı sayıyı eşitlikte yerine koyup denetlesin."},
+{t:"Okun ucundaki sayılardan biri yanlış. Bul, doğrusunu yaz.",k:"bozukislem",L:["3 × ? + 6 = 30 → 8","5 × ? + 10 = 45 → 7","4 × ? + 8 = 32 → 10","2 × ? + 7 = 25 → 9"],yan:2,dogru:6,b:"8'i çıkarmak yerine eklemiş: 40 ÷ 4 = 10. Doğrusu 24 ÷ 4."},
 {t:"Ada 9 liralık bir kasa ve eş fiyatlı 4 kova aldı. 41 lira ödedi.",k:"problem",r:{k:"z",c:R=>N("kasa",R.x+R.w*.14,R.y+R.h*.42,46,3)+Y("9 lira",R.x+R.w*.14,R.y+R.h*.85,16)+[0,1,2,3].map(i=>N("kova",R.x+R.w*(.38+.17*i),R.y+R.h*.42,42,1)+Y("?",R.x+R.w*(.38+.17*i),R.y+R.h*.85,18)).join("")},S:[["Kovaların hepsi kaç lira?",32],["Bir kova kaç lira?",8]],b:"41 ÷ 4 yapmaya kalkarsa durdurun: önce kasanın 9 lirası ayrılır."},
 {t:"İçinde saklı sayı olan bir eşitlik kur. Arkadaşın onu bulsun.",k:"kur",den:"? × ? + ? = ?",et:"Saklı sayı:",b:"Saklı sayının kutusunu boş bıraksın, cevabı ayrı bir yere yazsın."}],{h:[160,142,254,152,100],sol:352});
 S(4,8,"büyük sayıları sıralama",[
 {t:"Pulları sayıp sayıları yaz. En büyük sayıyı yuvarlak içine al.",k:"deger",L:[[[1000,2],[100,3],[10,1]],[[1000,2],[100,1],[10,3]],[[1000,3],[100,1],[10,2]]],c:"2310, 2130, 3120. En büyük 3120.",b:"Pul sayısı değil binlik önemlidir. Binlikler eşitse yüzlüklere bakılır."},
 {t:"Komşu sayıları yaz.",k:"cizelge",ad:["Bir eksiği","Sayı","Bir fazlası"],L:[[3998,4099,5009,8899,9998],[3999,4100,5010,8900,9999],[4000,4101,5011,8901,10000]],bos:[[2,0],[0,1],[0,2],[0,3],[2,4]],b:"4100'ün bir eksiğinde takılırsa 100'ün bir eksiğini sorun: 99, demek 4099."},
-{t:"Oklar sonucu büyük olandan küçük olana gider. Bölmeleri balonlara yaz.",k:"oklar",en:84,boy:32,S:["84 ÷ 4","96 ÷ 8","90 ÷ 5","75 ÷ 3","64 ÷ 4"],f:t=>KAGIT2.y.hes(t),D:[[0,0],[100,0],[50,50],[0,100],[100,100]],K:[[1,0],[0,2],[1,2],[2,3],[3,4],[2,4]],b:"Önce sonuçları kartların yanına yazsın: 21, 12, 18, 25, 16. Hiç ok girmeyen balon en büyüktür."},
-{t:"Yanlış karşılaştırmayı bul, doğru işareti yaz.",k:"bozukislem",L:["7085 < 7805","6909 > 6099","5340 < 5304","96 ÷ 4 > 96 ÷ 8"],yan:2,dogru:">",soru:"Doğru işaret:",kw:56,b:"5340 ile 5304'te binlik ve yüzlük aynı. 4 onluk, 0 onluktan büyüktür."},
+{t:"Oklar sonucu büyük olandan küçük olana gider. Bölmeleri balonlara yaz.",k:"oklar",en:84,boy:32,S:["250 ÷ 5","160 ÷ 8","240 ÷ 6","180 ÷ 3","270 ÷ 9"],f:t=>KAGIT2.y.hes(t),D:[[0,0],[100,0],[50,50],[0,100],[100,100]],K:[[1,0],[0,2],[1,2],[2,3],[3,4],[2,4]],b:"Önce sonuçları kartların yanına yazsın: 50, 20, 40, 60, 30. Hiç ok girmeyen balon en büyüktür."},
+{t:"Yanlış karşılaştırmayı bul, doğru işareti yaz.",k:"bozukislem",L:["7085 < 7805","6909 > 6099","5340 < 5304","240 ÷ 4 > 240 ÷ 8"],yan:2,dogru:">",soru:"Doğru işaret:",kw:56,b:"5340 ile 5304'te binlik ve yüzlük aynı. 4 onluk, 0 onluktan büyüktür."},
 {t:"Teknelerin numaraları büyükten küçüğe sıralanacak.",k:"problem",r:{k:"kart",L:["3406","3604","3460","3046"]},S:[["Üçüncü sırada hangi numara olur?",3406],["3500 numaralı tekne de gelirse kaçıncı olur?",2]],b:"Sıra: 3604, 3460, 3406, 3046. 3500, ilk iki teknenin arasına girer."},
 {t:"Birbirine yakın üç sayı sırala. Arkadaşın araya giren bir sayı bulsun.",k:"kur",den:"? < ? < ?",et:"Araya giren:",kw:78,b:"Sayılar dört basamaklı olsun. Araya giren sayı gerçekten arada mı?"}],{h:[166,144,262,140,98]});
 S(4,9,"haritada yer bulma",[
@@ -100326,7 +100327,7 @@ S(4,13,"iki işlemli problemler",[
 {t:"Her problemde iki işlem var. Sonucu yaz.",k:"satir",C:1,fs:15.5,L:[["48 balığın 12'si gitti, kalanı 4 kovaya eşit kondu. Birinde kaç balık var?",9],["6 sepette 9'ar balık vardı, 14 balık gitti. Kaç balık kaldı?",40],["5 kovada 8'er balık, dışarıda 7 balık var. Toplam kaç balık var?",47],["72 balık 8 kovaya eşit kondu. İki kovada toplam kaç balık var?",18]],b:"İlk işlemin sonucunu kenara yazsın, ikinci işleme oradan başlasın."},
 {t:"Paylaşımlar eşit. Her durumu işlemine bağla.",k:"esyazi",sol:["6 kovada 7'şer balık var, 5 balık gitti.","6 kovada 7'şer balık var, 5 balık daha geldi.","42 balık 6 kovaya kondu. Birine 5 balık eklendi.","42 balık 6 kovaya kondu. Birinden 5 balık alındı."],sag:["42 ÷ 6 + 5","6 × 7 − 5","42 ÷ 6 − 5","6 × 7 + 5"],es:[1,3,0,2],b:"Son iki durumda soru bir kovayla ilgilidir. Önce hangi işlem yapılır diye sorun."},
 {t:"Sonucu yanlış kartı bul, doğrusunu yaz.",k:"yanlis",C:1,L:[["40 balığın 8'i gitti, kalan","4 kovaya eşit kondu. Birinde 8"],["60 balığın 12'si gitti, kalan","6 kovaya eşit kondu. Birinde 10"],["7 kovada 6'şar balık var,","8 balık dışarıda. Hepsi 50"]].map(q=>({c:R=>q.map((t,i)=>Y(t,R.x+R.w/2,R.y+R.h/2+(i-.5)*18,14.5)).join("")})),yan:1,dogru:8,alt:"Doğrusu kaç?",kw:52,b:"Gidenleri çıkarmadan 60'ı 6'ya bölmüş. Önce 48 bulunmalı."},
-{t:"6 sepette 8'er can simidi var. Hepsi 4 tekneye eşit dağıtılacak.",k:"problem",r:{k:"esya",yan:1,L:[{res:"sepet",n:6,C:3},{res:"tekne",n:4,C:2,r:1}],s:38},S:[["Toplam kaç can simidi var?",48],["Bir tekneye kaç can simidi düşer?",12]],b:"Dağıtmadan önce toplam bulunur: 6 × 8 = 48, sonra 48 ÷ 4."},
+{t:"6 sepette 6'şar can simidi var. Hepsi 4 tekneye eşit dağıtılacak.",k:"problem",r:{k:"esya",yan:1,L:[{res:"sepet",n:6,C:3},{res:"tekne",n:4,C:2,r:1}],s:38},S:[["Toplam kaç can simidi var?",36],["Bir tekneye kaç can simidi düşer?",9]],b:"Dağıtmadan önce toplam bulunur: 6 × 6 = 36, sonra 36 ÷ 4."},
 {t:"Bu işlemlere uyan bir problem yaz. Arkadaşın çözsün.",k:"kur",den:"? × ? − ? = ?",kw:50,et:"Problemim:",b:"Hikâyede önce eşit gruplar, sonra eksilme olmalı."}],{h:[146,172,262,130,98],sol:370});
 S(4,14,"çubuklarla toplama ve çıkarma",[
 {t:"Her birinde kaç çubuk kullanılmış? İşaretlerin çubuklarını da say.",k:"cubuksay",h:46,L:["58","609","26+29"],b:"Artı işareti iki çubuktur. Rakam rakam sayıp toplasın."},
