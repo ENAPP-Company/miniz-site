@@ -170,11 +170,11 @@ const MT_PLAN={
      [3,3,[0,1,2],[0,1,2],["ex","not","any"],{need:["any","not"],maxEx:3,enAz:{ex:2}},"Çarpılı kareler",1],
      [3,3,[0,1,2],[0,1,2],["ex","not","any"],{need:["any","not"],maxEx:2,enAz:{ex:1}},"Çarpılı kareler",1],
      [3,3,[0,1,2],[0,1,2],["ex","not","any"],{need:["any"],maxEx:2},"Çarpılı kareler",1]],
-  4:[[3,3,[0,1,2],[0,1,2],["ex","not","any"],{need:["any"],maxEx:5,enAz:{ex:3}},"Dokuz canlı",2],
-     [3,3,[0,1,2],[0,1,2],["ex","not","any","kind"],{need:["kind"],maxEx:3,enAz:{ex:2,kind:2}},"Tür kartı",3],
-     [3,3,[0,1,2],[0,1,2],["ex","not","any","kind","col"],{need:["kind","col"],maxEx:2},"Tür ve renk",4],
-     [3,3,[0,1,2],[0,1,2],["not","any","kind","col"],{need:["kind","col"],enAz:{kind:2,col:2}},"Kesin kart yok",4],
-     [3,3,[0,1,2],[0,1,2],["not","any","kind","col"],{need:["kind","col","not"],enCok:{any:4}},"Usta tepsi",4]]};
+  4:[[2,3,[0,1,2],[0,1],["ex","not"],{need:["not"],maxEx:4,enAz:{ex:3},enCok:{not:3}},"Altı canlı",1],
+     [2,3,[0,1,2],[0,1],["ex","not","any"],{need:["any"],maxEx:3,enAz:{ex:2},enCok:{any:3}},"Biri burada",2],
+     [3,3,[0,1,2],[0,1,2],["ex","any"],{need:["any"],maxEx:6,enAz:{ex:5},enCok:{any:3}},"Dokuz canlı",2],
+     [3,3,[0,1,2],[0,1,2],["ex","any"],{need:["any"],maxEx:5,enAz:{ex:4},enCok:{any:4}},"Dokuz canlı",2],
+     [2,3,[0,1,2],[0,1],["ex","not"],{need:["not"],maxEx:4,enAz:{ex:3}},"Altı canlı",1]]};
 Z.MT_PLAN=MT_PLAN;
 function mtGun(g){return function(r){const P=MT_PLAN[g],S=MT_SORU[g],sira=[0,1,2,1,0],out=[],gor=new Set();
   P.forEach((p,i)=>{let f=null;// tur zinciri: önceki tepsiden bir canlı aynı satır ve sütunda kalır
@@ -362,19 +362,19 @@ function dhGun23(sinif){return function(r){const k=sinif===2?1:10,ad=DH_AD[sinif
       dhTur(sinif,"cikar",T3,b4,{t:sinif===2?"Onluk bozarak çıkarma":"Yüzlük bozarak çıkarma",devam:1,q:dz(S.cikar[1](b4)),hint:ipC}),
       dhTur(sinif,"topla",ya,yb,{t:"Eldeli toplama",q:dz(S.topla[2]),hint:ipT})]}
   throw new Error("dh üretilemedi")}}
-function dhGun4(r){for(let dnm=0;dnm<600;dnm++){const a1=ri(r,1,2)*10+ri(r,2,4),k1=3,a2=ri(r,2,4)*10+ri(r,5,9),k2=3,T2=a2*k2;
-    const ds=[2,4,5,6,7,8,9].filter(d=>T2%d===0&&T2/d>=11&&T2/d<=99);if(!ds.length)continue;const d3=sec(r,ds);const q4=ri(r,13,29),d4=ri(r,4,8),T4=q4*d4;if(T4<=T2||T4>T2+70||q4%10===0)continue;const a5=ri(r,3,4)*10+ri(r,6,9);
+function dhGun4(r){for(let dnm=0;dnm<600;dnm++){const a1=ri(r,1,2)*10+ri(r,2,4),k1=3,a2=ri(r,2,4)*10+ri(r,5,9),k2=3,T2=10*ri(r,9,16);
+    const ds=[2,4,5,6,7,8,9].filter(d=>d>=3&&T2%d===0&&T2/d>=20&&T2/d%10===0);if(!ds.length)continue;const d3=sec(r,ds);const q4=10*ri(r,2,5),d4=ri(r,4,8),T4=q4*d4;if(T4<=T2||T4>T2+120||q4===T2/d3||d4===d3)continue;const a5=ri(r,3,4)*10+ri(r,6,9);
     return[dhTur(4,"carp",a1,k1,{t:"Çarpma",q:`Kaptan ${k1} kese buldu, her birinde ${a1} altın var. Toplam kaç altın var? Sandığa o kadar yuva koy.`,hint:"Önce desteleri, sonra tek altınları say. 10 tek bir deste eder."}),
       dhTur(4,"carp",a2,k2,{t:"Eldeli çarpma",q:`Kaptan her keseye altın ekledi. Şimdi ${k2} kesenin her birinde ${a2} altın var. Toplam kaç altın var? O kadar yuva koy.`,hint:"Tek altınlar 10'u geçince deste yap. 10 deste bir tabla eder."}),
-      dhTur(4,"bol",T2,d3,{t:"Bölme",devam:1,q:`Kesedeki ${T2} altın ${d3} torbaya eşit paylaştırılacak. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Bir torbadaki altını torba sayısıyla çarp: kesedeki sayıyı vermeli."}),
-      dhTur(4,"bol",T4,d4,{t:"Bölme",q:`Keseye ${T4-T2} altın daha geldi, ${T4} oldu. ${d4} torbaya eşit paylaştır. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Önce onlukları paylaştır, artanı bozup tek altınlarla paylaştır."}),
+      dhTur(4,"bol",T2,d3,{t:"Bölme",q:`Kesedeki ${T2} altın ${d3} torbaya eşit paylaştırılacak. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Bir torbadaki altını torba sayısıyla çarp: kesedeki sayıyı vermeli."}),
+      dhTur(4,"bol",T4,d4,{t:"Bölme",q:`Keseye ${T4-T2} altın daha geldi, ${T4} oldu. ${d4} torbaya eşit paylaştır. Bir torbaya kaç altın düşer? O kadar yuva koy.`,hint:"Kaç deste altın var? Desteleri torbalara paylaştır."}),
       dhTur(4,"carp",a5,3,{t:"Eldeli çarpma",q:`Kaptan 3 kese daha buldu, her birinde ${a5} altın var. Toplam kadar yuva koy.`,hint:"Tek altınlar 10'u geçince deste yap. 10 deste bir tabla eder."})]}
   throw new Error("dh4 üretilemedi")}
 const dhSpec=F=>Object.assign({},DH,{H:Math.max.apply(null,[300].concat(F.filter(f=>f&&f.mod).map(f=>DH.gerek(f)))),bg:denizBg});
 OYUN.dhata={sinif:2,uret:dhGun23(2),spec:dhSpec};OYUN.dhata3={sinif:3,uret:dhGun23(3),spec:dhSpec};OYUN.dhata4={sinif:4,uret:dhGun4,spec:dhSpec};
 try{HOME.dhata={t:"Altın Sandığı",konu:"100'e kadar toplama ve çıkarma, onluk ve birlik",mat:"Fasulye ya da düğme, 10'luk gruplar için lastik ya da küçük kaplar",s:["İki avuç fasulye sayın; onarlı gruplar yapın, artanları tek bırakın.","İki grubu birleştirin: tekler 10 olunca yeni bir onluk yapın.","Sonra birkaçını geri alın; yetmezse bir onluğu bozun."],q:"12 tek fasulyeyi nasıl daha kolay sayarız?"};
   HOME.dhata3={t:"Altın Sandığı",konu:"Üç basamaklı toplama ve çıkarma",mat:"Kâğıttan yüzlük kareler, onluk şeritler, birlik kareler",s:["İki sayıyı yüzlük, onluk, birlik kâğıtlarıyla kurun.","Birleştirin: 10 birlik bir onluk, 10 onluk bir yüzlük eder.","Sonra bir sayı çıkarın; yetmeyen basamak için büyüğünü bozun."],q:"10 onluk neden bir yüzlükle aynıdır?"};
-  HOME.dhata4={t:"Eşit Torbalar",konu:"Çarpma ve bölme",mat:"Fasulye, birkaç küçük kap",s:["3 kaba 24'er fasulye koyun, toplamı onluk gruplarla sayın.","Sonra hepsini 4 kaba eşit paylaştırın.","Bir kaptakini kap sayısıyla çarpıp kontrol edin."],q:"Bölmeyi çarpmayla nasıl kontrol ederiz?"};
+  HOME.dhata4={t:"Eşit Torbalar",konu:"Çarpma ve bölme",mat:"Fasulye, birkaç küçük kap",s:["4 kaba 15'er fasulye koyun, toplamı onluk gruplarla sayın.","Sonra hepsini 3 kaba eşit paylaştırın.","Bir kaptakini kap sayısıyla çarpıp kontrol edin."],q:"Bölmeyi çarpmayla nasıl kontrol ederiz?"};
   G.dhata.task="Altınları say, o kadar yuva koy, sandığı tekneye çıkar";G.dhata3.task=G.dhata.task;G.dhata4.task="Altınları say, paylaştır, sandığı hazırla"}catch(e){zbErr("dh home",e)}
 
 // =====================================================================================
