@@ -21,13 +21,13 @@ const bugun=o=>{o=o||ogr();if(!o||!o.bugun)return bugunTR();const f=Math.round((
 let calisan=null;
 /* aynı çocuk yeniden girdiyse bekleyen sonuçları yeni anahtarıyla gider; oturumu kapanan çocuğun sonucu silinmez, bekler */
 async function gonder(){const son={gitti:0,kaldi:0,hata:""},gor=new Set();
-  for(;;){const x=(oku(KU)||[]).find(z=>!gor.has(z.no));if(!x)break;gor.add(x.no);const o=ogr(),a=o&&o.k===x.k?o.a:x.a;
+  for(;;){const x=(oku(KU)||[]).find(z=>!gor.has(z.no));if(!x)break;gor.add(x.no);const o=ogr();if(o&&o.k===x.k&&x.d&&x.d!==o.duzey){yaz(KU,(oku(KU)||[]).filter(z=>z.no!==x.no));continue}const a=o&&o.k===x.k?o.a:x.a;
     const r=await kapi("ok_sonuc",{p_anahtar:a,p_tarih:x.tarih,p_oyun:x.oyun,p_puan:x.puan,p_sure:x.sure,p_veri:x.veri});
     if(r.hata==="ag"||r.hata==="bekle"){son.hata=r.hata;break}if(r.hata==="giris"){if(o&&o.k===x.k)son.hata="giris";continue}
     yaz(KU,(oku(KU)||[]).filter(z=>z.no!==x.no));if(r.hata)son.hata=r.hata;else son.gitti++}
   son.kaldi=(oku(KU)||[]).length;return son}
 const bosalt=()=>calisan||(calisan=gonder().finally(()=>{calisan=null}));
-function sonuc(x){const o=ogr();if(!o)return Promise.resolve({hata:"giris"});const q=oku(KU)||[];q.push(Object.assign({no:Date.now()+"-"+Math.random().toString(36).slice(2,8),a:o.a,k:o.k},x));yaz(KU,q.slice(-200));if(!o.s[x.tarih])o.s[x.tarih]={p:x.puan,s:x.puan};else o.s[x.tarih].s=x.puan;yaz(OG,o);return(calisan||Promise.resolve()).then(bosalt)}
+function sonuc(x){const o=ogr();if(!o)return Promise.resolve({hata:"giris"});const q=oku(KU)||[];q.push(Object.assign({no:Date.now()+"-"+Math.random().toString(36).slice(2,8),a:o.a,k:o.k,d:o.duzey},x));yaz(KU,q.slice(-200));if(!o.s[x.tarih])o.s[x.tarih]={p:x.puan,s:x.puan};else o.s[x.tarih].s=x.puan;yaz(OG,o);return(calisan||Promise.resolve()).then(bosalt)}
 async function ogrCik(){const o=ogr();await bosalt();yaz(OG,null);if(o)await kapi("ok_cik",{p_anahtar:o.a})}
 const bekleyen=()=>{const o=ogr();return(oku(KU)||[]).filter(z=>o&&z.k===o.k).length};
 addEventListener("online",()=>setTimeout(bosalt,800));
