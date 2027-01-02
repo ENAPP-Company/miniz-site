@@ -78709,7 +78709,7 @@ OYUN.pbal2={sinif:2,spec:F=>Object.assign({},PX),denet:pbDenet,uret:pbGun([{ops:
 OYUN.pbal3={sinif:3,spec:F=>Object.assign({},PX),denet:pbDenet,uret:pbGun([{ops:["x2","p5","p10"],k:2,lim:40,bes:2},{ops:["x2","p10","m5"],k:2,lim:60,bes:5},{ops:["x3","p5","p10"],k:2,lim:80,bes:4},{ops:["x3","p10","m5"],k:2,lim:100,bes:5}],[5,10],PBQ,1000)}; /* 31.12 Sinan hoca: beşer onar kolay sayılar, iki kart; her tur kendi sayısından başlar */
 OYUN.pbal4={sinif:4,spec:F=>Object.assign({},PX),denet:pbDenet,uret:pbGun([{ops:["x2","p10","p100"],k:2,lim:250,alt:110,bes:10},{ops:["x3","p100","m10"],k:2,lim:400,alt:160,bes:10},{ops:["x2","p100","m10"],k:2,lim:500,alt:150,bes:10},{ops:["x3","p100","p10"],k:2,lim:600,alt:90,bes:10}],[10,40],PBQ,10000)};
 // ---- örnek (öğretmenler, 30.12)
-_ornekli(PX,450,f=>{const a=f.ops[0],b=f.ops[f.ops.length-1],Y=[3,PO[a].f(3)];Y.push(PO[b].f(Y[1]));const u=pbUst(Y[2]*1.04);return[{bas:3,hed:Y[2],ops:f.ops,k:2,ust:u[1],adim:u[0],son:false,tur:0,sin:f.sin,Y},{_pt:null,plan:[],kos:null,gv:3,ust:u[1],yk:null}]},(e,s,f)=>{const a=f.ops[0],b=f.ops[f.ops.length-1],Y=f.Y;s.plan=e<60?[]:e<110?[a]:[a,b];if(e>=150){if(!s.kos)s.kos={Y,dur:null,bit:false,ik:[PO[a].ik,PO[b].ik],bitti:false};const w=e<195?(e-150)*.88:e<300?39.9:Math.min(79.5,40+(e-300)*.88);s.kos.t0=e-6-w}return e<60?"Balık 3 sayısında, yavrusu "+Y[2]+" sayısında.":e<150?"Önce "+PO[a].ad+", sonra "+PO[b].ad+" kartını dizdik.":e<300?(a==="d2"?"Şişti: 3 daha gitti, 6 oldu.":PO[a].ad+": 3 sayısının "+PO[a].et+" "+Y[1]+" eder."):"Yem yedi: "+PO[b].et+", "+Y[2]+" oldu."});
+_ornekli(PX,450,f=>{const n0=f.bas===3?2:3,a=f.ops[0],b=f.ops[f.ops.length-1],Y=[n0,PO[a].f(n0)];Y.push(PO[b].f(Y[1]));const u=pbUst(Y[2]*1.04);return[{bas:n0,hed:Y[2],ops:f.ops,k:2,ust:u[1],adim:u[0],son:false,tur:0,sin:f.sin,Y},{_pt:null,plan:[],kos:null,gv:3,ust:u[1],yk:null}]},(e,s,f)=>{const a=f.ops[0],b=f.ops[f.ops.length-1],Y=f.Y;s.plan=e<60?[]:e<110?[a]:[a,b];if(e>=150){if(!s.kos)s.kos={Y,dur:null,bit:false,ik:[PO[a].ik,PO[b].ik],bitti:false};const w=e<195?(e-150)*.88:e<300?39.9:Math.min(79.5,40+(e-300)*.88);s.kos.t0=e-6-w}return e<60?"Balık "+Y[0]+" sayısında, yavrusu "+Y[2]+" sayısında.":e<150?"Önce "+PO[a].ad+", sonra "+PO[b].ad+" kartını dizdik.":e<300?(a==="d2"?"Şişti: "+Y[0]+" daha gitti, "+Y[1]+" oldu.":PO[a].ad+": "+Y[0]+" sayısının "+PO[a].et+" "+Y[1]+" eder."):"Yem yedi: "+PO[b].et+", "+Y[2]+" oldu."});
 [2,3,4].forEach(g=>_ornekTur(OYUN["pbal"+g]));
 [2,3,4].forEach(g=>{GOREV["pbal"+g]="Kartları diz, balon balığını yavrularına ulaştır"});
 /*pbal]*/
@@ -106713,4 +106713,24 @@ const _t=window.tip;window.tip=function(x,t){if(typeof t==="string"&&/[.!?]$|^(L
 }catch(e){console.error("IPUCU-KURAL",e)}})();
 </script>
 <script id="dokunHalka">try{(()=>{const s=document.createElement("style");s.textContent=".dkh{position:fixed;z-index:9998;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px rgba(74,44,170,.65),inset 0 0 0 2px rgba(74,44,170,.45);pointer-events:none;animation:dkh .45s ease-out forwards}@keyframes dkh{0%{transform:scale(.35);opacity:1}70%{opacity:.9}100%{transform:scale(1.15);opacity:0}}";document.head.appendChild(s);
-addEventListener("pointerdown",e=>{const c=e.target;if(!c||c.tagName!=="CANVAS"||!c.closest||!c.closest("#area"))return;const d=document.createElement("i");d.className="dkh";d.setAttribute("aria-hidden","true");d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),480)},{capture:true,passive:true})})()}catch(e){console.error("halka",e)}</script></body></html>
+addEventListener("pointerdown",e=>{const c=e.target;if(!c||c.tagName!=="CANVAS"||!c.closest||!c.closest("#area"))return;const d=document.createElement("i");d.className="dkh";d.setAttribute("aria-hidden","true");d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),480)},{capture:true,passive:true})})()}catch(e){console.error("halka",e)}</script><style id="ornek-kapi-css">
+#screen-play.ornekte .tiles-row>button:not(.ornek-gec){display:none!important}
+#screen-play:not(.ornekte) .ornek-gec{display:none!important}
+#screen-play.ornekte #btn-say{visibility:hidden}
+.ornek-gec{transition:opacity .3s}
+.ornek-gec.bekle{opacity:0;pointer-events:none}
+.ornek-gec.salla{animation:ornekSalla .45s}
+@keyframes ornekSalla{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.sira-sende{position:fixed;transform:translate(-50%,-50%);background:#5b3fc4;color:#fff;font:900 24px Nunito,sans-serif;padding:13px 24px;border-radius:22px;white-space:nowrap;pointer-events:none;z-index:5;animation:siraSende 1.7s both}
+@keyframes siraSende{0%{opacity:0}14%,78%{opacity:1}100%{opacity:0}}
+</style><script id="ornek-kapi">/* örnek bitene kadar çocuk izler; dokunuş örneği kapatmaz, yalnız "Örneği geç" kapatır (02.01.2027) */
+(function(){const el=i=>document.getElementById(i),dm=()=>{try{const S=window._kA&&_kA.S;return S&&S.dm&&!S.locked?S:null}catch(e){return null}};let soru=null,acik=null;
+function bas(S){const q=el("q"),ek=el("screen-play"),sat=ek&&[...ek.querySelectorAll(".tiles-row")].pop();if(!q||!sat)return;acik=S;soru={q,ic:q.innerHTML};q.textContent="Önce Okti'yi izle.";soru.biz=q.innerHTML;
+ const b=document.createElement("button");b.type="button";b.className="ghost ornek-gec bekle";b.disabled=true;setTimeout(()=>{b.disabled=false;b.classList.remove("bekle")},3000);b.textContent="Örneği geç";b.onclick=e=>{e.stopPropagation();if(acik)acik.dm=null;bit()};sat.appendChild(b);ek.classList.add("ornekte")}
+function bit(){const ek=el("screen-play"),S=acik;acik=null;if(ek)ek.classList.remove("ornekte");document.querySelectorAll(".ornek-gec").forEach(b=>b.remove());
+ if(soru){if(soru.q.innerHTML===soru.biz)soru.q.innerHTML=soru.ic;soru=null}
+ if(window._kA&&_kA.S===S&&ek&&!ek.hidden){const a=[...document.querySelectorAll("#area canvas")].find(c=>!c.dataset.serit);if(a){const r=a.getBoundingClientRect(),s=document.createElement("div");s.className="sira-sende";s.textContent="Şimdi sıra sende!";s.style.left=r.left+r.width/2+"px";s.style.top=r.top+r.height*.4+"px";ek.appendChild(s);setTimeout(()=>s.remove(),1750)}}}
+setInterval(()=>{const S=dm();if(acik&&S!==acik)bit();if(S&&!acik)bas(S)},60);
+["pointerdown","mousedown","touchstart","click"].forEach(t=>addEventListener(t,e=>{if(!dm()||!e.target||!e.target.closest||!e.target.closest("#area canvas"))return;e.stopPropagation();if(e.cancelable&&t!=="touchstart")e.preventDefault();if(t==="pointerdown"){const b=document.querySelector(".ornek-gec");if(b){b.classList.remove("salla");void b.offsetWidth;b.classList.add("salla")}}},{capture:true,passive:t==="touchstart"}));
+window._ornekGec=()=>{const S=dm();if(S){S.dm=null;if(acik)bit()}}})();
+</script></body></html>
